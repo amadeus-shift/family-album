@@ -4,7 +4,7 @@ use crate::tr;
 use crate::window::Shown;
 use adw::prelude::*;
 use family_album_node::{Album, AskingView, Failure, PersonView, RoleView, View, Where};
-use gtk::{gdk, gio, glib};
+use gtk::{gio, glib};
 use std::cell::RefCell;
 use std::rc::Rc;
 
@@ -289,21 +289,8 @@ fn manage(shown: &Rc<Shown>, view: &View, person: &PersonView) -> Option<gtk::Me
 
 /// The code to scan, or to hand on as text to a computer without a camera.
 fn invitation(shown: &Rc<Shown>, code: String) {
-    let Ok(qr) = qrcode::QrCode::with_error_correction_level(&code, qrcode::EcLevel::Q) else { return };
-    let (side, edge) = (qr.width(), 4);
-    let full = side + 2 * edge;
-    let dots = qr.to_colors();
-    let pixels: Vec<u8> = (0..full * full).flat_map(|i| {
-        let (x, y) = ((i % full).wrapping_sub(edge), (i / full).wrapping_sub(edge));
-        let dark = x < side && y < side && dots[y * side + x] == qrcode::Color::Dark;
-        [if dark { 0x1e } else { 0xff }; 3]
-    }).collect();
-    let texture = gdk::MemoryTexture::new(full as i32, full as i32, gdk::MemoryFormat::R8g8b8, &glib::Bytes::from_owned(pixels), full * 3);
-    let paper = gtk::Snapshot::new();
-    paper.append_scaled_texture(&texture, gtk::gsk::ScalingFilter::Nearest, &gtk::graphene::Rect::new(0., 0., 320., 320.));
-    let picture = gtk::Picture::builder().width_request(320).height_request(320).can_shrink(true).overflow(gtk::Overflow::Hidden).halign(gtk::Align::Center).alternative_text(tr("Code der Einladung", "Code of the invitation")).build();
-    picture.set_paintable(paper.to_paintable(None).as_ref());
-    picture.add_css_class("card");
+    let name = shown.view.borrow().as_ref().and_then(|v| v.people.iter().find(|p| p.id == v.me).map(|p| p.name.clone())).unwrap_or_default();
+    let Some(picture) = crate::code::picture(&code, &name) else { return };
     let copy = gtk::Button::builder().label(tr("Als Text kopieren", "Copy as Text")).halign(gtk::Align::Center).build();
     copy.add_css_class("pill");
     let what = gtk::Label::builder().label(tr("Mit Leporello auf dem anderen Gerät scannen. Die Einladung gilt für eine Person, und du bestätigst sie danach.", "Scan it with Leporello on the other device. The invitation is for one person, and you confirm them afterwards.")).wrap(true).justify(gtk::Justification::Center).build();

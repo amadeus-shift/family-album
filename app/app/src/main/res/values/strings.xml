@@ -373,4 +373,5 @@
     <string name="support_why">Leporello is free, without ads and without selling data. A small donation helps it go on.</string>
     <string name="copy">Copy</string>
     <string name="copied">Copied</string>
+    <string name="as_text">Share as text</string>
 </resources>

@@ -372,4 +372,5 @@
     <string name="support_why">Leporello ist gratis, ohne Werbung und ohne Verkauf von Daten. Eine kleine Spende hilft, dass es weitergeht.</string>
     <string name="copy">Kopieren</string>
     <string name="copied">Kopiert</string>
+    <string name="as_text">Als Text teilen</string>
 </resources>

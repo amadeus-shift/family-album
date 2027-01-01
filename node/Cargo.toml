@@ -20,7 +20,9 @@ required-features = ["home"]
 
 [features]
 bindgen = ["uniffi/cli"]
-home = ["dep:getrandom", "dep:holochain_trace", "dep:image", "dep:rqrr"]
+home = ["dep:getrandom", "dep:holochain_trace", "dep:image", "codes"]
+# Reads the code of an invitation from a picture.
+codes = ["dep:rxing"]
 
 [workspace]
 
@@ -38,7 +40,7 @@ holochain_nonce = "=0.7.3"
 holochain_trace = { version = "=0.7.3", optional = true }
 holochain_types = "=0.7.3"
 rmp-serde = "1"
-rqrr = { version = "0.12", optional = true, default-features = false, features = ["img", "std"] }
+rxing = { version = "0.9", optional = true, default-features = false, features = ["encoding_rs", "decoders", "qrcode"] }
 rustls = "0.23"
 serde = { version = "1", features = ["derive"] }
 serde_bytes = "0.11"

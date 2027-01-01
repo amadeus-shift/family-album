@@ -17,3 +17,5 @@ button.tile { padding: 0; border-radius: 12px; }
   background: var(--family);
   color: white;
 }
+
+.code { border-radius: 24px; }

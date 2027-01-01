@@ -1,5 +1,7 @@
 //! What the Android app calls. Everything is blocking and meant for a background thread; only
 //! [`Album::view`] and the free functions return at once.
+#[cfg(feature = "codes")]
+pub mod code;
 #[cfg(target_os = "android")]
 mod android;
 pub mod engine;

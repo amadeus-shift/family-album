@@ -114,11 +114,20 @@ pub fn found(shown: &Rc<Shown>) {
 
 pub fn join(shown: &Rc<Shown>) {
     let (dialog, group, done) = form(&tr("Beitreten", "Join"), &tr("Beitreten", "Join"));
-    group.set_description(Some(&tr("Füge eine Einladung ein oder öffne ein Bild ihres Codes.", "Paste an invitation or open a picture of its code.")));
+    group.set_description(Some(&tr("Scanne den Code der Einladung, öffne ein Bild davon oder füge sie als Text ein.", "Scan the code of the invitation, open a picture of it or paste it as text.")));
     let code = adw::EntryRow::builder().title(tr("Einladung", "Invitation")).activates_default(true).build();
     let open = gtk::Button::builder().icon_name("document-open-symbolic").tooltip_text(tr("Bild öffnen", "Open Picture")).valign(gtk::Align::Center).build();
     open.add_css_class("flat");
     code.add_suffix(&open);
+    let scan = adw::ButtonRow::builder().title(tr("Mit der Kamera scannen", "Scan with the Camera")).start_icon_name("camera-photo-symbolic").visible(false).build();
+    group.add(&scan);
+    scan.connect_activated(glib::clone!(#[strong] shown, #[weak] code, move |_| {
+        glib::spawn_future_local(glib::clone!(#[strong] shown, #[strong] code, async move {
+            if let Some(text) = crate::code::scan(&shown).await {
+                code.set_text(&text);
+            }
+        }));
+    }));
     let me = adw::EntryRow::builder().title(tr("Dein Name", "Your Name")).text(own_name()).activates_default(true).build();
     group.add(&code);
     dialog.set_focus(Some(&code));
@@ -157,5 +166,9 @@ pub fn join(shown: &Rc<Shown>) {
             dialog.close();
         }));
     }));
-    dialog.present(Some(&shown.window));
+    // Known before it opens, so that it gets the right height.
+    glib::spawn_future_local(glib::clone!(#[strong] shown, async move {
+        scan.set_visible(crate::code::has_camera().await);
+        dialog.present(Some(&shown.window));
+    }));
 }

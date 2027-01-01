@@ -54,9 +54,7 @@ fn code(given: &str) -> Result<String, String> {
         return Ok(given.trim().into());
     }
     let picture = image::open(given).map_err(|e| e.to_string())?.to_luma8();
-    let mut picture = rqrr::PreparedImage::prepare(picture);
-    let found = picture.detect_grids().into_iter().find_map(|g| g.decode().ok());
-    found.map(|(_, text)| text).ok_or_else(|| "no code in this picture".into())
+    family_album_node::code::read(&picture, picture.width(), picture.height()).ok_or_else(|| "no code in this picture".into())
 }
 
 /// Pictures completely here, and all there are.

@@ -1,5 +1,6 @@
 //! Leporello for GNOME.
 
+mod code;
 mod core;
 mod gallery;
 mod people;
