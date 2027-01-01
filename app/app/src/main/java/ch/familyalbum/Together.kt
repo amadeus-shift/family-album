@@ -46,9 +46,9 @@ import kotlin.math.PI
 import kotlin.math.sin
 import kotlinx.coroutines.delay
 
-/** Who of the others is in touch. Opens when somebody comes and while pictures flow, otherwise only the faces stay. */
+/** Who of the others is in touch. Opens when somebody comes and while pictures flow, otherwise only the faces stay. `narrow`: the name of the family is beside it, so there is no room for words. */
 @Composable
-fun Together(family: Family, modifier: Modifier) {
+fun Together(family: Family, narrow: Boolean, modifier: Modifier) {
     val here = family.members.filter { it.online && it.id != family.me }
     // Keeps its words while it leaves.
     var shown by remember { mutableStateOf(here) }
@@ -75,7 +75,7 @@ fun Together(family: Family, modifier: Modifier) {
                 val turn = if (busy) rememberInfiniteTransition().animateFloat(0f, 360f, infiniteRepeatable(tween(9_000, easing = LinearEasing))) else null
                 Row(horizontalArrangement = Arrangement.spacedBy((-8).dp)) { shown.take(3).forEach { Face(it.id, it.name, 28.dp) { turn?.value ?: 0f } } }
                 AnimatedVisibility(busy, enter = expandHorizontally(stretch) + fadeIn(effects), exit = shrinkHorizontally(stretch) + fadeOut(effects)) { Flying() }
-                AnimatedVisibility(wide, enter = expandHorizontally(stretch) + fadeIn(effects), exit = shrinkHorizontally(stretch) + fadeOut(effects)) {
+                AnimatedVisibility(wide && !narrow, enter = expandHorizontally(stretch) + fadeIn(effects), exit = shrinkHorizontally(stretch) + fadeOut(effects)) {
                     Text(words, Modifier.padding(start = 8.dp, end = 8.dp).widthIn(max = 150.dp), maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.labelLarge)
                 }
             }

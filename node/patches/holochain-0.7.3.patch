@@ -1,3 +1,37 @@
+--- a/src/conductor/cell.rs
++++ b/src/conductor/cell.rs
+@@ -960,7 +960,7 @@
+         self.queue_triggers.countersigning.clone()
+     }
+ 
+-    #[cfg(any(test, feature = "test_utils"))]
++    // Leporello: needed by publish_again, not only in tests.
+     pub(crate) fn triggers(&self) -> &QueueTriggers {
+         &self.queue_triggers
+     }
+--- a/src/conductor/conductor.rs
++++ b/src/conductor/conductor.rs
+@@ -958,6 +958,20 @@
+             self.peer_meta_info(url, Some(app_hashes)).await
+         }
+ 
++        /// Leporello: what is remembered about the peers of a network, among it whom to avoid.
++        pub fn peer_meta_store(
++            &self,
++            dna_hash: &DnaHash,
++        ) -> ConductorResult<holochain_state::peer_metadata_store::PeerMetaStore> {
++            self.spaces.peer_meta_store(dna_hash)
++        }
++
++        /// Leporello: offers again at once what nobody has confirmed yet.
++        pub async fn publish_again(&self, cell_id: &CellId) -> ConductorResult<()> {
++            self.cell_by_id(cell_id).await?.triggers().publish_dht_ops.trigger(&"publish_again");
++            Ok(())
++        }
++
+         /// Get the content of the peer meta store(s) for an agent at a given Url
+         pub async fn peer_meta_info(
+             &self,
 --- a/src/core/workflow/app_validation_workflow.rs
 +++ b/src/core/workflow/app_validation_workflow.rs
 @@ -182,7 +182,9 @@

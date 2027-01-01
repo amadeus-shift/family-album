@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Fetches Holochain 0.7.3, checks it and applies our patch (memory limit while receiving, albums on hold) into vendor/ (not kept in the repository).
+# Fetches Holochain 0.7.3, checks it and applies our patch (memory limit while receiving, albums on hold, finding each other again) into vendor/ (not kept in the repository).
 set -euo pipefail
 cd "$(dirname "$0")"
 [ -e vendor/holochain/.patched ] && exit 0

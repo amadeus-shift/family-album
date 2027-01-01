@@ -3,7 +3,7 @@ use family_album_core::album::Fact as Say;
 use family_album_core::family::Fact;
 use family_album_core::ticket::Ticket;
 use family_album_node::engine::{Engine, New};
-use family_album_node::net::Servers;
+use family_album_node::net::{Conductor, Servers};
 use kitsune2_bootstrap_srv::{BootstrapSrv, Config};
 use std::io::Cursor;
 use std::sync::Arc;
@@ -11,6 +11,7 @@ use std::time::{Duration, Instant};
 
 struct Device {
     engine: Arc<Engine>,
+    conductor: Conductor,
     _dir: tempfile::TempDir,
 }
 
@@ -18,9 +19,9 @@ async fn device(servers: &Servers) -> Device {
     let dir = tempfile::tempdir().unwrap();
     let start = Instant::now();
     let conductor = Engine::conductor(dir.path(), &[7; 32], servers).await.unwrap();
-    let engine = Arc::new(Engine::start(conductor, &dir.path().join("own"), [7; 32]).await.unwrap());
+    let engine = Arc::new(Engine::start(conductor.clone(), &dir.path().join("own"), [7; 32]).await.unwrap());
     println!("start: {:?}", start.elapsed());
-    Device { engine, _dir: dir }
+    Device { engine, conductor, _dir: dir }
 }
 
 /// All devices work at the same time until it is so.
@@ -144,4 +145,30 @@ async fn holding_back() {
     papa.engine.hold(false).await.unwrap();
     until("the second comes after all", &both, || papa.engine.see(|s| s.saved.complete.contains(&second))).await;
     until("and the comment leaves", &both, || mama.engine.see(|s| s.album(&album).unwrap().comments.len() == 1)).await;
+}
+
+/// Holochain alone would avoid a device for 20 minutes after one broken connection.
+#[tokio::test(flavor = "multi_thread")]
+async fn finding_each_other_again() {
+    let srv = tokio::task::spawn_blocking(|| BootstrapSrv::new(Config { prune_interval: Duration::from_secs(60), ..Config::testing() }).unwrap()).await.unwrap();
+    let url = format!("http://{}", srv.listen_addrs()[0]);
+    let servers = Servers { bootstrap: url.clone(), relay: url };
+    let (mama, papa) = (device(&servers).await, device(&servers).await);
+    let both = [&mama, &papa];
+    mama.engine.found("Mama", "Muster").await.unwrap();
+    let album = mama.engine.new_album("Tessin", None).await.unwrap();
+    let ticket = Ticket::read(&mama.engine.invite(false).await.unwrap()).unwrap();
+    papa.engine.join(&ticket, "Papa").await.unwrap();
+    until("Mama sees the request", &both, || mama.engine.see(|s| s.family.asking.len() == 1)).await;
+    mama.engine.confirm(&mama.engine.see(|s| s.family.asking[0].request)).await.unwrap();
+    until("Papa has the album", &both, || papa.engine.see(|s| s.album(&album).is_some())).await;
+
+    // In the beginning every device tells news about itself, which would end the avoiding at once.
+    for _ in 0..15 {
+        futures::future::join_all(both.iter().map(|d| d.engine.tick())).await;
+        tokio::time::sleep(Duration::from_secs(1)).await;
+    }
+    assert!(mama.conductor.lose_everybody().await.unwrap() > 0 && papa.conductor.lose_everybody().await.unwrap() > 0);
+    let picture = mama.engine.add(album, Cursor::new(vec![3; 1_500_000]), new(3)).await.unwrap().unwrap();
+    until("the picture comes all the same", &both, || papa.engine.see(|s| s.saved.complete.contains(&picture))).await;
 }

@@ -336,7 +336,11 @@ private fun Home(
                             }
                             SelectionBar(selection, remember(blocks) { blocks.photos() }, node, previews, Modifier.align(Alignment.BottomCenter).padding(bottom = 16.dp))
                         }
-                        if (!selection.active) Together(family, Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = 7.dp))
+                        if (!selection.active) {
+                            // With several families the name of this one is on the left and the search on the right.
+                            val several = node.families.collectAsStateWithLifecycle().value.size > 1
+                            Together(family, several, Modifier.align(if (several) Alignment.TopEnd else Alignment.TopCenter).statusBarsPadding().padding(top = 7.dp, end = if (several) 56.dp else 0.dp))
+                        }
                     }
                     Page.Albums -> Albums(albums, previews, { node.fetch(it.id) }) { open(Screen.Album(it)) }
                     Page.Family -> FamilyPage(family, node, { open(Screen.Settings) }, { choosing = true }) { open(Screen.Invite(false)) }

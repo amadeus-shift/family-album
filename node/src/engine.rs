@@ -718,6 +718,7 @@ impl Engine {
         if self.see(|s| s.net.is_none()) {
             return Ok(false);
         }
+        self.conductor.reconnect().await?;
         self.ask().await?;
         let mut changed = self.refresh_family().await?;
         if self.see(|s| s.saved.waiting.is_some()) {
