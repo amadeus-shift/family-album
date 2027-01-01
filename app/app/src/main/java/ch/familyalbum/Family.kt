@@ -17,6 +17,8 @@ data class Person(
     /** Pictures are flowing to or fro. */
     val busy: Boolean = false,
     val isNew: Boolean = false,
+    /** Another number for every new picture of the person, null without one. */
+    val face: Long? = null,
 )
 
 /**

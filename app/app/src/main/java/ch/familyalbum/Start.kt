@@ -49,6 +49,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -89,18 +90,18 @@ fun Root(node: Node, incoming: Incoming) {
 
 /** A further family or group; where one is now stays as it is. */
 @Composable
-fun FoundFurther(name: String, node: Node, back: () -> Unit) {
+fun FoundFurther(self: Person, node: Node, back: () -> Unit) {
     var busy by remember { mutableStateOf(false) }
     if (busy) Box(Modifier.fillMaxSize(), Alignment.Center) { LoadingIndicator(Modifier.size(96.dp)) }
-    else Found({ me, family -> busy = true; node.found(me, family) }, name, R.string.found_further, back)
+    else Found({ me, family, face -> busy = true; node.found(me, family, face) }, self, R.string.found_further, back)
 }
 
 @Composable
-fun JoinFurther(name: String, node: Node, back: () -> Unit) {
+fun JoinFurther(self: Person, node: Node, back: () -> Unit) {
     var code by rememberSaveable { mutableStateOf<String?>(null) }
     val ticket = remember(code) { code?.let(node::read) }
     if (ticket == null) Scan({ text -> (node.read(text) != null).also { if (it) code = text } }, back)
-    else Join(ticket, { node.join(ticket, it); back() }, name, back)
+    else Join(ticket, { name, face -> node.join(ticket, name, face); back() }, self, back)
 }
 
 private enum class Step { Welcome, Found, Scan, Join, Wait }
@@ -131,9 +132,9 @@ private fun Start(setup: Setup, node: Node) {
     rememberTransition(state).AnimatedContent(transitionSpec = { (fadeIn(effects) + scaleIn(spatial, .94f)) togetherWith fadeOut(effects) }) { at ->
         when (at) {
             Step.Welcome -> Welcome(setup, node, { step = Step.Found }) { step = Step.Scan }
-            Step.Found -> Found({ name, family -> busy = true; node.found(name, family) }) { step = Step.Welcome }
+            Step.Found -> Found({ name, family, face -> busy = true; node.found(name, family, face) }) { step = Step.Welcome }
             Step.Scan -> Scan({ text -> (node.read(text) != null).also { if (it) { code = text; step = Step.Join } } }) { step = Step.Welcome }
-            Step.Join -> ticket?.let { Join(it, { name -> busy = true; node.join(it, name) }) { step = Step.Welcome } }
+            Step.Join -> ticket?.let { Join(it, { name, face -> busy = true; node.join(it, name, face) }) { step = Step.Welcome } }
             Step.Wait -> (setup as? Setup.Waiting)?.let { Wait(it) { next -> busy = false; code = null; step = next; node.forget(node.family.value.id) } }
         }
     }
@@ -213,25 +214,38 @@ private fun Stack() {
     }
 }
 
+/** In a further family one starts with the picture the first one knows. */
 @Composable
-private fun Found(onFound: (String, String) -> Unit, known: String = "", title: Int = R.string.found, back: () -> Unit) = Page(stringResource(title), back) {
-    var name by rememberSaveable { mutableStateOf(known) }
-    var family by rememberSaveable { mutableStateOf("") }
-    val ready = name.isNotBlank() && family.isNotBlank()
-    val go = { if (ready) onFound(name.trim(), family.trim()) }
-    NameField(name, stringResource(R.string.your_name), action = ImeAction.Next) { name = it }
-    Text(stringResource(R.string.name_hint), Modifier.padding(16.dp, 6.dp, 16.dp, 16.dp), MaterialTheme.colorScheme.onSurfaceVariant)
-    NameField(family, stringResource(R.string.your_family), focused = known.isNotEmpty(), onDone = go) { family = it }
-    BigButton(stringResource(if (known.isEmpty()) R.string.found else R.string.found_new), Modifier.padding(top = 20.dp), enabled = ready, onClick = go)
+private fun rememberOwnFace(known: Person?): MutableState<ByteArray?> {
+    val first = known?.let { LocalFaces.current[it.id] }
+    return rememberSaveable { mutableStateOf(first?.face()) }
 }
 
 @Composable
-private fun Join(ticket: Ticket, onJoin: (String) -> Unit, known: String = "", back: () -> Unit) = Page(stringResource(R.string.join), back) {
+private fun OwnFace(known: Person?, name: String, face: ByteArray?, onPick: (ByteArray?) -> Unit) = FacePicker(known?.id ?: 0, name, remember(face) { face?.let(::readFace) }, onPick)
+
+@Composable
+private fun Found(onFound: (String, String, ByteArray?) -> Unit, known: Person? = null, title: Int = R.string.found, back: () -> Unit) = Page(stringResource(title), back) {
+    var name by rememberSaveable { mutableStateOf(known?.name.orEmpty()) }
+    var face by rememberOwnFace(known)
+    var family by rememberSaveable { mutableStateOf("") }
+    val ready = name.isNotBlank() && family.isNotBlank()
+    val go = { if (ready) onFound(name.trim(), family.trim(), face) }
+    OwnFace(known, name, face) { face = it }
+    NameField(name, stringResource(R.string.your_name), action = ImeAction.Next) { name = it }
+    Text(stringResource(R.string.name_hint), Modifier.padding(16.dp, 6.dp, 16.dp, 16.dp), MaterialTheme.colorScheme.onSurfaceVariant)
+    NameField(family, stringResource(R.string.your_family), focused = known != null, onDone = go) { family = it }
+    BigButton(stringResource(if (known == null) R.string.found else R.string.found_new), Modifier.padding(top = 20.dp), enabled = ready, onClick = go)
+}
+
+@Composable
+private fun Join(ticket: Ticket, onJoin: (String, ByteArray?) -> Unit, known: Person? = null, back: () -> Unit) = Page(stringResource(R.string.join), back) {
     val context = LocalContext.current
     val free = remember { StatFs(context.filesDir.path).availableBytes }
     fun size(bytes: Long) = Formatter.formatShortFileSize(context, bytes)
-    var name by rememberSaveable { mutableStateOf(known) }
-    val go = { if (name.isNotBlank()) onJoin(name.trim()) }
+    var name by rememberSaveable { mutableStateOf(known?.name.orEmpty()) }
+    var face by rememberOwnFace(known)
+    val go = { if (name.isNotBlank()) onJoin(name.trim(), face) }
     Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(36.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh)) {
         val on = MaterialTheme.colorScheme.onPrimary
         Column(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.primary).padding(24.dp, 22.dp)) {
@@ -253,8 +267,11 @@ private fun Join(ticket: Ticket, onJoin: (String) -> Unit, known: String = "", b
         if (enough) stringResource(R.string.coming) else stringResource(R.string.too_little, size(ticket.bytes - free)), Modifier.padding(8.dp, 16.dp),
         if (enough) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.error,
     )
-    if (!ticket.own) NameField(name, stringResource(R.string.your_name), onDone = go) { name = it }
-    BigButton(stringResource(R.string.be_there), Modifier.padding(top = 16.dp), enabled = ticket.own || name.isNotBlank()) { if (ticket.own) onJoin(Build.MODEL) else go() }
+    if (!ticket.own) {
+        OwnFace(known, name, face) { face = it }
+        NameField(name, stringResource(R.string.your_name), onDone = go) { name = it }
+    }
+    BigButton(stringResource(R.string.be_there), Modifier.padding(top = 16.dp), enabled = ticket.own || name.isNotBlank()) { if (ticket.own) onJoin(Build.MODEL, null) else go() }
 }
 
 @Composable

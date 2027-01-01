@@ -56,6 +56,11 @@ pub enum Fact {
     Keep { album: AlbumId, to: Agent },
     /// Somebody who stays replaces the key that somebody who went has made.
     NewKey(Rekey),
+    /// A small picture of the person, or nothing to take it away.
+    Face {
+        #[serde(with = "serde_bytes")]
+        picture: Vec<u8>,
+    },
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -137,7 +142,12 @@ pub struct Person {
     /// When the person opened the app last.
     pub opened: i64,
     pub removed: Option<i64>,
+    /// A small picture of them, and since when.
+    pub face: Option<(i64, Vec<u8>)>,
 }
+
+/// A profile picture is small; nobody may burden the others with more.
+pub const MAX_FACE: usize = 100_000;
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Device {
@@ -404,7 +414,7 @@ impl Family {
                 self.name = family.clone();
                 self.people.insert(
                     founder,
-                    Person { id: founder, name: name.clone(), invited_by: None, role: Role::Head, since: time, opened: time, removed: None },
+                    Person { id: founder, name: name.clone(), invited_by: None, role: Role::Head, since: time, opened: time, removed: None, face: None },
                 );
                 let first = self.key;
                 self.admit(founder, founder, keys, &[first], time, None);
@@ -451,7 +461,7 @@ impl Family {
         } else {
             self.people.insert(
                 member,
-                Person { id: member, name: request.name, invited_by: Some(invited_by), role: Role::Member, since: time, opened: time, removed: None },
+                Person { id: member, name: request.name, invited_by: Some(invited_by), role: Role::Member, since: time, opened: time, removed: None, face: None },
             );
             self.news.push((time, News::Joined(member)));
         }
@@ -475,6 +485,11 @@ impl Family {
         match fact {
             Fact::Founded { .. } => {}
             Fact::Name { name } => self.people.get_mut(&me).expect("active").name = name.clone(),
+            Fact::Face { picture } => {
+                if picture.len() <= MAX_FACE {
+                    self.people.get_mut(&me).expect("active").face = (!picture.is_empty()).then(|| (time, picture.clone()));
+                }
+            }
             Fact::Invite { id, own } => {
                 self.invites.entry(*id).or_insert((me, *own, time));
             }

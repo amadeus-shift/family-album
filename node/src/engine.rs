@@ -409,6 +409,12 @@ impl Engine {
         self.ask().await
     }
 
+    /// Keeps the own picture on this device until the family may see it.
+    pub fn keep_face(&self, picture: Vec<u8>) -> Result<()> {
+        self.change(|s| s.saved.face = Some(ByteBuf::from(picture)));
+        self.save()
+    }
+
     async fn ask(&self) -> Result<()> {
         let Some(waiting) = self.see(|s| s.saved.waiting.clone()).filter(|w| !w.asked) else { return Ok(()) };
         let net = self.family_net()?;
@@ -989,6 +995,13 @@ impl Engine {
         })?;
         for keys in lacking {
             self.say_only(&family::Fact::Rekey(keys)).await?;
+            did = true;
+        }
+        let face = self.see(|s| s.saved.face.clone().filter(|_| s.me().is_some_and(|me| s.family.active(&me))));
+        if let Some(face) = face {
+            self.say_only(&family::Fact::Face { picture: face.into_vec() }).await?;
+            self.change(|s| s.saved.face = None);
+            self.save()?;
             did = true;
         }
         // Whoever left made the key for the others, so they know it.

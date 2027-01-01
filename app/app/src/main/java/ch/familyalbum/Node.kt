@@ -147,10 +147,10 @@ interface Node {
     fun read(code: String): Ticket?
 
     /** Further ones may follow the first. */
-    fun found(name: String, family: String)
+    fun found(name: String, family: String, face: ByteArray? = null)
 
     /** Another family stays in view until an admin has confirmed. */
-    fun join(ticket: Ticket, name: String)
+    fun join(ticket: Ticket, name: String, face: ByteArray? = null)
 
     fun switchTo(family: Long)
 
@@ -186,6 +186,11 @@ interface Node {
     fun stopTakeover()
 
     fun rename(name: String)
+
+    /** One's own picture, null to take it away. */
+    fun setFace(picture: ByteArray?)
+
+    suspend fun face(person: Long): Bitmap?
 
     fun remove(device: Device)
 

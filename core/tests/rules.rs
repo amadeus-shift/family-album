@@ -410,3 +410,15 @@ fn who_leaves_does_not_know_the_next_key() {
     assert!(!family.needs_new_key() && family.lacking().is_empty());
     assert_eq!(family.key, [2; 8]);
 }
+
+#[test]
+fn everybody_has_only_their_own_face() {
+    let mut log = Log::three();
+    log.fact(PAPA, 30, Fact::Face { picture: vec![1, 2, 3] });
+    log.fact(LINA, 31, Fact::Face { picture: vec![0; 100_001] });
+    let face = |f: &Family, who| f.people[&who].face.clone();
+    let family = log.see(100);
+    assert_eq!((face(&family, PAPA), face(&family, MAMA), face(&family, LINA)), (Some((30, vec![1, 2, 3])), None, None));
+    log.fact(PAPA, 40, Fact::Face { picture: vec![] });
+    assert_eq!(face(&log.see(100), PAPA), None);
+}

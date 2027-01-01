@@ -24,14 +24,12 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
-import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberTopAppBarState
-import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -42,7 +40,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -273,17 +270,5 @@ private fun Member(person: Person, me: Boolean, shape: RoundedCornerShape, modif
         val quiet = MaterialTheme.colorScheme.onSurfaceVariant
         Text(if (person.role == Role.Member) state else "${stringResource(if (person.role == Role.Founder) R.string.head else R.string.admin)} · $state", color = quiet, style = MaterialTheme.typography.bodyMedium)
         Text(person.invitedBy?.let { stringResource(R.string.invited_by, it) } ?: stringResource(R.string.founded), color = quiet, style = MaterialTheme.typography.bodyMedium)
-    }
-}
-
-/** Every person has a shape and colour of their own, always the same ones. */
-@Composable
-fun Face(id: Long, name: String, size: Dp, modifier: Modifier = Modifier, colours: Pair<Color, Color>? = null, turn: () -> Float = { 0f }) {
-    val shapes = listOf(MaterialShapes.Cookie6Sided, MaterialShapes.Clover4Leaf, MaterialShapes.Sunny, MaterialShapes.Pentagon, MaterialShapes.Flower, MaterialShapes.Cookie12Sided, MaterialShapes.Gem)
-    val scheme = MaterialTheme.colorScheme
-    val (fill, on) = colours ?: listOf(scheme.secondary to scheme.onSecondary, scheme.primary to scheme.onPrimary, scheme.tertiary to scheme.onTertiary)[Math.floorMod(id, 3)]
-    Box(modifier.size(size), Alignment.Center) {
-        Box(Modifier.matchParentSize().graphicsLayer { rotationZ = turn() }.background(fill, shapes[Math.floorMod(id, shapes.size)].toShape()))
-        Text(name.take(1), color = on, style = if (size > 120.dp) MaterialTheme.typography.displayMediumEmphasized else if (size > 60.dp) MaterialTheme.typography.headlineMediumEmphasized else MaterialTheme.typography.titleMediumEmphasized)
     }
 }

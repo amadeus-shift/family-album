@@ -59,7 +59,7 @@ fun SettingsPage(family: Family, albums: List<Album>, node: Node, open: (Screen)
         var automatic by remember { mutableStateOf(Update.automatic(context)) }
         val count = 7 + (if (node.throughVolla) 0 else 1) + (if (bin.isEmpty()) 0 else 1) + if (updates) 1 else 0
         var i = 0
-        Choice(stringResource(R.string.your_name), family.self.name, group(i++, count)) { renaming = true }
+        Choice(family.self.name, stringResource(R.string.name_face), group(i++, count), start = { Face(family.self.id, family.self.name, 48.dp) }) { renaming = true }
         Choice(stringResource(R.string.your_devices), pluralStringResource(R.plurals.devices, family.devices.size, family.devices.size), group(i++, count)) { open(Screen.Devices) }
         fun receive() {
             background = !background
@@ -96,8 +96,9 @@ fun SettingsPage(family: Family, albums: List<Album>, node: Node, open: (Screen)
                 renaming = false
             }
         }
-        Sheet(stringResource(R.string.your_name), { renaming = false }) {
-            NameField(name, stringResource(R.string.your_name), focused = true, onDone = done) { name = it }
+        Sheet(stringResource(R.string.name_face), { renaming = false }) {
+            FacePicker(family.self.id, name, LocalFaces.current[family.self.id], node::setFace)
+            NameField(name, stringResource(R.string.your_name), onDone = done) { name = it }
             BigButton(stringResource(R.string.done), Modifier.padding(top = 12.dp), enabled = name.isNotBlank(), onClick = done)
         }
     }

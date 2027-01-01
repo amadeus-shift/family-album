@@ -370,6 +370,15 @@ Bleibt offen:
 
 **Damit es nicht wieder vorkommt:** Eine Zusage in diesem Abschnitt gilt erst als gebaut, wenn ein Test sie bricht, sobald sie fehlt. Ausgenommen sind Fragen der Oberfläche; die werden am Gerät geprüft.
 
+### Profilbilder
+
+Gewünscht am 01.01.2027. Wer will, wählt ein Bild von sich: auf der Seite mit dem Namen beim Gründen und Beitreten (keine eigene Seite, keine Pflicht) oder später unter «Name und Bild». Es füllt die Form, die jede Person ohnehin hat; ohne Bild bleibt der Anfangsbuchstabe.
+
+- Genommen wird die Mitte des Bildes, 384 × 384, höchstens 100 kB, ohne Angaben der Kamera wie den Ort. Das Original bleibt, wo es ist.
+- Es reist verschlüsselt im Familien-Netz wie der Name und gilt je Familie. Eine weitere Familie schlägt das bisherige vor (Android).
+- Wer beitritt, gibt es erst frei, wenn er bestätigt ist. Bis dahin liegt es nur auf seinem Gerät.
+- Frühere Bilder bleiben verschlüsselt im Netz liegen, wie alles; gezeigt wird nur das letzte.
+
 ### Admins
 
 Entschieden am 30.12.2026:

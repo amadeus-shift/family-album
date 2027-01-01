@@ -33,6 +33,8 @@ pub struct Saved {
     pub ends_since: Option<i64>,
     /// Not to wait for the end, only until the others know.
     pub hurry: bool,
+    /// The own picture, chosen before this person was let in. It goes out as soon as they are.
+    pub face: Option<serde_bytes::ByteBuf>,
     /// Which of the colours tells this family from the others on this device.
     pub shade: Option<u32>,
 }

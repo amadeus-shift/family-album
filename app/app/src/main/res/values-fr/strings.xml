@@ -61,6 +61,10 @@
     <string name="volla_no">Sans Volla Cloud</string>
     <string name="your_name">Ton nom</string>
     <string name="your_family">Nom de la famille ou du groupe</string>
+    <string name="name_face">Nom et photo</string>
+    <string name="choose_face">Choisir une photo de toi</string>
+    <string name="remove_face">Retirer la photo</string>
+    <string name="face_unreadable">Cette image est illisible.</string>
     <string name="name_hint">C\'est ainsi que les autres te voient, par exemple Maman ou Lina.</string>
     <string name="scan_hint">Place le code de l\'autre personne dans le cadre.</string>
     <string name="scan_wrong">Ce n\'est pas une invitation de Leporello.</string>

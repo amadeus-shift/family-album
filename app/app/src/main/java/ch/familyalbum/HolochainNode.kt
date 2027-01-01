@@ -136,7 +136,7 @@ class HolochainNode(private val context: Context, private val servers: Servers) 
                         RoleView.ADMIN -> Role.Admin
                         RoleView.MEMBER -> Role.Member
                     },
-                    it.missing.toInt(), it.daysAway.toInt(), it.online, it.busy,
+                    it.missing.toInt(), it.daysAway.toInt(), it.online, it.busy, face = it.face,
                 )
             },
             view.asking.map { Request(it.id, it.name, it.invitedBy, it.own) },
@@ -171,9 +171,9 @@ class HolochainNode(private val context: Context, private val servers: Servers) 
 
     override fun read(code: String) = readTicket(code)?.let { Ticket(code, it.family, it.invitedBy, it.pictures.toInt(), it.bytes.toLong(), it.own) }
 
-    override fun found(name: String, family: String) = act { it.found(name, family) }
+    override fun found(name: String, family: String, face: ByteArray?) = act { it.found(name, family, face) }
 
-    override fun join(ticket: Ticket, name: String) = act { it.join(ticket.code, name) }
+    override fun join(ticket: Ticket, name: String, face: ByteArray?) = act { it.join(ticket.code, name, face) }
 
     override fun switchTo(family: Long) = act { it.switchTo(family) }
 
@@ -204,6 +204,10 @@ class HolochainNode(private val context: Context, private val servers: Servers) 
     override fun stopTakeover() = act { it.stopTakeover() }
 
     override fun rename(name: String) = act { it.rename(name) }
+
+    override fun setFace(picture: ByteArray?) = act { it.setFace(picture ?: ByteArray(0)) }
+
+    override suspend fun face(person: Long): Bitmap? = withContext(Dispatchers.IO) { core.await().face(person)?.let(::readFace) }
 
     override fun remove(device: Device) = act { it.removeDevice(device.id) }
 
