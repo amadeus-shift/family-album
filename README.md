@@ -21,7 +21,7 @@ Ohne Konto, ohne Cloud, ohne Werbung. Für Android, später auch für Linux.
 Nötig sind Rust, `cargo-ndk`, das Android-SDK mit NDK (`ANDROID_NDK_HOME`) und Java 21.
 
 ```
-node/vendor.sh                       # holt Holochain und ändert zwei Stellen
+node/vendor.sh                       # holt Holochain und ändert wenige Stellen
 node/android.sh arm64-v8a x86_64     # baut den Rust-Teil
 node/bind.sh                         # schreibt die Kotlin-Seite dazu
 cd app && ./gradlew :app:assembleDebug

@@ -4,14 +4,15 @@ use crate::{fail, Result};
 use family_album_core::{Agent, Hash};
 use holochain::conductor::{config::{ConductorConfig, KeystoreConfig}, ConductorBuilder, ConductorHandle};
 use holochain::prelude::*;
-use holochain_conductor_api::{conductor::NetworkConfig, CellInfo};
+use holochain_conductor_api::{conductor::{ConductorTuningParams, NetworkConfig}, CellInfo};
 use lair_keystore_api::config::LairServerConfigInner;
 use lair_keystore_api::prelude::PwHashLimits;
 use serde::{de::DeserializeOwned, Deserialize, Serialize};
 use serde_bytes::ByteBuf;
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::path::Path;
 use std::sync::{Arc, Mutex};
+use std::time::{Duration, Instant};
 
 const HAPP: &[u8] = include_bytes!("../../happ/family_album.happ");
 const ROLE: &str = "album";
@@ -24,7 +25,24 @@ pub struct Servers {
 }
 
 #[derive(Clone)]
-pub struct Conductor(ConductorHandle);
+pub struct Conductor(ConductorHandle, Arc<tokio::sync::Mutex<Retries>>);
+
+/// Whom Holochain avoids, and how often we have tried all the same.
+#[derive(Default)]
+struct Retries {
+    looked: Option<Instant>,
+    offered: Option<Instant>,
+    tries: HashMap<String, (usize, Instant)>,
+}
+
+/// Seconds until the next try after a lost connection.
+const WAITS: [u64; 4] = [5, 15, 30, 60];
+/// What nobody has confirmed is offered again after this time. Holochain would take 5 minutes.
+const AGAIN: Duration = Duration::from_secs(20);
+/// After being in touch that long, a device counts as reliable again.
+const RELIABLE: Duration = Duration::from_secs(120);
+/// The name kitsune2 gives to the mark of a device it did not reach.
+const AVOIDED: &str = "root:unresponsive";
 
 /// One network this device takes part in.
 #[derive(Clone)]
@@ -127,12 +145,13 @@ impl Conductor {
             data_root_path: Some(dir.to_path_buf().into()),
             keystore: KeystoreConfig::LairServerInProc { lair_root: None },
             network,
+            tuning_params: Some(ConductorTuningParams { min_publish_interval: Some(AGAIN), ..ConductorTuningParams::new() }),
             ..Default::default()
         };
         let passphrase = Arc::new(Mutex::new(sodoken::LockedArray::from(passphrase.to_vec())));
         quick_keystore(&dir.join("ks"), passphrase.clone()).await?;
         let conductor = ConductorBuilder::new().config(config).passphrase(Some(passphrase)).build().await.map_err(fail)?;
-        Ok(Self(conductor))
+        Ok(Self(conductor, Default::default()))
     }
 
     pub async fn new_agent(&self) -> Result<AgentPubKey> {
@@ -181,6 +200,64 @@ impl Conductor {
     pub async fn traffic(&self) -> Result<HashMap<String, (u64, u64)>> {
         let stats = self.0.holochain_p2p().dump_network_stats().await.map_err(fail)?;
         Ok(stats.transport_stats.connections.into_iter().map(|c| (c.pub_key, (c.recv_bytes, c.recv_bytes + c.send_bytes))).collect())
+    }
+
+    /// Who was not reached once, be it for a moment in the lift, is avoided by Holochain for up to
+    /// 20 minutes, even after a restart. Here it is tried again after seconds.
+    pub async fn reconnect(&self) -> Result<()> {
+        let mut retries = self.1.lock().await;
+        if retries.looked.is_some_and(|at| at.elapsed() < Duration::from_secs(WAITS[0])) {
+            return Ok(());
+        }
+        retries.looked = Some(Instant::now());
+        let now = Timestamp::now().as_micros();
+        let mut due = HashMap::new();
+        for dna in self.networks() {
+            let store = self.0.peer_meta_store(&dna).map_err(fail)?;
+            for (url, when) in store.as_read().get_all_by_key(AVOIDED).await.map_err(fail)? {
+                let when = serde_json::from_slice::<i64>(&when).unwrap_or(0);
+                let due = *due.entry(url.clone()).or_insert_with(|| {
+                    let tries = retries.tries.get(&url).filter(|(_, at)| at.elapsed() < RELIABLE).map_or(0, |(tries, _)| *tries);
+                    let due = now - when >= WAITS[tries.min(WAITS.len() - 1)] as i64 * 1_000_000;
+                    if due {
+                        retries.tries.insert(url.clone(), (tries + 1, Instant::now()));
+                    }
+                    due
+                });
+                if due {
+                    store.delete(&url, AVOIDED).await.map_err(fail)?;
+                }
+            }
+        }
+        // With the connection went all that was on its way.
+        let shaky = retries.tries.values().any(|(_, at)| at.elapsed() < RELIABLE);
+        if shaky && retries.offered.is_none_or(|at| at.elapsed() >= AGAIN) {
+            retries.offered = Some(Instant::now());
+            for cell in self.0.running_cell_ids() {
+                self.0.publish_again(&cell).await.map_err(fail)?;
+            }
+        }
+        Ok(())
+    }
+
+    fn networks(&self) -> HashSet<DnaHash> {
+        self.0.running_cell_ids().into_iter().map(|cell| cell.dna_hash().clone()).collect()
+    }
+
+    /// For tests: as if the connection to everybody had just broken.
+    #[doc(hidden)]
+    pub async fn lose_everybody(&self) -> Result<usize> {
+        let mut lost = 0;
+        let now = Timestamp::now().as_micros();
+        for dna in self.networks() {
+            let store = self.0.peer_meta_store(&dna).map_err(fail)?;
+            for info in self.0.get_agent_infos(Some(vec![dna])).await.map_err(fail)? {
+                let Some(url) = &info.url else { continue };
+                store.put(url.as_str(), AVOIDED, now.to_string().as_bytes(), Some(now / 1_000_000 + 1200)).await.map_err(fail)?;
+                lost += 1;
+            }
+        }
+        Ok(lost)
     }
 
     pub async fn stop(self) {

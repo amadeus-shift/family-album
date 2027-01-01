@@ -48,7 +48,7 @@ fun Switcher(id: Long, node: Node, onClick: () -> Unit) {
     if (families.size < 2 || here == null) return
     BadgedBox({ if (families.any { it != here && (it.fresh || it.news || it.requests.isNotEmpty()) }) Badge() }, Modifier.padding(start = 12.dp, end = 10.dp)) {
         FilledTonalButton(onClick, ButtonDefaults.shapes(), contentPadding = ButtonDefaults.SmallContentPadding) {
-            Text(here.name, Modifier.widthIn(max = 220.dp), maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleSmallEmphasized)
+            Text(here.name, Modifier.widthIn(max = 120.dp), maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleSmallEmphasized)
             Icon(Icons.down, stringResource(R.string.families), Modifier.padding(start = 6.dp).size(18.dp))
         }
     }
