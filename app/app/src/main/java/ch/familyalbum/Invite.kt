@@ -2,11 +2,7 @@ package ch.familyalbum
 
 import android.Manifest
 import android.content.Intent
-import android.database.ContentObserver
 import android.os.Build
-import android.os.Handler
-import android.os.Looper
-import android.provider.Settings
 import android.view.WindowManager.LayoutParams
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -29,6 +25,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -38,11 +35,14 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -79,7 +79,8 @@ fun Invite(family: Family, node: Node, own: Boolean, back: () -> Unit) {
     val devices = rememberSaveable { family.devices.size }
     LaunchedEffect(family.devices.size) { if (own && family.devices.size > devices) back() }
     LaunchedEffect(family.requests) { if (family.requests.any { it.id !in before && it.invitedBy == family.self.name }) back() }
-    BrightAndAwake()
+    var bright by rememberSaveable { mutableFloatStateOf(1f) }
+    BrightAndAwake(bright)
     AskForNotices(family.canConfirm)
 
     val shape = RoundedCornerShape(36.dp)
@@ -103,7 +104,8 @@ fun Invite(family: Family, node: Node, own: Boolean, back: () -> Unit) {
             Column(Modifier.widthIn(max = 320.dp).fillMaxHeight().background(MaterialTheme.colorScheme.primary).padding(28.dp), Arrangement.Center) {
                 head()
                 Text(hint, Modifier.padding(top = 16.dp), on)
-                AsText(code, Modifier.padding(top = 16.dp))
+                Brightness(bright, on, Modifier.padding(top = 12.dp)) { bright = it }
+                AsText(code, Modifier.padding(top = 8.dp))
             }
             Box(Modifier.padding(12.dp)) { qr() }
         } else Column(
@@ -113,7 +115,8 @@ fun Invite(family: Family, node: Node, own: Boolean, back: () -> Unit) {
                 Column(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.primary).padding(24.dp, 22.dp)) { head() }
                 Tear()
                 Box(Modifier.padding(top = 20.dp)) { qr() }
-                Text(hint, Modifier.padding(24.dp, 20.dp, 24.dp, 8.dp), MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+                Brightness(bright, MaterialTheme.colorScheme.primary, Modifier.width(side).padding(top = 12.dp)) { bright = it }
+                Text(hint, Modifier.padding(24.dp, 8.dp), MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
                 AsText(code, Modifier.padding(bottom = 20.dp))
             }
         }
@@ -202,22 +205,33 @@ fun AskForNotices(now: Boolean) {
     }
 }
 
-/** As bright as it gets for other phones, until the person moves the slider: that much dazzles a webcam. */
+/**
+ * As bright as it gets for other phones, but that much dazzles a webcam. Android locks its own slider
+ * while an app sets the brightness, so there is one below the code.
+ */
 @Composable
-private fun BrightAndAwake() {
+private fun BrightAndAwake(bright: Float) {
     val window = LocalActivity.current!!.window
+    fun set(how: Float) { window.attributes = window.attributes.apply { screenBrightness = how } }
+    // The eye tells dark steps apart better than bright ones.
+    LaunchedEffect(bright) { set((bright * bright).coerceAtLeast(.005f)) }
     DisposableEffect(window) {
-        fun bright(how: Float) { window.attributes = window.attributes.apply { screenBrightness = how } }
-        val slider = object : ContentObserver(Handler(Looper.getMainLooper())) {
-            override fun onChange(selfChange: Boolean) = bright(LayoutParams.BRIGHTNESS_OVERRIDE_NONE)
-        }
-        bright(LayoutParams.BRIGHTNESS_OVERRIDE_FULL)
         window.addFlags(LayoutParams.FLAG_KEEP_SCREEN_ON)
-        window.context.contentResolver.registerContentObserver(Settings.System.getUriFor(Settings.System.SCREEN_BRIGHTNESS), false, slider)
         onDispose {
-            window.context.contentResolver.unregisterContentObserver(slider)
-            bright(LayoutParams.BRIGHTNESS_OVERRIDE_NONE)
+            set(LayoutParams.BRIGHTNESS_OVERRIDE_NONE)
             window.clearFlags(LayoutParams.FLAG_KEEP_SCREEN_ON)
         }
+    }
+}
+
+@Composable
+private fun Brightness(bright: Float, colour: Color, modifier: Modifier, onChange: (Float) -> Unit) {
+    val description = stringResource(R.string.brightness)
+    Row(modifier, Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
+        Icon(Icons.sun, null, Modifier.size(24.dp), colour)
+        Slider(
+            bright, onChange, Modifier.weight(1f).semantics { contentDescription = description },
+            colors = SliderDefaults.colors(colour, colour, inactiveTrackColor = colour.copy(alpha = .24f)),
+        )
     }
 }

@@ -25,6 +25,7 @@ object Icons {
     val info = icon("info", "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1 5h2v2h-2Zm0 4h2v6h-2Z")
     val plus = icon("plus", "M11 4h2v7h7v2h-7v7h-2v-7H4v-2h7Z")
     val search = icon("search", "M10 3a7 7 0 1 0 4.2 12.6l5.1 5.1 1.4-1.4-5.1-5.1A7 7 0 0 0 10 3Zm0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10Z")
+    val sun = icon("sun", "M12 7a5 5 0 1 0 0 10a5 5 0 0 0 0-10ZM11 1h2v4h-2ZM11 19h2v4h-2ZM1 11h4v2h-4ZM19 11h4v2h-4ZM3.5 4.9l1.4-1.4l2.8 2.8l-1.4 1.4ZM16.3 17.7l1.4-1.4l2.8 2.8l-1.4 1.4ZM4.9 20.5l-1.4-1.4l2.8-2.8l1.4 1.4ZM17.7 7.7l-1.4-1.4l2.8-2.8l1.4 1.4Z")
     val share = icon("share", "M18 2a3 3 0 0 0-2.9 3.7L8.4 9.5a3 3 0 1 0 0 5l6.7 3.8a3 3 0 1 0 1-1.7l-6.7-3.9a3 3 0 0 0 0-1.4l6.7-3.9A3 3 0 1 0 18 2Z")
     val comment = icon("comment", "M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-7l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z")
     val send = icon("send", "M3 3.5 21.5 12 3 20.5l2.2-7L14 12l-8.8-1.5Z")
