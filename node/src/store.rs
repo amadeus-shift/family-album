@@ -27,6 +27,14 @@ pub struct Saved {
     pub seen_texts: BTreeSet<Hash>,
     /// The person has looked at this family since being let in.
     pub visited: bool,
+    /// Since when the person wants to be out of here. Goes on until the others have everything.
+    pub leaving: Option<i64>,
+    /// When this device learned that the family is about to end. Clocks elsewhere may be wrong.
+    pub ends_since: Option<i64>,
+    /// Not to wait for the end, only until the others know.
+    pub hurry: bool,
+    /// Which of the colours tells this family from the others on this device.
+    pub shade: Option<u32>,
 }
 
 #[derive(Clone, Serialize, Deserialize)]

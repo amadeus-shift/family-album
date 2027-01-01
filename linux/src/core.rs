@@ -102,6 +102,40 @@ impl Core {
         Some(glib::Bytes::from_owned(bytes))
     }
 
+    /// True as soon as the whole original has arrived.
+    pub async fn arrived(&self, picture: i64) -> bool {
+        self.run(move |a| a.progress(picture)).await.is_ok_and(|p| p.all > 0 && p.here == p.all)
+    }
+
+    /// Writes the original into a file, piece by piece because videos can be larger than the memory.
+    pub async fn save(&self, picture: &PictureView, to: &gio::File) -> Result<()> {
+        let out = to.replace_future(None, false, gio::FileCreateFlags::NONE, glib::Priority::DEFAULT).await.map_err(text)?;
+        let (id, len) = (picture.id, picture.bytes);
+        let mut at = 0;
+        let whole = loop {
+            if at >= len {
+                break Ok(());
+            }
+            let some = match self.run(move |a| a.read(id, at, (len - at).min(4_000_000) as u32)).await {
+                Ok(some) if !some.is_empty() => some,
+                Ok(_) => break Err(crate::tr("Das Original ist noch nicht ganz da.", "The original has not arrived completely yet.")),
+                Err(why) => break Err(why),
+            };
+            at += some.len() as u64;
+            if let Err((_, e)) = out.write_all_future(some, glib::Priority::DEFAULT).await {
+                break Err(text(e));
+            }
+        };
+        if whole.is_err() {
+            // Closed like this, half a file does not take the place of anything.
+            let stop = gio::Cancellable::new();
+            stop.cancel();
+            let _ = out.close(Some(&stop));
+            return whole;
+        }
+        out.close_future(glib::Priority::DEFAULT).await.map_err(text)
+    }
+
     /// False if it was there already.
     pub async fn add(&self, family: i64, album: Option<i64>, file: PathBuf) -> Result<bool> {
         self.run(move |a| {
@@ -163,10 +197,13 @@ fn describe(file: &Path) -> Result<NewPicture> {
     let len = std::fs::File::open(file).and_then(|mut f| f.read(&mut start)).map_err(text)?;
     let (kind, _) = gio::content_type_guess(Some(file), &start[..len]);
     let mime = gio::content_type_get_mime_type(&kind).unwrap_or_default().to_string();
-    if !mime.starts_with("image/") {
-        return Err(crate::tr("Videos gehen hier noch nicht.", "Videos do not work here yet."));
-    }
-    let picture = std::fs::read(file).map_err(text).map(|b| decode(&b))?.ok_or_else(|| crate::tr("Dieses Format lässt sich hier nicht lesen.", "This format cannot be read here."))?;
+    let unreadable = || crate::tr("Dieses Format lässt sich hier nicht lesen.", "This format cannot be read here.");
+    let (picture, time, video_seconds) = if mime.starts_with("video/") {
+        let video = crate::video::look(file).ok_or_else(unreadable)?;
+        (video.frame, video.taken, Some(video.seconds))
+    } else {
+        (std::fs::read(file).map_err(text).map(|b| decode(&b))?.ok_or_else(unreadable)?, taken(file), None)
+    };
     let (width, height) = (picture.width(), picture.height());
     // The middle of it; panoramas would otherwise become large in one direction.
     let scale = PREVIEW as f64 / width.min(height) as f64;
@@ -181,7 +218,7 @@ fn describe(file: &Path) -> Result<NewPicture> {
         let time = std::fs::metadata(file).and_then(|m| m.modified()).unwrap_or_else(|_| std::time::SystemTime::now());
         chrono::DateTime::<chrono::Local>::from(time).naive_local().and_utc().timestamp()
     };
-    Ok(NewPicture { preview: preview.into_inner(), taken: taken(file).unwrap_or_else(changed), width, height, video_seconds: None, mime })
+    Ok(NewPicture { preview: preview.into_inner(), taken: time.unwrap_or_else(changed), width, height, video_seconds, mime })
 }
 
 /// The text in a picture of an invitation.

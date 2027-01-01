@@ -1,9 +1,12 @@
 package ch.familyalbum
 
 import android.os.Build
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialExpressiveTheme
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MotionScheme
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
@@ -12,11 +15,17 @@ import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.colorspace.ColorSpaces
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.em
+import kotlin.math.cos
+import kotlin.math.hypot
+import kotlin.math.sin
 
 private val light = lightColorScheme(
     primary = Color(0xFF8A4B32), onPrimary = Color(0xFFFBF7F0),
@@ -56,4 +65,27 @@ fun AppTheme(content: @Composable () -> Unit) {
     MaterialExpressiveTheme(scheme, MotionScheme.expressive(), typography = type) {
         CompositionLocalProvider(LocalContentColor provides scheme.onBackground, content = content)
     }
+}
+
+/** The same colour as bright as before, turned around the colour wheel. Never grey, or families would look alike. */
+private fun Color.turned(degrees: Double): Color {
+    val lab = convert(ColorSpaces.Oklab)
+    val strength = hypot(lab.green, lab.blue)
+    val more = if (strength < .001f) 1.0 else maxOf(strength, .07f).toDouble() / strength
+    val (a, b) = if (strength < .001f) .07 to .0 else lab.green * more to lab.blue * more
+    val angle = Math.toRadians(degrees)
+    return Color(lab.red, (a * cos(angle) - b * sin(angle)).toFloat(), (a * sin(angle) + b * cos(angle)).toFloat(), 1f, ColorSpaces.Oklab).convert(ColorSpaces.Srgb)
+}
+
+private val turns = listOf(0.0, 120.0, 240.0, 60.0, 180.0, 300.0)
+
+/** The colours of the phone as they look in one of several families: for the bar and the button that leads to the others. */
+@Composable
+fun shade(number: Int): ColorScheme {
+    val scheme = MaterialTheme.colorScheme
+    val spec = MaterialTheme.motionScheme.slowEffectsSpec<Color>()
+    val turn = turns[number % turns.size]
+    val strong by animateColorAsState(if (turn == 0.0) scheme.primary else scheme.primary.turned(turn), spec, "strong")
+    val soft by animateColorAsState(scheme.primaryContainer.let { if (turn == 0.0) it else it.turned(turn) }, spec, "soft")
+    return scheme.copy(primary = strong, secondary = strong, secondaryContainer = strong, onSecondaryContainer = scheme.onPrimary, surfaceContainer = lerp(scheme.surfaceContainer, soft, .55f))
 }

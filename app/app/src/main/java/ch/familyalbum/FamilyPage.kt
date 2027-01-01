@@ -52,12 +52,18 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 @Composable
 fun FamilyPage(family: Family, node: Node, onSettings: () -> Unit, onFamilies: () -> Unit, onInvite: () -> Unit) {
     val bar = TopAppBarDefaults.exitUntilCollapsedScrollBehavior(rememberTopAppBarState())
     var chosen by remember { mutableStateOf<Person?>(null) }
     var removing by remember { mutableStateOf<Person?>(null) }
+    var renaming by rememberSaveable { mutableStateOf(false) }
+    var going by rememberSaveable { mutableStateOf(false) }
+    var dissolving by rememberSaveable { mutableStateOf(false) }
+    val here = node.families.collectAsStateWithLifecycle().value.find { it.id == family.id }
+    val out = here?.removed == true
     val unlock = rememberUnlock()
     val haptic = LocalHapticFeedback.current
     val motion = MaterialTheme.motionScheme
@@ -96,13 +102,27 @@ fun FamilyPage(family: Family, node: Node, onSettings: () -> Unit, onFamilies: (
                     if (family.canRemove(person) || family.canSetAdmin(person)) ({ chosen = person }) else null,
                 )
             }
-            item("invite") {
+            if (!out) item("invite") {
                 val shape = RoundedCornerShape(32.dp)
                 Button(
                     onInvite, Modifier.animateItem().padding(top = 16.dp).fillMaxWidth().height(64.dp).morphing("invite", shape), shape = shape,
                 ) { Text(stringResource(R.string.invite), style = MaterialTheme.typography.titleMediumEmphasized) }
             }
-            item("further") { BigButton(stringResource(R.string.further), Modifier.animateItem(), quiet = true, onClick = onFamilies) }
+            item("further") {
+                Column(Modifier.animateItem().padding(top = 13.dp), Arrangement.spacedBy(3.dp)) {
+                    val alone = family.members.size < 2
+                    val ending = family.self.role == Role.Founder && !alone && !out
+                    val naming = family.canConfirm && !out
+                    val count = 2 + listOf(ending, naming).count { it }
+                    var i = 0
+                    Choice(stringResource(R.string.further), stringResource(R.string.found_new_what), group(i++, count), start = { Sign(Icons.plus) }, onClick = onFamilies)
+                    if (naming) Choice(stringResource(R.string.rename_family), family.name, group(i++, count), start = { Sign(Icons.edit) }) { renaming = true }
+                    Choice(
+                        if (out) stringResource(R.string.delete_here) else stringResource(if (alone) R.string.delete_only else R.string.leave, family.name), null, group(i++, count), start = { Sign(Icons.close) },
+                    ) { going = true }
+                    if (ending) Choice(stringResource(R.string.delete_all), stringResource(R.string.delete_all_what), group(i, count), start = { Sign(Icons.delete) }) { dissolving = true }
+                }
+            }
         }
     }
 
@@ -130,10 +150,62 @@ fun FamilyPage(family: Family, node: Node, onSettings: () -> Unit, onFamilies: (
             }
         }
     }
+    if (renaming) {
+        var name by rememberSaveable { mutableStateOf(family.name) }
+        val done = {
+            if (name.isNotBlank()) {
+                node.renameFamily(name.trim())
+                renaming = false
+            }
+        }
+        Sheet(stringResource(R.string.rename_family), { renaming = false }) {
+            NameField(name, stringResource(R.string.rename_family), focused = true, onDone = done) { name = it }
+            BigButton(stringResource(R.string.done), Modifier.padding(top = 12.dp), enabled = name.isNotBlank(), onClick = done)
+        }
+    }
+    if (going) Leave(family, here, node) { going = false }
+    if (dissolving) {
+        val sure = stringResource(R.string.delete_all_ask, family.name)
+        Ask(sure, stringResource(R.string.delete_all_why), stringResource(R.string.delete_all), onNo = { dissolving = false }) {
+            dissolving = false
+            unlock(sure) { node.dissolve(family.id) }
+        }
+    }
     removing?.let { person ->
         Ask(stringResource(R.string.remove_ask, person.name), stringResource(R.string.remove_why, person.name), stringResource(R.string.remove_yes), onNo = { removing = null }) {
             node.remove(person)
             removing = null
+        }
+    }
+}
+
+/** Asks what leaving means for this person: they may be alone, the head, or out already. */
+@Composable
+fun Leave(family: Family, here: Circle?, node: Node, close: () -> Unit) {
+    val others = family.members.filter { it.id != family.me }
+    val unlock = rememberUnlock()
+    var heir by remember { mutableStateOf<Person?>(null) }
+    val next = heir
+    val title = stringResource(R.string.leave_ask, family.name)
+    when {
+        here?.removed == true -> Ask(stringResource(R.string.delete_here_ask, family.name), stringResource(R.string.delete_here_why), stringResource(R.string.delete_yes), onNo = close) { close(); node.forget(family.id) }
+        others.isEmpty() -> {
+            val sure = stringResource(R.string.delete_only_ask, family.name)
+            Ask(sure, stringResource(R.string.leave_alone), stringResource(R.string.delete_yes), onNo = close) { close(); unlock(sure) { node.leave(family.id) } }
+        }
+        family.self.role == Role.Founder && next == null -> Sheet(stringResource(R.string.heir), close) {
+            Text(stringResource(R.string.heir_why, family.name), Modifier.padding(8.dp, 0.dp, 8.dp, 14.dp), MaterialTheme.colorScheme.onSurfaceVariant)
+            val order = others.sortedBy { it.role != Role.Admin }
+            order.forEachIndexed { i, person ->
+                Choice(person.name, if (person.role == Role.Admin) stringResource(R.string.admin) else null, group(i, order.size), start = { Face(person.id, person.name, 48.dp) }) { heir = person }
+            }
+        }
+        else -> {
+            val lines = listOfNotNull(next?.let { stringResource(R.string.leave_heir, it.name) }, stringResource(R.string.leave_why), here?.onlyHere?.takeIf { it > 0 }?.let { pluralStringResource(R.plurals.leave_only, it, it) })
+            Ask(title, lines.joinToString(" "), stringResource(R.string.leave_yes), onNo = close) {
+                close()
+                if (next == null) node.leave(family.id) else unlock(title) { node.leave(family.id, next.id) }
+            }
         }
     }
 }
@@ -157,7 +229,7 @@ fun TakeoverQuestion(family: Family, node: Node) {
     val by = family.members.find { it.name == takeover.by }
     if (!decided) Ask(
         stringResource(R.string.back_again), pluralStringResource(R.plurals.back_again_why, takeover.daysLeft, takeover.by, takeover.daysLeft), stay, danger = false,
-        no = stringResource(R.string.let_take_over, takeover.by), onNo = { decided = true; by?.let { unlock(takeover.by) { node.handOver(it) } } },
+        away = { decided = true }, no = stringResource(R.string.let_take_over, takeover.by), onNo = { decided = true; by?.let { unlock(takeover.by) { node.handOver(it) } } },
     ) { unlock(stay) { node.stopTakeover(); decided = true } }
 }
 

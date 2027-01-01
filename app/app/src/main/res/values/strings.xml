@@ -84,7 +84,6 @@
     <string name="into_album">Into album</string>
     <string name="share">Share</string>
     <string name="delete">Delete</string>
-    <string name="delete_all">Delete for everyone</string>
     <string name="delete_why">They disappear for everyone in the family. This cannot be undone.</string>
     <string name="new_album">New album</string>
     <string name="new_album_what">Trip or occasion</string>
@@ -100,7 +99,6 @@
     <string name="fetch_why">It needs %1$s on this phone.</string>
     <string name="fetch">Get it</string>
     <string name="not_here">Not on this phone · %1$s</string>
-    <string name="leaving">Being taken off this phone</string>
     <string name="empty">Still empty</string>
     <string name="write_text">Write a text</string>
     <string name="edit_text">Edit text</string>
@@ -133,6 +131,8 @@
     <string name="new_pictures">New here</string>
     <string name="settings">Settings</string>
     <string name="your_devices">Your devices</string>
+    <string name="background">Receive in the background</string>
+    <string name="background_what">Also after the phone was switched on</string>
     <string name="mobile_data">Use mobile data</string>
     <string name="mobile_data_what">Otherwise only Wi-Fi in the background</string>
     <string name="storage">Storage</string>
@@ -142,14 +142,7 @@
     <string name="in_android">Set in Android</string>
     <string name="about">About Leporello</string>
     <string name="version">Version %1$s · Licences</string>
-    <string name="leave">Leave family</string>
-    <string name="leave_ask">Leave the family?</string>
-    <string name="leave_why">The album disappears from this phone. Your pictures stay with the family.</string>
-    <string name="leave_alone">You are alone in this family. All pictures in the album will be gone for good.</string>
     <string name="leave_yes">Leave</string>
-    <string name="hand_over_first">Hand over first</string>
-    <string name="hand_over_first_why">You are the head admin. First make somebody an admin on the “Family” page and hand the role over.</string>
-    <string name="understood">Got it</string>
     <string name="storage_used">used by the album on this phone</string>
     <string name="storage_free">%1$s free</string>
     <string name="by_album">By album</string>
@@ -337,4 +330,42 @@
         <item quantity="other">%d pictures are not completely here yet</item>
     </plurals>
     <string name="arriving">Pictures are arriving</string>
+    <string name="leave">Leave “%1$s”</string>
+    <string name="leave_ask">Leave “%1$s”?</string>
+    <string name="leave_why">The family disappears from here at once. Your pictures stay with the others.</string>
+    <string name="delete_all">Delete for everybody</string>
+    <string name="delete_all_what">Everybody gets 30 days to save pictures</string>
+    <string name="delete_all_ask">Delete “%1$s” for everybody?</string>
+    <string name="delete_all_why">The family disappears from here at once. On the phones of the others, all albums and pictures are deleted in 30 days. You can take it back until then.</string>
+    <string name="delete_only">Delete “%1$s”</string>
+    <string name="delete_only_ask">Delete “%1$s”?</string>
+    <string name="leave_alone">You are alone in this family. All albums and pictures in it will be gone for good.</string>
+    <string name="delete_here">Delete from this phone</string>
+    <string name="delete_here_ask">Delete “%1$s” from this phone?</string>
+    <string name="delete_here_why">You are no longer in this family. What is here will be gone for good. The others keep everything.</string>
+    <string name="delete_yes">Delete</string>
+    <string name="heir">Who becomes head admin?</string>
+    <string name="heir_why">So far it is you. Somebody has to carry on “%1$s”.</string>
+    <string name="leave_heir">%1$s becomes head admin.</string>
+    <string name="leaving">Being left</string>
+    <string name="leaving_why">It goes on in the background until the others know and have all pictures. Then everything here deletes itself.</string>
+    <string name="ending">Being deleted</string>
+    <string name="delete_now">Delete from here now</string>
+    <string name="stay">Keep the family</string>
+    <string name="rename_family">Rename the family</string>
+    <string name="has_left">%1$s left the family</string>
+    <string name="ends_title">“%1$s” is being deleted</string>
+    <string name="ends_soon">Save what you want to keep.</string>
+    <plurals name="leave_only">
+        <item quantity="one">%d picture is only on this phone so far. It still goes to the others in the background.</item>
+        <item quantity="other">%d pictures are only on this phone so far. They still go to the others in the background.</item>
+    </plurals>
+    <plurals name="ends_in">
+        <item quantity="one">Gone for everybody in %d day.</item>
+        <item quantity="other">Gone for everybody in %d days.</item>
+    </plurals>
+    <plurals name="now_loses">
+        <item quantity="one">%d picture would be lost, because nobody else has it yet.</item>
+        <item quantity="other">%d pictures would be lost, because nobody else has them yet.</item>
+    </plurals>
 </resources>

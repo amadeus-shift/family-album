@@ -45,6 +45,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.WideNavigationRail
+import androidx.compose.material3.WideNavigationRailDefaults
 import androidx.compose.material3.WideNavigationRailItem
 import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
@@ -348,6 +349,8 @@ private fun Home(
             }
         }
     }
+    val families by node.families.collectAsStateWithLifecycle()
+    val colours = if (families.size < 2) MaterialTheme.colorScheme else shade(families.find { it.id == id }?.shade ?: 0)
     // A dot on "Family" while someone waits for this admin.
     val icon = @Composable { shown: Page ->
         BadgedBox({ if (shown == Page.Family && family.canConfirm && family.requests.isNotEmpty()) Badge() }) { Icon(shown.icon, null) }
@@ -356,18 +359,18 @@ private fun Home(
         val wide = maxWidth > maxHeight
         // One place for the content in both layouts, otherwise turning the phone would forget everything.
         Row {
-            if (wide) WideNavigationRail {
+            if (wide) MaterialTheme(colours) { WideNavigationRail(colors = WideNavigationRailDefaults.colors(containerColor = colours.surfaceContainer)) {
                 Page.entries.forEach {
                     WideNavigationRailItem(it == page, { page = it }, { icon(it) }, { Text(stringResource(it.title)) }, railExpanded = false)
                 }
-            }
+            } }
             Column(Modifier.weight(1f).then(if (wide) Modifier.consumeWindowInsets(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)) else Modifier)) {
                 content(Modifier.weight(1f))
-                if (!wide) ShortNavigationBar(Modifier.clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))) {
+                if (!wide) MaterialTheme(colours) { ShortNavigationBar(Modifier.clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))) {
                     Page.entries.forEach {
                         ShortNavigationBarItem(it == page, { page = it }, { icon(it) }, { Text(stringResource(it.title)) })
                     }
-                }
+                } }
             }
         }
     } }

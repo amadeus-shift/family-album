@@ -32,6 +32,14 @@ data class Circle(
     /** Somebody else came in with the same invitation. */
     val spent: Boolean = false,
     val removed: Boolean = false,
+    /** On the way out: gone as soon as the others have everything. */
+    val leaving: Boolean = false,
+    /** Days until the head's decision takes it from everybody. */
+    val ends: Int? = null,
+    /** Pictures that nobody else there has yet. */
+    val onlyHere: Int = 0,
+    /** Tells it from the others on this phone by colour. */
+    val shade: Int = 0,
     /** Let in, but not looked at since. */
     val fresh: Boolean = false,
     /** New pictures there. */

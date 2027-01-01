@@ -207,3 +207,44 @@ async fn finding_each_other_again() {
     let picture = mama.engine.add(album, Cursor::new(vec![3; 1_500_000]), new(3)).await.unwrap().unwrap();
     until("the picture comes all the same", &both, || papa.engine.see(|s| s.saved.complete.contains(&picture))).await;
 }
+
+/// Whoever leaves takes nothing with them that the others do not have yet.
+#[tokio::test(flavor = "multi_thread")]
+async fn leaving_loses_nothing() {
+    let srv = tokio::task::spawn_blocking(|| BootstrapSrv::new(Config::testing()).unwrap()).await.unwrap();
+    let url = format!("http://{}", srv.listen_addrs()[0]);
+    let servers = Servers { bootstrap: url.clone(), relay: url };
+    let (mama, papa) = (device(&servers).await, device(&servers).await);
+    let both = [&mama, &papa];
+    mama.engine.found("Mama", "Muster").await.unwrap();
+    let album = mama.engine.new_album("Tessin", None).await.unwrap();
+    let ticket = Ticket::read(&mama.engine.invite(false).await.unwrap()).unwrap();
+    papa.engine.join(&ticket, "Papa").await.unwrap();
+    until("Mama sees the request", &both, || mama.engine.see(|s| s.family.asking.len() == 1)).await;
+    mama.engine.confirm(&mama.engine.see(|s| s.family.asking[0].request)).await.unwrap();
+    until("Papa has the album", &both, || papa.engine.see(|s| s.album(&album).is_some())).await;
+    let papa_id = papa.engine.see(|s| s.me()).unwrap();
+
+    let picture = mama.engine.add(album, Cursor::new(vec![3; 1_500_000]), new(3)).await.unwrap().unwrap();
+    assert!(mama.engine.leave(None).await.is_err(), "the head has to name somebody");
+    assert!(!mama.engine.leave(Some(papa_id)).await.unwrap());
+    // Papa is not there: nothing may be said or forgotten yet.
+    for _ in 0..3 {
+        mama.engine.tick().await.unwrap();
+        assert!(!mama.engine.part().await.unwrap());
+    }
+    assert!(mama.engine.see(|s| s.only_here() == 1 && s.family.active(&s.me().unwrap())));
+
+    let gone = std::cell::Cell::new(false);
+    for _ in 0..120 {
+        futures::future::join_all(both.iter().map(|d| d.engine.tick())).await;
+        if mama.engine.part().await.unwrap() {
+            gone.set(true);
+            break;
+        }
+        tokio::time::sleep(Duration::from_millis(500)).await;
+    }
+    assert!(gone.get(), "Mama never got out");
+    assert!(papa.engine.see(|s| s.saved.complete.contains(&picture) && s.family.head() == Some(papa_id) && s.family.people.values().filter(|p| p.removed.is_none()).count() == 1));
+    assert!(papa.engine.leave(None).await.unwrap(), "nobody else is left to wait for");
+}

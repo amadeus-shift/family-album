@@ -3,6 +3,7 @@ package ch.familyalbum
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
@@ -12,13 +13,12 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.shrinkHorizontally
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
@@ -32,11 +32,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.TileMode
 import androidx.compose.ui.graphics.TransformOrigin
-import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -70,39 +72,45 @@ fun Together(family: Family, narrow: Boolean, modifier: Modifier) {
         fadeIn(effects) + scaleIn(spring, .4f, TransformOrigin(.5f, 0f)), fadeOut(effects) + scaleOut(spring, .4f, TransformOrigin(.5f, 0f)),
     ) {
         val words = stringResource(R.string.syncs_with, shown.joinToString(", ") { it.name })
-        Surface({ wide = !wide }, Modifier.semantics { contentDescription = words }, shape = CircleShape, color = MaterialTheme.colorScheme.surfaceContainerHighest, contentColor = MaterialTheme.colorScheme.onSurfaceVariant) {
-            Row(Modifier.height(40.dp).padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+        Surface({ wide = !wide }, Modifier.semantics { contentDescription = words }, shape = CircleShape, color = MaterialTheme.colorScheme.surfaceContainerHighest, contentColor = if (busy) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant) {
+            Row(Modifier.flowing(busy).height(40.dp).padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                 val turn = if (busy) rememberInfiniteTransition().animateFloat(0f, 360f, infiniteRepeatable(tween(9_000, easing = LinearEasing))) else null
                 Row(horizontalArrangement = Arrangement.spacedBy((-8).dp)) { shown.take(3).forEach { Face(it.id, it.name, 28.dp) { turn?.value ?: 0f } } }
-                AnimatedVisibility(busy, enter = expandHorizontally(stretch) + fadeIn(effects), exit = shrinkHorizontally(stretch) + fadeOut(effects)) { Flying() }
+                AnimatedVisibility(busy, enter = expandHorizontally(stretch) + fadeIn(effects), exit = shrinkHorizontally(stretch) + fadeOut(effects)) { Spacer(Modifier.width(if (narrow) 44.dp else 12.dp)) }
                 AnimatedVisibility(wide && !narrow, enter = expandHorizontally(stretch) + fadeIn(effects), exit = shrinkHorizontally(stretch) + fadeOut(effects)) {
-                    Text(words, Modifier.padding(start = 8.dp, end = 8.dp).widthIn(max = 150.dp), maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.labelLarge)
+                    Text(words, Modifier.padding(start = 8.dp, end = if (busy) 20.dp else 8.dp).widthIn(max = 150.dp), maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.labelLarge)
                 }
             }
         }
     }
 }
 
-/** Little pictures sail past, one behind the other. */
+/** The colours of the phone flow through the pill like ink in water, with two waves passing over them. */
 @Composable
-private fun Flying() {
-    val time by rememberInfiniteTransition().animateFloat(0f, 1f, infiniteRepeatable(tween(1_800, easing = LinearEasing)))
-    val paper = MaterialTheme.colorScheme.surface
-    val picture = MaterialTheme.colorScheme.primary
-    Row {
-        Spacer(Modifier.size(4.dp))
-        Canvas(Modifier.size(40.dp, 28.dp)) {
-            for (i in 0..2) {
-                val at = (time + i / 3f) % 1f
-                val side = 10.dp.toPx() * (.5f + .5f * sin(at * PI).toFloat())
-                val middle = Offset(at * size.width, size.height / 2 - sin(at * PI).toFloat() * 4.dp.toPx())
-                val alpha = sin(at * PI).toFloat()
-                rotate(24f * (at - .5f) * 2, middle) {
-                    val corner = middle - Offset(side / 2, side * .6f)
-                    drawRoundRect(paper, corner, Size(side, side * 1.2f), CornerRadius(side * .15f), alpha = alpha)
-                    drawRect(picture, corner + Offset(side * .12f, side * .12f), Size(side * .76f, side * .72f), alpha = alpha)
-                }
+private fun Modifier.flowing(busy: Boolean): Modifier {
+    val strength by animateFloatAsState(if (busy) 1f else 0f, MaterialTheme.motionScheme.slowEffectsSpec())
+    if (!busy && strength == 0f) return this
+    val colours = MaterialTheme.colorScheme
+    val ink = listOf(colours.primaryContainer, colours.tertiaryContainer, colours.inversePrimary, colours.tertiaryContainer, colours.primaryContainer)
+    val time = rememberInfiniteTransition()
+    val flow by time.animateFloat(0f, 1f, infiniteRepeatable(tween(4_800, easing = LinearEasing)))
+    val swell by time.animateFloat(0f, 1f, infiniteRepeatable(tween(2_600, easing = LinearEasing)))
+    val path = remember { Path() }
+    return drawBehind {
+        val long = size.width * 1.4f
+        drawRect(Brush.linearGradient(ink, Offset(flow * long, 0f), Offset(flow * long + long, size.height), TileMode.Repeated), alpha = strength)
+        fun wave(colour: Color, level: Float, height: Float, turns: Int, at: Float) {
+            path.rewind()
+            path.moveTo(0f, size.height)
+            for (step in 0..32) {
+                val x = step / 32f
+                path.lineTo(x * size.width, size.height * (level + height * sin((x * turns + at) * 2 * PI).toFloat()))
             }
+            path.lineTo(size.width, size.height)
+            path.close()
+            drawPath(path, colour, strength)
         }
+        wave(colours.tertiary.copy(alpha = .22f), .62f, .16f, 1, -swell)
+        wave(colours.primary.copy(alpha = .22f), .74f, .13f, 2, swell)
     }
 }

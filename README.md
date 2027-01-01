@@ -1,46 +1,67 @@
+<div align="center">
+
+<img src="linux/data/io.github.amadeus_shift.leporello.svg" width="128" alt="">
+
 # Leporello
 
-Ein gemeinsames Album für die Familie oder eine Gruppe: Alle legen ihre Fotos und Videos hinein, in Originalqualität.
-Die Bilder liegen verschlüsselt nur auf den Geräten der Familie und gehen direkt von Gerät zu Gerät.
+**Das Fotoalbum eurer Familie. Nur auf euren Geräten.**
 
-Ohne Konto, ohne Cloud, ohne Werbung. Für Android, bald auch für Linux.
+Alle legen ihre Bilder hinein, alle haben alles, in voller Qualität.<br>
+Ohne Konto, ohne Cloud, ohne Werbung.
 
-**Noch in Entwicklung.** Es gibt noch keine Version zum Herunterladen.
+<img src="docs/fotos.webp" width="24%" alt="Alle Fotos nach Monaten"> <img src="docs/album.webp" width="24%" alt="Ein Album mit Texten zu den Tagen"> <img src="docs/alben.webp" width="24%" alt="Die Alben der Familie"> <img src="docs/familie.webp" width="24%" alt="Die Familie auf einen Blick">
 
-## Aufbau
+</div>
 
-- `app/` Kotlin und Compose: alles, was man sieht
-- `core/` Rust: Schlüssel, Verschlüsselung, Regeln der Familie
-- `node/` Rust: verbindet den Kern mit [Holochain](https://holochain.org) 0.7.3
-- `zomes/`, `happ/` das Regelwerk im Netz und die gebaute Datei dazu
-- `linux/` Rust: die App für GNOME; der Dienst ohne Fenster ist `node/src/bin/leporello.rs`
-- `PLAN.md` was entschieden ist, was fehlt und warum
-- `phase0/` Messungen vom Anfang
+> **Noch in Entwicklung.** Es gibt noch keine Version zum Herunterladen. Die Bilder hier zeigen eine erfundene Familie.
 
-## Selber bauen
+## Ein Album, das allen gehört
 
-Nötig sind Rust, `cargo-ndk`, das Android-SDK mit NDK (`ANDROID_NDK_HOME`) und Java 21.
+Früher lag das Fotoalbum im Wohnzimmer, und jeder konnte darin blättern. Heute sind die Bilder auf fünf Handys verteilt.
+Leporello bringt sie wieder zusammen: Oma legt ihre Bilder vom Garten hinein, du die Ferien im Tessin, und beide sehen alles.
 
-```
-node/vendor.sh                       # holt Holochain und ändert wenige Stellen
-node/android.sh arm64-v8a x86_64     # baut den Rust-Teil
-node/bind.sh                         # schreibt die Kotlin-Seite dazu
-cd app && ./gradlew :app:assembleDebug
-```
+- **Originale, keine Kopien in klein.** Fotos und Videos bleiben genau so, wie sie aufgenommen wurden.
+- **Alben wie aus Papier.** Schreibt zu jedem Tag und jedem Album ein paar Worte dazu.
+- **Reden über Bilder.** Kommentieren, antworten, mit einem Emoji reagieren.
+- **Wiederfinden.** Nach Ort im Titel, Person, Monat oder einem Wort aus euren Texten suchen.
+- **Mehrere Familien und Gruppen.** Eltern, Patchwork, Wanderfreunde: jede Gruppe für sich und in ihrer eigenen Farbe.
 
-Für Linux:
+## So fängt ihr an
 
-```
-flatpak install --user flathub org.gnome.Sdk//51
-linux/build.sh run                                                       # die App für GNOME
-linux/flatpak.sh                                                         # zum Installieren: linux/dist/leporello.flatpak
-cargo build --release --features home --bin leporello                    # in node/: der Dienst
-```
+1. Jemand gründet die Familie und gibt ihr einen Namen.
+2. Die anderen scannen den Code auf dem Handy und werden kurz bestätigt.
+3. Bilder auswählen, hineinlegen, fertig. Den Rest macht Leporello im Hintergrund.
 
-Der Dienst tritt mit `leporello <Einladung oder Bild ihres Codes>` einer Familie bei und läuft danach mit
-`linux/data/leporello.service` immer. So müssen nicht zwei Handys gleichzeitig wach sein.
+## Warum ohne Cloud?
 
-Tests: `cargo test` in `core/` und `node/`, `./gradlew :app:testDebugUnitTest` in `app/`.
+Eure Bilder liegen nur auf euren eigenen Geräten und gehen verschlüsselt direkt von einem zum anderen. Die Verschlüsselung
+ist so gewählt, dass auch künftige Quantencomputer sie nicht knacken sollen. Server helfen den Geräten nur, sich im Internet
+zu finden, und leiten Verschlüsseltes weiter, wenn es direkt nicht geht. Lesen können sie nichts.
+
+Weil jeder alles hat, ist ein verlorenes Handy kein verlorenes Album.
+
+**Gut zu wissen:** Zwei Geräte müssen gleichzeitig online sein, damit neue Bilder ankommen. Und weil die Originale auf jedem
+Gerät liegen, brauchen sie dort Platz. Alben, die du gerade nicht brauchst, kannst du vom Handy nehmen, sobald sie anderswo
+sicher liegen.
+
+## Ihr entscheidet
+
+- Neue Leute kommen nur herein, wenn ein Admin sie bestätigt.
+- Wer geht, lässt seine Bilder der Familie. Leporello wartet, bis die anderen alles haben.
+- Soll die Familie ganz gelöscht werden, haben alle 30 Tage Zeit, ihre Bilder zu sichern.
+
+## Wo es läuft
+
+- **Android:** nimmt die Farben deines Handys an.
+- **Linux:** eine eigene App für GNOME. Dazu ein Dienst ohne Fenster für einen Rechner, der immer an ist.
+
+<div align="center"><img src="docs/gnome.webp" width="80%" alt="Leporello unter GNOME"></div>
+
+## Mitmachen
+
+Leporello ist freie Software. Fehler und Ideen gehören in die
+[Issues](https://github.com/amadeus-shift/leporello/issues). Wie man es baut, steht in [BAUEN.md](BAUEN.md), was geplant ist,
+in [PLAN.md](PLAN.md).
 
 ## Lizenz
 

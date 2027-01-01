@@ -84,7 +84,6 @@
     <string name="into_album">En l\'album</string>
     <string name="share">Cundivider</string>
     <string name="delete">Stizzar</string>
-    <string name="delete_all">Stizzar per tuts</string>
     <string name="delete_why">Els svaneschan tar tut la famiglia. Quai na po betg vegnir revocà.</string>
     <string name="new_album">Nov album</string>
     <string name="new_album_what">Viadi u occurrenza</string>
@@ -100,7 +99,6 @@
     <string name="fetch_why">I dovra %1$s sin quest telefonin.</string>
     <string name="fetch">Chargiar</string>
     <string name="not_here">Betg sin quest telefonin · %1$s</string>
-    <string name="leaving">Vegn allontanà dal telefonin</string>
     <string name="empty">Anc vid</string>
     <string name="write_text">Scriver in text</string>
     <string name="edit_text">Modifitgar il text</string>
@@ -133,6 +131,8 @@
     <string name="new_pictures">Nov qua</string>
     <string name="settings">Parameters</string>
     <string name="your_devices">Tes apparats</string>
+    <string name="background">Retschaiver davos las culissas</string>
+    <string name="background_what">Er suenter avair envidà il telefonin</string>
     <string name="mobile_data">Cun datas mobilas</string>
     <string name="mobile_data_what">Uschiglio davostiers mo cun WLAN</string>
     <string name="storage">Memoria</string>
@@ -142,14 +142,7 @@
     <string name="in_android">Endrizzar en Android</string>
     <string name="about">Davart Leporello</string>
     <string name="version">Versiun %1$s · Licenzas</string>
-    <string name="leave">Bandunar la famiglia</string>
-    <string name="leave_ask">Bandunar la famiglia?</string>
-    <string name="leave_why">L\'album svanescha da quest telefonin. Tes maletgs restan tar la famiglia.</string>
-    <string name="leave_alone">Ti es sulet en questa famiglia. Silsuenter èn tut ils maletgs en l\'album pers per adina.</string>
     <string name="leave_yes">Bandunar</string>
-    <string name="hand_over_first">Surdar l\'emprim</string>
-    <string name="hand_over_first_why">Ti es l\'Admin principal. Fa sut «Famiglia» l\'emprim insatgi Admin e surdà la rolla.</string>
-    <string name="understood">Chapì</string>
     <string name="storage_used">dovra l\'album sin quest telefonin</string>
     <string name="storage_free">%1$s libers</string>
     <string name="by_album">Tenor album</string>
@@ -337,4 +330,42 @@
         <item quantity="other">%d maletgs n’èn betg anc dal tut qua</item>
     </plurals>
     <string name="arriving">Maletgs arrivan</string>
+    <string name="leave">Bandunar «%1$s»</string>
+    <string name="leave_ask">Bandunar «%1$s»?</string>
+    <string name="leave_why">La famiglia svanescha qua immediat. Tes maletgs restan tar ils auters.</string>
+    <string name="delete_all">Stizzar per tuts</string>
+    <string name="delete_all_what">Tuts han 30 dis per salvar maletgs</string>
+    <string name="delete_all_ask">Stizzar «%1$s» per tuts?</string>
+    <string name="delete_all_why">La famiglia svanescha qua immediat. Sin ils telefonins dals auters vegnan tut ils albums e maletgs stizzads en 30 dis. Fin lura pos ti revocar quai.</string>
+    <string name="delete_only">Stizzar «%1$s»</string>
+    <string name="delete_only_ask">Stizzar «%1$s»?</string>
+    <string name="leave_alone">Ti es sulet en questa famiglia. Silsuenter èn tut ses albums e maletgs pers per adina.</string>
+    <string name="delete_here">Stizzar da quest telefonin</string>
+    <string name="delete_here_ask">Stizzar «%1$s» da quest telefonin?</string>
+    <string name="delete_here_why">Ti n\'es betg pli en questa famiglia. Quai ch\'è qua è silsuenter pers per adina. Ils auters mantegnan tut.</string>
+    <string name="delete_yes">Stizzar</string>
+    <string name="heir">Tgi daventa Admin principal?</string>
+    <string name="heir_why">Fin ussa es ti quai. Insatgi sto manar vinavant «%1$s».</string>
+    <string name="leave_heir">%1$s daventa Admin principal.</string>
+    <string name="leaving">Vegn bandunada</string>
+    <string name="leaving_why">I va vinavant davos las culissas fin ch\'ils auters san quai ed han tut ils maletgs. Lura sa stizza tut qua da sasez.</string>
+    <string name="ending">Vegn stizzada</string>
+    <string name="delete_now">Stizzar qua immediat</string>
+    <string name="stay">Mantegnair la famiglia</string>
+    <string name="rename_family">Midar il num da la famiglia</string>
+    <string name="has_left">%1$s ha bandunà la famiglia</string>
+    <string name="ends_title">«%1$s» vegn stizzada</string>
+    <string name="ends_soon">Salva quai che ti vuls mantegnair.</string>
+    <plurals name="leave_only">
+        <item quantity="one">%d maletg è pir sin quest telefonin. El va anc tar ils auters.</item>
+        <item quantity="other">%d maletgs èn pir sin quest telefonin. Els van anc tar ils auters.</item>
+    </plurals>
+    <plurals name="ends_in">
+        <item quantity="one">En %d di è ella davent tar tuts.</item>
+        <item quantity="other">En %d dis è ella davent tar tuts.</item>
+    </plurals>
+    <plurals name="now_loses">
+        <item quantity="one">%d maletg giess a perder, perquai che nagin auter n\'ha el anc.</item>
+        <item quantity="other">%d maletgs giessan a perder, perquai che nagin auter n\'ha els anc.</item>
+    </plurals>
 </resources>

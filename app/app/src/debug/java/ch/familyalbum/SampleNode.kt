@@ -52,7 +52,13 @@ class SampleNode : Node {
         setup.value = Setup.Ready
     }
 
-    override fun leave() = forget(0)
+    override fun leave(family: Long, heir: Long?) = forget(family)
+
+    override fun dissolve(family: Long) = forget(family)
+
+    override fun stay(family: Long) = Unit
+
+    override fun renameFamily(name: String) = family.update { it.copy(name = name) }
 
     override fun online() = Unit
 

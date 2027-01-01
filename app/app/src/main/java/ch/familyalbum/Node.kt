@@ -140,6 +140,9 @@ interface Node {
 
     fun useVolla(yes: Boolean)
 
+    /** The Volla Cloud does the work in the background, and has its own rules for that. */
+    val throughVolla: Boolean get() = false
+
     /** Null if the code is not an invitation of this app. */
     fun read(code: String): Ticket?
 
@@ -154,8 +157,16 @@ interface Node {
     /** Forgets a family on this phone, with all pictures. The others keep everything. */
     fun forget(family: Long)
 
-    /** Leaves the family being shown, then forgets it. */
-    fun leave()
+    /** Out of sight at once, and gone once the others have everything. The head names an [heir] from among the members. */
+    fun leave(family: Long, heir: Long? = null)
+
+    /** Only for the head: ends the family for everybody in thirty days. */
+    fun dissolve(family: Long)
+
+    /** Takes back leaving or ending. */
+    fun stay(family: Long)
+
+    fun renameFamily(name: String)
 
     /** Text for the QR code: a ticket for one person or one device, without the family key. */
     suspend fun invite(own: Boolean = false): String

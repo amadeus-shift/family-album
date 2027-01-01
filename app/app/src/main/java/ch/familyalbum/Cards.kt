@@ -59,12 +59,16 @@ private fun Waiting(blocks: List<Block>, albums: List<Album>, family: Family, no
         awaitDispose { manager.unregisterNetworkCallback(callback) }
     }
     val families by node.families.collectAsStateWithLifecycle()
+    var clearing by rememberSaveable { mutableStateOf(false) }
     for (other in families) if (other.id != family.id) {
         if (other.fresh) Card(stringResource(R.string.let_in_now, other.name), stringResource(R.string.look_there)) { node.switchTo(other.id) }
         if (other.spent) Card(stringResource(R.string.spent), stringResource(R.string.spent_why, other.name), close = { node.forget(other.id) })
         else if (other.waiting) Card(stringResource(R.string.almost), stringResource(R.string.almost_why, other.name))
     }
-    (setup as? Setup.Removed)?.let { Card(stringResource(R.string.removed_title, it.family), stringResource(R.string.removed_why)) { open(Screen.Settings) } }
+    (setup as? Setup.Removed)?.let { Card(stringResource(R.string.removed_title, it.family), stringResource(R.string.removed_why)) { clearing = true } }
+    val here = families.find { it.id == family.id }
+    if (clearing) Leave(family, here, node) { clearing = false }
+    here?.ends?.let { Card(stringResource(R.string.ends_title, family.name), pluralStringResource(R.plurals.ends_in, it, it) + " " + stringResource(R.string.ends_soon), picture = { Icon(Icons.info, null) }) }
     val saving by Gallery.state.collectAsStateWithLifecycle()
     saving?.takeIf { it.total > 1 }?.let { Card(stringResource(R.string.saving, it.done, it.total), null, picture = { CircularWavyProgressIndicator({ it.done / it.total.toFloat() }) }) }
     adding?.let {
@@ -90,7 +94,7 @@ private fun Waiting(blocks: List<Block>, albums: List<Album>, family: Family, no
         when (item) {
             is News.Joined -> New(stringResource(R.string.joined, item.name), item.invitedBy?.let { stringResource(R.string.invited_by, it) })
             is News.NewDevice -> New(stringResource(R.string.new_device, item.name), stringResource(R.string.new_device_why))
-            is News.Removed -> New(stringResource(R.string.was_removed, item.by, item.name), null)
+            is News.Removed -> New(if (item.by == item.name) stringResource(R.string.has_left, item.name) else stringResource(R.string.was_removed, item.by, item.name), null)
         }
     }
     val new = remember(blocks) { blocks.photos().filter { it.isNew } }

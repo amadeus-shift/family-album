@@ -83,7 +83,6 @@
     <string name="into_album">In Album</string>
     <string name="share">Teilen</string>
     <string name="delete">Löschen</string>
-    <string name="delete_all">Für alle löschen</string>
     <string name="delete_why">Sie verschwinden bei allen in der Familie. Das lässt sich nicht rückgängig machen.</string>
     <string name="new_album">Neues Album</string>
     <string name="new_album_what">Reise oder Anlass</string>
@@ -99,7 +98,6 @@
     <string name="fetch_why">Es braucht %1$s auf diesem Handy.</string>
     <string name="fetch">Laden</string>
     <string name="not_here">Nicht auf diesem Handy · %1$s</string>
-    <string name="leaving">Wird vom Handy genommen</string>
     <string name="empty">Noch leer</string>
     <string name="write_text">Text schreiben</string>
     <string name="edit_text">Text bearbeiten</string>
@@ -132,6 +130,8 @@
     <string name="new_pictures">Neu dabei</string>
     <string name="settings">Einstellungen</string>
     <string name="your_devices">Deine Geräte</string>
+    <string name="background">Im Hintergrund empfangen</string>
+    <string name="background_what">Auch nach dem Einschalten des Handys</string>
     <string name="mobile_data">Über mobile Daten</string>
     <string name="mobile_data_what">Sonst im Hintergrund nur im WLAN</string>
     <string name="storage">Speicher</string>
@@ -141,14 +141,7 @@
     <string name="in_android">In Android einstellen</string>
     <string name="about">Über Leporello</string>
     <string name="version">Version %1$s · Lizenzen</string>
-    <string name="leave">Familie verlassen</string>
-    <string name="leave_ask">Familie verlassen?</string>
-    <string name="leave_why">Das Album verschwindet von diesem Handy. Deine Bilder bleiben bei der Familie.</string>
-    <string name="leave_alone">Du bist allein in dieser Familie. Alle Bilder im Album sind danach endgültig weg.</string>
     <string name="leave_yes">Verlassen</string>
-    <string name="hand_over_first">Zuerst übergeben</string>
-    <string name="hand_over_first_why">Du bist Haupt-Admin. Mach unter «Familie» zuerst jemanden zum Admin und übergib die Rolle.</string>
-    <string name="understood">Verstanden</string>
     <string name="storage_used">braucht das Album auf diesem Handy</string>
     <string name="storage_free">%1$s frei</string>
     <string name="by_album">Nach Album</string>
@@ -336,4 +329,42 @@
         <item quantity="other">%d Bilder sind noch nicht ganz da</item>
     </plurals>
     <string name="arriving">Bilder kommen an</string>
+    <string name="leave">«%1$s» verlassen</string>
+    <string name="leave_ask">«%1$s» verlassen?</string>
+    <string name="leave_why">Die Familie verschwindet hier sofort. Deine Bilder bleiben bei den anderen.</string>
+    <string name="delete_all">Für alle löschen</string>
+    <string name="delete_all_what">Alle haben 30 Tage, um Bilder zu sichern</string>
+    <string name="delete_all_ask">«%1$s» für alle löschen?</string>
+    <string name="delete_all_why">Die Familie verschwindet hier sofort. Auf den Handys der anderen werden alle Alben und Bilder in 30 Tagen gelöscht. So lange kannst du es zurücknehmen.</string>
+    <string name="delete_only">«%1$s» löschen</string>
+    <string name="delete_only_ask">«%1$s» löschen?</string>
+    <string name="leave_alone">Du bist allein in dieser Familie. Alle Alben und Bilder darin sind danach endgültig weg.</string>
+    <string name="delete_here">Von diesem Handy löschen</string>
+    <string name="delete_here_ask">«%1$s» von diesem Handy löschen?</string>
+    <string name="delete_here_why">Du bist nicht mehr in dieser Familie. Was hier ist, ist danach endgültig weg. Die anderen behalten alles.</string>
+    <string name="delete_yes">Löschen</string>
+    <string name="heir">Wer wird Haupt-Admin?</string>
+    <string name="heir_why">Bisher bist du es. Jemand muss «%1$s» weiterführen.</string>
+    <string name="leave_heir">%1$s wird Haupt-Admin.</string>
+    <string name="leaving">Wird verlassen</string>
+    <string name="leaving_why">Im Hintergrund läuft es weiter, bis die anderen es wissen und alle Bilder haben. Dann löscht sich hier alles von selbst.</string>
+    <string name="ending">Wird gelöscht</string>
+    <string name="delete_now">Hier sofort löschen</string>
+    <string name="stay">Familie behalten</string>
+    <string name="rename_family">Familie umbenennen</string>
+    <string name="has_left">%1$s hat die Familie verlassen</string>
+    <string name="ends_title">«%1$s» wird gelöscht</string>
+    <string name="ends_soon">Sichere, was du behalten willst.</string>
+    <plurals name="leave_only">
+        <item quantity="one">%d Bild ist erst auf diesem Handy. Es geht im Hintergrund noch zu den anderen.</item>
+        <item quantity="other">%d Bilder sind erst auf diesem Handy. Sie gehen im Hintergrund noch zu den anderen.</item>
+    </plurals>
+    <plurals name="ends_in">
+        <item quantity="one">In %d Tag ist sie bei allen weg.</item>
+        <item quantity="other">In %d Tagen ist sie bei allen weg.</item>
+    </plurals>
+    <plurals name="now_loses">
+        <item quantity="one">%d Bild ginge verloren, weil es sonst noch niemand hat.</item>
+        <item quantity="other">%d Bilder gingen verloren, weil sie sonst noch niemand hat.</item>
+    </plurals>
 </resources>

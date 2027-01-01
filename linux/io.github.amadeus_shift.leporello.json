@@ -4,7 +4,7 @@
   "runtime-version": "51",
   "sdk": "org.gnome.Sdk",
   "command": "leporello",
-  "finish-args": ["--share=network", "--share=ipc", "--socket=wayland", "--socket=fallback-x11", "--device=dri", "--socket=pulseaudio", "--env=MALLOC_ARENA_MAX=2"],
+  "finish-args": ["--share=network", "--share=ipc", "--socket=wayland", "--socket=fallback-x11", "--device=dri", "--socket=pulseaudio", "--filesystem=xdg-config/autostart:create", "--env=MALLOC_ARENA_MAX=2"],
   "modules": [
     {
       "name": "leporello",
