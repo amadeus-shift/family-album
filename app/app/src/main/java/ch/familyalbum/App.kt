@@ -329,7 +329,7 @@ private fun Home(
                             Cards(blocks, albums, family, node, previews, open)
                             // An album is known before its first picture has arrived.
                             if (albums.any { it.deleted == null && it.away == null }) Empty(stringResource(R.string.soon), stringResource(R.string.coming)) {}
-                            else Empty(stringResource(R.string.empty_title), stringResource(R.string.empty_why)) {
+                            else if (setup !is Setup.Removed) Empty(stringResource(R.string.empty_title), stringResource(R.string.empty_why)) {
                                 BigButton(stringResource(R.string.add_pictures), onClick = add)
                                 BigButton(stringResource(R.string.invite), quiet = true) { open(Screen.Invite(false)) }
                             }
