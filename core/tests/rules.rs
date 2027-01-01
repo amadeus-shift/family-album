@@ -508,12 +508,12 @@ fn pictures_that_cannot_be_are_left_out() {
 #[test]
 fn whoever_was_removed_cannot_date_back() {
     let mut log = shared();
-    let known = log.fact(PAPA, 40, Fact::Title { album: [7; 16], title: "Ticino".into() });
+    let title = log.fact(PAPA, 40, Fact::Title { album: [7; 16], title: "Ticino".into() });
     let missed = log.fact(PAPA, 41, Fact::Rename { family: "x".into() });
-    let knew = Some(known(&[known, [1; 32]]));
+    let knew = Some(known(&[title, [1; 32]]));
     log.fact(MAMA, 100, Fact::Remove { person: PAPA, keys: rekey(1, &[MAMA, LINA]), knew });
     log.fact(PAPA, 99, Fact::Remove { person: LINA, keys: rekey(2, &[MAMA, PAPA]), knew: Some(vec![].into()) });
-    let title = log.fact(PAPA, 98, Fact::Title { album: [7; 16], title: "böse".into() });
+    let forged = log.fact(PAPA, 98, Fact::Title { album: [7; 16], title: "böse".into() });
     let family = log.see(1000);
     assert!(family.active(&LINA) && !family.active(&PAPA) && family.key == [1; 8]);
     assert_eq!(family.albums[&[7; 16]].title, "Ticino");
@@ -527,7 +527,7 @@ fn whoever_was_removed_cannot_date_back() {
     assert_eq!((all.pictures.len(), all.unheard.len()), (2, 2));
     // Somebody else had heard of one more thing. Whoever was removed cannot vouch for themselves.
     log.fact(LINA, 101, Fact::Knew { device: PAPA, items: known(&[[3; 32], missed]) });
-    log.fact(PAPA, 97, Fact::Knew { device: PAPA, items: known(&[title, [9; 32]]) });
+    log.fact(PAPA, 97, Fact::Knew { device: PAPA, items: known(&[forged, [9; 32]]) });
     let family = log.see(1000);
     assert_eq!(family.albums[&[7; 16]].title, "Ticino");
     assert_eq!(Contents::replay(&family, items(())).pictures.keys().collect::<Vec<_>>(), [&[1; 32]]);
