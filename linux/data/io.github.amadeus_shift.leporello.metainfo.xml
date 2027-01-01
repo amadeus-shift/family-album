@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.amadeus_shift.leporello</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-only</project_license>
+  <name>Leporello</name>
+  <developer id="io.github.amadeus_shift"><name>amadeus-shift</name></developer>
+  <summary>Share original photos with your family</summary>
+  <summary xml:lang="de">Originale Fotos mit der Familie teilen</summary>
+  <description>
+    <p>Everybody in the family puts pictures into one shared album. They go from device to device, unchanged and encrypted. There is no account and no cloud.</p>
+    <p xml:lang="de">Alle in der Familie legen Bilder in ein gemeinsames Album. Sie gehen unverändert und verschlüsselt von Gerät zu Gerät. Es gibt kein Konto und keine Cloud.</p>
+  </description>
+  <launchable type="desktop-id">io.github.amadeus_shift.leporello.desktop</launchable>
+  <url type="homepage">https://github.com/amadeus-shift/leporello</url>
+  <url type="bugtracker">https://github.com/amadeus-shift/leporello/issues</url>
+  <content_rating type="oars-1.1"/>
+  <requires><display_length compare="ge">360</display_length></requires>
+  <supports><control>pointing</control><control>keyboard</control><control>touch</control></supports>
+  <branding>
+    <color type="primary" scheme_preference="light">#f6c9a0</color>
+    <color type="primary" scheme_preference="dark">#8a4b32</color>
+  </branding>
+</component>

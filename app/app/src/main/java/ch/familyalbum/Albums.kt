@@ -1,5 +1,7 @@
 package ch.familyalbum
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.verticalScroll
@@ -141,7 +143,7 @@ private fun Caption(title: String, below: String, style: TextStyle, modifier: Mo
 @Composable
 fun Empty(title: String, why: String, actions: @Composable () -> Unit) = BoxWithConstraints(Modifier.fillMaxSize()) {
     val words: @Composable () -> Unit = {
-        Text(title, style = MaterialTheme.typography.headlineMediumEmphasized, textAlign = TextAlign.Center)
+        Text(title, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineMediumEmphasized, textAlign = TextAlign.Center)
         Text(why, Modifier.padding(top = 6.dp, bottom = 24.dp), MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
         actions()
     }

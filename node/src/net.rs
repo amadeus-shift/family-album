@@ -211,6 +211,8 @@ impl Conductor {
         }
         retries.looked = Some(Instant::now());
         let now = Timestamp::now().as_micros();
+        // Who has come to us by themselves need not be avoided any longer.
+        let here = self.traffic().await?;
         let mut due = HashMap::new();
         for dna in self.networks() {
             let store = self.0.peer_meta_store(&dna).map_err(fail)?;
@@ -218,7 +220,8 @@ impl Conductor {
                 let when = serde_json::from_slice::<i64>(&when).unwrap_or(0);
                 let due = *due.entry(url.clone()).or_insert_with(|| {
                     let tries = retries.tries.get(&url).filter(|(_, at)| at.elapsed() < RELIABLE).map_or(0, |(tries, _)| *tries);
-                    let due = now - when >= WAITS[tries.min(WAITS.len() - 1)] as i64 * 1_000_000;
+                    let came = url.rsplit('/').next().is_some_and(|p| here.contains_key(p));
+                    let due = came || now - when >= WAITS[tries.min(WAITS.len() - 1)] as i64 * 1_000_000;
                     if due {
                         retries.tries.insert(url.clone(), (tries + 1, Instant::now()));
                     }
@@ -237,6 +240,21 @@ impl Conductor {
                 self.0.publish_again(&cell).await.map_err(fail)?;
             }
         }
+        Ok(())
+    }
+
+    /// The device has a network again: nobody is to blame for what failed without one.
+    pub async fn online(&self) -> Result<()> {
+        kitsune2_transport_iroh::network_changed().await;
+        let mut retries = self.1.lock().await;
+        for dna in self.networks() {
+            let store = self.0.peer_meta_store(&dna).map_err(fail)?;
+            for (url, _) in store.as_read().get_all_by_key(AVOIDED).await.map_err(fail)? {
+                store.delete(&url, AVOIDED).await.map_err(fail)?;
+                retries.tries.insert(url, (0, Instant::now()));
+            }
+        }
+        (retries.looked, retries.offered) = (None, None);
         Ok(())
     }
 

@@ -1,0 +1,18 @@
+[Unit]
+Description=Leporello keeps the pictures of the family
+After=network-online.target
+
+[Service]
+ExecStart=%h/.local/bin/leporello
+# Removed from the family or without one it ends by itself; then trying again is no use.
+Restart=on-failure
+RestartSec=30
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+StateDirectory=
+ReadWritePaths=%h/.local/share/leporello
+
+[Install]
+WantedBy=default.target

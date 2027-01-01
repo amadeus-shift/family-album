@@ -514,7 +514,7 @@ Nur am PC gemessen: Holochain 0.7.3, beide Knoten in einem Programm auf demselbe
 
 | Frage | Stand |
 |---|---|
-| Name | **Leporello** (01.01.2027), nach dem gefalteten Album. Im Netz keine App mit diesem Namen gefunden; die Markenregister sind **noch nicht** abgefragt. «Family Album» fiel weg, weil es «FamilyAlbum» schon gibt |
+| Name | **Leporello** (01.01.2027), nach dem gefalteten Album. Im Netz keine App mit diesem Namen gefunden; in TMview (Klassen 9 und 42, abgefragt am 01.01.2027) sind drei Marken mit diesem Wort eingetragen, in Deutschland keine: Schweiz 02936/2021 Bonebridge AG (10, 42, 44; 42 umfasst auch Software), Benelux 1035234 Leporello Uitgevers (9, 35, 41), Italien eine Wortfolge für einen Künstlerkatalog (9, 35). Ein Urteil dazu kann nur eine Fachperson geben. «Family Album» fiel weg, weil es «FamilyAlbum» schon gibt |
 | Kennung der App | `io.github.amadeus_shift.leporello`, endgültig ab der ersten Veröffentlichung |
 | Lizenz | **GPL-3.0** mit Ausnahme für Holochain |
 | Signatur | Schlüssel liegt ausserhalb des Projekts und als GitHub-Secret. Ohne Kopie davon sind keine Updates mehr möglich |
@@ -528,7 +528,7 @@ Nur am PC gemessen: Holochain 0.7.3, beide Knoten in einem Programm auf demselbe
 3. Originale exportieren und Teilen aus anderen Apps am Gerät.
 4. Vorlesefunktion (TalkBack) auf allen Seiten.
 5. Rätoromanische Texte von jemandem lesen lassen, der die Sprache spricht.
-6. Markenregister zu «Leporello» abfragen.
+6. Die eingetragene Schweizer Marke «Leporello» beurteilen lassen, siehe Name.
 
 ### Was danach kommt
 
@@ -536,4 +536,6 @@ Nur am PC gemessen: Holochain 0.7.3, beide Knoten in einem Programm auf demselbe
 - **Brückenversion** (Abschnitt 9): nötig vor dem ersten Holochain-Sprung, der alte Daten nicht übernimmt. Davor darf kein solcher Sprung erscheinen.
 - **Reihenfolge innerhalb eines Albums** (sichtbare Bilder zuerst): Holochain kann das nicht, offen.
 - **Entferntes Gerät aus alten Netzen aussperren:** offen. Neues liest es nicht, Altes hat es ohnehin.
-- **Linux als Heimgerät** (Phase 8).
+- **Linux** (Phase 8), zwei Teile über demselben Kern:
+  - **Dienst ohne Fenster**, der immer läuft und alles weitergibt. Erste Fassung in `node/src/bin/leporello.rs`.
+  - **App für GNOME** (entschieden am 01.01.2027): GTK 4 und die neuste libadwaita, streng nach den GNOME-Richtlinien. Bedienelemente, Farben und Schrift von GNOME, kein Material. Sie kommt als Flatpak mit der Laufzeit GNOME 51, weil ältere Systeme keine aktuelle libadwaita haben. In Rust, damit sie den Kern direkt benutzt.

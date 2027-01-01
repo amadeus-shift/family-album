@@ -147,6 +147,25 @@ async fn holding_back() {
     until("and the comment leaves", &both, || mama.engine.see(|s| s.album(&album).unwrap().comments.len() == 1)).await;
 }
 
+#[tokio::test(flavor = "multi_thread")]
+async fn an_invitation_counts_once() {
+    let srv = tokio::task::spawn_blocking(|| BootstrapSrv::new(Config::testing()).unwrap()).await.unwrap();
+    let url = format!("http://{}", srv.listen_addrs()[0]);
+    let servers = Servers { bootstrap: url.clone(), relay: url };
+    let (mama, papa, lina) = (device(&servers).await, device(&servers).await, device(&servers).await);
+    let all = [&mama, &papa, &lina];
+    mama.engine.found("Mama", "Muster").await.unwrap();
+    let ticket = Ticket::read(&mama.engine.invite(false).await.unwrap()).unwrap();
+    papa.engine.join(&ticket, "Papa").await.unwrap();
+    until("Mama sees the request", &all, || mama.engine.see(|s| s.family.asking.len() == 1)).await;
+    assert!(!papa.engine.see(|s| s.spent()));
+    mama.engine.confirm(&mama.engine.see(|s| s.family.asking[0].request)).await.unwrap();
+    until("Papa is in", &all, || papa.engine.see(|s| s.saved.waiting.is_none())).await;
+    lina.engine.join(&ticket, "Lina").await.unwrap();
+    until("Lina learns that she needs another one", &all, || lina.engine.see(|s| s.spent())).await;
+    assert!(!papa.engine.see(|s| s.spent()) && mama.engine.see(|s| s.family.asking.is_empty()));
+}
+
 /// Holochain alone would avoid a device for 20 minutes after one broken connection.
 #[tokio::test(flavor = "multi_thread")]
 async fn finding_each_other_again() {

@@ -29,6 +29,8 @@ data class Circle(
     val people: Int,
     /** Not let in yet. */
     val waiting: Boolean = false,
+    /** Somebody else came in with the same invitation. */
+    val spent: Boolean = false,
     val removed: Boolean = false,
     /** Let in, but not looked at since. */
     val fresh: Boolean = false,

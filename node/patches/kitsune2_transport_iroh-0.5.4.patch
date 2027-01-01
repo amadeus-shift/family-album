@@ -1,0 +1,43 @@
+diff -ru a/src/endpoint.rs b/src/endpoint.rs
+--- a/src/endpoint.rs	2027-01-01 14:42:09.331076195 +0100
++++ b/src/endpoint.rs	2027-01-01 14:42:09.347693609 +0100
+@@ -70,6 +70,17 @@
+     fn is_home_relay_known_down(&self) -> bool;
+ }
+ 
++static OPEN: std::sync::Mutex<Vec<iroh::Endpoint>> =
++    std::sync::Mutex::new(Vec::new());
++
++/// Android does not tell native code when the network changes, so the app has to.
++pub async fn network_changed() {
++    let open = OPEN.lock().expect("poisoned").clone();
++    for endpoint in open.iter().filter(|endpoint| !endpoint.is_closed()) {
++        endpoint.network_change().await;
++    }
++}
++
+ #[derive(Debug)]
+ pub(crate) struct IrohEndpoint {
+     inner: iroh::Endpoint,
+@@ -77,6 +88,10 @@
+ 
+ impl IrohEndpoint {
+     pub(crate) fn new(inner: iroh::Endpoint) -> Self {
++        let mut open = OPEN.lock().expect("poisoned");
++        open.retain(|endpoint| !endpoint.is_closed());
++        open.push(inner.clone());
++        drop(open);
+         Self { inner }
+     }
+ }
+diff -ru a/src/lib.rs b/src/lib.rs
+--- a/src/lib.rs	2027-01-01 14:42:09.331149386 +0100
++++ b/src/lib.rs	2027-01-01 14:42:09.348056835 +0100
+@@ -203,6 +203,7 @@
+ //! ```
+ 
+ use crate::endpoint::{DynIrohEndpoint, IrohEndpoint};
++pub use crate::endpoint::network_changed;
+ use bytes::Bytes;
+ use iroh::endpoint::presets::Minimal;
+ use iroh::{

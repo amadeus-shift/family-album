@@ -1,5 +1,7 @@
 package ch.familyalbum
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
 import androidx.activity.compose.PredictiveBackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.background
@@ -70,7 +72,7 @@ fun BigButton(text: String, modifier: Modifier = Modifier, quiet: Boolean = fals
 fun Page(title: String, back: () -> Unit, content: @Composable ColumnScope.() -> Unit) =
     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).safeDrawingPadding().imePadding(), Alignment.TopCenter) {
         Column(Modifier.widthIn(max = 560.dp).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp, 72.dp, 16.dp, 24.dp)) {
-            Text(title, Modifier.padding(8.dp, 0.dp, 8.dp, 20.dp), style = MaterialTheme.typography.displaySmall)
+            Text(title, Modifier.padding(8.dp, 0.dp, 8.dp, 20.dp).semantics { heading() }, style = MaterialTheme.typography.displaySmall)
             content()
         }
         BackButton(back, Modifier.align(Alignment.TopStart).padding(12.dp, 4.dp))
@@ -126,7 +128,7 @@ fun Ask(title: String, why: String, yes: String, danger: Boolean = true, no: Str
 @Composable
 fun Sheet(title: String?, close: () -> Unit, content: @Composable ColumnScope.() -> Unit) = ModalBottomSheet(close, sheetState = rememberModalBottomSheetState(true)) {
     Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp, 0.dp, 16.dp, 24.dp), Arrangement.spacedBy(3.dp)) {
-        title?.let { Text(it, Modifier.padding(8.dp, 0.dp, 8.dp, 14.dp), style = MaterialTheme.typography.headlineMediumEmphasized) }
+        title?.let { Text(it, Modifier.padding(8.dp, 0.dp, 8.dp, 14.dp).semantics { heading() }, style = MaterialTheme.typography.headlineMediumEmphasized) }
         content()
     }
 }

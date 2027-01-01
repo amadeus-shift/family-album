@@ -102,7 +102,7 @@ sealed interface Setup {
     data object Ready : Setup
 
     /** Scanned and asked; an admin still has to confirm. */
-    data class Waiting(val family: String, val name: String) : Setup
+    data class Waiting(val family: String, val name: String, val spent: Boolean = false) : Setup
 
     data object Inside : Setup
 
@@ -131,6 +131,9 @@ interface Node {
 
     /** While pictures are exchanged it looks more often, even if nobody has the app open. */
     fun hurry(hurry: Boolean)
+
+    /** The phone has a network, or another one than before. Android tells only apps, not the part that syncs. */
+    fun online()
 
     /** Holds back all albums. What is here can still be seen, and the family itself stays in step. */
     fun hold(hold: Boolean)

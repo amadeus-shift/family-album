@@ -1,0 +1,33 @@
+[package]
+name = "leporello"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "GPL-3.0-only"
+
+[workspace]
+
+[dependencies]
+adw = { package = "libadwaita", version = "0.9", features = ["v1_9"] }
+async-channel = "2"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+family-album-node = { path = "../node" }
+getrandom = "0.4"
+gtk = { package = "gtk4", version = "0.11", features = ["v4_20"] }
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp"] }
+kamadak-exif = "0.6"
+qrcode = { version = "0.14", default-features = false }
+rqrr = { version = "0.12", default-features = false, features = ["img", "std"] }
+
+[patch.crates-io]
+# The same as in ../node/Cargo.toml.
+holochain = { path = "../node/vendor/holochain" }
+kitsune2_transport_iroh = { path = "../node/vendor/kitsune2_transport_iroh" }
+
+[profile.release]
+opt-level = "s"
+strip = "debuginfo"
+
+[profile.dev.package."*"]
+opt-level = 1
+debug = false

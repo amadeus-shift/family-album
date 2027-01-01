@@ -96,6 +96,18 @@ pub struct New {
 }
 
 impl State {
+    /// Whether somebody else was let in with the invitation this device is waiting with. Whoever
+    /// waits cannot read anything yet, but the number of the invitation lies open in each request.
+    pub fn spent(&self) -> bool {
+        let (Some(waiting), Some(net)) = (&self.saved.waiting, &self.net) else { return false };
+        let items = || self.log.items.iter().map(|i| &i.item);
+        let others: HashSet<Agent> = items()
+            .filter(|i| i.author != net.agent && matches!(&i.content, Content::Request(data) if data.starts_with(&waiting.invite)))
+            .map(|i| i.author)
+            .collect();
+        items().any(|i| matches!(&i.content, Content::Confirmation { member, .. } if others.contains(member)))
+    }
+
     pub fn me(&self) -> Option<PersonId> {
         self.family.devices.get(&self.net.as_ref()?.agent).map(|d| d.person)
     }
@@ -264,6 +276,10 @@ impl Engine {
 
     fn family_net(&self) -> Result<Net> {
         self.see(|s| s.net.clone()).ok_or_else(|| fail("not in a family"))
+    }
+
+    pub async fn online(&self) -> Result<()> {
+        self.conductor.online().await
     }
 
     /// Stops all albums, for example on mobile data or when the phone is almost full.

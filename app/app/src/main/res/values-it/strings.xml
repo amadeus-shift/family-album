@@ -76,6 +76,9 @@
     <string name="be_there">Ci sto</string>
     <string name="almost">Ci sei quasi</string>
     <string name="almost_why">Un admin di «%1$s» deve ancora confermarti. Puoi chiudere l’app.</string>
+    <string name="spent">Invito già usato</string>
+    <string name="spent_why">Ogni invito vale per una persona. Chiedine uno nuovo in «%1$s».</string>
+    <string name="scan_new">Scansiona uno nuovo</string>
     <string name="dismiss">Nascondi</string>
     <string name="select">Seleziona</string>
     <string name="into_album">Nell\'album</string>

@@ -61,7 +61,8 @@ private fun Waiting(blocks: List<Block>, albums: List<Album>, family: Family, no
     val families by node.families.collectAsStateWithLifecycle()
     for (other in families) if (other.id != family.id) {
         if (other.fresh) Card(stringResource(R.string.let_in_now, other.name), stringResource(R.string.look_there)) { node.switchTo(other.id) }
-        if (other.waiting) Card(stringResource(R.string.almost), stringResource(R.string.almost_why, other.name))
+        if (other.spent) Card(stringResource(R.string.spent), stringResource(R.string.spent_why, other.name), close = { node.forget(other.id) })
+        else if (other.waiting) Card(stringResource(R.string.almost), stringResource(R.string.almost_why, other.name))
     }
     (setup as? Setup.Removed)?.let { Card(stringResource(R.string.removed_title, it.family), stringResource(R.string.removed_why)) { open(Screen.Settings) } }
     val saving by Gallery.state.collectAsStateWithLifecycle()

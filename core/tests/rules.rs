@@ -177,6 +177,21 @@ fn only_the_head_names_admins_and_only_they_delete_albums() {
     assert!(log.see(31 * DAY).albums[&album].deleted.is_none());
 }
 
+/// Nobody can check a clock. A sign of life that says otherwise is enough to undo the request.
+#[test]
+fn takeover_by_a_wrong_clock_comes_to_nothing() {
+    let mut log = Log::three();
+    log.fact(MAMA, 30, Fact::Admin { person: PAPA, on: true });
+    log.fact(PAPA, 22 * DAY, Fact::Takeover);
+    assert!(log.see(2 * DAY).takeover.is_some(), "until Mama opens the app nobody knows better");
+    // Today is the third day, Papa's clock is ahead.
+    log.fact(MAMA, 3 * DAY, Fact::Opened);
+    for day in [3, 23, 29, 40] {
+        let family = log.see(day * DAY);
+        assert_eq!((family.head(), family.takeover), (Some(MAMA), None));
+    }
+}
+
 #[test]
 fn takeover_needs_absence_and_notice() {
     let mut log = Log::three();

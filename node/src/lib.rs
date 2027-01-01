@@ -42,7 +42,8 @@ fn id(long: &[u8]) -> i64 {
 #[derive(uniffi::Enum)]
 pub enum Where {
     Outside,
-    Waiting { family: String, name: String },
+    /// Spent: somebody else came in with this invitation, so nobody will ever see the request.
+    Waiting { family: String, name: String, spent: bool },
     Inside,
     /// Somebody removed this person or device. What is here stays readable.
     Removed,
@@ -191,6 +192,7 @@ pub struct FamilyView {
     pub name: String,
     pub people: u32,
     pub waiting: bool,
+    pub spent: bool,
     pub removed: bool,
     /// Let in, but not looked at since.
     pub fresh: bool,
@@ -329,11 +331,16 @@ impl Album {
         let key = key.try_into().map_err(|_| fail("the key must have 32 bytes"))?;
         let dir = PathBuf::from(dir);
         let runtime = tokio::runtime::Builder::new_multi_thread().worker_threads(4).enable_all().build().map_err(fail)?;
+        let began = std::time::Instant::now();
         let conductor = runtime.block_on(Engine::conductor(&dir, &key, &net::Servers { bootstrap, relay }))?;
+        let ready = began.elapsed();
         let mut homes = Homes { all: vec![], current: std::fs::read_to_string(dir.join("current")).unwrap_or_default() };
         for name in places(&dir)? {
             let engine = runtime.block_on(Engine::start(conductor.clone(), &dir.join(&name), key))?;
             homes.all.push(Arc::new(Home { dir: name, engine: Arc::new(engine), pictures: Default::default() }));
+        }
+        if began.elapsed() > Duration::from_secs(1) {
+            tracing::warn!("slow start: Holochain {ready:?}, families {:?}", began.elapsed() - ready);
         }
         let homes = Arc::new(RwLock::new(homes));
         let (pace, awake) = (Arc::new(AtomicU64::new(1000)), Arc::new(tokio::sync::Notify::new()));
@@ -369,6 +376,15 @@ impl Album {
     pub fn pace(&self, milliseconds: u64) {
         self.pace.store(milliseconds, Ordering::Relaxed);
         self.awake.notify_one();
+    }
+
+    /// The phone has a network, or another one than before.
+    pub fn online(&self) -> Result<()> {
+        if let Some(home) = self.all().first() {
+            self.runtime.block_on(home.engine.online())?;
+        }
+        self.awake.notify_one();
+        Ok(())
     }
 
     /// Holds back all albums; what is here stays readable.
@@ -817,7 +833,7 @@ fn place(s: &State) -> Where {
     let (me, family) = (s.me(), &s.family);
     match (&s.saved.family, &s.saved.waiting) {
         (None, _) => Where::Outside,
-        (_, Some(w)) => Where::Waiting { family: w.family.clone(), name: w.name.clone() },
+        (_, Some(w)) => Where::Waiting { family: w.family.clone(), name: w.name.clone(), spent: s.spent() },
         _ if me.is_some_and(|me| !family.active(&me)) || s.device().and_then(|d| family.devices.get(&d)).is_some_and(|d| d.removed.is_some()) => Where::Removed,
         _ => Where::Inside,
     }
@@ -835,6 +851,7 @@ fn family_view(s: &State) -> Option<FamilyView> {
         name: s.saved.waiting.as_ref().map_or_else(|| family.name.clone(), |w| w.family.clone()),
         people: family.people.values().filter(|p| p.removed.is_none()).count() as u32,
         waiting,
+        spent: matches!(here, Where::Waiting { spent: true, .. }),
         removed,
         fresh: !waiting && !removed && !s.saved.visited,
         news: !waiting && !removed && arrived(),
