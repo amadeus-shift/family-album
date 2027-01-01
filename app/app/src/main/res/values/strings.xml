@@ -374,4 +374,5 @@
     <string name="copy">Copy</string>
     <string name="copied">Copied</string>
     <string name="as_text">Share as text</string>
+    <string name="brightness">Brightness</string>
 </resources>

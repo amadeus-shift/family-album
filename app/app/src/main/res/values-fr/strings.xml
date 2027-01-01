@@ -396,4 +396,5 @@
     <string name="copy">Copier</string>
     <string name="copied">Copié</string>
     <string name="as_text">Partager comme texte</string>
+    <string name="brightness">Luminosité</string>
 </resources>
