@@ -1,0 +1,231 @@
+package ch.familyalbum
+
+import android.content.Intent
+import android.os.StatFs
+import android.provider.Settings
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.LinearWavyProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.dp
+import java.time.Duration
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
+
+fun free(context: android.content.Context) = StatFs(context.filesDir.path).availableBytes
+
+@Composable
+fun SettingsPage(family: Family, albums: List<Album>, node: Node, open: (Screen) -> Unit, back: () -> Unit) = Page(stringResource(R.string.settings), back) {
+    val context = LocalContext.current
+    val prefs = remember { Prefs(context) }
+    var mobile by remember { mutableStateOf(prefs.mobileData) }
+    var renaming by rememberSaveable { mutableStateOf(false) }
+    var leaving by rememberSaveable { mutableStateOf(false) }
+    val used = albums.filter { it.away == null }.sumOf { it.bytes }
+    val bin = albums.filter { it.deleted != null }
+    Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+        val updates = remember { Update.own(context) }
+        var automatic by remember { mutableStateOf(Update.automatic(context)) }
+        val count = 6 + (if (bin.isEmpty()) 0 else 1) + if (updates) 1 else 0
+        var i = 0
+        Choice(stringResource(R.string.your_name), family.self.name, group(i++, count)) { renaming = true }
+        Choice(stringResource(R.string.your_devices), pluralStringResource(R.plurals.devices, family.devices.size, family.devices.size), group(i++, count)) { open(Screen.Devices) }
+        fun switch() {
+            mobile = !mobile
+            prefs.mobileData = mobile
+            Sync.plan(context)
+        }
+        Choice(stringResource(R.string.mobile_data), stringResource(R.string.mobile_data_what), group(i++, count), end = { Switch(mobile, null) }) { switch() }
+        Choice(stringResource(R.string.storage), stringResource(R.string.used_free, size(used), size(free(context))), group(i++, count)) { open(Screen.Storage) }
+        if (bin.isNotEmpty()) Choice(stringResource(R.string.bin), pluralStringResource(R.plurals.albums, bin.size, bin.size), group(i++, count)) { open(Screen.Bin) }
+        Choice(stringResource(R.string.notices), stringResource(R.string.in_android), group(i++, count)) {
+            context.startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName))
+        }
+        fun update() {
+            automatic = !automatic
+            Update.automatic(context, automatic)
+            if (automatic) Update.look(context, alone = { false })
+        }
+        if (updates) Choice(stringResource(R.string.auto_update), stringResource(R.string.auto_update_what), group(i++, count), end = { Switch(automatic, null) }) { update() }
+        val version = remember { context.packageManager.getPackageInfo(context.packageName, 0).versionName }
+        Choice(stringResource(R.string.about), stringResource(R.string.version, version!!), group(i, count)) { open(Screen.About) }
+    }
+    BigButton(stringResource(R.string.leave), Modifier.padding(top = 24.dp), quiet = true) { leaving = true }
+    if (renaming) {
+        var name by rememberSaveable { mutableStateOf(family.self.name) }
+        val done = {
+            if (name.isNotBlank()) {
+                node.rename(name.trim())
+                renaming = false
+            }
+        }
+        Sheet(stringResource(R.string.your_name), { renaming = false }) {
+            NameField(name, stringResource(R.string.your_name), focused = true, onDone = done) { name = it }
+            BigButton(stringResource(R.string.done), Modifier.padding(top = 12.dp), enabled = name.isNotBlank(), onClick = done)
+        }
+    }
+    // The family must not be left without a head while there is somebody to take over.
+    val stuck = family.self.role == Role.Founder && family.members.size > 1
+    if (leaving) Ask(
+        stringResource(if (stuck) R.string.hand_over_first else R.string.leave_ask), stringResource(if (stuck) R.string.hand_over_first_why else if (family.members.size > 1) R.string.leave_why else R.string.leave_alone),
+        stringResource(if (stuck) R.string.understood else R.string.leave_yes), danger = !stuck, onNo = { leaving = false },
+    ) {
+        leaving = false
+        if (!stuck) node.leave()
+    }
+}
+
+@Composable
+fun StoragePage(albums: List<Album>, node: Node, previews: Previews, back: () -> Unit) = Page(stringResource(R.string.storage), back) {
+    val context = LocalContext.current
+    val here = albums.filter { it.away == null }.sortedByDescending { it.bytes }
+    val used = here.sumOf { it.bytes }
+    val left = free(context)
+    var dropping by remember { mutableStateOf<Album?>(null) }
+    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(36.dp)).background(MaterialTheme.colorScheme.primaryContainer).padding(24.dp)) {
+        val on = MaterialTheme.colorScheme.onPrimaryContainer
+        Text(size(used), color = on, style = MaterialTheme.typography.displayMediumEmphasized)
+        Text(stringResource(R.string.storage_used), color = on)
+        LinearWavyProgressIndicator({ (used.toFloat() / (used + left)).coerceIn(0f, 1f) }, Modifier.padding(vertical = 16.dp).fillMaxWidth().height(12.dp))
+        Text(stringResource(R.string.storage_free, size(left)), color = on)
+    }
+    Text(stringResource(R.string.by_album), Modifier.padding(8.dp, 24.dp, 8.dp, 12.dp), style = MaterialTheme.typography.titleLargeEmphasized)
+    Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+        val shown = here.filter { it.count > 0 }
+        shown.forEachIndexed { i, album ->
+            val own = album.year == null && album.deleted == null
+            Choice(
+                album.year?.let { stringResource(R.string.loose, it) } ?: album.title,
+                if (album.leaving) stringResource(R.string.leaving) else if (album.deleted != null) stringResource(R.string.bin) else pluralStringResource(R.plurals.pictures, album.count, album.count),
+                group(i, shown.size), start = { AlbumFace(album, previews) },
+                end = { Text(size(album.bytes), style = MaterialTheme.typography.titleMediumEmphasized) },
+                onClick = if (own && !album.leaving) ({ dropping = album }) else null,
+            )
+        }
+    }
+    Text(stringResource(R.string.storage_hint), Modifier.padding(8.dp, 16.dp), MaterialTheme.colorScheme.onSurfaceVariant)
+    dropping?.let { AskDrop(it, { dropping = null }) { node.drop(it.id); dropping = null } }
+}
+
+@Composable
+fun DevicesPage(family: Family, node: Node, onAdd: () -> Unit, back: () -> Unit) = Page(stringResource(R.string.your_devices), back) {
+    var removing by remember { mutableStateOf<Device?>(null) }
+    val devices = family.devices.sortedByDescending { it.isThis }
+    Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+        devices.forEachIndexed { i, device ->
+            Choice(
+                stringResource(if (device.isThis) R.string.this_device else R.string.other_device),
+                stringResource(R.string.since, day(device.since.atZone(ZoneId.systemDefault()).toLocalDate())), group(i, devices.size), start = { Sign(Icons.phone) },
+                onClick = if (device.isThis) null else ({ removing = device }),
+            )
+        }
+    }
+    BigButton(stringResource(R.string.add_device), Modifier.padding(top = 20.dp), onClick = onAdd)
+    removing?.let { device ->
+        Ask(stringResource(R.string.sign_out_ask), stringResource(R.string.sign_out_why), stringResource(R.string.sign_out), onNo = { removing = null }) {
+            node.remove(device)
+            removing = null
+        }
+    }
+}
+
+@Composable
+fun BinPage(albums: List<Album>, isAdmin: Boolean, node: Node, previews: Previews, back: () -> Unit) = Page(stringResource(R.string.bin), back) {
+    val bin = albums.filter { it.deleted != null }
+    var restoring by remember { mutableStateOf<Album?>(null) }
+    Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+        bin.forEachIndexed { i, album ->
+            val left = (30 - Duration.between(album.deleted, Instant.now()).toDays()).coerceAtLeast(0).toInt()
+            Choice(album.title, pluralStringResource(R.plurals.gone_in, left, left), group(i, bin.size), start = { AlbumFace(album, previews) }, onClick = if (isAdmin) ({ restoring = album }) else null)
+        }
+    }
+    Text(stringResource(if (bin.isEmpty()) R.string.bin_empty else if (isAdmin) R.string.bin_hint else R.string.bin_hint_member), Modifier.padding(8.dp, 16.dp), MaterialTheme.colorScheme.onSurfaceVariant)
+    restoring?.let { album ->
+        Ask(stringResource(R.string.restore_ask, album.title), stringResource(R.string.restore_why), stringResource(R.string.restore), danger = false, onNo = { restoring = null }) {
+            node.restore(album.id)
+            restoring = null
+        }
+    }
+}
+
+private val libraries = listOf(
+    "Holochain" to "CAL-1.0", "iroh" to "Apache-2.0 / MIT", "RustCrypto" to "Apache-2.0 / MIT", "UniFFI" to "MPL-2.0", "JNA" to "Apache-2.0 / LGPL-2.1",
+    "Jetpack Compose, CameraX" to "Apache-2.0", "ZXing" to "Apache-2.0", "XZ for Java" to "0BSD",
+)
+
+@Composable
+fun AboutPage(back: () -> Unit) = Page(stringResource(R.string.app_name), back) {
+    Text(stringResource(R.string.about_text), Modifier.padding(8.dp, 0.dp, 8.dp, 20.dp), style = MaterialTheme.typography.bodyLarge)
+    Text(stringResource(R.string.built_with), Modifier.padding(8.dp, 0.dp, 8.dp, 12.dp), style = MaterialTheme.typography.titleLargeEmphasized)
+    Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+        libraries.forEachIndexed { i, (name, licence) -> Choice(name, licence, group(i, libraries.size), onClick = null) }
+    }
+}
+
+/** What somebody else changed in a text of this person. */
+@Composable
+fun ChangesPage(album: Album, day: LocalDate?, node: Node, back: () -> Unit) = Page(stringResource(R.string.changes), back) {
+    val now = if (day == null) album.text else album.days[day]
+    // Kept, so the page does not go blank while it closes.
+    val text = remember { now }
+    val before = text?.before ?: return@Page
+    Text("${day?.let { date(it, "EEEE, d. MMMM") } ?: album.title} · ${stringResource(R.string.by, text.by)}", Modifier.padding(8.dp, 0.dp, 8.dp, 14.dp), style = MaterialTheme.typography.titleLargeEmphasized)
+    val scheme = MaterialTheme.colorScheme
+    Text(
+        buildAnnotatedString {
+            changes(before, text.text).forEach { (word, change) ->
+                when (change) {
+                    0 -> append(word)
+                    1 -> withStyle(SpanStyle(scheme.onPrimaryContainer, fontWeight = FontWeight.Bold, background = scheme.primaryContainer)) { append(word) }
+                    else -> withStyle(SpanStyle(scheme.onSurfaceVariant, textDecoration = TextDecoration.LineThrough)) { append(word) }
+                }
+                append(' ')
+            }
+        },
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(scheme.surfaceContainerHigh).padding(20.dp), style = MaterialTheme.typography.bodyLarge,
+    )
+    BigButton(stringResource(R.string.fine), Modifier.padding(top = 20.dp)) { node.textSeen(album.id, day); back() }
+    BigButton(stringResource(R.string.my_text_back), quiet = true) { node.write(album.id, day, before); node.textSeen(album.id, day); back() }
+}
+
+/** Word by word: 0 stayed, 1 is new, -1 is gone. */
+fun changes(before: String, after: String): List<Pair<String, Int>> {
+    fun words(text: String) = text.split(' ', '\n').filter(String::isNotEmpty)
+    val a = words(before)
+    val b = words(after)
+    val common = Array(a.size + 1) { IntArray(b.size + 1) }
+    for (i in a.indices.reversed()) for (j in b.indices.reversed()) common[i][j] = if (a[i] == b[j]) common[i + 1][j + 1] + 1 else maxOf(common[i + 1][j], common[i][j + 1])
+    return buildList {
+        var i = 0
+        var j = 0
+        while (i < a.size || j < b.size) when {
+            i < a.size && j < b.size && a[i] == b[j] -> { add(a[i++] to 0); j++ }
+            i < a.size && (j == b.size || common[i + 1][j] >= common[i][j + 1]) -> add(a[i++] to -1)
+            else -> add(b[j++] to 1)
+        }
+    }
+}

@@ -1,0 +1,15 @@
+manifest_version: "0"
+name: family_album
+integrity:
+  network_seed: null
+  properties:
+    founder: null
+  zomes:
+    - name: album_integrity
+      path: album_integrity.wasm
+coordinator:
+  zomes:
+    - name: album
+      path: album.wasm
+      dependencies:
+        - name: album_integrity

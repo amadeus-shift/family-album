@@ -1,0 +1,993 @@
+//! Runs a family on this device: says things, notices what others said and acts on it.
+use crate::net::{hex, Conductor, Content, Net, Servers};
+use crate::store::{AlbumPlace, Arrived, Dropped, Place, Saved, Store, Waiting};
+use crate::{fail, Result};
+use family_album_core::album::{self, Contents, Picture, Shown};
+use family_album_core::family::{self, decode, encode, open_request, seal_request, Admission, Asking, Family, Rekey, Request, Said};
+use family_album_core::keys::{seal, DevicePublic, DeviceSecret, KeyId, KeyRing};
+use family_album_core::original::{random, FamilyKey, Header, PieceCipher, PIECE_LEN};
+use family_album_core::ticket::Ticket;
+use family_album_core::{Agent, AlbumId, Hash, PersonId};
+use serde_bytes::ByteBuf;
+use std::collections::{BTreeMap, HashMap, HashSet};
+use std::io::{Read, Seek};
+use std::path::Path;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Mutex, RwLock};
+use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
+
+pub fn now() -> i64 {
+    SystemTime::now().duration_since(UNIX_EPOCH).map_or(0, |d| d.as_micros() as i64)
+}
+
+/// What was said in one network, in order of arrival.
+#[derive(Default)]
+struct Log {
+    known: HashSet<Hash>,
+    items: Vec<Arrived>,
+}
+
+impl Log {
+    fn new(items: Vec<Arrived>) -> Self {
+        Self { known: items.iter().map(|i| i.item.hash).collect(), items }
+    }
+}
+
+struct Open {
+    net: Net,
+    app: String,
+    log: Log,
+    pub contents: Contents,
+    /// When each picture got here, for "new".
+    arrived: HashMap<Hash, i64>,
+}
+
+#[derive(Default)]
+pub struct State {
+    pub saved: Saved,
+    ring: KeyRing,
+    net: Option<Net>,
+    log: Log,
+    pub family: Family,
+    albums: BTreeMap<AlbumId, Open>,
+    /// Whose device is in touch right now, and whether pictures are flowing.
+    pub around: BTreeMap<PersonId, bool>,
+}
+
+/// What was last seen of the connection to a device.
+struct Line {
+    got: u64,
+    all: u64,
+    looked: Instant,
+    heard: Option<Instant>,
+    flowed: Option<Instant>,
+}
+
+/// Devices in touch exchange a few words every two seconds.
+const SILENT: Duration = Duration::from_secs(12);
+/// More than these words: bytes per second.
+const FLOW: f64 = 60_000.0;
+
+pub struct Engine {
+    conductor: Conductor,
+    store: Store,
+    state: RwLock<State>,
+    /// Only one thing at a time changes what is said.
+    working: tokio::sync::Mutex<()>,
+    /// Pieces already seen of pictures that are not complete yet.
+    partly: Mutex<HashMap<Hash, usize>>,
+    lines: Mutex<HashMap<String, Line>>,
+    /// When this device last told others which pictures it got.
+    told: Mutex<Option<Instant>>,
+    /// Pictures neither come nor go; the family itself stays in step.
+    held: AtomicBool,
+    /// The last pieces opened, so that a video does not decrypt each piece over and over.
+    pieces: Mutex<Vec<((Hash, u32), std::sync::Arc<Vec<u8>>)>>,
+}
+
+/// What the app knows about a file before it goes in.
+pub struct New {
+    pub preview: Vec<u8>,
+    pub taken: i64,
+    pub width: u32,
+    pub height: u32,
+    pub video_seconds: Option<u32>,
+    pub mime: String,
+}
+
+impl State {
+    pub fn me(&self) -> Option<PersonId> {
+        self.family.devices.get(&self.net.as_ref()?.agent).map(|d| d.person)
+    }
+
+    pub fn device(&self) -> Option<Agent> {
+        self.net.as_ref().map(|n| n.agent)
+    }
+
+    pub fn album(&self, id: &AlbumId) -> Option<&Contents> {
+        self.albums.get(id).map(|a| &a.contents)
+    }
+
+    pub fn picture(&self, album: &AlbumId, picture: &Hash) -> Option<&Shown> {
+        self.album(album)?.pictures.get(picture)
+    }
+
+    pub fn arrived(&self, album: &AlbumId, picture: &Hash) -> i64 {
+        self.albums.get(album).and_then(|a| a.arrived.get(picture).copied()).unwrap_or(0)
+    }
+
+    /// The confirmation to show in the family network, the stronger one if there are two.
+    fn proof(&self) -> Option<Hash> {
+        let me = self.device()?;
+        let mine = self.log.items.iter().filter_map(|i| match &i.item.content {
+            Content::Confirmation { member, admin, .. } if *member == me => Some((*admin, i.item.hash)),
+            _ => None,
+        });
+        mine.max().map(|(_, hash)| hash)
+    }
+
+    fn key(&self) -> Result<&FamilyKey> {
+        self.ring.get(&self.family.key).ok_or_else(|| fail("the current family key has not arrived yet"))
+    }
+
+    fn replay_family(&mut self) {
+        let (Some(place), Some(first)) = (&self.saved.family, self.ring.keys().first()) else { return };
+        let items = self.log.items.iter().filter_map(|i| {
+            let author = i.item.author;
+            let said = match &i.item.content {
+                Content::Fact(data) => Said::Fact(decode(&self.ring.open(&place.seed, &author, data).ok()?).ok()?),
+                Content::Request(data) => {
+                    let (invite, request) = open_request(&self.ring, &author, data).ok()?;
+                    Said::Request { invite, request }
+                }
+                Content::Confirmation { member, own, data, .. } => Said::Confirmation { member: *member, own: *own, admission: decode(data).ok()? },
+            };
+            Some(family::Item { hash: i.item.hash, author, time: i.item.time, said })
+        });
+        self.family = Family::replay(place.founder, first.id(), items.collect(), now());
+    }
+
+    fn replay_album(&mut self, id: &AlbumId) {
+        let (Some(open), Some(album)) = (self.albums.get(id), self.family.albums.get(id)) else { return };
+        let mut arrived = HashMap::new();
+        let mut items = Vec::new();
+        for i in &open.log.items {
+            let Content::Fact(data) = &i.item.content else { continue };
+            let Some(fact) = self.ring.open(&album.network, &i.item.author, data).ok().and_then(|plain| decode(&plain).ok()) else { continue };
+            arrived.insert(i.item.hash, i.at);
+            items.push(album::Item { hash: i.item.hash, author: i.item.author, time: i.item.time, fact });
+        }
+        let contents = Contents::replay(&self.family, items);
+        let open = self.albums.get_mut(id).expect("just read");
+        open.contents = contents;
+        open.arrived = arrived;
+    }
+
+    fn replay_albums(&mut self) {
+        let ids: Vec<AlbumId> = self.albums.keys().copied().collect();
+        ids.iter().for_each(|id| self.replay_album(id));
+        self.let_go();
+    }
+
+    fn let_go(&mut self) {
+        let there: BTreeMap<AlbumId, _> = self.albums.iter().map(|(id, a)| (*id, a.contents.checksums())).collect();
+        for open in self.albums.values_mut() {
+            open.contents.let_go(|to, sum| there.get(to).is_some_and(|sums| sums.contains(sum)));
+        }
+    }
+
+    /// Keys others wrapped for this device. True if there was a new one.
+    fn collect_keys(&mut self, secret: &DeviceSecret) -> bool {
+        let (Some(me), Some(place)) = (self.device(), self.saved.family.clone()) else { return false };
+        let mut found = Vec::new();
+        for i in &self.log.items {
+            let Content::Fact(data) = &i.item.content else { continue };
+            let fact = self.ring.open(&place.seed, &i.item.author, data).ok().and_then(|plain| decode(&plain).ok());
+            let (Some(family::Fact::Remove { keys, .. } | family::Fact::RemoveDevice { keys, .. }) | Some(family::Fact::Rekey(keys))) = fact else { continue };
+            if self.ring.get(&keys.key).is_none() {
+                found.extend(keys.wrapped.iter().filter(|(to, _)| *to == me).filter_map(|(_, wrapped)| family_key(&secret.unwrap(wrapped).ok()?)));
+            }
+        }
+        let mut new = false;
+        for key in found {
+            self.saved.keys.push(*key.bytes());
+            new |= self.ring.add(key);
+        }
+        new
+    }
+}
+
+fn family_key(bytes: &[u8]) -> Option<FamilyKey> {
+    bytes.try_into().ok().map(FamilyKey::from_bytes)
+}
+
+fn wrap_for<'a>(key: &FamilyKey, to: impl Iterator<Item = (&'a Agent, &'a DevicePublic)>) -> Result<Rekey> {
+    let wrapped = to.map(|(agent, public)| Ok((*agent, ByteBuf::from(public.wrap(key.bytes()).map_err(fail)?)))).collect::<Result<_>>()?;
+    Ok(Rekey { key: key.id(), wrapped })
+}
+
+fn album_app(id: &AlbumId, times: u32) -> String {
+    format!("album-{}-{times}", hex(id))
+}
+
+impl Engine {
+    /// Holochain for all families on this device. `key` guards everything secret.
+    pub async fn conductor(dir: &Path, key: &[u8; 32], servers: &Servers) -> Result<Conductor> {
+        let network = dir.join("holochain");
+        std::fs::create_dir_all(&network).map_err(fail)?;
+        Conductor::start(&network, hex(key).as_bytes(), servers).await
+    }
+
+    /// One family, or the place for one. `dir` belongs to it alone.
+    pub async fn start(conductor: Conductor, dir: &Path, key: [u8; 32]) -> Result<Self> {
+        let store = Store::new(dir, key)?;
+        let mut saved = store.load()?;
+        if saved.device.is_empty() {
+            saved.device = DeviceSecret::generate().map_err(fail)?.to_bytes().to_vec();
+            store.save(&saved)?;
+        }
+        let mut state = State { ring: KeyRing::new(saved.keys.iter().map(|k| FamilyKey::from_bytes(*k)).collect()), saved, ..State::default() };
+        if let Some(place) = &state.saved.family {
+            state.net = conductor.net(&place.app).await?;
+            state.log = Log::new(store.items(&place.app));
+        }
+        for (id, place) in &state.saved.albums {
+            let app = album_app(id, place.times);
+            if place.joined {
+                if let Some(net) = conductor.net(&app).await? {
+                    let log = Log::new(store.items(&app));
+                    state.albums.insert(*id, Open { net, app, log, contents: Contents::default(), arrived: HashMap::new() });
+                }
+            }
+        }
+        state.replay_family();
+        state.replay_albums();
+        Ok(Self { conductor, store, state: RwLock::new(state), working: Default::default(), partly: Default::default(), lines: Default::default(), told: Default::default(), held: Default::default(), pieces: Default::default() })
+    }
+
+    /// Looks at the current state. Never waits for the network.
+    pub fn see<T>(&self, look: impl FnOnce(&State) -> T) -> T {
+        look(&self.state.read().unwrap_or_else(|e| e.into_inner()))
+    }
+
+    fn change<T>(&self, change: impl FnOnce(&mut State) -> T) -> T {
+        change(&mut self.state.write().unwrap_or_else(|e| e.into_inner()))
+    }
+
+    fn save(&self) -> Result<()> {
+        self.store.save(&self.see(|s| s.saved.clone()))
+    }
+
+    fn secret(&self) -> Result<DeviceSecret> {
+        DeviceSecret::from_bytes(&self.see(|s| s.saved.device.clone())).map_err(fail)
+    }
+
+    fn family_net(&self) -> Result<Net> {
+        self.see(|s| s.net.clone()).ok_or_else(|| fail("not in a family"))
+    }
+
+    /// Stops all albums, for example on mobile data or when the phone is almost full.
+    pub async fn hold(&self, hold: bool) -> Result<()> {
+        let _working = self.working.lock().await;
+        if self.held.swap(hold, Ordering::Relaxed) != hold {
+            for net in self.see(|s| s.albums.values().map(|a| a.net.clone()).collect::<Vec<_>>()) {
+                net.reach(!hold).await?;
+            }
+        }
+        Ok(())
+    }
+
+    // ---- Coming in and going out ----
+
+    pub async fn found(&self, name: &str, family: &str) -> Result<()> {
+        let _working = self.working.lock().await;
+        self.leave_family().await?;
+        let key = FamilyKey::generate().map_err(fail)?;
+        let me = self.conductor.new_agent().await?;
+        let founder = crate::net::agent(&me);
+        let place = Place { app: format!("family-{}", now()), seed: random().map_err(fail)?, founder };
+        let net = self.conductor.join(&place.app, &place.seed, Some(&founder), Some(me)).await?;
+        let fact = family::Fact::Founded { family: family.into(), name: name.into(), keys: self.secret()?.public() };
+        let sealed = seal(&key, &place.seed, &net.agent, &encode(&fact)).map_err(fail)?;
+        net.add_fact(&sealed, None).await?;
+        self.change(|s| {
+            s.saved.family = Some(place);
+            s.saved.keys = vec![*key.bytes()];
+            s.saved.seen = now();
+            s.ring = KeyRing::new(vec![key]);
+            s.net = Some(net);
+        });
+        self.save()?;
+        self.refresh_family().await.map(|_| ())
+    }
+
+    /// Makes an invitation; the code goes into the QR code.
+    pub async fn invite(&self, own: bool) -> Result<String> {
+        let id: [u8; 16] = random().map_err(fail)?;
+        self.say(family::Fact::Invite { id, own }).await?;
+        self.see(|s| {
+            let place = s.saved.family.as_ref().ok_or_else(|| fail("not in a family"))?;
+            let pictures = s.albums.values().flat_map(|a| a.contents.pictures.values());
+            let me = s.me().and_then(|me| s.family.people.get(&me)).ok_or_else(|| fail("not in the family yet"))?;
+            Ok(Ticket {
+                network: place.seed,
+                founder: place.founder,
+                invite: id,
+                secret: s.key()?.invitation(&id),
+                own,
+                pictures: pictures.clone().count() as u32,
+                bytes: pictures.map(|p| p.picture.header.len).sum(),
+                family: s.family.name.clone(),
+                invited_by: me.name.clone(),
+            }
+            .code())
+        })
+    }
+
+    pub async fn join(&self, ticket: &Ticket, name: &str) -> Result<()> {
+        let _working = self.working.lock().await;
+        self.leave_family().await?;
+        let place = Place { app: format!("family-{}", now()), seed: ticket.network, founder: ticket.founder };
+        let net = self.conductor.join(&place.app, &place.seed, Some(&place.founder), None).await?;
+        self.change(|s| {
+            s.saved.family = Some(place);
+            s.saved.waiting = Some(Waiting { family: ticket.family.clone(), name: name.into(), invite: ticket.invite, secret: ticket.secret.clone(), asked: false });
+            s.net = Some(net);
+        });
+        self.save()?;
+        self.ask().await
+    }
+
+    async fn ask(&self) -> Result<()> {
+        let Some(waiting) = self.see(|s| s.saved.waiting.clone()).filter(|w| !w.asked) else { return Ok(()) };
+        let net = self.family_net()?;
+        let request = Request { name: waiting.name, keys: self.secret()?.public() };
+        net.add_request(seal_request(&waiting.invite, &waiting.secret, &net.agent, &request).map_err(fail)?).await?;
+        self.change(|s| s.saved.waiting.iter_mut().for_each(|w| w.asked = true));
+        self.save()
+    }
+
+    /// Forgets the family on this device, with all pictures.
+    pub async fn forget(&self) -> Result<()> {
+        let _working = self.working.lock().await;
+        self.leave_family().await
+    }
+
+    async fn leave_family(&self) -> Result<()> {
+        let old = self.change(|s| {
+            let device = std::mem::take(&mut s.saved.device);
+            let old = std::mem::take(s);
+            s.saved.device = device;
+            old
+        });
+        self.save()?;
+        for (id, place) in old.saved.albums {
+            let app = album_app(&id, place.times);
+            self.conductor.leave(&app).await?;
+            self.store.forget_items(&app);
+        }
+        if let Some(place) = old.saved.family {
+            self.conductor.leave(&place.app).await?;
+            self.store.forget_items(&place.app);
+        }
+        Ok(())
+    }
+
+    // ---- Saying things ----
+
+    pub async fn say(&self, fact: family::Fact) -> Result<Hash> {
+        let _working = self.working.lock().await;
+        let hash = self.say_only(&fact).await?;
+        self.refresh_family().await?;
+        Ok(hash)
+    }
+
+    async fn say_only(&self, fact: &family::Fact) -> Result<Hash> {
+        let net = self.family_net()?;
+        let (sealed, proof) = self.see(|s| {
+            let place = s.saved.family.as_ref().ok_or_else(|| fail("not in a family"))?;
+            Ok::<_, crate::Failure>((seal(s.key()?, &place.seed, &net.agent, &encode(fact)).map_err(fail)?, s.proof()))
+        })?;
+        net.add_fact(&sealed, proof.as_ref()).await
+    }
+
+    pub async fn say_in(&self, album: &AlbumId, fact: album::Fact) -> Result<Hash> {
+        let _working = self.working.lock().await;
+        let hash = self.say_in_only(album, &fact).await?;
+        self.refresh_album(album).await?;
+        Ok(hash)
+    }
+
+    async fn say_in_only(&self, album: &AlbumId, fact: &album::Fact) -> Result<Hash> {
+        let (net, sealed) = self.see(|s| {
+            let open = s.albums.get(album).ok_or_else(|| fail("the album is not on this device"))?;
+            let seed = s.family.albums.get(album).ok_or_else(|| fail("no such album"))?.network;
+            Ok::<_, crate::Failure>((open.net.clone(), seal(s.key()?, &seed, &open.net.agent, &encode(fact)).map_err(fail)?))
+        })?;
+        net.add_fact(&sealed, None).await
+    }
+
+    // ---- The family ----
+
+    pub async fn confirm(&self, request: &Hash) -> Result<()> {
+        let _working = self.working.lock().await;
+        let asking = self.see(|s| s.family.asking.iter().find(|a| a.request == *request).cloned());
+        self.let_in(&asking.ok_or_else(|| fail("nobody is asking any more"))?).await?;
+        self.refresh_family().await.map(|_| ())
+    }
+
+    async fn let_in(&self, asking: &Asking) -> Result<()> {
+        let net = self.family_net()?;
+        let (keys, ids, proof, admin) = self.see(|s| {
+            let all: Vec<u8> = s.ring.keys().iter().flat_map(|k| *k.bytes()).collect();
+            (zeroize::Zeroizing::new(all), s.ring.ids(), s.proof(), s.me().is_some_and(|me| s.family.admin(&me)))
+        });
+        let admission = Admission { request: asking.request, keys: ids, wrapped: asking.keys.wrap(&keys).map_err(fail)? };
+        net.add_confirmation(&asking.device, asking.own && admin, asking.own, encode(&admission), proof.as_ref()).await?;
+        Ok(())
+    }
+
+    pub async fn set_admin(&self, person: PersonId, on: bool) -> Result<()> {
+        let _working = self.working.lock().await;
+        self.say_only(&family::Fact::Admin { person, on }).await?;
+        if on {
+            // The network lets nobody in without an admin's confirmation, so hand one out.
+            let net = self.family_net()?;
+            let (devices, proof) = self.see(|s| {
+                let devices: Vec<Agent> = s.family.devices_now().filter(|(_, d)| d.person == person).map(|(a, _)| *a).collect();
+                (devices, s.proof())
+            });
+            for device in devices {
+                net.add_confirmation(&device, true, false, Vec::new(), proof.as_ref()).await?;
+            }
+        }
+        self.refresh_family().await.map(|_| ())
+    }
+
+    pub async fn remove(&self, person: PersonId) -> Result<()> {
+        self.with_new_key(|d, _| d.person != person, |keys| family::Fact::Remove { person, keys }).await
+    }
+
+    pub async fn remove_device(&self, device: Agent) -> Result<()> {
+        self.with_new_key(|_, a| *a != device, |keys| family::Fact::RemoveDevice { device, keys }).await
+    }
+
+    async fn with_new_key(&self, stays: impl Fn(&family::Device, &Agent) -> bool, fact: impl FnOnce(Rekey) -> family::Fact) -> Result<()> {
+        let _working = self.working.lock().await;
+        let key = FamilyKey::generate().map_err(fail)?;
+        let keys = self.see(|s| wrap_for(&key, s.family.devices_now().filter(|(a, d)| stays(d, a)).map(|(a, d)| (a, &d.keys))))?;
+        self.say_only(&fact(keys)).await?;
+        self.refresh_family().await.map(|_| ())
+    }
+
+    // ---- Albums ----
+
+    pub async fn new_album(&self, title: &str, year: Option<i32>) -> Result<AlbumId> {
+        let _working = self.working.lock().await;
+        let id: AlbumId = random().map_err(fail)?;
+        self.say_only(&family::Fact::Album { id, network: random().map_err(fail)?, title: title.into(), year }).await?;
+        self.refresh_family().await?;
+        self.enter_albums().await?;
+        Ok(id)
+    }
+
+    /// Pictures without an album lie in one network per year.
+    pub async fn year(&self, year: i32) -> Result<AlbumId> {
+        let there = self.see(|s| s.family.albums.values().filter(|a| a.year == Some(year)).min_by_key(|a| (a.since, a.id)).map(|a| a.id));
+        match there {
+            Some(id) => Ok(id),
+            None => self.new_album("", Some(year)).await,
+        }
+    }
+
+    /// Joins what is new and leaves what is gone.
+    async fn enter_albums(&self) -> Result<bool> {
+        let (enter, gone) = self.see(|s| {
+            let member = s.me().is_some_and(|me| s.family.active(&me));
+            let enter: Vec<(AlbumId, [u8; 32])> = s
+                .family
+                .albums
+                .values()
+                .filter(|a| member && s.saved.albums.get(&a.id).is_none_or(|p| p.dropped.is_none() && !(p.joined && p.seated)))
+                .map(|a| (a.id, a.network))
+                .collect();
+            let known = !s.family.people.is_empty();
+            let gone: Vec<AlbumId> = s.saved.albums.keys().filter(|id| known && !s.family.albums.contains_key(*id)).copied().collect();
+            (enter, gone)
+        });
+        let changed = !enter.is_empty() || !gone.is_empty();
+        for (id, seed) in enter {
+            let place = self.change(|s| s.saved.albums.entry(id).or_default().clone());
+            let app = album_app(&id, place.times);
+            let net = match self.conductor.net(&app).await? {
+                Some(net) => net,
+                None => self.conductor.join(&app, &seed, None, None).await?,
+            };
+            let agent = net.agent;
+            self.change(|s| {
+                s.albums.entry(id).or_insert_with(|| Open { net, app, log: Log::default(), contents: Contents::default(), arrived: HashMap::new() });
+                s.saved.albums.entry(id).or_default().joined = true;
+            });
+            self.save()?;
+            self.say_only(&family::Fact::Seat { album: id, agent }).await?;
+            self.change(|s| s.saved.albums.entry(id).or_default().seated = true);
+            self.save()?;
+        }
+        for id in gone {
+            self.let_album_go(&id, None).await?;
+        }
+        if changed {
+            self.refresh_family().await?;
+        }
+        Ok(changed)
+    }
+
+    async fn let_album_go(&self, id: &AlbumId, dropped: Option<Dropped>) -> Result<()> {
+        let app = self.change(|s| {
+            let app = album_app(id, s.saved.albums.get(id).map_or(0, |p| p.times));
+            if let Some(open) = s.albums.remove(id) {
+                open.contents.pictures.keys().for_each(|p| {
+                    s.saved.complete.remove(p);
+                });
+            }
+            match dropped {
+                Some(dropped) => {
+                    let place = s.saved.albums.entry(*id).or_default();
+                    *place = AlbumPlace { times: place.times + 1, dropped: Some(dropped), ..AlbumPlace::default() };
+                }
+                None => {
+                    s.saved.albums.remove(id);
+                }
+            }
+            app
+        });
+        // First the note, then the data: an interruption leaves too much rather than too little.
+        self.save()?;
+        self.conductor.leave(&app).await?;
+        self.store.forget_items(&app);
+        Ok(())
+    }
+
+    /// Off this phone, as soon as another device promises to keep it.
+    pub async fn drop_album(&self, id: AlbumId) -> Result<()> {
+        self.change(|s| s.saved.albums.entry(id).or_default().dropping = true);
+        self.save()?;
+        self.say(family::Fact::MayDrop { album: id }).await.map(|_| ())
+    }
+
+    /// Back onto this phone.
+    pub async fn fetch_album(&self, id: AlbumId) -> Result<()> {
+        let _working = self.working.lock().await;
+        self.change(|s| {
+            s.saved.albums.entry(id).and_modify(|p| p.dropped = None);
+        });
+        self.save()?;
+        self.enter_albums().await.map(|_| ())
+    }
+
+    // ---- Pictures ----
+
+    /// Puts a file in, unchanged. `None` if the album has it already.
+    pub async fn add(&self, album: AlbumId, mut file: impl Read + Seek + Send, new: New) -> Result<Option<Hash>> {
+        let mut buffer = vec![0; PIECE_LEN];
+        let mut len = 0;
+        let mut pieces = Vec::new();
+        let mut sha = family_album_core::original::Checksum::default();
+        loop {
+            let n = fill(&mut file, &mut buffer)?;
+            sha.update(&buffer[..n]);
+            len += n as u64;
+            if n < PIECE_LEN {
+                break;
+            }
+        }
+        let checksum = sha.finish();
+        if self.see(|s| s.album(&album).is_some_and(|c| c.checksums().contains(&checksum))) {
+            return Ok(None);
+        }
+        file.rewind().map_err(fail)?;
+        let key = self.see(|s| s.key().cloned())?;
+        let net = self.see(|s| s.albums.get(&album).map(|a| a.net.clone())).ok_or_else(|| fail("the album is not on this device"))?;
+        let header = Header::new(len).map_err(fail)?;
+        let cipher = PieceCipher::new(&key, header.clone());
+        for index in 0..header.pieces {
+            let n = fill(&mut file, &mut buffer)?;
+            pieces.push(net.add_piece(&cipher.seal(index, &buffer[..n]).map_err(fail)?, None).await?);
+        }
+        let small = Header::new(new.preview.len() as u64).map_err(fail)?;
+        let sealed = PieceCipher::new(&key, small.clone()).seal(0, &new.preview).map_err(fail)?;
+        let preview = (small, net.add_piece(&sealed, None).await?);
+        let New { taken, width, height, video_seconds, mime, .. } = new;
+        let picture = Picture { key: key.id(), header, checksum, pieces, preview, taken, width, height, video_seconds, mime, origin: None };
+        let hash = self.say_in(&album, album::Fact::Picture(picture.into())).await?;
+        self.change(|s| s.saved.complete.insert(hash));
+        self.save()?;
+        Ok(Some(hash))
+    }
+
+    /// Puts a picture into another album, with its comments. Everybody hides the old one only
+    /// when the new one has reached them.
+    pub async fn move_to(&self, from: AlbumId, picture: Hash, to: AlbumId) -> Result<()> {
+        let missing = || fail("the picture is not completely here");
+        let (shown, comments, reactions, old, new) = self.see(|s| {
+            let comments: Vec<_> = s.album(&from)?.comments.iter().filter(|c| c.picture == picture).cloned().collect();
+            Some((s.picture(&from, &picture)?.clone(), comments, s.album(&from)?.reactions.clone(), s.albums.get(&from)?.net.clone(), s.albums.get(&to)?.net.clone()))
+        }).ok_or_else(missing)?;
+        let checksum = shown.picture.checksum;
+        if !self.see(|s| s.album(&to).is_some_and(|c| c.checksums().contains(&checksum))) {
+            // Same key and header, so the encrypted pieces can be handed on as they are.
+            let mut copy = shown.picture.clone();
+            for piece in &mut copy.pieces {
+                *piece = new.add_piece(&old.piece(piece).await?.ok_or_else(missing)?, None).await?;
+            }
+            copy.preview.1 = new.add_piece(&old.piece(&copy.preview.1).await?.ok_or_else(missing)?, None).await?;
+            copy.origin = Some((shown.by, shown.since));
+            let hash = self.say_in(&to, album::Fact::Picture(copy.into())).await?;
+            let mut now_called = HashMap::from([(picture, hash)]);
+            for c in comments {
+                let answers = c.answers.and_then(|a| now_called.get(&a).copied());
+                let copy = self.say_in(&to, album::Fact::Comment { picture: hash, text: c.text, origin: Some((c.by, c.time)), answers }).await?;
+                now_called.insert(c.hash, copy);
+            }
+            for (old, new) in now_called {
+                for (by, emoji) in reactions.get(&old).into_iter().flatten() {
+                    self.say_in(&to, album::Fact::React { to: new, emoji: emoji.clone(), origin: Some(*by) }).await?;
+                }
+            }
+            self.change(|s| s.saved.complete.insert(hash));
+        }
+        self.say_in(&from, album::Fact::Moved { picture, to, checksum }).await?;
+        self.change(State::let_go);
+        self.save()
+    }
+
+    fn cipher(&self, key: &KeyId, header: &Header) -> Result<PieceCipher> {
+        self.see(|s| s.ring.get(key).map(|k| PieceCipher::new(k, header.clone()))).ok_or_else(|| fail("the key has not arrived yet"))
+    }
+
+    pub async fn preview(&self, album: AlbumId, picture: Hash) -> Result<Option<Vec<u8>>> {
+        let Some((net, key, (header, hash))) = self.see(|s| {
+            let p = &s.picture(&album, &picture)?.picture;
+            Some((s.albums.get(&album)?.net.clone(), p.key, p.preview.clone()))
+        }) else { return Ok(None) };
+        let Some(sealed) = net.piece(&hash).await? else { return Ok(None) };
+        self.cipher(&key, &header)?.open(0, &sealed).map(Some).map_err(fail)
+    }
+
+    /// Pieces here and pieces in all.
+    pub async fn progress(&self, album: AlbumId, picture: Hash) -> Result<(u32, u32)> {
+        let Some((net, pieces, complete)) = self.see(|s| {
+            let p = s.picture(&album, &picture)?;
+            Some((s.albums.get(&album)?.net.clone(), p.picture.pieces.clone(), s.saved.complete.contains(&picture)))
+        }) else { return Err(fail("no such picture")) };
+        let all = pieces.len();
+        if complete {
+            return Ok((all as u32, all as u32));
+        }
+        let mut here = self.partly.lock().unwrap().get(&picture).copied().unwrap_or(0);
+        while here < all && net.piece(&pieces[here]).await?.is_some() {
+            here += 1;
+        }
+        if here == all {
+            self.partly.lock().unwrap().remove(&picture);
+            self.change(|s| s.saved.complete.insert(picture));
+            self.save()?;
+        } else {
+            self.partly.lock().unwrap().insert(picture, here);
+        }
+        Ok((here as u32, all as u32))
+    }
+
+    /// A part of the original. Videos are played this way and never lie on disk in the clear.
+    pub async fn read(&self, album: AlbumId, picture: Hash, offset: u64, len: u32) -> Result<Vec<u8>> {
+        let (net, p) = self
+            .see(|s| Some((s.albums.get(&album)?.net.clone(), s.picture(&album, &picture)?.picture.clone())))
+            .ok_or_else(|| fail("no such picture"))?;
+        let end = offset.saturating_add(len.into()).min(p.header.len);
+        let mut out = Vec::with_capacity(end.saturating_sub(offset) as usize);
+        let mut at = offset;
+        while at < end {
+            let index = (at / PIECE_LEN as u64) as u32;
+            let kept = self.pieces.lock().unwrap().iter().find(|(k, _)| *k == (picture, index)).map(|(_, d)| d.clone());
+            let piece = match kept {
+                Some(piece) => piece,
+                None => {
+                    let sealed = net.piece(&p.pieces[index as usize]).await?.ok_or_else(|| fail("not completely here yet"))?;
+                    let piece = std::sync::Arc::new(self.cipher(&p.key, &p.header)?.open(index, &sealed).map_err(fail)?);
+                    let mut kept = self.pieces.lock().unwrap();
+                    if kept.len() >= 4 {
+                        kept.remove(0);
+                    }
+                    kept.push(((picture, index), piece.clone()));
+                    piece
+                }
+            };
+            let from = (at - u64::from(index) * PIECE_LEN as u64) as usize;
+            let to = piece.len().min(from + (end - at) as usize);
+            out.extend_from_slice(&piece[from..to]);
+            at += (to - from) as u64;
+        }
+        Ok(out)
+    }
+
+    // ---- Noticing what others said ----
+
+    /// One round. True if there is something new to show.
+    pub async fn tick(&self) -> Result<bool> {
+        let _working = self.working.lock().await;
+        if self.see(|s| s.net.is_none()) {
+            return Ok(false);
+        }
+        self.conductor.reconnect().await?;
+        self.ask().await?;
+        let mut changed = self.refresh_family().await?;
+        if self.see(|s| s.saved.waiting.is_some()) {
+            return Ok(changed);
+        }
+        changed |= self.do_duties().await?;
+        if !self.held.load(Ordering::Relaxed) {
+            changed |= self.enter_albums().await?;
+        }
+        for id in self.see(|s| s.albums.keys().copied().collect::<Vec<_>>()) {
+            changed |= self.refresh_album(&id).await?;
+        }
+        changed |= self.count_complete().await?;
+        changed |= self.look_around().await?;
+        Ok(changed)
+    }
+
+    /// Finds out who is in touch. Nobody is told anything for this.
+    async fn look_around(&self) -> Result<bool> {
+        let Some(net) = self.see(|s| s.net.clone()) else { return Ok(false) };
+        let (traffic, others) = (self.conductor.traffic().await?, net.others().await?);
+        let mut lines = self.lines.lock().unwrap();
+        lines.retain(|device, _| traffic.contains_key(device));
+        let now = Instant::now();
+        for (device, (got, all)) in traffic {
+            let line = lines.entry(device).or_insert(Line { got, all, looked: now, heard: None, flowed: None });
+            if got > line.got {
+                line.heard = Some(now);
+            }
+            if all.saturating_sub(line.all) as f64 > FLOW * (now - line.looked).as_secs_f64().max(1.0) {
+                line.flowed = Some(now);
+            }
+            (line.got, line.all, line.looked) = (got, all, now);
+        }
+        let lately = |then: Option<Instant>, limit| then.is_some_and(|t| now - t < limit);
+        Ok(self.change(|s| {
+            let me = s.me();
+            let mut around = BTreeMap::new();
+            for (device, agent) in others {
+                let Some(line) = lines.get(&device).filter(|l| lately(l.heard, SILENT)) else { continue };
+                let Some(d) = s.family.devices.get(&agent).filter(|d| d.removed.is_none() && Some(d.person) != me && s.family.active(&d.person)) else { continue };
+                *around.entry(d.person).or_default() |= lately(line.flowed, Duration::from_secs(4));
+            }
+            let changed = around != s.around;
+            s.around = around;
+            changed
+        }))
+    }
+
+    async fn fetch(&self, net: &Net, app: &str, known: impl Fn(&State) -> Option<&HashSet<Hash>>) -> Result<Vec<Arrived>> {
+        let all = net.list().await?;
+        let new: Vec<Hash> = self.see(|s| {
+            let known = known(s);
+            all.into_iter().filter(|h| known.is_none_or(|k| !k.contains(h))).collect()
+        });
+        let mut arrived = Vec::new();
+        for some in new.chunks(50) {
+            arrived.extend(net.read(some).await?.into_iter().map(|item| Arrived { item, at: now() }));
+        }
+        if !arrived.is_empty() {
+            self.store.add_items(app, &arrived)?;
+        }
+        Ok(arrived)
+    }
+
+    async fn refresh_family(&self) -> Result<bool> {
+        let Some((net, app)) = self.see(|s| Some((s.net.clone()?, s.saved.family.as_ref()?.app.clone()))) else { return Ok(false) };
+        let arrived = self.fetch(&net, &app, |s| Some(&s.log.known)).await?;
+        let new = !arrived.is_empty();
+        let secret = self.secret()?;
+        let keys = self.change(|s| {
+            s.log.known.extend(arrived.iter().map(|a| a.item.hash));
+            s.log.items.extend(arrived);
+            let mut keys = s.saved.waiting.is_some() && admitted(s, &net.agent, &secret);
+            // A new key may make another one readable.
+            while s.collect_keys(&secret) {
+                keys = true;
+            }
+            if new || keys {
+                s.replay_family();
+                s.replay_albums();
+            }
+            keys
+        });
+        if keys {
+            self.save()?;
+        }
+        Ok(new || keys)
+    }
+
+    async fn refresh_album(&self, id: &AlbumId) -> Result<bool> {
+        let Some((net, app)) = self.see(|s| s.albums.get(id).map(|a| (a.net.clone(), a.app.clone()))) else { return Ok(false) };
+        let arrived = self.fetch(&net, &app, |s| s.albums.get(id).map(|a| &a.log.known)).await?;
+        if arrived.is_empty() {
+            return Ok(false);
+        }
+        self.change(|s| {
+            if let Some(open) = s.albums.get_mut(id) {
+                open.log.known.extend(arrived.iter().map(|a| a.item.hash));
+                open.log.items.extend(arrived);
+            }
+            s.replay_album(id);
+            s.let_go();
+        });
+        Ok(true)
+    }
+
+    /// What devices do for each other without asking anybody.
+    async fn do_duties(&self) -> Result<bool> {
+        let mut did = false;
+        // The device that showed the code already asked for the screen lock.
+        let own: Vec<Asking> = self.see(|s| s.family.asking.iter().filter(|a| a.own && Some(a.invited_by) == s.me()).cloned().collect());
+        for asking in own {
+            self.let_in(&asking).await?;
+            did = true;
+        }
+        let lacking = self.see(|s| {
+            let mut by_key: BTreeMap<KeyId, Vec<(Agent, DevicePublic)>> = BTreeMap::new();
+            for (agent, key) in s.family.lacking() {
+                if s.ring.get(&key).is_some() && Some(agent) != s.device() {
+                    by_key.entry(key).or_default().push((agent, s.family.devices[&agent].keys.clone()));
+                }
+            }
+            by_key.into_iter().map(|(key, to)| wrap_for(s.ring.get(&key).expect("checked"), to.iter().map(|(a, k)| (a, k)))).collect::<Result<Vec<_>>>()
+        })?;
+        for keys in lacking {
+            self.say_only(&family::Fact::Rekey(keys)).await?;
+            did = true;
+        }
+        let promises = self.see(|s| {
+            let me = s.device();
+            let full = |a: &family::Album| me.is_some_and(|me| a.has.get(&me).is_some_and(|n| Some(*n as usize) == s.album(&a.id).map(|c| c.pictures.len())));
+            let wanted = s.family.albums.values().filter(|a| full(a) && me.is_some_and(|me| !a.drops.contains_key(&me)));
+            wanted
+                .flat_map(|a| a.drops.iter().filter(|(_, (_, keepers))| keepers.is_empty()).map(|(to, _)| family::Fact::Keep { album: a.id, to: *to }))
+                .collect::<Vec<_>>()
+        });
+        for promise in promises {
+            self.say_only(&promise).await?;
+            did = true;
+        }
+        let free: Vec<AlbumId> = self.see(|s| {
+            let Some(me) = s.device() else { return vec![] };
+            let dropping = s.saved.albums.iter().filter(|(_, p)| p.dropping && p.joined).map(|(id, _)| *id);
+            dropping.filter(|id| s.family.albums.get(id).and_then(|a| a.drops.get(&me)).is_some_and(|(_, keepers)| !keepers.is_empty())).collect()
+        });
+        for id in free {
+            let summary = self.summary(&id).await?;
+            self.let_album_go(&id, Some(summary)).await?;
+            did = true;
+        }
+        if did {
+            self.refresh_family().await?;
+        }
+        Ok(did)
+    }
+
+    async fn summary(&self, id: &AlbumId) -> Result<Dropped> {
+        let (mut dropped, cover) = self.see(|s| {
+            let contents = s.album(id).cloned().unwrap_or_default();
+            let day = |p: &Shown| p.picture.taken.div_euclid(86_400) as i32;
+            let dropped = Dropped {
+                first: contents.pictures.values().map(day).min().unwrap_or(0),
+                last: contents.pictures.values().map(day).max().unwrap_or(0),
+                pictures: contents.pictures.len() as u32,
+                bytes: contents.pictures.values().map(|p| p.picture.header.len).sum(),
+                cover: Vec::new(),
+            };
+            (dropped, contents.cover.or_else(|| contents.pictures.keys().next().copied()))
+        });
+        if let Some(cover) = cover {
+            dropped.cover = self.preview(*id, cover).await?.unwrap_or_default();
+        }
+        Ok(dropped)
+    }
+
+    /// Looks for a while which originals have become complete, and tells the family once an
+    /// album is all here.
+    async fn count_complete(&self) -> Result<bool> {
+        let started = Instant::now();
+        let missing: Vec<(AlbumId, Hash)> = self.see(|s| {
+            let all = s.albums.iter().flat_map(|(id, a)| a.contents.pictures.iter().map(move |(h, p)| (p.picture.taken, *id, *h)));
+            let mut missing: Vec<_> = all.filter(|(_, _, h)| !s.saved.complete.contains(h)).collect();
+            missing.sort_unstable_by(|a, b| b.cmp(a));
+            missing.into_iter().map(|(_, a, h)| (a, h)).collect()
+        });
+        let mut changed = false;
+        for (album, picture) in missing {
+            if started.elapsed() > Duration::from_millis(700) {
+                break;
+            }
+            let (here, all) = self.progress(album, picture).await?;
+            changed |= here == all;
+        }
+        let full: Vec<(AlbumId, u32)> = self.see(|s| {
+            let Some(me) = s.device() else { return vec![] };
+            let here = s.albums.iter().filter(|(_, a)| !a.contents.pictures.is_empty() && a.contents.pictures.keys().all(|p| s.saved.complete.contains(p)));
+            here.map(|(id, a)| (*id, a.contents.pictures.len() as u32))
+                .filter(|(id, n)| s.family.albums.get(id).is_some_and(|a| a.has.get(&me) != Some(n)) && !s.saved.albums.get(id).is_some_and(|p| p.dropping))
+                .collect()
+        });
+        changed |= self.tell_got(!changed).await?;
+        for (album, pictures) in full {
+            self.say_only(&family::Fact::Has { album, pictures }).await?;
+            changed = true;
+        }
+        if changed {
+            self.refresh_family().await?;
+        }
+        Ok(changed)
+    }
+
+    /// Tells in each album which originals got here, many at once so that it costs little.
+    async fn tell_got(&self, quiet: bool) -> Result<bool> {
+        let news: Vec<(AlbumId, Vec<Hash>)> = self.see(|s| {
+            // Somebody removed, or a device the newest key has not reached yet, has nothing to say.
+            let Some(me) = s.me().filter(|me| s.family.active(me) && s.key().is_ok()) else { return vec![] };
+            let open = s.albums.iter().filter(|(id, _)| !s.saved.albums.get(*id).is_some_and(|p| p.dropping));
+            let new = |a: &Open| -> Vec<Hash> {
+                let here = a.contents.pictures.keys().filter(|p| s.saved.complete.contains(*p));
+                here.filter(|p| !a.contents.got.get(*p).is_some_and(|who| who.contains(&me))).copied().take(500).collect()
+            };
+            open.map(|(id, a)| (*id, new(a))).filter(|(_, new)| !new.is_empty()).collect()
+        });
+        let count: usize = news.iter().map(|(_, new)| new.len()).sum();
+        let lately = self.told.lock().unwrap().is_some_and(|t| t.elapsed() < Duration::from_secs(5));
+        if count == 0 || count < 50 && (lately || !quiet) {
+            return Ok(false);
+        }
+        for (album, pictures) in news {
+            self.say_in_only(&album, &album::Fact::Got { pictures }).await?;
+            self.refresh_album(&album).await?;
+        }
+        *self.told.lock().unwrap() = Some(Instant::now());
+        Ok(true)
+    }
+
+    /// Notes something about this device alone.
+    pub fn note(&self, note: impl FnOnce(&mut Saved)) -> Result<()> {
+        self.change(|s| note(&mut s.saved));
+        self.save()
+    }
+}
+
+/// Looks for the confirmation of this device and takes the keys out of it.
+fn admitted(s: &mut State, me: &Agent, secret: &DeviceSecret) -> bool {
+    let keys = s.log.items.iter().find_map(|i| {
+        let Content::Confirmation { member, data, .. } = &i.item.content else { return None };
+        let admission: Admission = decode(data).ok().filter(|_| member == me)?;
+        let keys = zeroize::Zeroizing::new(secret.unwrap(&admission.wrapped).ok()?);
+        keys.chunks(32).map(family_key).collect::<Option<Vec<_>>>().filter(|k| !k.is_empty())
+    });
+    let Some(keys) = keys else { return false };
+    s.saved.keys = keys.iter().map(|k| *k.bytes()).collect();
+    s.saved.waiting = None;
+    s.saved.seen = now();
+    s.ring = KeyRing::new(keys);
+    true
+}
+
+fn fill(file: &mut impl Read, buffer: &mut [u8]) -> Result<usize> {
+    let mut n = 0;
+    while n < buffer.len() {
+        match file.read(&mut buffer[n..]) {
+            Ok(0) => break,
+            Ok(more) => n += more,
+            Err(e) if e.kind() == std::io::ErrorKind::Interrupted => {}
+            Err(e) => return Err(fail(e)),
+        }
+    }
+    Ok(n)
+}

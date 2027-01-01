@@ -1,0 +1,89 @@
+--- a/src/conductor/cell.rs
++++ b/src/conductor/cell.rs
+@@ -960,7 +960,7 @@
+         self.queue_triggers.countersigning.clone()
+     }
+ 
+-    #[cfg(any(test, feature = "test_utils"))]
++    // Leporello: needed by publish_again, not only in tests.
+     pub(crate) fn triggers(&self) -> &QueueTriggers {
+         &self.queue_triggers
+     }
+--- a/src/conductor/conductor.rs
++++ b/src/conductor/conductor.rs
+@@ -958,6 +958,20 @@
+             self.peer_meta_info(url, Some(app_hashes)).await
+         }
+ 
++        /// Leporello: what is remembered about the peers of a network, among it whom to avoid.
++        pub fn peer_meta_store(
++            &self,
++            dna_hash: &DnaHash,
++        ) -> ConductorResult<holochain_state::peer_metadata_store::PeerMetaStore> {
++            self.spaces.peer_meta_store(dna_hash)
++        }
++
++        /// Leporello: offers again at once what nobody has confirmed yet.
++        pub async fn publish_again(&self, cell_id: &CellId) -> ConductorResult<()> {
++            self.cell_by_id(cell_id).await?.triggers().publish_dht_ops.trigger(&"publish_again");
++            Ok(())
++        }
++
+         /// Get the content of the peer meta store(s) for an agent at a given Url
+         pub async fn peer_meta_info(
+             &self,
+--- a/src/core/workflow/app_validation_workflow.rs
++++ b/src/core/workflow/app_validation_workflow.rs
+@@ -182,7 +182,9 @@
+ 
+     Ok(
+         // If not all ops have been validated, trigger app validation workflow again.
+-        if outcome_summary.validated < outcome_summary.ops_to_validate {
++        if outcome_summary.validated > 0 {
++            WorkComplete::Incomplete(Some(Duration::from_millis(1)))
++        } else if outcome_summary.validated < outcome_summary.ops_to_validate {
+             // Trigger app validation workflow again in 100-3000 milliseconds.
+             let interval = 2900u64.saturating_sub(outcome_summary.missing as u64 * 100) + 100;
+             WorkComplete::Incomplete(Some(Duration::from_millis(interval)))
+@@ -202,7 +204,7 @@
+     let sorted_dht_ops = workspace
+         .dht_store
+         .as_read()
+-        .ops_pending_app_validation(10_000)
++        .ops_pending_app_validation(50)
+         .await?;
+     let num_ops_to_validate = sorted_dht_ops.len();
+ 
+--- a/src/core/workflow/call_zome_workflow.rs
++++ b/src/core/workflow/call_zome_workflow.rs
+@@ -83,7 +83,9 @@
+         let countersigning_op = workspace.source_chain().countersigning_op()?;
+         match workspace
+             .source_chain()
+-            .flush(network.target_arcs().await?)
++            // Family Album: while an album is held back it has no network. Our devices always
++            // keep everything, so what is written meanwhile is stored just the same.
++            .flush(network.target_arcs().await.unwrap_or_else(|_| vec![kitsune2_api::DhtArc::FULL]))
+             .await
+         {
+             Ok((flushed_actions, total_inserted_warrants)) => {
+--- a/src/core/workflow/sys_validation_workflow.rs
++++ b/src/core/workflow/sys_validation_workflow.rs
+@@ -200,7 +200,7 @@
+         );
+     }
+ 
+-    if num_fetched > 0 || outcome_summary.warrant_deps_copied > 0 {
++    if num_fetched > 0 || outcome_summary.warrant_deps_copied > 0 || outcome_summary.accepted > 0 {
+         // - If we fetched anything, then we can re-run sys validation
+         // - If any warrant dependencies were copied, the workflow could attempt validation for those
+         //   right away, so trigger it again.
+@@ -237,7 +237,7 @@
+     let sorted_ops = workspace
+         .dht_store
+         .as_read()
+-        .ops_pending_sys_validation(10_000)
++        .ops_pending_sys_validation(50)
+         .await?;
+ 
+     // Forget what dependencies are currently in use

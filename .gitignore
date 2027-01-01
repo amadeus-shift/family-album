@@ -1,0 +1,14 @@
+target/
+dist/
+# Fetched and patched by node/vendor.sh
+node/vendor/
+# Built by node/android.sh and node/bind.sh
+app/app/src/main/jniLibs/
+app/app/src/main/java/ch/familyalbum/core/
+__pycache__/
+.kotlin/
+local.properties
+*.p12
+*.jks
+passwort.txt
+.claude/
