@@ -149,15 +149,24 @@ Gibt Speicher frei, die Familie behält alles.
 - Das Album bleibt grau unter «Alben» und als grauer Block in der Zeitleiste. Dafür liegen Titel, Zeitraum und Titelbild im Familien-Netz. Antippen lädt es wieder, sobald ein Gerät erreichbar ist, das es hat.
 - Nur erlaubt, wenn mindestens ein anderes Gerät das Album vollständig hat. Dafür meldet jedes Gerät im Familien-Netz, was es vollständig hat.
 - Nehmen zwei Geräte dasselbe Album gleichzeitig weg und verlassen sich aufeinander, wäre es verloren. Darum muss das andere Gerät vorher zusagen, dass es das Album behält. Ohne Zusage bleibt es.
-- Dieselbe Prüfung gilt für **Familie verlassen**. Beim Entfernen einer Person warnt die App, wenn nur deren Gerät ein Album vollständig hat.
+- Dieselbe Prüfung gilt für **Familie verlassen**: Im Hintergrund gibt das Gerät zuerst alles ab, was sonst niemand hat. Beim Entfernen einer Person warnt die App, wenn nur deren Gerät ein Album vollständig hat.
 - Technik: Holochain 0.7.3 kann eine Netz-Kopie abschalten und löschen, samt Datenbanken, auch aus dem App-Code heraus. Am PC ausprobiert: Der Platz ist sofort frei.
 - Beim Zurückholen tritt das Gerät dem Album mit einem **neuen Schlüssel** bei. Mit dem alten gab es Datenbankfehler, und nur 7 von 11 Bildern kamen in 40 s. Wer ein Bild hineingelegt hat, darf darum nicht allein am Holochain-Schlüssel hängen.
 
 ### Einstellungen (Zahnrad unter Familie)
 
-Nur das Nötige: Dein Name · Deine Geräte · Über mobile Daten (aus) · Speicher · Mitteilungen (führt zu Android) · Automatisch aktualisieren (an) · Über Leporello. Darunter **Familie verlassen**: mit Rückfrage; das Album verschwindet vom Handy, deine Bilder bleiben bei der Familie. Sprache und Hell/Dunkel folgen dem Handy.
+Nur das Nötige: Dein Name · Deine Geräte · Über mobile Daten (aus) · Speicher · Mitteilungen (führt zu Android) · Automatisch aktualisieren (an) · Leporello unterstützen (Spenden, gewünscht am 01.01.2027, gleiche Wege wie in Voilà; nie als Aufforderung zwischendurch) · Über Leporello. «Verlassen» steht seit dem 01.01.2027 nicht mehr hier, sondern auf der Seite der Familie, die es betrifft. Sprache und Hell/Dunkel folgen dem Handy.
 
-- Meine Annahme: Der Haupt-Admin kann erst verlassen, wenn er die Rolle weitergegeben hat (Familie, lange auf einen Admin, «Haupt-Rolle übergeben»; noch nicht gezeichnet).
+**Verlassen und löschen** (gewünscht am 01.01.2027), zuunterst auf der Seite «Familie», immer mit dem Namen der Familie:
+- **«Muster» verlassen:** Die Familie verschwindet sofort von der Oberfläche. Im Hintergrund läuft es weiter, bis die anderen es wissen und alle Bilder haben, höchstens 30 Tage. Bis dahin steht sie unter den Familien als «Wird verlassen» und lässt sich behalten oder sofort löschen.
+- Der **Haupt-Admin** wählt dabei, wer die Rolle übernimmt.
+- **Für alle löschen** kann nur der Haupt-Admin, mit Fingerabdruck. Alle sehen eine Karte und haben 30 Tage, um Bilder zu sichern; so lange kann er es zurücknehmen. Danach löscht jedes Gerät die Familie von selbst.
+- Wer allein ist, löscht die Familie sofort. Wer entfernt wurde, löscht das Album von seinem Handy.
+- Admins können die Familie **umbenennen**.
+
+**Farben** (gewünscht am 01.01.2027): Bei mehreren Familien hat jede eine feste Farbe. Leiste und Auswahlknopf tragen sie; sie entsteht aus den Farben des Handys, unter GNOME aus dessen Akzentfarben. Sie gilt nur für dieses Gerät.
+
+**Im Hintergrund** (gewünscht am 01.01.2027): Android empfängt auch nach dem Einschalten des Handys, abschaltbar in den Einstellungen. Arbeitet die App später mit der Volla Cloud, entfällt der Schalter, weil dann diese den Hintergrund übernimmt. Unter Linux startet Leporello nach dem Beitritt zu einer Familie beim Anmelden ohne Fenster mit, abschaltbar im Menü. Bei begrenztem Datenvolumen warten die Originale dort auf ein anderes Netz; «Trotzdem laden» hebt das auf.
 
 ### Speicher (unter Einstellungen)
 
@@ -478,7 +487,7 @@ Die Phasen 2 bis 5 sind gebaut. Zwei Emulatoren (Android 17) teilen ein Album ü
 - **HEIC und Bewegtfotos:** Beide gehen hinein und kommen auf dem zweiten Gerät an. HEIC zeigt Android selbst, auf Linux der Bildlader von GNOME. Vom Bewegtfoto sieht man das Standbild, der Film bleibt im Original erhalten.
 - **Falsche Uhr:** Im Emulator ging die Uhr gut drei Minuten nach; der Vermittlungsserver wies ihn ab (Antwort 500), und die anderen fanden ihn nicht mehr. Mit richtiger Uhr ging es sofort. **Offen:** ein Hinweis in der App.
 - **Übernahme bei falscher Uhr:** Wer seine Uhr vorstellt, kann eine Übernahme beantragen; sie fällt weg, sobald der Haupt-Admin die App öffnet (getestet).
-- **Linux:** Der Dienst ist beigetreten, hat 400 Bilder geholt und bekommt Neues. Die App für GNOME zeigt Übersicht, Bild, Alben und Familie. Gebaut sind auch Kommentare, neue Alben, Mitteilungen und das Weiterlaufen im Hintergrund, Kommentar und neues Album sind von Hand geprüft, auch HEIC im installierten Flatpak; Mitteilungen und das schmale Fenster noch nicht. Eine Einladung wurde vom Bildschirmfoto des Codes gelesen und im Fenster bestätigt. **Fehlt dort noch:** Videos hineinlegen, Texte zu Tagen und Alben, Suche, mehrere Familien.
+- **Linux:** Der Dienst ist beigetreten, hat 400 Bilder geholt und bekommt Neues. Die App für GNOME zeigt Übersicht, Bild, Alben und Familie. Gebaut sind auch Kommentare, neue Alben, Mitteilungen und das Weiterlaufen im Hintergrund, Kommentar und neues Album sind von Hand geprüft, auch HEIC im installierten Flatpak; Mitteilungen und das schmale Fenster noch nicht. Eine Einladung wurde vom Bildschirmfoto des Codes gelesen und im Fenster bestätigt. Seit dem 01.01.2027 kann sie auch Videos, Texte zu Tagen und Alben, Suche, mehrere Familien und die Verwaltung der Leute.
 - **Zurückhalten** (`Hold.kt`): Alben warten bei fast vollem Speicher (unter 1,5 GB) und im Hintergrund über mobile Daten. Nur am PC geprüft. Braucht eine Zeile in Holochain, siehe `node/patches/`.
 - **Nicht geprüft:** Übernahme nach 21 + 7 Tagen in der App (die Regeln sind getestet), Akku, viele Bilder auf Android, echte mobile Verbindung, Update vom echten GitHub.
 - **Selber testen:** in `node/` `cargo run --example server`, dann je Emulator `adb reverse tcp:5000 tcp:5000` und `adb shell setprop debug.familyalbum http://127.0.0.1:5000` (oder `volla`). Beitreten ohne Kamera über `app/app/src/debug/.../Test.kt`. `:app:assembleTrial` baut die schnelle Testfassung, mit `-Psmall` lädt sie den Holochain-Teil nach. `release.sh` baut alles für eine Veröffentlichung.

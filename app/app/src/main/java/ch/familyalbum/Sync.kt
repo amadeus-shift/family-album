@@ -53,8 +53,9 @@ class Sync : JobService() {
         var running = false
             private set
 
-        /** Again with other rules, if the person allows mobile data. */
+        /** Also after the phone was switched on. Again with other rules, if the person changes them. */
         fun plan(context: Context) {
+            if (!Prefs(context).background) return context.getSystemService(JobScheduler::class.java).cancel(1)
             val job = JobInfo.Builder(1, ComponentName(context, Sync::class.java)).setPeriodic(15 * 60_000L).setPersisted(true)
                 .setRequiredNetworkType(if (Prefs(context).mobileData) JobInfo.NETWORK_TYPE_ANY else JobInfo.NETWORK_TYPE_UNMETERED).build()
             context.getSystemService(JobScheduler::class.java).schedule(job)

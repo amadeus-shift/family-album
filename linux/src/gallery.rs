@@ -1,14 +1,16 @@
 //! Pictures in a grid, albums as covers, and one picture in full.
 
 use crate::core::{paint, Core};
+use crate::texts::{self, Words};
 use crate::tr;
+use crate::video::Film;
 use crate::window::Shown;
 use adw::prelude::*;
 use adw::subclass::prelude::*;
-use family_album_node::{CommentView, PictureView, View, Whereabouts};
+use family_album_node::{AlbumView, CommentView, PictureView, View, Whereabouts};
 use gtk::{gdk, gio, glib};
 use std::cell::{Cell, RefCell};
-use std::collections::VecDeque;
+use std::collections::{HashMap, VecDeque};
 use std::rc::Rc;
 
 /// Previews kept ready; each takes almost 1 MB.
@@ -24,6 +26,7 @@ mod tile {
     /// A square picture that fills the width it gets.
     #[derive(Default)]
     pub struct Tile {
+        pub whole: gtk::Overlay,
         pub picture: gtk::Picture,
         pub shows: Cell<i64>,
     }
@@ -40,13 +43,14 @@ mod tile {
             self.parent_constructed();
             self.picture.set_content_fit(gtk::ContentFit::Cover);
             self.picture.set_can_shrink(true);
-            self.picture.set_parent(&*self.obj());
+            self.whole.set_child(Some(&self.picture));
+            self.whole.set_parent(&*self.obj());
             self.obj().set_overflow(gtk::Overflow::Hidden);
             self.obj().add_css_class("card");
         }
 
         fn dispose(&self) {
-            self.picture.unparent();
+            self.whole.unparent();
         }
     }
 
@@ -61,7 +65,7 @@ mod tile {
         }
 
         fn size_allocate(&self, width: i32, height: i32, baseline: i32) {
-            self.picture.allocate(width, height, baseline, None);
+            self.whole.allocate(width, height, baseline, None);
         }
     }
 }
@@ -75,9 +79,12 @@ impl Tile {
         glib::Object::new()
     }
 
-    fn clear(&self) {
-        self.imp().shows.set(0);
-        self.imp().picture.set_paintable(gdk::Paintable::NONE);
+    /// Says how long a video is.
+    fn lasts(&self, seconds: u32) {
+        let length = gtk::Label::builder().label(format!("{}:{:02}", seconds / 60, seconds % 60)).halign(gtk::Align::End).valign(gtk::Align::End).margin_end(6).margin_bottom(6).build();
+        length.add_css_class("length");
+        length.add_css_class("caption");
+        self.imp().whole.add_overlay(&length);
     }
 
     /// Fills itself as soon as the preview is here, also if that has yet to arrive.
@@ -113,7 +120,11 @@ impl Tile {
 
 /// The day a picture was taken, as the desktop writes dates.
 fn day(taken: i64) -> String {
-    glib::DateTime::from_unix_utc(taken).and_then(|t| t.format("%-d. %B %Y")).map(Into::into).unwrap_or_default()
+    written(taken, &tr("%-d. %B %Y", "%-d %B %Y"))
+}
+
+fn written(taken: i64, how: &str) -> String {
+    glib::DateTime::from_unix_utc(taken).and_then(|t| t.format(how)).map(Into::into).unwrap_or_default()
 }
 
 fn year(taken: i64) -> Option<i32> {
@@ -133,68 +144,232 @@ fn copy(p: &PictureView) -> PictureView {
     PictureView { id: p.id, taken: p.taken, by: p.by.clone(), may_delete: p.may_delete, width: p.width, height: p.height, bytes: p.bytes, video_seconds: p.video_seconds, mime: p.mime.clone(), comments: p.comments, new: p.new, said: None }
 }
 
+/// One day or month with its pictures.
+#[derive(Clone, PartialEq)]
+struct Part {
+    title: String,
+    /// In an album: the day, or none for the album as a whole.
+    about: Option<(i64, Option<i32>, Words)>,
+    pictures: Vec<Small>,
+}
+
+#[derive(Clone, PartialEq)]
+struct Small {
+    id: i64,
+    taken: i64,
+    seconds: Option<u32>,
+}
+
+#[derive(Clone, PartialEq)]
+enum Row {
+    Head { title: String, about: Option<(i64, Option<i32>, Words)> },
+    /// The number says how many fit side by side.
+    Pictures(Vec<Small>, usize),
+}
+
+const A_DAY: i64 = 86_400;
+
+fn plain(text: &str) -> String {
+    glib::normalize(text.to_lowercase(), glib::NormalizeMode::Default).chars().filter(|c| !('\u{300}'..='\u{36f}').contains(c)).collect()
+}
+
+/// Every word has to match the album, its texts, the person or the month.
+fn find(view: &View, all: &mut Vec<PictureView>, query: &str) {
+    let query = plain(query);
+    let words: Vec<&str> = query.split_whitespace().collect();
+    if words.is_empty() {
+        return;
+    }
+    let of: HashMap<i64, &AlbumView> = view.blocks.iter().filter_map(|b| Some((b, view.albums.iter().find(|a| Some(a.id) == b.album)?))).flat_map(|(b, a)| b.pictures.iter().map(move |p| (p.id, a))).collect();
+    let mut known: HashMap<(i64, i64, String, bool), bool> = HashMap::new();
+    all.retain(|p| {
+        let album = of.get(&p.id).copied().or_else(|| view.albums.iter().find(|a| a.year.is_some() && a.year == year(p.taken)));
+        let day = p.taken.div_euclid(A_DAY);
+        *known.entry((album.map_or(0, |a| a.id), day, p.by.clone(), p.video_seconds.is_some())).or_insert_with(|| {
+            let mut about = vec![p.by.clone(), written(p.taken, "%-d. %B %Y")];
+            if let Some(album) = album {
+                about.extend([album.title.clone(), texts::of(album, None).text, texts::of(album, Some(day as i32)).text]);
+            }
+            if p.video_seconds.is_some() {
+                about.push("video".into());
+            }
+            let about = plain(&about.join(" "));
+            words.iter().all(|w| about.contains(w))
+        })
+    });
+}
+
 /// All pictures, or those of one album.
 pub struct Gallery {
     faces: gtk::Stack,
-    grid: gtk::GridView,
+    list: gtk::ListView,
+    /// What is to be seen, row by row.
+    rows: gio::ListStore,
+    now: RefCell<Vec<Row>>,
+    parts: RefCell<Vec<Part>>,
+    columns: Cell<usize>,
+    /// The pictures in the same order, to leaf through.
     store: gio::ListStore,
     ids: RefCell<Vec<i64>>,
+    pub query: RefCell<String>,
+}
+
+/// Changes only what is different, so that everything else stays where it is.
+fn exchange<T: PartialEq + Clone + 'static>(store: &gio::ListStore, old: &[T], new: &[T], item: impl Fn(usize) -> glib::BoxedAnyObject) {
+    let same = old.iter().zip(new).take_while(|(a, b)| a == b).count();
+    let tail = old[same..].iter().rev().zip(new[same..].iter().rev()).take_while(|(a, b)| a == b).count();
+    let fresh: Vec<glib::BoxedAnyObject> = (same..new.len() - tail).map(item).collect();
+    if !fresh.is_empty() || old.len() != new.len() {
+        store.splice(same as u32, (old.len() - same - tail) as u32, &fresh);
+    }
 }
 
 impl Gallery {
-    pub fn new() -> Self {
-        let store = gio::ListStore::new::<glib::BoxedAnyObject>();
-        let grid = gtk::GridView::builder().model(&gtk::NoSelection::new(Some(store.clone()))).min_columns(3).max_columns(12).single_click_activate(true).build();
+    pub fn new() -> Rc<Self> {
+        let (store, rows) = (gio::ListStore::new::<glib::BoxedAnyObject>(), gio::ListStore::new::<glib::BoxedAnyObject>());
+        let list = gtk::ListView::builder().model(&gtk::NoSelection::new(Some(rows.clone()))).tab_behavior(gtk::ListTabBehavior::Item).build();
+        list.add_css_class("rows");
         let empty = adw::StatusPage::builder().icon_name("image-x-generic-symbolic").title(tr("Noch leer", "Still Empty"))
-            .description(tr("Zieh Bilder hierher oder öffne sie mit dem Plus.", "Drag pictures here or open them with the plus.")).build();
-        let scroll = gtk::ScrolledWindow::builder().hscrollbar_policy(gtk::PolicyType::Never).child(&grid).build();
+            .description(tr("Zieh Bilder oder Videos hierher oder öffne sie mit dem Plus.", "Drag pictures or videos here or open them with the plus.")).build();
+        let nothing = adw::StatusPage::builder().icon_name("system-search-symbolic").title(tr("Nichts gefunden", "No Results Found")).description(tr("Such nach Album, Monat oder Person.", "Search for an album, a month or a person.")).build();
+        let scroll = gtk::ScrolledWindow::builder().hscrollbar_policy(gtk::PolicyType::Never).child(&list).build();
         let faces = gtk::Stack::new();
         faces.add_named(&empty, Some("empty"));
+        faces.add_named(&nothing, Some("nothing"));
         faces.add_named(&scroll, Some("grid"));
-        Self { faces, grid, store, ids: RefCell::default() }
+        let gallery = Rc::new(Self { faces, list, rows, now: RefCell::default(), parts: RefCell::default(), columns: Cell::new(6), store, ids: RefCell::default(), query: RefCell::default() });
+        scroll.hadjustment().connect_page_size_notify(glib::clone!(#[weak] gallery, move |room| {
+            let columns = ((room.page_size() / 140.) as usize).clamp(3, 12);
+            if gallery.columns.replace(columns) != columns {
+                // Not while everything is getting its place.
+                glib::idle_add_local_once(glib::clone!(#[weak] gallery, move || gallery.lay()));
+            }
+        }));
+        gallery
     }
 
     pub fn widget(&self) -> &gtk::Stack {
         &self.faces
     }
 
-    pub fn show(&self, shown: &Rc<Shown>, view: &View, album: Option<i64>) {
-        if self.grid.factory().is_none() {
+    pub fn show(self: &Rc<Self>, shown: &Rc<Shown>, view: &View, album: Option<i64>) {
+        if self.list.factory().is_none() {
             self.connect(shown);
         }
-        let all = pictures(view, album);
+        let mut all = pictures(view, album);
+        if album.is_some() {
+            // An album is read from the front.
+            all.sort_by_key(|p| (p.taken, p.id));
+        }
+        let query = self.query.borrow().trim().to_string();
+        find(view, &mut all, &query);
         let ids: Vec<i64> = all.iter().map(|p| p.id).collect();
         let old = self.ids.replace(ids.clone());
-        // Only what changed, so that the grid stays where it is.
-        let same = old.iter().zip(&ids).take_while(|(a, b)| a == b).count();
-        let tail = old[same..].iter().rev().zip(ids[same..].iter().rev()).take_while(|(a, b)| a == b).count();
-        let new: Vec<glib::BoxedAnyObject> = all.into_iter().skip(same).take(ids.len() - same - tail).map(glib::BoxedAnyObject::new).collect();
-        if !new.is_empty() || old.len() != ids.len() {
-            self.store.splice(same as u32, (old.len() - same - tail) as u32, &new);
+        exchange(&self.store, &old, &ids, |i| glib::BoxedAnyObject::new(copy(&all[i])));
+
+        let album = album.and_then(|id| view.albums.iter().find(|a| a.id == id));
+        let mut parts: Vec<Part> = album.map(|a| Part { title: String::new(), about: Some((a.id, None, texts::of(a, None))), pictures: vec![] }).into_iter().collect();
+        for p in &all {
+            let title = written(p.taken, &if album.is_some() { tr("%A, %-d. %B %Y", "%A, %-d %B %Y") } else { "%B %Y".into() });
+            if parts.last().is_none_or(|l| l.title != title) {
+                let day = p.taken.div_euclid(A_DAY) as i32;
+                parts.push(Part { title, about: album.map(|a| (a.id, Some(day), texts::of(a, Some(day)))), pictures: vec![] });
+            }
+            parts.last_mut().expect("just put in").pictures.push(Small { id: p.id, taken: p.taken, seconds: p.video_seconds });
         }
-        self.faces.set_visible_child_name(if ids.is_empty() { "empty" } else { "grid" });
+        if *self.parts.borrow() != parts {
+            self.parts.replace(parts);
+            self.lay();
+        }
+        self.faces.set_visible_child_name(if !ids.is_empty() { "grid" } else if query.is_empty() { "empty" } else { "nothing" });
     }
 
-    fn connect(&self, shown: &Rc<Shown>) {
-        let factory = gtk::SignalListItemFactory::new();
-        factory.connect_setup(|_, item| item.downcast_ref::<gtk::ListItem>().expect("a list item").set_child(Some(&Tile::new())));
-        let core = shown.core.clone();
-        factory.connect_bind(move |_, item| {
-            let item = item.downcast_ref::<gtk::ListItem>().expect("a list item");
-            let (Some(tile), Some(picture)) = (item.child().and_downcast::<Tile>(), item.item().and_downcast::<glib::BoxedAnyObject>()) else { return };
-            let picture = picture.borrow::<PictureView>();
-            tile.show(&core, picture.id);
-            item.set_accessible_label(&format!("{}, {}", tr("Foto", "Photo"), day(picture.taken)));
-        });
-        factory.connect_unbind(|_, item| {
-            if let Some(tile) = item.downcast_ref::<gtk::ListItem>().and_then(|i| i.child()).and_downcast::<Tile>() {
-                tile.clear();
-            }
-        });
-        self.grid.set_factory(Some(&factory));
-        let store = self.store.clone();
-        self.grid.connect_activate(glib::clone!(#[strong] shown, move |_, at| Viewer::open(&shown, &store, at)));
+    fn lay(&self) {
+        let columns = self.columns.get();
+        let rows: Vec<Row> = self.parts.borrow().iter().flat_map(|p| {
+            [Row::Head { title: p.title.clone(), about: p.about.clone() }].into_iter().chain(p.pictures.chunks(columns).map(|c| Row::Pictures(c.to_vec(), columns))).collect::<Vec<_>>()
+        }).collect();
+        let old = self.now.replace(rows.clone());
+        exchange(&self.rows, &old, &rows, |i| glib::BoxedAnyObject::new(rows[i].clone()));
     }
+
+    fn connect(self: &Rc<Self>, shown: &Rc<Shown>) {
+        let factory = gtk::SignalListItemFactory::new();
+        factory.connect_setup(|_, item| {
+            let item = item.downcast_ref::<gtk::ListItem>().expect("a list item");
+            item.set_activatable(false);
+            item.set_focusable(false);
+        });
+        factory.connect_bind(glib::clone!(#[weak(rename_to = gallery)] self, #[weak] shown, move |_, item| {
+            let item = item.downcast_ref::<gtk::ListItem>().expect("a list item");
+            let Some(row) = item.item().and_downcast::<glib::BoxedAnyObject>() else { return };
+            let child = match &*row.borrow::<Row>() {
+                Row::Head { title, about } => head(&shown, title, about.as_ref()),
+                Row::Pictures(pictures, columns) => gallery.row(&shown, pictures, *columns),
+            };
+            item.set_child(Some(&child));
+        }));
+        factory.connect_unbind(|_, item| item.downcast_ref::<gtk::ListItem>().expect("a list item").set_child(gtk::Widget::NONE));
+        self.list.set_factory(Some(&factory));
+    }
+
+    fn row(self: &Rc<Self>, shown: &Rc<Shown>, pictures: &[Small], columns: usize) -> gtk::Box {
+        let row = gtk::Box::builder().spacing(6).homogeneous(true).build();
+        for picture in pictures {
+            let (tile, id) = (Tile::new(), picture.id);
+            tile.show(&shown.core, id);
+            if let Some(seconds) = picture.seconds {
+                tile.lasts(seconds);
+            }
+            let button = gtk::Button::builder().child(&tile).build();
+            button.add_css_class("flat");
+            button.add_css_class("tile");
+            let what = if picture.seconds.is_some() { tr("Video", "Video") } else { tr("Foto", "Photo") };
+            button.update_property(&[gtk::accessible::Property::Label(&format!("{what}, {}", day(picture.taken)))]);
+            button.connect_clicked(glib::clone!(#[weak(rename_to = gallery)] self, #[weak] shown, move |_| {
+                let at = gallery.ids.borrow().iter().position(|i| *i == id);
+                if let Some(at) = at {
+                    Viewer::open(&shown, &gallery.store, at as u32);
+                }
+            }));
+            row.append(&button);
+        }
+        for _ in pictures.len()..columns {
+            row.append(&gtk::Box::new(gtk::Orientation::Horizontal, 0));
+        }
+        row
+    }
+}
+
+fn head(shown: &Rc<Shown>, title: &str, about: Option<&(i64, Option<i32>, Words)>) -> gtk::Box {
+    let whole = gtk::Box::builder().orientation(gtk::Orientation::Vertical).margin_top(if title.is_empty() { 0 } else { 12 }).margin_bottom(6).build();
+    let name = gtk::Label::builder().label(title).xalign(0.).hexpand(true).wrap(true).accessible_role(gtk::AccessibleRole::Heading).build();
+    name.add_css_class("title-4");
+    let Some((album, day, words)) = about else {
+        whole.append(&name);
+        return whole;
+    };
+    let lines = texts::lines(shown, *album, *day, words);
+    lines.set_hexpand(true);
+    let what = if day.is_some() { title.to_string() } else { tr("Text zum Album", "Text for the Album") };
+    let top = gtk::Box::new(gtk::Orientation::Horizontal, 6);
+    if day.is_some() {
+        top.append(&name);
+        top.append(&texts::edit(*album, *day, &what, words, shown));
+        whole.append(&top);
+        whole.append(&lines);
+    } else if words.text.is_empty() {
+        let button = gtk::Button::builder().label(tr("Text schreiben", "Write Text")).halign(gtk::Align::Start).build();
+        let album = *album;
+        button.connect_clicked(glib::clone!(#[weak] shown, move |_| texts::write(&shown, album, None, &what, String::new())));
+        whole.append(&button);
+        whole.append(&lines);
+    } else {
+        top.append(&lines);
+        top.append(&texts::edit(*album, None, &what, words, shown));
+        whole.append(&top);
+    }
+    whole
 }
 
 /// What the family says about a picture.
@@ -265,7 +440,9 @@ struct Viewer {
     title: adw::WindowTitle,
     back: gtk::Button,
     next: gtk::Button,
-    original: RefCell<Option<glib::Bytes>>,
+    film: RefCell<Option<Film>>,
+    screen: gtk::Picture,
+    controls: gtk::MediaControls,
     save: gtk::Button,
     talk: Talk,
 }
@@ -283,6 +460,13 @@ impl Viewer {
         let faces = gtk::Stack::builder().transition_type(gtk::StackTransitionType::Crossfade).transition_duration(150).build();
         faces.add_named(&adw::Spinner::builder().width_request(48).height_request(48).halign(gtk::Align::Center).valign(gtk::Align::Center).build(), Some("wait"));
         faces.add_named(&picture, Some("picture"));
+        let screen = gtk::Picture::builder().content_fit(gtk::ContentFit::Contain).build();
+        let controls = gtk::MediaControls::builder().valign(gtk::Align::End).halign(gtk::Align::Center).width_request(320).margin_bottom(12).margin_start(12).margin_end(12).build();
+        controls.add_css_class("osd");
+        controls.add_css_class("toolbar");
+        let cinema = gtk::Overlay::builder().child(&screen).build();
+        cinema.add_overlay(&controls);
+        faces.add_named(&cinema, Some("film"));
         faces.add_named(&adw::StatusPage::builder().icon_name("image-missing-symbolic").title(tr("Hier nicht zu sehen", "Cannot Be Shown Here")).description(tr("Das Original ist da und lässt sich speichern.", "The original is here and can be saved.")).build(), Some("other"));
         let (back, next) = (arrow("go-previous-symbolic", &tr("Voriges Bild", "Previous Picture"), gtk::Align::Start), arrow("go-next-symbolic", &tr("Nächstes Bild", "Next Picture"), gtk::Align::End));
         let over = gtk::Overlay::builder().child(&faces).build();
@@ -306,7 +490,12 @@ impl Viewer {
         fits.add_breakpoint(narrow);
         let page = adw::NavigationPage::builder().child(&fits).title(tr("Foto", "Photo")).build();
 
-        let viewer = Rc::new(Self { shown: shown.clone(), store: store.clone(), at: Cell::new(at), picture, faces, title, back, next, original: RefCell::default(), save, talk });
+        let viewer = Rc::new(Self { shown: shown.clone(), store: store.clone(), at: Cell::new(at), picture, faces, title, back, next, film: RefCell::default(), screen, controls, save, talk });
+        // New pictures may come in before the one that is open.
+        store.connect_items_changed(glib::clone!(#[weak] viewer, move |_, from, gone, new| viewer.shifted(from, gone, new)));
+        let click = gtk::GestureClick::new();
+        click.connect_released(glib::clone!(#[weak] viewer, move |_, _, _, _| viewer.pause_or_play()));
+        viewer.screen.add_controller(click);
         viewer.talk.entry.connect_activate(glib::clone!(#[weak] viewer, move |_| viewer.say()));
         viewer.talk.send.connect_clicked(glib::clone!(#[weak] viewer, move |_| viewer.say()));
         viewer.back.connect_clicked(glib::clone!(#[weak] viewer, move |_| viewer.turn(-1)));
@@ -335,6 +524,7 @@ impl Viewer {
             match key {
                 gdk::Key::Left => viewer.turn(-1),
                 gdk::Key::Right => viewer.turn(1),
+                gdk::Key::space if viewer.film.borrow().is_some() => viewer.pause_or_play(),
                 gdk::Key::F11 => {
                     window.set_fullscreened(!window.is_fullscreen());
                     bars.set_reveal_top_bars(!window.is_fullscreen());
@@ -349,13 +539,43 @@ impl Viewer {
         }));
         page.add_controller(keys);
         let window = shown.window.clone();
-        page.connect_hidden(move |_| window.unfullscreen());
+        page.connect_hidden(glib::clone!(#[weak] viewer, move |_| {
+            viewer.stop();
+            window.unfullscreen();
+        }));
         viewer.load();
         shown.pages.push(&page);
     }
 
     fn now(&self) -> Option<PictureView> {
         Some(copy(&self.store.item(self.at.get()).and_downcast::<glib::BoxedAnyObject>()?.borrow::<PictureView>()))
+    }
+
+    fn shifted(&self, from: u32, gone: u32, new: u32) {
+        let at = self.at.get();
+        if from + gone <= at {
+            self.at.set(at - gone + new);
+        }
+        self.arrows();
+    }
+
+    fn arrows(&self) {
+        self.back.set_visible(self.at.get() > 0);
+        self.next.set_visible(self.at.get() + 1 < self.store.n_items());
+    }
+
+    fn pause_or_play(&self) {
+        if let Some(film) = &*self.film.borrow() {
+            film.set_playing(!film.is_playing());
+        }
+    }
+
+    fn stop(&self) {
+        self.screen.set_paintable(gdk::Paintable::NONE);
+        self.controls.set_media_stream(gtk::MediaStream::NONE);
+        if let Some(film) = self.film.take() {
+            film.close();
+        }
     }
 
     fn turn(self: &Rc<Self>, by: i32) {
@@ -371,20 +591,20 @@ impl Viewer {
         self.title.set_title(&day(picture.taken));
         self.title.set_subtitle(&picture.by);
         self.picture.set_alternative_text(Some(&format!("{}, {}", day(picture.taken), picture.by)));
-        self.back.set_visible(self.at.get() > 0);
-        self.next.set_visible(self.at.get() + 1 < self.store.n_items());
+        self.arrows();
+        self.stop();
         glib::spawn_future_local({
             let viewer = self.clone();
             async move { viewer.listen().await }
         });
-        self.original.replace(None);
         self.save.set_sensitive(false);
         self.faces.set_visible_child_name("wait");
         let viewer = Rc::downgrade(self);
         glib::spawn_future_local(async move {
             loop {
                 let Some(core) = viewer.upgrade().map(|v| v.shown.core.clone()) else { return };
-                let bytes = core.original(&picture).await;
+                let film = picture.video_seconds.is_some();
+                let bytes = if film { core.arrived(picture.id).await.then(|| glib::Bytes::from_static(&[])) } else { core.original(&picture).await };
                 // Somebody turned the page meanwhile.
                 let Some(viewer) = viewer.upgrade().filter(|v| v.now().is_some_and(|p| p.id == picture.id)) else { return };
                 let Some(bytes) = bytes else {
@@ -392,8 +612,11 @@ impl Viewer {
                     glib::timeout_future_seconds(1).await;
                     continue;
                 };
-                viewer.original.replace(Some(bytes.clone()));
                 viewer.save.set_sensitive(true);
+                if film {
+                    viewer.play(&picture);
+                    return;
+                }
                 let painted = paint(bytes).await;
                 if viewer.now().is_some_and(|p| p.id == picture.id) {
                     viewer.picture.set_paintable(painted.as_ref());
@@ -402,6 +625,22 @@ impl Viewer {
                 return;
             }
         });
+    }
+
+    fn play(self: &Rc<Self>, picture: &PictureView) {
+        let Ok(film) = Film::open(self.shown.core.album.clone(), picture.id, picture.bytes) else {
+            return self.faces.set_visible_child_name("other");
+        };
+        film.connect_prepared_notify(glib::clone!(#[weak(rename_to = viewer)] self, move |_| viewer.faces.set_visible_child_name("film")));
+        film.connect_error_notify(glib::clone!(#[weak(rename_to = viewer)] self, move |film| {
+            if film.error().is_some() && viewer.film.borrow().as_ref() == Some(film) {
+                viewer.faces.set_visible_child_name("other");
+            }
+        }));
+        self.screen.set_paintable(Some(&film));
+        self.screen.set_alternative_text(Some(&format!("{}, {}", day(picture.taken), picture.by)));
+        self.controls.set_media_stream(Some(&film));
+        self.film.replace(Some(film));
     }
 
     async fn listen(&self) {
@@ -429,12 +668,13 @@ impl Viewer {
     }
 
     async fn keep(&self) {
-        let (Some(bytes), Some(picture)) = (self.original.borrow().clone(), self.now()) else { return };
-        let end = match picture.mime.as_str() { "image/jpeg" => "jpg", other => other.split('/').next_back().unwrap_or("bin") };
+        let Some(picture) = self.now() else { return };
+        let end = match picture.mime.as_str() { "image/jpeg" => "jpg", "video/quicktime" => "mov", "video/x-matroska" => "mkv", other => other.split('/').next_back().unwrap_or("bin") };
         let name = glib::DateTime::from_unix_utc(picture.taken).and_then(|t| t.format("%Y-%m-%d %H.%M.%S")).unwrap_or_default();
         let Ok(file) = gtk::FileDialog::builder().initial_name(format!("{name}.{end}")).build().save_future(Some(&self.shown.window)).await else { return };
-        let done = file.replace_contents_future(bytes, None, false, gio::FileCreateFlags::NONE).await;
-        self.shown.toasts.add_toast(adw::Toast::new(&done.map_or_else(|(_, e)| e.to_string(), |_| tr("Original gespeichert", "Original saved"))));
+        if self.shown.tell(self.shown.core.save(&picture, &file).await).is_some() {
+            self.shown.toasts.add_toast(adw::Toast::new(&tr("Original gespeichert", "Original saved")));
+        }
     }
 }
 
@@ -490,7 +730,7 @@ impl Albums {
             let (id, title) = (*id, title.clone());
             button.connect_clicked(glib::clone!(#[weak] shown, move |_| {
                 let Some(view) = shown.view.borrow().clone() else { return };
-                let inside = Rc::new(Gallery::new());
+                let inside = Gallery::new();
                 inside.show(&shown, &view, Some(id));
                 let bars = adw::ToolbarView::builder().content(inside.widget()).build();
                 let top = adw::HeaderBar::new();

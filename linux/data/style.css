@@ -1,0 +1,19 @@
+.rows > row { padding: 3px 12px; }
+.rows > row:first-child { padding-top: 12px; }
+button.tile { padding: 0; border-radius: 12px; }
+.length { padding: 1px 8px; border-radius: 99px; background: rgb(0 0 0 / 60%); color: white; }
+
+/* Each family has a colour of its own, as soon as there are several. */
+.family-0 { --family: var(--accent-bg-color); }
+.family-1 { --family: var(--accent-purple); }
+.family-2 { --family: var(--accent-green); }
+.family-3 { --family: var(--accent-orange); }
+.family-4 { --family: var(--accent-pink); }
+.family-5 { --family: var(--accent-teal); }
+.family-0 > .top-bar, .family-0 > .bottom-bar, .family-1 > .top-bar, .family-1 > .bottom-bar, .family-2 > .top-bar, .family-2 > .bottom-bar, .family-3 > .top-bar, .family-3 > .bottom-bar, .family-4 > .top-bar, .family-4 > .bottom-bar, .family-5 > .top-bar, .family-5 > .bottom-bar {
+  background: color-mix(in srgb, var(--family) 22%, var(--headerbar-bg-color));
+}
+.family-0 menubutton.family > button, .family-1 menubutton.family > button, .family-2 menubutton.family > button, .family-3 menubutton.family > button, .family-4 menubutton.family > button, .family-5 menubutton.family > button {
+  background: var(--family);
+  color: white;
+}

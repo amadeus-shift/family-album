@@ -1,5 +1,7 @@
 package ch.familyalbum
 
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Intent
 import android.os.StatFs
 import android.provider.Settings
@@ -10,11 +12,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -31,10 +36,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
+import kotlinx.coroutines.delay
 
 fun free(context: android.content.Context) = StatFs(context.filesDir.path).availableBytes
 
@@ -43,17 +50,23 @@ fun SettingsPage(family: Family, albums: List<Album>, node: Node, open: (Screen)
     val context = LocalContext.current
     val prefs = remember { Prefs(context) }
     var mobile by remember { mutableStateOf(prefs.mobileData) }
+    var background by remember { mutableStateOf(prefs.background) }
     var renaming by rememberSaveable { mutableStateOf(false) }
-    var leaving by rememberSaveable { mutableStateOf(false) }
     val used = albums.filter { it.away == null }.sumOf { it.bytes }
     val bin = albums.filter { it.deleted != null }
     Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
         val updates = remember { Update.own(context) }
         var automatic by remember { mutableStateOf(Update.automatic(context)) }
-        val count = 6 + (if (bin.isEmpty()) 0 else 1) + if (updates) 1 else 0
+        val count = 7 + (if (node.throughVolla) 0 else 1) + (if (bin.isEmpty()) 0 else 1) + if (updates) 1 else 0
         var i = 0
         Choice(stringResource(R.string.your_name), family.self.name, group(i++, count)) { renaming = true }
         Choice(stringResource(R.string.your_devices), pluralStringResource(R.plurals.devices, family.devices.size, family.devices.size), group(i++, count)) { open(Screen.Devices) }
+        fun receive() {
+            background = !background
+            prefs.background = background
+            Sync.plan(context)
+        }
+        if (!node.throughVolla) Choice(stringResource(R.string.background), stringResource(R.string.background_what), group(i++, count), end = { Switch(background, null) }) { receive() }
         fun switch() {
             mobile = !mobile
             prefs.mobileData = mobile
@@ -72,9 +85,9 @@ fun SettingsPage(family: Family, albums: List<Album>, node: Node, open: (Screen)
         }
         if (updates) Choice(stringResource(R.string.auto_update), stringResource(R.string.auto_update_what), group(i++, count), end = { Switch(automatic, null) }) { update() }
         val version = remember { context.packageManager.getPackageInfo(context.packageName, 0).versionName }
+        Choice(stringResource(R.string.support), stringResource(R.string.support_what), group(i++, count), end = { Icon(Icons.heart, null, tint = MaterialTheme.colorScheme.primary) }) { open(Screen.Support) }
         Choice(stringResource(R.string.about), stringResource(R.string.version, version!!), group(i, count)) { open(Screen.About) }
     }
-    BigButton(stringResource(R.string.leave), Modifier.padding(top = 24.dp), quiet = true) { leaving = true }
     if (renaming) {
         var name by rememberSaveable { mutableStateOf(family.self.name) }
         val done = {
@@ -87,15 +100,6 @@ fun SettingsPage(family: Family, albums: List<Album>, node: Node, open: (Screen)
             NameField(name, stringResource(R.string.your_name), focused = true, onDone = done) { name = it }
             BigButton(stringResource(R.string.done), Modifier.padding(top = 12.dp), enabled = name.isNotBlank(), onClick = done)
         }
-    }
-    // The family must not be left without a head while there is somebody to take over.
-    val stuck = family.self.role == Role.Founder && family.members.size > 1
-    if (leaving) Ask(
-        stringResource(if (stuck) R.string.hand_over_first else R.string.leave_ask), stringResource(if (stuck) R.string.hand_over_first_why else if (family.members.size > 1) R.string.leave_why else R.string.leave_alone),
-        stringResource(if (stuck) R.string.understood else R.string.leave_yes), danger = !stuck, onNo = { leaving = false },
-    ) {
-        leaving = false
-        if (!stuck) node.leave()
     }
 }
 
@@ -183,6 +187,32 @@ fun AboutPage(back: () -> Unit) = Page(stringResource(R.string.app_name), back) 
     Text(stringResource(R.string.built_with), Modifier.padding(8.dp, 0.dp, 8.dp, 12.dp), style = MaterialTheme.typography.titleLargeEmphasized)
     Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
         libraries.forEachIndexed { i, (name, licence) -> Choice(name, licence, group(i, libraries.size), onClick = null) }
+    }
+}
+
+private const val COFFEE = "buymeacoffee.com/alphamiro"
+private const val LIGHTNING = "m.g@cake.cash"
+
+/** Both open where one can pay: the page in the browser, the address in a Lightning wallet. Without one it is copied. */
+@Composable
+fun SupportPage(back: () -> Unit) = Page(stringResource(R.string.support), back) {
+    val context = LocalContext.current
+    var copied by remember { mutableStateOf(false) }
+    if (copied) LaunchedEffect(Unit) {
+        delay(2_000)
+        copied = false
+    }
+    fun copy() {
+        context.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("Lightning", LIGHTNING))
+        copied = true
+    }
+    fun open(address: String) = runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, address.toUri())) }.isSuccess
+    Text(stringResource(R.string.support_why), Modifier.padding(8.dp, 0.dp, 8.dp, 20.dp), style = MaterialTheme.typography.bodyLarge)
+    Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+        Choice("Buy Me a Coffee", COFFEE, group(0, 2), start = { Sign(Icons.coffee) }) { open("https://$COFFEE") }
+        Choice("Lightning", if (copied) stringResource(R.string.copied) else LIGHTNING, group(1, 2), start = { Sign(Icons.bolt) }, end = {
+            IconButton(::copy) { Icon(if (copied) Icons.check else Icons.copy, stringResource(R.string.copy)) }
+        }) { if (!open("lightning:$LIGHTNING")) copy() }
     }
 }
 

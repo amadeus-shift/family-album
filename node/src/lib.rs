@@ -194,6 +194,14 @@ pub struct FamilyView {
     pub waiting: bool,
     pub spent: bool,
     pub removed: bool,
+    /// On the way out: gone as soon as the others have everything.
+    pub leaving: bool,
+    /// Its colour on this device: a number that no other family here has.
+    pub shade: u32,
+    /// So many days until the head's decision takes the family from everybody.
+    pub ends: Option<u32>,
+    /// Pictures that nobody else in the family has yet.
+    pub only_here: u32,
     /// Let in, but not looked at since.
     pub fresh: bool,
     /// Pictures arrived there that the person has not seen.
@@ -288,7 +296,11 @@ impl Home {
     }
 
     fn inside(&self) -> bool {
-        self.engine.see(|s| matches!(place(s), Where::Inside))
+        self.engine.see(|s| matches!(place(s), Where::Inside) && s.saved.leaving.is_none())
+    }
+
+    fn leaving(&self) -> bool {
+        self.engine.see(|s| s.saved.leaving.is_some())
     }
 }
 
@@ -316,7 +328,7 @@ pub struct Album {
     dir: PathBuf,
     key: [u8; 32],
     /// Only one family at a time comes or goes.
-    moving: tokio::sync::Mutex<()>,
+    moving: Arc<tokio::sync::Mutex<()>>,
     runtime: tokio::runtime::Runtime,
     listener: Arc<dyn Listener>,
     pace: Arc<AtomicU64>,
@@ -342,14 +354,16 @@ impl Album {
         if began.elapsed() > Duration::from_secs(1) {
             tracing::warn!("slow start: Holochain {ready:?}, families {:?}", began.elapsed() - ready);
         }
+        paint(&homes.all);
         let homes = Arc::new(RwLock::new(homes));
         let (pace, awake) = (Arc::new(AtomicU64::new(1000)), Arc::new(tokio::sync::Notify::new()));
+        let moving: Arc<tokio::sync::Mutex<()>> = Default::default();
         let album = Arc::new(Self {
             homes: homes.clone(),
             conductor,
-            dir,
+            dir: dir.clone(),
             key,
-            moving: Default::default(),
+            moving: moving.clone(),
             runtime,
             listener: listener.clone(),
             pace: pace.clone(),
@@ -362,7 +376,22 @@ impl Album {
                 let rounds = futures::future::join_all(all.iter().map(|h| h.engine.tick())).await;
                 // One family in trouble must not stop the others.
                 rounds.iter().filter_map(|r| r.as_ref().err()).for_each(|e| tracing::warn!("round failed: {e}"));
-                if rounds.iter().any(|r| matches!(r, Ok(true))) {
+                let mut changed = rounds.iter().any(|r| matches!(r, Ok(true)));
+                for home in all.iter().filter(|h| h.leaving() || h.engine.see(|s| s.ends().is_some() != s.saved.ends_since.is_some() || s.ends().is_some())) {
+                    let gone = async {
+                        if !home.engine.part().await? {
+                            return Ok(false);
+                        }
+                        let _moving = moving.lock().await;
+                        // Somebody may have come back in this moment.
+                        if home.engine.part().await? { clear(&homes, &dir, home).await.map(|_| true) } else { Ok(false) }
+                    };
+                    match gone.await {
+                        Ok(gone) => changed |= gone,
+                        Err(e) => tracing::warn!("leaving failed: {e}"),
+                    }
+                }
+                if changed {
                     listener.changed();
                 }
                 let wait = Duration::from_millis(pace.load(Ordering::Relaxed));
@@ -398,7 +427,14 @@ impl Album {
 
     /// The family being shown, and a short look at all others.
     pub fn view(&self) -> View {
-        let home = self.home();
+        let mut home = self.home();
+        // The one being shown may have come to its end.
+        if let Some(other) = self.all().into_iter().find(|h| h.inside()).filter(|_| home.id() == 0) {
+            match self.show(&other) {
+                Ok(()) => home = other,
+                Err(e) => tracing::warn!("could not show another family: {e}"),
+            }
+        }
         let (mut view, index) = home.engine.see(view);
         *home.pictures.write().unwrap() = index;
         if matches!(view.place, Where::Inside) && !home.engine.see(|s| s.saved.visited) {
@@ -429,8 +465,10 @@ impl Album {
         self.run(async {
             let _moving = self.moving.lock().await;
             let known = self.all().into_iter().find(|h| h.engine.see(|s| s.saved.family.as_ref().is_some_and(|f| f.seed == ticket.network)));
-            if let Some(home) = known.as_ref().filter(|h| h.inside()) {
-                return self.show(home);
+            if let Some(home) = &known {
+                if home.leaving() && home.engine.stay().await? || home.inside() {
+                    return self.show(home);
+                }
             }
             let home = match known {
                 Some(home) => home,
@@ -457,27 +495,55 @@ impl Album {
     /// Takes a family with all pictures off this device. The others in it keep everything.
     pub fn forget(&self, family: i64) -> Result<()> {
         let home = self.family(family)?;
+        if !home.engine.hurry()? {
+            self.listener.changed();
+            return Ok(());
+        }
         self.run(async {
             let _moving = self.moving.lock().await;
-            home.engine.forget().await?;
-            let next = {
-                let mut homes = self.homes.write().unwrap();
-                if homes.all.len() < 2 {
-                    return Ok(());
-                }
-                let shown = homes.current().dir == home.dir;
-                homes.all.retain(|h| h.dir != home.dir);
-                shown.then(|| homes.all.iter().find(|h| h.inside()).unwrap_or(&homes.all[0]).clone())
-            };
-            std::fs::remove_dir_all(self.dir.join(&home.dir)).map_err(fail)?;
-            next.map_or(Ok(()), |next| self.show(&next))
+            if self.all().len() > 1 {
+                self.aside(&home).await?;
+            }
+            clear(&self.homes, &self.dir, &home).await
         })
     }
 
-    pub fn leave(&self, family: i64) -> Result<()> {
+    /// The person goes. The family disappears from view at once, and from this device as soon as
+    /// the others have all pictures and know of it. The head has to name an heir from among the people.
+    pub fn leave(&self, family: i64, heir: Option<i64>) -> Result<()> {
         let home = self.family(family)?;
-        let me = home.engine.see(State::me).ok_or_else(|| fail("not in a family"))?;
-        self.run(home.engine.remove(me))
+        let heir = heir.map(|h| home.engine.see(|s| s.family.people.keys().find(|p| id(*p) == h).copied()).ok_or_else(|| fail("no such person"))).transpose()?;
+        if self.runtime.block_on(home.engine.leave(heir))? {
+            return self.forget(family);
+        }
+        self.run(async {
+            let _moving = self.moving.lock().await;
+            self.aside(&home).await
+        })?;
+        self.awake.notify_one();
+        Ok(())
+    }
+
+    /// Ends a family for everybody. Here it is out of sight at once; the others have thirty days to
+    /// save pictures. Only for the head, who can also take it back until then.
+    pub fn dissolve(&self, family: i64) -> Result<()> {
+        let home = self.family(family)?;
+        self.run(async {
+            home.engine.dissolve().await?;
+            let _moving = self.moving.lock().await;
+            self.aside(&home).await
+        })
+    }
+
+    /// Back into a family that one was about to leave. False if it is too late.
+    pub fn stay(&self, family: i64) -> Result<bool> {
+        let home = self.family(family)?;
+        let back = self.runtime.block_on(home.engine.stay())?;
+        if back {
+            self.show(&home)?;
+        }
+        self.listener.changed();
+        Ok(back)
     }
 
     // ---- The family being shown ----
@@ -524,13 +590,18 @@ impl Album {
         self.say(family::Fact::TakeoverStop)
     }
 
+    /// Gives the family another name. For admins.
+    pub fn rename_family(&self, name: String) -> Result<()> {
+        self.say(family::Fact::Rename { family: name })
+    }
+
     pub fn rename(&self, name: String) -> Result<()> {
         self.say(family::Fact::Name { name })
     }
 
     /// The person opened the app. Told to each family at most once a day.
     pub fn opened(&self) -> Result<()> {
-        for home in self.all() {
+        for home in self.all().into_iter().filter(|h| !h.leaving()) {
             let due = home.engine.see(|s| s.me().and_then(|me| s.family.people.get(&me)).is_some_and(|p| p.removed.is_none() && p.opened + DAY < now()));
             if due {
                 self.run(home.engine.say(family::Fact::Opened))?;
@@ -733,8 +804,7 @@ impl Album {
 
     /// The one being shown if it has no family yet, or a new one that nobody sees so far.
     async fn empty_home(&self) -> Result<Arc<Home>> {
-        let home = self.home();
-        if home.id() == 0 {
+        if let Some(home) = [self.home()].into_iter().chain(self.all()).find(|h| h.id() == 0) {
             return Ok(home);
         }
         let dir = format!("{OWN}-{}", now());
@@ -743,11 +813,30 @@ impl Album {
         Ok(Arc::new(Home { dir, engine: Arc::new(engine), pictures: Default::default() }))
     }
 
+    /// If this one is being shown, something else takes its place.
+    async fn aside(&self, home: &Arc<Home>) -> Result<()> {
+        if self.home().dir != home.dir {
+            return Ok(());
+        }
+        let others: Vec<_> = self.all().into_iter().filter(|h| h.dir != home.dir && !h.leaving()).collect();
+        let readable = |h: &&Arc<Home>| h.engine.see(|s| matches!(place(s), Where::Removed));
+        let next = match others.iter().find(|h| h.inside()).or_else(|| others.iter().find(readable)).or(others.first()) {
+            Some(next) => next.clone(),
+            None => {
+                let new = self.empty_home().await?;
+                self.keep(&new);
+                new
+            }
+        };
+        self.show(&next)
+    }
+
     fn keep(&self, home: &Arc<Home>) {
         let mut homes = self.homes.write().unwrap();
         if homes.all.iter().all(|h| h.dir != home.dir) {
             homes.all.push(home.clone());
         }
+        paint(&homes.all);
     }
 
     fn show(&self, home: &Arc<Home>) -> Result<()> {
@@ -794,6 +883,31 @@ impl Album {
 }
 
 /// Directories of all families on this device, oldest first; there is always one.
+/// Gives every family without a colour the first one that is free.
+fn paint(homes: &[Arc<Home>]) {
+    let shade = |h: &Arc<Home>| h.engine.see(|s| s.saved.shade);
+    for home in homes.iter().filter(|h| h.id() != 0 && shade(h).is_none()) {
+        let taken: Vec<u32> = homes.iter().filter_map(shade).collect();
+        let free = (0..).find(|n| !taken.contains(n));
+        if let Err(e) = home.engine.note(|s| s.shade = free) {
+            tracing::warn!("could not keep the colour: {e}");
+        }
+    }
+}
+
+/// Takes a family with all its pictures off this device.
+async fn clear(homes: &RwLock<Homes>, dir: &Path, home: &Arc<Home>) -> Result<()> {
+    home.engine.forget().await?;
+    {
+        let mut homes = homes.write().unwrap();
+        if homes.all.len() < 2 || homes.current().dir == home.dir {
+            return Ok(());
+        }
+        homes.all.retain(|h| h.dir != home.dir);
+    }
+    std::fs::remove_dir_all(dir.join(&home.dir)).map_err(fail)
+}
+
 fn places(dir: &Path) -> Result<Vec<String>> {
     let mut all: Vec<String> = match std::fs::read_dir(dir) {
         Ok(entries) => entries.flatten().filter_map(|e| e.file_name().into_string().ok()).filter(|n| n == OWN || n.starts_with("own-")).collect(),
@@ -844,6 +958,8 @@ fn family_view(s: &State) -> Option<FamilyView> {
     let here = place(s);
     let me = s.me().unwrap_or_default();
     let (waiting, removed) = (matches!(here, Where::Waiting { .. }), matches!(here, Where::Removed));
+    let leaving = s.saved.leaving.is_some();
+    let quiet = waiting || removed || leaving;
     let family = &s.family;
     let arrived = || family.albums.values().filter(|a| a.deleted.is_none()).any(|a| s.album(&a.id).is_some_and(|c| c.pictures.iter().any(|(hash, p)| p.by != me && s.arrived(&a.id, hash) > s.saved.seen)));
     Some(FamilyView {
@@ -853,11 +969,15 @@ fn family_view(s: &State) -> Option<FamilyView> {
         waiting,
         spent: matches!(here, Where::Waiting { spent: true, .. }),
         removed,
-        fresh: !waiting && !removed && !s.saved.visited,
-        news: !waiting && !removed && arrived(),
-        asking: if removed || !family.admin(&me) { vec![] } else { asking(s) },
-        takeover: family.takeover.as_ref().filter(|_| family.people.get(&me).is_some_and(|p| p.role == Role::Head)).map(|t| name(s, &t.by)),
-        said: if waiting || removed { vec![] } else { said(s, &me) },
+        leaving,
+        shade: s.saved.shade.unwrap_or(0),
+        ends: s.ends(),
+        only_here: s.only_here() as u32,
+        fresh: !quiet && !s.saved.visited,
+        news: !quiet && arrived(),
+        asking: if quiet || !family.admin(&me) { vec![] } else { asking(s) },
+        takeover: family.takeover.as_ref().filter(|_| !leaving && family.people.get(&me).is_some_and(|p| p.role == Role::Head)).map(|t| name(s, &t.by)),
+        said: if quiet { vec![] } else { said(s, &me) },
     })
 }
 

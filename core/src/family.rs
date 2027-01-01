@@ -14,7 +14,7 @@ pub const DAY: i64 = 86_400_000_000;
 const AT_ONCE: i64 = 600_000_000;
 const ABSENT: i64 = 21 * DAY;
 const NOTICE: i64 = 7 * DAY;
-const BIN: i64 = 30 * DAY;
+pub const BIN: i64 = 30 * DAY;
 
 /// Written in the family network. Unknown ones of later versions are skipped when reading.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -34,6 +34,10 @@ pub enum Fact {
     Head { person: PersonId },
     Takeover,
     TakeoverStop,
+    /// The family itself gets another name.
+    Rename { family: String },
+    /// The head ends the family for everybody, or thinks better of it.
+    Dissolve { on: bool },
     /// The app was opened by hand. At most once a day.
     Opened,
     Album { id: AlbumId, network: [u8; 32], title: String, year: Option<i32> },
@@ -192,6 +196,8 @@ pub struct Family {
     /// What new things are sealed with.
     pub key: KeyId,
     pub takeover: Option<Takeover>,
+    /// Since when the family is about to end.
+    pub dissolved: Option<i64>,
     pub news: Vec<(i64, News)>,
     invites: BTreeMap<[u8; 16], (PersonId, bool)>,
     used: BTreeSet<[u8; 16]>,
@@ -264,6 +270,11 @@ impl Family {
 
     pub fn head(&self) -> Option<PersonId> {
         self.people.values().find(|p| p.role == Role::Head).map(|p| p.id)
+    }
+
+    /// Whether the person went of their own accord.
+    pub fn left(&self, person: &PersonId) -> bool {
+        self.removals.get(person).is_some_and(|(by, _)| by == person)
     }
 
     /// Who spoke with this key in an album network at that time.
@@ -451,6 +462,16 @@ impl Family {
             // The head stays, or the admin thinks better of it.
             Fact::TakeoverStop => {
                 self.takeover.take_if(|t| head || t.by == me);
+            }
+            Fact::Rename { family } => {
+                if admin && !family.trim().is_empty() {
+                    self.name = family.clone();
+                }
+            }
+            Fact::Dissolve { on } => {
+                if head {
+                    self.dissolved = on.then_some(time);
+                }
             }
             Fact::Opened => {
                 let person = self.people.get_mut(&me).expect("active");

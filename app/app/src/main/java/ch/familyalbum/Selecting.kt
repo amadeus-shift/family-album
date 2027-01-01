@@ -60,6 +60,9 @@ class Prefs(context: Context) {
     var mobileData: Boolean
         get() = store.getBoolean("mobileData", false)
         set(value) = store.edit { putBoolean("mobileData", value) }
+    var background: Boolean
+        get() = store.getBoolean("background", true)
+        set(value) = store.edit { putBoolean("background", value) }
     var askedForNotices: Boolean
         get() = store.getBoolean("askedForNotices", false)
         set(value) = store.edit { putBoolean("askedForNotices", value) }

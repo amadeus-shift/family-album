@@ -1,5 +1,5 @@
 //! Several families on one device, through the door the app uses.
-use family_album_node::{Album, Listener, NewPicture, View, Where};
+use family_album_node::{Album, Listener, NewPicture, RoleView, View, Where};
 use kitsune2_bootstrap_srv::{BootstrapSrv, Config};
 use std::io::Write;
 use std::os::fd::IntoRawFd;
@@ -87,7 +87,40 @@ fn several_families() {
 
     assert!(papa.view().families.iter().all(|f| !f.fresh), "both have been looked at");
 
+    // The head gives the group another name, hands it over and is out: at once for her eyes, and
+    // in truth as soon as the others know.
+    mama.switch_to(wandern).unwrap();
+    mama.rename_family("Bergfreunde".into()).unwrap();
+    until("Papa reads the new name", || papa.view().family == "Bergfreunde");
+    let peter = mama.view().people.iter().find(|p| p.name == "Peter").unwrap().id;
+    assert!(mama.leave(wandern, None).is_err());
+    mama.leave(wandern, Some(peter)).unwrap();
+    assert_eq!(mama.view().family, "Muster");
+    until("Mama is out", || names(&mama.view()) == ["Muster"]);
+    until("Papa is the head", || papa.view().people.len() == 1 && matches!(papa.view().people[0].role, RoleView::Head));
+    assert_eq!(count(&papa.view()), 1);
+    // Papa ends the other family for everybody, thinks better of it, and does it all the same.
+    papa.invite(false).unwrap();
+    mama.join(papa.invite(false).unwrap(), "Anna".into()).unwrap();
+    until("Anna is back at the door", || papa.view().asking.len() == 1);
+    papa.confirm(papa.view().asking[0].id).unwrap();
+    until("Anna is in again", || mama.view().families.iter().any(|f| f.fresh));
+    let ends = |who: &Album| who.view().families.iter().find(|f| f.id == wandern).and_then(|f| f.ends);
+    assert!(mama.dissolve(wandern).is_err(), "only the head");
+    papa.dissolve(wandern).unwrap();
+    assert!(papa.view().family == "Arbeit" && papa.view().families.iter().any(|f| f.leaving));
+    until("Anna hears of the end", || ends(&mama) == Some(30));
+    assert!(papa.stay(wandern).unwrap() && papa.view().family == "Bergfreunde");
+    until("and that it goes on", || ends(&mama).is_none());
+    papa.dissolve(wandern).unwrap();
     papa.forget(wandern).unwrap();
+    until("gone for Papa", || names(&papa.view()) == ["Arbeit"]);
+    assert_eq!(ends(&mama), Some(30), "she still has her time");
+    mama.forget(wandern).unwrap();
+
+    mama.leave(muster, None).unwrap();
+    assert!(matches!(mama.view().place, Where::Outside) && mama.view().families.is_empty());
+
     assert_eq!((names(&papa.view()), papa.view().family.as_str()), (vec!["Arbeit"], "Arbeit"));
     assert_eq!(std::fs::read_dir(two.path()).unwrap().filter(|e| e.as_ref().unwrap().file_name().to_str().unwrap().starts_with("own")).count(), 1);
 }

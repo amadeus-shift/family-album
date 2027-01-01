@@ -50,35 +50,37 @@ fun Switcher(id: Long, node: Node, onClick: () -> Unit) {
     val families by node.families.collectAsStateWithLifecycle()
     val here = families.find { it.id == id }
     if (families.size < 2 || here == null) return
-    BadgedBox({ if (families.any { it != here && (it.fresh || it.news || it.requests.isNotEmpty()) }) Badge() }, Modifier.padding(start = 12.dp, end = 10.dp)) {
+    MaterialTheme(shade(here.shade)) { BadgedBox({ if (families.any { it != here && (it.fresh || it.news || it.requests.isNotEmpty()) }) Badge() }, Modifier.padding(start = 12.dp, end = 10.dp)) {
         FilledTonalButton(onClick, ButtonDefaults.shapes(), contentPadding = ButtonDefaults.SmallContentPadding) {
             Text(here.name, Modifier.widthIn(max = 120.dp), maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleSmallEmphasized)
             Icon(Icons.down, stringResource(R.string.families), Modifier.padding(start = 6.dp).size(18.dp))
         }
-    }
+    } }
 }
 
 @Composable
 fun Families(id: Long, node: Node, close: () -> Unit, open: (Screen) -> Unit) {
     val families by node.families.collectAsStateWithLifecycle()
+    var returning by remember { mutableStateOf<Circle?>(null) }
     var withdrawing by remember { mutableStateOf<Circle?>(null) }
     Sheet(stringResource(if (families.size > 1) R.string.families else R.string.further), close) {
         if (families.size > 1) families.forEachIndexed { i, family ->
             val what = when {
                 family.spent -> stringResource(R.string.spent)
                 family.waiting -> stringResource(R.string.waits)
+                family.leaving -> stringResource(if (family.ends != null) R.string.ending else R.string.leaving)
                 family.removed -> stringResource(R.string.not_in)
                 else -> pluralStringResource(R.plurals.people, family.people, family.people)
             }
             Choice(
                 family.name, what, group(i, families.size), if (i == families.lastIndex) Modifier.padding(bottom = 13.dp) else Modifier,
-                start = { Face(family.id, family.name, 48.dp) },
+                start = { Face(family.id, family.name, 48.dp, colours = shade(family.shade).let { it.primary to it.onPrimary }) },
                 end = {
                     if (family.id == id) Icon(Icons.check, stringResource(R.string.shown_now), tint = MaterialTheme.colorScheme.primary)
                     else if (family.fresh || family.news || family.requests.isNotEmpty()) Badge()
                 },
             ) {
-                if (family.waiting) withdrawing = family else {
+                if (family.leaving) returning = family else if (family.waiting) withdrawing = family else {
                     if (family.id != id) node.switchTo(family.id)
                     close()
                 }
@@ -86,6 +88,13 @@ fun Families(id: Long, node: Node, close: () -> Unit, open: (Screen) -> Unit) {
         }
         Choice(stringResource(R.string.found_new), stringResource(R.string.found_new_what), group(0, 2), start = { Sign(Icons.plus) }) { close(); open(Screen.Found) }
         Choice(stringResource(R.string.join), stringResource(R.string.join_what), group(1, 2), start = { Sign(Icons.family) }) { close(); open(Screen.Join) }
+    }
+    returning?.let { family ->
+        val why = family.ends?.let { pluralStringResource(R.plurals.ends_in, it, it) } ?: (stringResource(R.string.leaving_why) + if (family.onlyHere > 0) " " + pluralStringResource(R.plurals.now_loses, family.onlyHere, family.onlyHere) else "")
+        Ask(family.name, why, stringResource(R.string.delete_now), no = stringResource(R.string.stay), onNo = { node.stay(family.id); returning = null; close() }, away = { returning = null }) {
+            node.forget(family.id)
+            returning = null
+        }
     }
     withdrawing?.let { family ->
         Ask(stringResource(R.string.withdraw_ask), stringResource(R.string.withdraw_why, family.name), stringResource(R.string.withdraw), onNo = { withdrawing = null }) {

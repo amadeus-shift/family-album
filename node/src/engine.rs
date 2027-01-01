@@ -52,7 +52,14 @@ pub struct State {
     albums: BTreeMap<AlbumId, Open>,
     /// Whose device is in touch right now, and whether pictures are flowing.
     pub around: BTreeMap<PersonId, bool>,
+    /// Since when it is known here that this person has left.
+    left: Option<Instant>,
 }
+
+/// So long the others get to hear that somebody left.
+const GOODBYE: Duration = Duration::from_secs(8);
+/// Nobody came by for so long: then it ends without them.
+const GIVE_UP: i64 = 30 * family::DAY;
 
 /// What was last seen of the connection to a device.
 struct Line {
@@ -141,6 +148,25 @@ impl State {
 
     pub fn picture(&self, album: &AlbumId, picture: &Hash) -> Option<&Shown> {
         self.album(album)?.pictures.get(picture)
+    }
+
+    /// Nobody else would notice if this person were gone.
+    fn alone(&self) -> bool {
+        let me = self.me().filter(|me| self.saved.waiting.is_none() && self.family.active(me));
+        me.is_none_or(|me| !self.family.people.keys().any(|p| *p != me && self.family.active(p)))
+    }
+
+    /// Days until the family is gone for everybody.
+    pub fn ends(&self) -> Option<u32> {
+        self.family.dissolved.map(|_| ((self.saved.ends_since.unwrap_or_else(now) + family::BIN - now()).max(0) as u64).div_ceil(family::DAY as u64) as u32)
+    }
+
+    /// Pictures that nobody else in the family has yet, as far as known.
+    pub fn only_here(&self) -> usize {
+        let me = self.me();
+        let open = self.albums.iter().filter(|(id, _)| self.family.albums.get(*id).is_some_and(|a| a.deleted.is_none()));
+        let others = |who: &std::collections::BTreeSet<PersonId>| who.iter().any(|p| Some(*p) != me && self.family.active(p));
+        open.map(|(_, a)| a.contents.pictures.keys().filter(|p| self.saved.complete.contains(*p) && !a.contents.got.get(*p).is_some_and(others)).count()).sum()
     }
 
     pub fn arrived(&self, album: &AlbumId, picture: &Hash) -> i64 {
@@ -485,6 +511,84 @@ impl Engine {
 
     pub async fn remove_device(&self, device: Agent) -> Result<()> {
         self.with_new_key(|_, a| *a != device, |keys| family::Fact::RemoveDevice { device, keys }).await
+    }
+
+    /// The person wants out. True if nothing keeps this device from forgetting the family at once.
+    /// The head names who comes after.
+    pub async fn leave(&self, heir: Option<PersonId>) -> Result<bool> {
+        let head = self.see(|s| s.family.head() == s.me());
+        if self.see(State::alone) {
+            return Ok(true);
+        }
+        if head {
+            let heir = heir.filter(|h| self.see(|s| s.family.active(h) && Some(*h) != s.me())).ok_or_else(|| fail("somebody has to become head first"))?;
+            if !self.see(|s| s.family.admin(&heir)) {
+                self.set_admin(heir, true).await?;
+            }
+            self.say(family::Fact::Head { person: heir }).await?;
+        }
+        self.change(|s| s.saved.leaving = Some(now()));
+        self.save()?;
+        Ok(false)
+    }
+
+    /// The head ends the family for everybody. They get some time to save what they want to keep.
+    pub async fn dissolve(&self) -> Result<()> {
+        self.say(family::Fact::Dissolve { on: true }).await?;
+        if self.see(|s| s.family.dissolved.is_none()) {
+            return Err(fail("only the head can do that"));
+        }
+        self.change(|s| s.saved.leaving = Some(now()));
+        self.save()
+    }
+
+    /// Changed their mind in time. False if the others know already.
+    pub async fn stay(&self) -> Result<bool> {
+        if !self.see(|s| s.me().is_some_and(|me| s.family.active(&me))) {
+            return Ok(false);
+        }
+        if self.see(|s| s.family.dissolved.is_some() && s.family.head() == s.me()) {
+            self.say(family::Fact::Dissolve { on: false }).await?;
+        }
+        self.change(|s| {
+            s.saved.leaving = None;
+            s.saved.hurry = false;
+        });
+        self.save()?;
+        Ok(true)
+    }
+
+    /// Takes an ending family off this device before its time. False if the others have to hear of it first.
+    pub fn hurry(&self) -> Result<bool> {
+        if self.see(|s| s.saved.leaving.is_none() || s.family.dissolved.is_none() || s.alone()) {
+            return Ok(true);
+        }
+        self.change(|s| s.saved.hurry = true);
+        self.save()?;
+        Ok(false)
+    }
+
+    /// Goes on with leaving or ending. True once the family can be forgotten here.
+    pub async fn part(&self) -> Result<bool> {
+        let Some(me) = self.see(State::me) else { return Ok(false) };
+        let ends = self.see(|s| s.family.dissolved.is_some());
+        if ends != self.see(|s| s.saved.ends_since.is_some()) {
+            self.change(|s| s.saved.ends_since = ends.then(now));
+            self.save()?;
+        }
+        let heard = |s: &mut State| s.left.get_or_insert_with(Instant::now).elapsed() > GOODBYE && !s.around.is_empty();
+        if ends {
+            return Ok(self.change(|s| s.saved.ends_since.is_some_and(|t| t + family::BIN < now()) || s.saved.hurry && heard(s)));
+        }
+        let Some(since) = self.see(|s| s.saved.leaving) else { return Ok(false) };
+        let late = since + GIVE_UP < now();
+        if self.see(|s| s.family.active(&me)) {
+            if late || self.see(|s| s.only_here()) == 0 {
+                self.remove(me).await?;
+            }
+            return Ok(false);
+        }
+        Ok(self.change(|s| late || !s.family.left(&me) || heard(s)))
     }
 
     async fn with_new_key(&self, stays: impl Fn(&family::Device, &Agent) -> bool, fact: impl FnOnce(Rekey) -> family::Fact) -> Result<()> {

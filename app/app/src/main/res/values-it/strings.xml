@@ -84,7 +84,6 @@
     <string name="into_album">Nell\'album</string>
     <string name="share">Condividi</string>
     <string name="delete">Elimina</string>
-    <string name="delete_all">Elimina per tutti</string>
     <string name="delete_why">Spariscono per tutta la famiglia. Non si può annullare.</string>
     <string name="new_album">Nuovo album</string>
     <string name="new_album_what">Viaggio o evento</string>
@@ -100,7 +99,6 @@
     <string name="fetch_why">Occupa %1$s su questo telefono.</string>
     <string name="fetch">Carica</string>
     <string name="not_here">Non su questo telefono · %1$s</string>
-    <string name="leaving">Rimozione dal telefono</string>
     <string name="empty">Ancora vuoto</string>
     <string name="write_text">Scrivi un testo</string>
     <string name="edit_text">Modifica il testo</string>
@@ -134,6 +132,8 @@
     <string name="new_pictures">Novità</string>
     <string name="settings">Impostazioni</string>
     <string name="your_devices">I tuoi dispositivi</string>
+    <string name="background">Ricevi in background</string>
+    <string name="background_what">Anche dopo l\'accensione del telefono</string>
     <string name="mobile_data">Con i dati mobili</string>
     <string name="mobile_data_what">Altrimenti in background solo con Wi-Fi</string>
     <string name="storage">Memoria</string>
@@ -143,14 +143,7 @@
     <string name="in_android">Imposta in Android</string>
     <string name="about">Informazioni su Leporello</string>
     <string name="version">Versione %1$s · Licenze</string>
-    <string name="leave">Lascia la famiglia</string>
-    <string name="leave_ask">Lasciare la famiglia?</string>
-    <string name="leave_why">L\'album sparisce da questo telefono. Le tue immagini restano alla famiglia.</string>
-    <string name="leave_alone">Sei da solo in questa famiglia. Dopo, tutte le immagini dell\'album saranno perse per sempre.</string>
     <string name="leave_yes">Lascia</string>
-    <string name="hand_over_first">Prima passa il ruolo</string>
-    <string name="hand_over_first_why">Sei l\'Admin principale. In «Famiglia», rendi prima qualcuno Admin e passagli il ruolo.</string>
-    <string name="understood">Ho capito</string>
     <string name="storage_used">occupati dall\'album su questo telefono</string>
     <string name="storage_free">%1$s liberi</string>
     <string name="by_album">Per album</string>
@@ -356,4 +349,50 @@
         <item quantity="other">%d immagini non sono ancora arrivate del tutto</item>
     </plurals>
     <string name="arriving">Arrivano immagini</string>
+    <string name="leave">Lascia «%1$s»</string>
+    <string name="leave_ask">Lasciare «%1$s»?</string>
+    <string name="leave_why">La famiglia sparisce subito da qui. Le tue immagini restano agli altri.</string>
+    <string name="delete_all">Elimina per tutti</string>
+    <string name="delete_all_what">Tutti hanno 30 giorni per salvare le immagini</string>
+    <string name="delete_all_ask">Eliminare «%1$s» per tutti?</string>
+    <string name="delete_all_why">La famiglia sparisce subito da qui. Sui telefoni degli altri, tutti gli album e le immagini vengono eliminati tra 30 giorni. Fino ad allora puoi ripensarci.</string>
+    <string name="delete_only">Elimina «%1$s»</string>
+    <string name="delete_only_ask">Eliminare «%1$s»?</string>
+    <string name="leave_alone">In questa famiglia ci sei solo tu. Tutti i suoi album e le sue immagini saranno persi per sempre.</string>
+    <string name="delete_here">Elimina da questo telefono</string>
+    <string name="delete_here_ask">Eliminare «%1$s» da questo telefono?</string>
+    <string name="delete_here_why">Non fai più parte di questa famiglia. Ciò che è qui sarà perso per sempre. Gli altri tengono tutto.</string>
+    <string name="delete_yes">Elimina</string>
+    <string name="heir">Chi diventa Admin principale?</string>
+    <string name="heir_why">Finora sei tu. Qualcuno deve portare avanti «%1$s».</string>
+    <string name="leave_heir">%1$s diventa Admin principale.</string>
+    <string name="leaving">Uscita in corso</string>
+    <string name="leaving_why">Continua in background finché gli altri lo sanno e hanno tutte le immagini. Poi qui si elimina tutto da solo.</string>
+    <string name="ending">Eliminazione in corso</string>
+    <string name="delete_now">Elimina subito da qui</string>
+    <string name="stay">Tieni la famiglia</string>
+    <string name="rename_family">Rinomina la famiglia</string>
+    <string name="has_left">%1$s ha lasciato la famiglia</string>
+    <string name="ends_title">«%1$s» viene eliminata</string>
+    <string name="ends_soon">Salva ciò che vuoi tenere.</string>
+    <plurals name="leave_only">
+        <item quantity="one">%d immagine è ancora solo su questo telefono. Va agli altri in background.</item>
+        <item quantity="many">%d immagini sono ancora solo su questo telefono. Vanno agli altri in background.</item>
+        <item quantity="other">%d immagini sono ancora solo su questo telefono. Vanno agli altri in background.</item>
+    </plurals>
+    <plurals name="ends_in">
+        <item quantity="one">Tra %d giorno sparisce per tutti.</item>
+        <item quantity="many">Tra %d giorni sparisce per tutti.</item>
+        <item quantity="other">Tra %d giorni sparisce per tutti.</item>
+    </plurals>
+    <plurals name="now_loses">
+        <item quantity="one">%d immagine andrebbe persa, perché nessun altro ce l\'ha ancora.</item>
+        <item quantity="many">%d immagini andrebbero perse, perché nessun altro le ha ancora.</item>
+        <item quantity="other">%d immagini andrebbero perse, perché nessun altro le ha ancora.</item>
+    </plurals>
+    <string name="support">Sostieni Leporello</string>
+    <string name="support_what">Con una piccola donazione</string>
+    <string name="support_why">Leporello è gratuito, senza pubblicità e senza vendita di dati. Una piccola donazione aiuta a continuare.</string>
+    <string name="copy">Copia</string>
+    <string name="copied">Copiato</string>
 </resources>

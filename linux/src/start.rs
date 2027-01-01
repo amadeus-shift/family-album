@@ -90,7 +90,7 @@ fn own_name() -> String {
     if name == "Unknown" { String::new() } else { name.split(' ').next().unwrap_or_default().into() }
 }
 
-fn found(shown: &Rc<Shown>) {
+pub fn found(shown: &Rc<Shown>) {
     let (dialog, group, done) = form(&tr("Familie gründen", "Start a Family"), &tr("Gründen", "Start"));
     let me = adw::EntryRow::builder().title(tr("Dein Name", "Your Name")).text(own_name()).activates_default(true).build();
     let family = adw::EntryRow::builder().title(tr("Name der Familie oder Gruppe", "Name of the Family or Group")).activates_default(true).build();
@@ -112,7 +112,7 @@ fn found(shown: &Rc<Shown>) {
     dialog.present(Some(&shown.window));
 }
 
-fn join(shown: &Rc<Shown>) {
+pub fn join(shown: &Rc<Shown>) {
     let (dialog, group, done) = form(&tr("Beitreten", "Join"), &tr("Beitreten", "Join"));
     group.set_description(Some(&tr("Füge eine Einladung ein oder öffne ein Bild ihres Codes.", "Paste an invitation or open a picture of its code.")));
     let code = adw::EntryRow::builder().title(tr("Einladung", "Invitation")).activates_default(true).build();
@@ -149,8 +149,11 @@ fn join(shown: &Rc<Shown>) {
         done.set_sensitive(false);
         let (code, me) = (code.text().trim().to_string(), me.text().trim().to_string());
         glib::spawn_future_local(glib::clone!(#[strong] shown, #[strong] dialog, async move {
-            shown.tell(shown.core.run(move |a| a.join(code, me)).await);
+            let asked = shown.tell(shown.core.run(move |a| a.join(code, me)).await).is_some();
             shown.refresh().await;
+            if asked && shown.view.borrow().as_ref().is_some_and(|v| matches!(v.place, Where::Inside) && v.families.iter().any(|f| f.waiting)) {
+                shown.toasts.add_toast(adw::Toast::new(&tr("Ein Admin muss dich noch bestätigen.", "An admin still has to confirm you.")));
+            }
             dialog.close();
         }));
     }));

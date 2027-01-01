@@ -144,7 +144,7 @@ class HolochainNode(private val context: Context, private val servers: Servers) 
             view.takeover?.let { Takeover(it.by, it.daysLeft.toInt()) }, view.mayTakeOver, view.id,
         )
         families.value = view.families.map { f ->
-            Circle(f.id, f.name, f.people.toInt(), f.waiting, f.spent, f.removed, f.fresh, f.news, f.asking.map { Request(it.id, it.name, it.invitedBy) }, f.takeover, f.said.map { NewComment(it.id, it.picture, it.by, it.text, it.arrived) })
+            Circle(f.id, f.name, f.people.toInt(), f.waiting, f.spent, f.removed, f.leaving, f.ends?.toInt(), f.onlyHere.toInt(), f.shade.toInt(), f.fresh, f.news, f.asking.map { Request(it.id, it.name, it.invitedBy) }, f.takeover, f.said.map { NewComment(it.id, it.picture, it.by, it.text, it.arrived) })
         }
         news.value = view.news.map {
             when (it) {
@@ -179,15 +179,13 @@ class HolochainNode(private val context: Context, private val servers: Servers) 
 
     override fun forget(family: Long) = act { it.forget(family) }
 
-    override fun leave() {
-        val leaving = family.value.id
-        act {
-            it.leave(leaving)
-            // The others have to hear of it before this phone falls silent.
-            Thread.sleep(5_000)
-            it.forget(leaving)
-        }
-    }
+    override fun leave(family: Long, heir: Long?) = act { it.leave(family, heir) }
+
+    override fun dissolve(family: Long) = act { it.dissolve(family) }
+
+    override fun stay(family: Long) = act { it.stay(family) }
+
+    override fun renameFamily(name: String) = act { it.renameFamily(name) }
 
     override suspend fun invite(own: Boolean): String = withContext(Dispatchers.IO) { core.await().invite(own) }
 
