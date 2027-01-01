@@ -25,6 +25,7 @@ fn main() -> glib::ExitCode {
         app.add_action_entries([quit, about]);
         app.set_accels_for_action("app.quit", &["<Control>q"]);
         app.set_accels_for_action("win.add", &["<Control>o"]);
+        app.set_accels_for_action("win.album", &["<Control>n"]);
         app.set_accels_for_action("win.shortcuts", &["<Control>question"]);
         app.set_accels_for_action("window.close", &["<Control>w"]);
     });

@@ -1,6 +1,6 @@
 diff -ruN a/src/conductor/cell.rs b/src/conductor/cell.rs
 --- a/src/conductor/cell.rs	2006-07-24 03:21:28.000000000 +0200
-+++ b/src/conductor/cell.rs	2027-01-01 17:01:30.829614727 +0100
++++ b/src/conductor/cell.rs	2027-01-01 18:00:25.080254892 +0100
 @@ -960,7 +960,7 @@
          self.queue_triggers.countersigning.clone()
      }
@@ -12,7 +12,7 @@ diff -ruN a/src/conductor/cell.rs b/src/conductor/cell.rs
      }
 diff -ruN a/src/conductor/conductor.rs b/src/conductor/conductor.rs
 --- a/src/conductor/conductor.rs	2006-07-24 03:21:28.000000000 +0200
-+++ b/src/conductor/conductor.rs	2027-01-01 17:01:30.829431036 +0100
++++ b/src/conductor/conductor.rs	2027-01-01 18:00:25.079876513 +0100
 @@ -958,6 +958,20 @@
              self.peer_meta_info(url, Some(app_hashes)).await
          }
@@ -47,7 +47,7 @@ diff -ruN a/src/conductor/conductor.rs b/src/conductor/conductor.rs
              .share_mut(|store| store.remove_ribosomes_for_dna(dna_hash));
 diff -ruN a/src/conductor/space.rs b/src/conductor/space.rs
 --- a/src/conductor/space.rs	2006-07-24 03:21:28.000000000 +0200
-+++ b/src/conductor/space.rs	2027-01-01 17:01:30.830014078 +0100
++++ b/src/conductor/space.rs	2027-01-01 18:00:25.080991156 +0100
 @@ -108,6 +108,65 @@
      DANGER_PRINT_DB_SECRETS.set(v);
  }
@@ -142,9 +142,62 @@ diff -ruN a/src/conductor/space.rs b/src/conductor/space.rs
  
          let conductor_db = holochain_state::data::open_db(
              root_db_dir.as_ref(),
+diff -ruN a/src/core/queue_consumer.rs b/src/core/queue_consumer.rs
+--- a/src/core/queue_consumer.rs	2006-07-24 03:21:28.000000000 +0200
++++ b/src/core/queue_consumer.rs	2027-01-01 18:00:25.081585907 +0100
+@@ -777,7 +777,14 @@
+                             dly.as_millis(),
+                             name
+                         );
+-                        tokio::time::sleep(dly).await;
++                        // Leporello: what was waited for may come any moment, and says so.
++                        let short = dly.min(Duration::from_millis(250));
++                        tokio::time::sleep(short).await;
++                        if let Ok(None) =
++                            tokio::time::timeout(dly - short, triggers.next()).await
++                        {
++                            break;
++                        }
+                     }
+                     tx.trigger(&"retrigger")
+                 }
+diff -ruN a/src/core/ribosome/host_fn/must_get_valid_record.rs b/src/core/ribosome/host_fn/must_get_valid_record.rs
+--- a/src/core/ribosome/host_fn/must_get_valid_record.rs	2006-07-24 03:21:28.000000000 +0200
++++ b/src/core/ribosome/host_fn/must_get_valid_record.rs	2027-01-01 18:00:25.082633685 +0100
+@@ -64,12 +64,25 @@
+                         },
+                     ),
+                 };
+-                match cascade
+-                    .get_record_details(action_hash.clone(), opt)
++                // Leporello: what lies here and was found valid stays so. Asking others for it again
++                // takes long or fails when they are switched off.
++                let here = CascadeOptions {
++                    network_request_options: NetworkRequestOptions::must_get_options(),
++                    get_options: GetOptions::local(),
++                };
++                let here = cascade
++                    .get_record_details(action_hash.clone(), here)
+                     .await
+-                    .map_err(|cascade_error| -> RuntimeError {
+-                        wasm_error!(WasmErrorInner::Host(cascade_error.to_string())).into()
+-                    })? {
++                    .ok()
++                    .flatten()
++                    .filter(|r| r.validation_status == ValidationStatus::Valid);
++                let found = match here {
++                    Some(here) => Ok(Some(here)),
++                    None => cascade.get_record_details(action_hash.clone(), opt).await,
++                };
++                match found.map_err(|cascade_error| -> RuntimeError {
++                    wasm_error!(WasmErrorInner::Host(cascade_error.to_string())).into()
++                })? {
+                     // Only short-circuit as Invalid when running inside the Validate host context.
+                     Some(RecordDetails {
+                         validation_status: ValidationStatus::Rejected,
 diff -ruN a/src/core/workflow/app_validation_workflow.rs b/src/core/workflow/app_validation_workflow.rs
 --- a/src/core/workflow/app_validation_workflow.rs	2006-07-24 03:21:28.000000000 +0200
-+++ b/src/core/workflow/app_validation_workflow.rs	2027-01-01 17:01:30.831834436 +0100
++++ b/src/core/workflow/app_validation_workflow.rs	2027-01-01 18:00:25.084867015 +0100
 @@ -182,7 +182,9 @@
  
      Ok(
@@ -225,7 +278,7 @@ diff -ruN a/src/core/workflow/app_validation_workflow.rs b/src/core/workflow/app
  }
 diff -ruN a/src/core/workflow/call_zome_workflow.rs b/src/core/workflow/call_zome_workflow.rs
 --- a/src/core/workflow/call_zome_workflow.rs	2006-07-24 03:21:28.000000000 +0200
-+++ b/src/core/workflow/call_zome_workflow.rs	2027-01-01 17:01:30.831358364 +0100
++++ b/src/core/workflow/call_zome_workflow.rs	2027-01-01 18:00:25.083813779 +0100
 @@ -83,7 +83,9 @@
          let countersigning_op = workspace.source_chain().countersigning_op()?;
          match workspace
@@ -239,8 +292,40 @@ diff -ruN a/src/core/workflow/call_zome_workflow.rs b/src/core/workflow/call_zom
              Ok((flushed_actions, total_inserted_warrants)) => {
 diff -ruN a/src/core/workflow/sys_validation_workflow.rs b/src/core/workflow/sys_validation_workflow.rs
 --- a/src/core/workflow/sys_validation_workflow.rs	2006-07-24 03:21:28.000000000 +0200
-+++ b/src/core/workflow/sys_validation_workflow.rs	2027-01-01 17:01:30.831303469 +0100
-@@ -200,7 +200,7 @@
++++ b/src/core/workflow/sys_validation_workflow.rs	2027-01-01 18:00:25.083707246 +0100
+@@ -189,8 +189,29 @@
+     }
+ 
+     // Now go to the network to try to fetch missing dependencies
+-    let num_fetched =
+-        fetch_missing_dependencies(&workspace, network, current_validation_dependencies).await;
++    // Leporello: in the background, because somebody who is switched off answers only after many
++    // seconds, and until then nothing else would be validated, not even what is complete.
++    let num_fetched = if workspace.fetching.swap(true, std::sync::atomic::Ordering::AcqRel) {
++        0
++    } else {
++        let (done, fetched) = tokio::sync::oneshot::channel();
++        let trigger_self = trigger_self.clone();
++        let workspace = workspace.clone();
++        tokio::spawn(async move {
++            let num_fetched =
++                fetch_missing_dependencies(&workspace, network, current_validation_dependencies)
++                    .await;
++            workspace.fetching.store(false, std::sync::atomic::Ordering::Release);
++            // Nobody is waiting for it any more.
++            if done.send(num_fetched).is_err() && num_fetched > 0 {
++                trigger_self.trigger(&"fetch_missing_dependencies");
++            }
++        });
++        match tokio::time::timeout(Duration::from_millis(300), fetched).await {
++            Ok(Ok(num_fetched)) => num_fetched,
++            _ => 0,
++        }
++    };
+ 
+     if outcome_summary.missing > 0 {
+         tracing::debug!(
+@@ -200,7 +221,7 @@
          );
      }
  
@@ -249,7 +334,7 @@ diff -ruN a/src/core/workflow/sys_validation_workflow.rs b/src/core/workflow/sys
          // - If we fetched anything, then we can re-run sys validation
          // - If any warrant dependencies were copied, the workflow could attempt validation for those
          //   right away, so trigger it again.
-@@ -237,7 +237,7 @@
+@@ -237,7 +258,7 @@
      let sorted_ops = workspace
          .dht_store
          .as_read()
@@ -258,7 +343,7 @@ diff -ruN a/src/core/workflow/sys_validation_workflow.rs b/src/core/workflow/sys
          .await?;
  
      // Forget what dependencies are currently in use
-@@ -310,6 +310,7 @@
+@@ -310,6 +331,7 @@
          ..Default::default()
      };
      let mut invalid_ops = vec![];
@@ -266,7 +351,7 @@ diff -ruN a/src/core/workflow/sys_validation_workflow.rs b/src/core/workflow/sys
      // Collect (action, incoming_signature, incoming_hash) for each chain op so
      // that fork detection can run asynchronously afterwards.
      let mut pending_fork_checks: Vec<(Action, Signature, ActionHash)> = Vec::with_capacity(0);
-@@ -342,6 +343,9 @@
+@@ -342,6 +364,9 @@
              }
              Outcome::MissingDhtDep => {
                  // Awaiting dependencies — status stays NULL; no outcome to record.
@@ -276,7 +361,7 @@ diff -ruN a/src/core/workflow/sys_validation_workflow.rs b/src/core/workflow/sys
                  summary.missing += 1;
              }
              Outcome::Rejected(reason) => {
-@@ -393,6 +397,7 @@
+@@ -393,6 +418,7 @@
          .dht_store
          .record_warrant_sys_validation_outcomes(warrant_sys_outcomes)
          .await?;
@@ -284,7 +369,24 @@ diff -ruN a/src/core/workflow/sys_validation_workflow.rs b/src/core/workflow/sys
  
      {
          let mut warrants = vec![];
-@@ -1661,6 +1666,8 @@
+@@ -1548,6 +1574,8 @@
+     dht_store: DhtStore,
+     dna_hash: DnaHash,
+     sys_validation_retry_delay: Duration,
++    /// Leporello: whether missing dependencies are being fetched right now.
++    fetching: std::sync::atomic::AtomicBool,
+ }
+ 
+ impl SysValidationWorkspace {
+@@ -1561,6 +1589,7 @@
+             dht_store,
+             dna_hash,
+             sys_validation_retry_delay,
++            fetching: Default::default(),
+         }
+     }
+ 
+@@ -1661,6 +1690,8 @@
      warrants_rejected: usize,
      /// The number of warrant dependencies that were moved into limbo for validation
      warrant_deps_copied: usize,
@@ -293,7 +395,7 @@ diff -ruN a/src/core/workflow/sys_validation_workflow.rs b/src/core/workflow/sys
  }
  
  impl OutcomeSummary {
-@@ -1672,6 +1679,7 @@
+@@ -1672,6 +1703,7 @@
              warranted: 0,
              warrants_rejected: 0,
              warrant_deps_copied: 0,

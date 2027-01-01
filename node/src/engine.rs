@@ -71,6 +71,18 @@ const SILENT: Duration = Duration::from_secs(12);
 /// More than these words: bytes per second.
 const FLOW: f64 = 60_000.0;
 
+/// Says which step holds everything up.
+async fn timed<T>(step: &str, work: impl std::future::Future<Output = T>) -> T {
+    let mut work = std::pin::pin!(work);
+    let started = Instant::now();
+    loop {
+        match tokio::time::timeout(Duration::from_secs(10), &mut work).await {
+            Ok(done) => return done,
+            Err(_) => tracing::error!("{step} takes {:?} already", started.elapsed()),
+        }
+    }
+}
+
 pub struct Engine {
     conductor: Conductor,
     store: Store,
@@ -524,7 +536,7 @@ impl Engine {
             let app = album_app(&id, place.times);
             let net = match self.conductor.net(&app).await? {
                 Some(net) => net,
-                None => self.conductor.join(&app, &seed, None, None).await?,
+                None => timed("joining an album", self.conductor.join(&app, &seed, None, None)).await?,
             };
             let agent = net.agent;
             self.change(|s| {
@@ -532,7 +544,7 @@ impl Engine {
                 s.saved.albums.entry(id).or_default().joined = true;
             });
             self.save()?;
-            self.say_only(&family::Fact::Seat { album: id, agent }).await?;
+            timed("saying so", self.say_only(&family::Fact::Seat { album: id, agent })).await?;
             self.change(|s| s.saved.albums.entry(id).or_default().seated = true);
             self.save()?;
         }
@@ -741,21 +753,21 @@ impl Engine {
         if self.see(|s| s.net.is_none()) {
             return Ok(false);
         }
-        self.conductor.reconnect().await?;
-        self.ask().await?;
-        let mut changed = self.refresh_family().await?;
+        timed("reconnect", self.conductor.reconnect()).await?;
+        timed("ask", self.ask()).await?;
+        let mut changed = timed("refresh_family", self.refresh_family()).await?;
         if self.see(|s| s.saved.waiting.is_some()) {
             return Ok(changed);
         }
-        changed |= self.do_duties().await?;
+        changed |= timed("do_duties", self.do_duties()).await?;
         if !self.held.load(Ordering::Relaxed) {
-            changed |= self.enter_albums().await?;
+            changed |= timed("enter_albums", self.enter_albums()).await?;
         }
         for id in self.see(|s| s.albums.keys().copied().collect::<Vec<_>>()) {
-            changed |= self.refresh_album(&id).await?;
+            changed |= timed("refresh_album", self.refresh_album(&id)).await?;
         }
-        changed |= self.count_complete().await?;
-        changed |= self.look_around().await?;
+        changed |= timed("count_complete", self.count_complete()).await?;
+        changed |= timed("look_around", self.look_around()).await?;
         Ok(changed)
     }
 

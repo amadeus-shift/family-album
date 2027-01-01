@@ -225,6 +225,7 @@ fn shortcuts() -> adw::ShortcutsDialog {
     let section = adw::ShortcutsSection::new(None);
     for (title, keys) in [
         (tr("Bilder hineinlegen", "Add Pictures"), "<Control>o"),
+        (tr("Neues Album", "New Album"), "<Control>n"),
         (tr("Nächstes Bild", "Next Picture"), "Right"),
         (tr("Voriges Bild", "Previous Picture"), "Left"),
         (tr("Vollbild", "Fullscreen"), "F11"),

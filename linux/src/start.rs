@@ -96,6 +96,7 @@ fn found(shown: &Rc<Shown>) {
     let family = adw::EntryRow::builder().title(tr("Name der Familie oder Gruppe", "Name of the Family or Group")).activates_default(true).build();
     group.add(&me);
     group.add(&family);
+    dialog.set_focus(Some(if me.text().is_empty() { &me } else { &family }));
     let check = glib::clone!(#[weak] me, #[weak] family, #[weak] done, move |_: &adw::EntryRow| done.set_sensitive(!me.text().trim().is_empty() && !family.text().trim().is_empty()));
     me.connect_changed(check.clone());
     family.connect_changed(check);
@@ -120,6 +121,7 @@ fn join(shown: &Rc<Shown>) {
     code.add_suffix(&open);
     let me = adw::EntryRow::builder().title(tr("Dein Name", "Your Name")).text(own_name()).activates_default(true).build();
     group.add(&code);
+    dialog.set_focus(Some(&code));
     group.add(&me);
     let check = glib::clone!(#[weak] me, #[weak] code, #[weak] done, #[weak] group, move |_: &adw::EntryRow| {
         let ticket = read_ticket(code.text().trim().to_string());

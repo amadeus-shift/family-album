@@ -84,7 +84,9 @@ private fun Waiting(blocks: List<Block>, albums: List<Album>, family: Family, no
 
     // One look at it all, because putting it away counts for everything that is new. Whoever was removed has no use for it.
     class New(val title: String, val text: String?, val photo: Photo? = null)
-    val people = if (setup is Setup.Removed) emptyList() else news.map { item ->
+    val joined = news.filterIsInstance<News.Joined>()
+    val several = if (joined.size < 2) null else New(stringResource(R.string.joined, joined.take(3).joinToString(", ") { it.name } + if (joined.size > 3) " …" else ""), null)
+    val people = if (setup is Setup.Removed) emptyList() else listOfNotNull(several) + news.filter { several == null || it !is News.Joined }.map { item ->
         when (item) {
             is News.Joined -> New(stringResource(R.string.joined, item.name), item.invitedBy?.let { stringResource(R.string.invited_by, it) })
             is News.NewDevice -> New(stringResource(R.string.new_device, item.name), stringResource(R.string.new_device_why))

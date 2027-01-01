@@ -203,22 +203,31 @@ struct Talk {
     faces: gtk::Stack,
     list: gtk::ListBox,
     entry: gtk::Entry,
+    send: gtk::Button,
     now: RefCell<String>,
 }
 
 impl Talk {
     fn new() -> Self {
         let list = gtk::ListBox::builder().selection_mode(gtk::SelectionMode::None).build();
-        list.add_css_class("background");
+        // Lets the colour of the sidebar through.
+        list.add_css_class("navigation-sidebar");
         let faces = gtk::Stack::new();
         let empty = adw::StatusPage::builder().title(tr("Noch keine Kommentare", "No Comments Yet")).build();
         empty.add_css_class("compact");
         faces.add_named(&empty, Some("empty"));
         faces.add_named(&gtk::ScrolledWindow::builder().hscrollbar_policy(gtk::PolicyType::Never).child(&list).build(), Some("all"));
-        let entry = gtk::Entry::builder().placeholder_text(tr("Kommentar schreiben", "Write a Comment")).secondary_icon_name("mail-send-symbolic").secondary_icon_tooltip_text(tr("Senden", "Send")).margin_start(12).margin_end(12).margin_top(6).margin_bottom(12).build();
+        let entry = gtk::Entry::builder().placeholder_text(tr("Kommentar schreiben", "Write a Comment")).hexpand(true).build();
+        let send = gtk::Button::builder().icon_name("go-up-symbolic").tooltip_text(tr("Senden", "Send")).sensitive(false).valign(gtk::Align::Center).build();
+        send.add_css_class("circular");
+        send.add_css_class("suggested-action");
+        entry.connect_changed(glib::clone!(#[weak] send, move |e| send.set_sensitive(!e.text().trim().is_empty())));
+        let bottom = gtk::Box::builder().spacing(6).margin_start(12).margin_end(12).margin_top(6).margin_bottom(12).build();
+        bottom.append(&entry);
+        bottom.append(&send);
         let whole = adw::ToolbarView::builder().content(&faces).build();
-        whole.add_bottom_bar(&entry);
-        Self { whole, faces, list, entry, now: RefCell::default() }
+        whole.add_bottom_bar(&bottom);
+        Self { whole, faces, list, entry, send, now: RefCell::default() }
     }
 
     fn show(&self, picture: i64, comments: &[CommentView]) {
@@ -299,7 +308,7 @@ impl Viewer {
 
         let viewer = Rc::new(Self { shown: shown.clone(), store: store.clone(), at: Cell::new(at), picture, faces, title, back, next, original: RefCell::default(), save, talk });
         viewer.talk.entry.connect_activate(glib::clone!(#[weak] viewer, move |_| viewer.say()));
-        viewer.talk.entry.connect_icon_release(glib::clone!(#[weak] viewer, move |_, _| viewer.say()));
+        viewer.talk.send.connect_clicked(glib::clone!(#[weak] viewer, move |_| viewer.say()));
         viewer.back.connect_clicked(glib::clone!(#[weak] viewer, move |_| viewer.turn(-1)));
         viewer.next.connect_clicked(glib::clone!(#[weak] viewer, move |_| viewer.turn(1)));
         viewer.save.connect_clicked(glib::clone!(#[weak] viewer, move |_| { glib::spawn_future_local(async move { viewer.keep().await }); }));
@@ -513,5 +522,6 @@ pub fn new_album(shown: &Rc<Shown>) {
             dialog.close();
         }));
     }));
+    dialog.set_focus(Some(&title));
     dialog.present(Some(&shown.window));
 }

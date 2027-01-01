@@ -1,6 +1,6 @@
 diff -ruN a/src/gossip.rs b/src/gossip.rs
 --- a/src/gossip.rs	2006-07-24 03:21:28.000000000 +0200
-+++ b/src/gossip.rs	2027-01-01 17:01:30.966572125 +0100
++++ b/src/gossip.rs	2027-01-01 18:00:25.209869791 +0100
 @@ -282,12 +282,27 @@
              )
              .await?;
@@ -36,7 +36,7 @@ diff -ruN a/src/gossip.rs b/src/gossip.rs
      }
 diff -ruN a/src/initiate.rs b/src/initiate.rs
 --- a/src/initiate.rs	2006-07-24 03:21:28.000000000 +0200
-+++ b/src/initiate.rs	2027-01-01 17:01:30.963430197 +0100
++++ b/src/initiate.rs	2027-01-01 18:00:25.209317337 +0100
 @@ -56,6 +56,17 @@
                  continue;
              }
@@ -55,3 +55,36 @@ diff -ruN a/src/initiate.rs b/src/initiate.rs
              // This logic isn't entirely sound with sharding. If a new local agent joins the space
              // with a different target arc that isn't completely contained within the existing
              // storage arc declared by the other local agents, then we might end up waiting a while
+@@ -118,7 +129,31 @@
+                 Ok(Some(url)) => {
+                     tracing::debug!("Selected target for gossip: {}", url);
+ 
+-                    match gossip.initiate_gossip(url.clone()).await {
++                    // Leporello: whoever is switched off must not keep us from the others. Connecting
++                    // goes on by itself, but after a second it is somebody else's turn.
++                    let mut initiating = tokio::task::spawn({
++                        let (gossip, url) = (gossip.clone(), url.clone());
++                        async move { gossip.initiate_gossip(url).await }
++                    });
++                    let initiated = match tokio::time::timeout(
++                        Duration::from_secs(1),
++                        &mut initiating,
++                    )
++                    .await
++                    {
++                        Ok(done) => done.unwrap_or_else(|err| {
++                            Err(K2Error::other_src("initiating gossip failed", err))
++                        }),
++                        Err(_) => {
++                            let mut state = gossip.initiated_round_state.lock().await;
++                            if state.as_ref().is_some_and(|s| s.session_with_peer == url) {
++                                *state = None;
++                            }
++                            Err(K2Error::other("still connecting"))
++                        }
++                    };
++
++                    match initiated {
+                         Ok(true) => {
+                             tracing::info!("Initiated gossip with {}", url);
+                         }
