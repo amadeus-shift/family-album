@@ -223,6 +223,6 @@ fn describe(file: &Path) -> Result<NewPicture> {
 
 /// The text in a picture of an invitation.
 pub fn code_in(file: &Path) -> Option<String> {
-    let mut picture = rqrr::PreparedImage::prepare(image::open(file).ok()?.to_luma8());
-    picture.detect_grids().into_iter().find_map(|g| g.decode().ok()).map(|(_, text)| text)
+    let picture = image::open(file).ok()?.to_luma8();
+    family_album_node::code::read(&picture, picture.width(), picture.height())
 }

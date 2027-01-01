@@ -337,7 +337,7 @@ Gewünscht am 30.12.2026. **Eine Person kann mehrere Geräte haben.** Name, Roll
 - **Gerät verloren, zweites vorhanden:** unter «Deine Geräte» mit Fingerabdruck abmelden. Danach gilt ein neuer Familienschlüssel, wie beim Entfernen. Der Haupt-Admin behält so seine Rolle, ohne die 28 Tage.
 - **Einziges Gerät verloren:** neue Einladung und Bestätigung, wie bisher. Der Haupt-Admin geht den Weg der Übernahme.
 - Entfernt jemand eine Person, gilt das für alle ihre Geräte. «Da sein» zählt auf jedem Gerät.
-- Tablet: dieselbe Android-App. Linux: gleicher Weg, kommt mit Phase 8; ein Rechner ohne Kamera braucht dafür einen Code zum Eintippen (**offen**).
+- Tablet: dieselbe Android-App. Linux: gleicher Weg, kommt mit Phase 8; am PC liest die Webcam den Code. Ohne Webcam geht ein Screenshot oder der Text aus «Als Text teilen» unter dem Code.
 - **Kein Admin nötig** (entschieden am 30.12.2026): Fingerabdruck oder Gerätesperre am vorhandenen Gerät genügt, die Familie sieht die Karte.
 - Meine Annahme: Hat das Handy gar keine Bildschirmsperre, bittet die App, zuerst eine einzurichten. Das gilt überall, wo ein Fingerabdruck verlangt wird.
 - **Offen (Technik):** wie die Netzregeln die Kette Person → Gerät in jedem Alben-Netz prüfen, und was gilt, wenn sich zwei Geräte gegenseitig abmelden.
@@ -457,7 +457,7 @@ Stand der Oberfläche (31.12.2026, Bild `design/app-zeitleiste.png`): Zeitleiste
 
 - **Familie ist gebaut** (Bild `design/app-familie.png`, erfundene Personen): Mitglieder mit Stand, Einladen mit QR-Code, Anfragen bestätigen oder ablehnen, Admins festlegen, entfernen. Die Regeln haben Tests. Bestätigt wird mit Androids Gerätesperre; ohne eingerichtete Sperre geht es nicht.
 - Anders als gezeichnet: Eine Anfrage steht als Karte oben auf der Seite statt als Fenster davor, und eine Person öffnet man mit kurzem Antippen statt lange drücken.
-- **QR-Code** (gewünscht am 31.12.2026): Material-You-Farben, runde Punkte, Tropfen in den Ecken, in der Mitte die Form der einladenden Person. Immer dunkel auf hell, weil viele Kameras hell auf dunkel nicht lesen. Inhalt in Base45, Fehlerkorrektur Q.
+- **QR-Code** (gewünscht am 31.12.2026): Material-You-Farben, runde Punkte, Tropfen in den Ecken, in der Mitte die Form der einladenden Person. Immer dunkel auf hell, weil viele Kameras hell auf dunkel nicht lesen. Inhalt in Base45, Fehlerkorrektur Q. Unter GNOME sieht der Code gleich aus, in der Akzentfarbe. Der frühere Leser am PC (rqrr) scheiterte an den runden Punkten, der neue (rxing) liest Screenshots, auch verkleinert, im Dunkelmodus und abgedunkelt.
 - Auf einem echten Handy: Ist die Bewegung flüssig? Zurück-Wischen mit Vorschau ist gebaut, aber nicht mit dem Finger geprüft.
 - Der App-Name im System (`ch.familyalbum`) ist vorläufig und muss vor der ersten Veröffentlichung feststehen.
 

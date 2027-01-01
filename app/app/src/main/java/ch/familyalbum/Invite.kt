@@ -1,6 +1,7 @@
 package ch.familyalbum
 
 import android.Manifest
+import android.content.Intent
 import android.os.Build
 import android.view.WindowManager.LayoutParams
 import androidx.activity.compose.LocalActivity
@@ -28,6 +29,9 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Icon
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -95,6 +99,7 @@ fun Invite(family: Family, node: Node, own: Boolean, back: () -> Unit) {
             Column(Modifier.widthIn(max = 320.dp).fillMaxHeight().background(MaterialTheme.colorScheme.primary).padding(28.dp), Arrangement.Center) {
                 head()
                 Text(hint, Modifier.padding(top = 16.dp), on)
+                AsText(code, Modifier.padding(top = 16.dp))
             }
             Box(Modifier.padding(12.dp)) { qr() }
         } else Column(
@@ -104,10 +109,24 @@ fun Invite(family: Family, node: Node, own: Boolean, back: () -> Unit) {
                 Column(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.primary).padding(24.dp, 22.dp)) { head() }
                 Tear()
                 Box(Modifier.padding(top = 20.dp)) { qr() }
-                Text(hint, Modifier.padding(24.dp, 20.dp, 24.dp, 28.dp), MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+                Text(hint, Modifier.padding(24.dp, 20.dp, 24.dp, 8.dp), MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+                AsText(code, Modifier.padding(bottom = 20.dp))
             }
         }
         BackButton(back, Modifier.padding(12.dp, 4.dp))
+    }
+}
+
+/** For a computer without a camera. */
+@Composable
+private fun AsText(code: String?, modifier: Modifier) {
+    val context = LocalContext.current
+    FilledTonalButton({
+        val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, code)
+        context.startActivity(Intent.createChooser(send, null))
+    }, ButtonDefaults.shapes(), modifier, enabled = code != null) {
+        Icon(Icons.share, null, Modifier.padding(end = 8.dp).size(18.dp))
+        Text(stringResource(R.string.as_text))
     }
 }
 
