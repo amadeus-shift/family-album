@@ -34,11 +34,11 @@ class SampleNode : Node {
 
     override fun read(code: String) = if (code.startsWith("LEPORELLO:")) Ticket(code, "Muster", "Mama", 2140, 8_400_000_000) else null
 
-    override fun found(name: String, family: String) {
+    override fun found(name: String, family: String, face: ByteArray?) {
         setup.value = Setup.Inside
     }
 
-    override fun join(ticket: Ticket, name: String) {
+    override fun join(ticket: Ticket, name: String, face: ByteArray?) {
         setup.value = Setup.Waiting(ticket.family, name)
         scope.launch {
             delay(6_000)
@@ -101,6 +101,15 @@ class SampleNode : Node {
     override fun handOver(person: Person) = Unit
     override fun takeOver() = family.update { it.copy(takeover = Takeover(it.self.name, 7), mayTakeOver = false) }
     override fun stopTakeover() = family.update { it.copy(takeover = null) }
+    private var mine: ByteArray? = null
+
+    override fun setFace(picture: ByteArray?) {
+        mine = picture
+        family.update { f -> f.copy(members = f.members.map { if (it.id == f.me) it.copy(face = picture?.let { System.nanoTime() }) else it }) }
+    }
+
+    override suspend fun face(person: Long) = mine?.let(::readFace)
+
     override fun rename(name: String) = family.update { f -> f.copy(members = f.members.map { if (it.id == f.me) it.copy(name = name) else it }) }
     override fun remove(device: Device) = family.update { it.copy(devices = it.devices - device) }
 

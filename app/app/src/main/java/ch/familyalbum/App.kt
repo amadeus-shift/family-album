@@ -163,6 +163,7 @@ fun App(node: Node, id: Long, incoming: Incoming) {
     val blocks by node.timeline.collectAsStateWithLifecycle()
     val family by node.family.collectAsStateWithLifecycle()
     val previews = remember(node) { Previews(node) }
+    val faces = rememberFaces(family, node)
     val stack = rememberSaveable(saver = stackSaver) { mutableStateListOf(Screen.Home) }
     val top = stack.last()
     val state = remember { SeekableTransitionState(top) }
@@ -225,7 +226,7 @@ fun App(node: Node, id: Long, incoming: Incoming) {
                     .apply { targetContentZIndex = depth(targetState) }
             },
         ) { screen ->
-            CompositionLocalProvider(LocalShared provides this@SharedTransitionLayout, LocalScreen provides this) {
+            CompositionLocalProvider(LocalShared provides this@SharedTransitionLayout, LocalScreen provides this, LocalFaces provides faces) {
                 holder.SaveableStateProvider(screen.toString()) {
                     when (screen) {
                         Screen.Home -> Home(id, blocks, albums, family, node, previews, seen, incoming, ::open) { show(it, NONE) }
@@ -249,8 +250,8 @@ fun App(node: Node, id: Long, incoming: Incoming) {
                         Screen.Bin -> BinPage(albums, isAdmin, node, previews, ::back)
                         Screen.About -> AboutPage(::back)
                         Screen.Support -> SupportPage(::back)
-                        Screen.Found -> FoundFurther(family.self.name, node, ::back)
-                        Screen.Join -> JoinFurther(family.self.name, node, ::back)
+                        Screen.Found -> FoundFurther(family.self, node, ::back)
+                        Screen.Join -> JoinFurther(family.self, node, ::back)
                         Screen.Search -> Search(remember(blocks) { blocks.photos() }, albums, family, previews, seen, { open(Screen.Album(it)) }, { photo, list -> picked = list.map { it.id }.toLongArray(); show(photo, LIST) }, ::back)
                         Screen.New -> {
                             // Stays as it was when opened, although looking at it makes it old.

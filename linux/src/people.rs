@@ -50,7 +50,7 @@ impl People {
     }
 
     pub fn show(&self, shown: &Rc<Shown>, view: &View) {
-        let people = view.people.iter().map(|p| format!("{}{}{}{}{}{}", p.id, p.name, p.missing, p.online, p.busy, matches!(p.role, RoleView::Admin) as u8 + 2 * matches!(p.role, RoleView::Head) as u8));
+        let people = view.people.iter().map(|p| format!("{}{}{}{}{}{}{:?}", p.id, p.name, p.missing, p.online, p.busy, matches!(p.role, RoleView::Admin) as u8 + 2 * matches!(p.role, RoleView::Head) as u8, p.face));
         let now = people.chain(view.asking.iter().map(|a| format!("?{}", a.id))).chain([view.family.clone(), view.id.to_string(), matches!(view.place, Where::Inside).to_string()]).collect::<Vec<_>>().join("\n");
         if self.now.replace(now.clone()) == now {
             return;
@@ -94,7 +94,14 @@ impl People {
             let name = if me { format!("{} ({})", person.name, tr("du", "you")) } else { person.name.clone() };
             let about: Vec<String> = role.into_iter().chain([state]).collect();
             let row = adw::ActionRow::builder().title(glib::markup_escape_text(&name)).subtitle(about.join(" · ")).build();
-            row.add_prefix(&adw::Avatar::new(40, Some(&person.name), true));
+            let avatar = adw::Avatar::new(40, Some(&person.name), true);
+            avatar.set_custom_image(person.face.and_then(|_| shown.core.face(person.id)).as_ref());
+            row.add_prefix(&avatar);
+            if me && matches!(view.place, Where::Inside) {
+                row.set_activatable(true);
+                row.connect_activated(glib::clone!(#[weak] shown, move |_| myself(&shown)));
+                row.add_suffix(&gtk::Image::from_icon_name("go-next-symbolic"));
+            }
             if person.online {
                 let dot = gtk::Label::new(Some(&tr("Online", "Online")));
                 dot.add_css_class("success");
@@ -120,7 +127,7 @@ impl People {
         further.add(&self.join);
         groups.push(further);
         let last = adw::PreferencesGroup::new();
-        let (inside, alone) = (matches!(view.place, Where::Inside), view.people.len() < 2);
+        let (inside, alone) = (matches!(view.place, Where::Inside), view.people.len() < 2 && view.devices.len() < 2);
         self.leave.set_title(&if !inside { tr("«{}» von diesem Gerät löschen", "Delete “{}” from This Device") } else if alone { tr("«{}» löschen", "Delete “{}”") } else { tr("«{}» verlassen", "Leave “{}”") }.replace("{}", &view.family));
         if inside && !alone { self.leave.remove_css_class("destructive-action") } else { self.leave.add_css_class("destructive-action") }
         last.add(&self.leave);
@@ -177,7 +184,9 @@ async fn leave(shown: Rc<Shown>) {
         }
         return shown.refresh().await;
     }
-    if others.is_empty() {
+    // With further devices only this one leaves, and the person stays.
+    let further = view.devices.len() > 1;
+    if others.is_empty() && !further {
         if sure(&shown, &called("«{}» löschen?", "Delete “{}”?"), &tr("Du bist allein in dieser Familie. Alle Alben und Bilder darin sind danach endgültig weg.", "You are alone in this family. All albums and pictures in it will be gone for good."), &tr("Löschen", "Delete")).await {
             shown.tell(shown.core.run(move |a| a.leave(id, None)).await);
         }
@@ -193,7 +202,7 @@ async fn leave(shown: Rc<Shown>) {
     dialog.add_responses(&[("no", &tr("Abbrechen", "Cancel")), ("yes", &tr("Verlassen", "Leave"))]);
     dialog.set_response_appearance("yes", adw::ResponseAppearance::Destructive);
     // The family must not be left without a head.
-    let heirs = view.people.iter().any(|p| p.id == view.me && matches!(p.role, RoleView::Head)).then(|| {
+    let heirs = (!further && view.people.iter().any(|p| p.id == view.me && matches!(p.role, RoleView::Head))).then(|| {
         let mut heirs = others.clone();
         heirs.sort_by_key(|p| !matches!(p.role, RoleView::Admin));
         let names = gtk::StringList::new(&heirs.iter().map(|p| p.name.as_str()).collect::<Vec<_>>());
@@ -218,6 +227,33 @@ async fn dissolve(shown: Rc<Shown>) {
         shown.tell(shown.core.run(move |a| a.dissolve(id)).await);
         shown.refresh().await;
     }
+}
+
+/// How the others see this person.
+fn myself(shown: &Rc<Shown>) {
+    let Some(view) = shown.view.borrow().clone() else { return };
+    let Some(person) = view.people.iter().find(|p| p.id == view.me) else { return };
+    let name = adw::EntryRow::builder().title(tr("Dein Name", "Your Name")).text(&person.name).activates_default(true).build();
+    let portrait = crate::start::Portrait::new(shown, &name, person.face.and_then(|_| shown.core.face(person.id)));
+    let (dialog, group, done) = crate::start::form_below(&tr("Name und Bild", "Name and Picture"), &tr("Fertig", "Done"), Some(&portrait));
+    group.add(&name);
+    done.set_sensitive(true);
+    name.connect_changed(glib::clone!(#[weak] done, move |n| done.set_sensitive(!n.text().trim().is_empty())));
+    let before = person.name.clone();
+    done.connect_clicked(glib::clone!(#[strong] shown, #[weak] dialog, move |_| {
+        let (name, face) = (Some(name.text().trim().to_string()).filter(|n| *n != before), portrait.chosen());
+        dialog.close();
+        glib::spawn_future_local(glib::clone!(#[strong] shown, async move {
+            shown.tell(shown.core.run(move |a| {
+                if let Some(name) = name {
+                    a.rename(name)?;
+                }
+                face.map_or(Ok(()), |face| a.set_face(face))
+            }).await);
+            shown.refresh().await;
+        }));
+    }));
+    dialog.present(Some(&shown.window));
 }
 
 fn rename(shown: &Rc<Shown>) {

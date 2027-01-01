@@ -1,0 +1,158 @@
+Code of the invitation	Чакыруунун коду
+The camera does not work right now. Open a picture of the code instead.	Камера азыр иштебей жатат. Анын ордуна коддун сүрөтүн ачыңыз.
+Hold the code on the phone in front of the camera. If you only see a bright spot, dim it with the slider below it.	Телефондогу кодду камеранын алдында кармаңыз. Жарык так гана көрүнсө, төмөнкү жылдыргыч менен күңүрттөңүз.
+Scan Code	Кодду скандоо
+Leporello is running already without a window.	Leporello терезесиз эле иштеп жатат.
+The original has not arrived completely yet.	Түпнуска али толук келе элек.
+This format cannot be read here.	Бул форматты бул жерде окуу мүмкүн эмес.
+%-d %B %Y	%Y-ж. %-d-%B
+Still Empty	Азырынча бош
+Drag pictures or videos here or open them with the plus.	Сүрөт же видеолорду бул жерге сүйрөп келиңиз же плюс аркылуу ачыңыз.
+No Results Found	Эч нерсе табылган жок
+Search for an album, a month or a person.	Альбом, ай же адамды издеңиз.
+%A, %-d %B %Y	%Y-ж. %-d-%B, %A
+Video	Видео
+Photo	Фото
+Text for the Album	Альбомдун тексти
+Write Text	Текст жазуу
+No Comments Yet	Азырынча комментарий жок
+Write a Comment	Комментарий жазуу
+Send	Жөнөтүү
+Cannot Be Shown Here	Бул жерде көрсөтүүгө болбойт
+The original is here and can be saved.	Түпнуска ушул жерде, аны сактап алсаңыз болот.
+Previous Picture	Мурунку сүрөт
+Next Picture	Кийинки сүрөт
+Save Original	Түпнусканы сактоо
+Comments	Комментарийлер
+Original saved	Түпнуска сакталды
+No Albums Yet	Азырынча альбом жок
+picture	сүрөт
+pictures	сүрөт
+Add Pictures to This Album	Бул альбомго сүрөт кошуу
+New Album	Жаңы альбом
+Create	Түзүү
+Name	Аталышы
+Your photos, only on your devices.	Сүрөттөрүңүз өз түзмөктөрүңүздө гана.
+Delete for Everybody	Баарынан өчүрүү
+Invite	Чакыруу
+Start	Түзүү
+Join	Кошулуу
+Rename Family	Үй-бүлөнүн атын өзгөртүү
+Want to Join	Кошулгусу келгендер
+Your new device?	Жаңы түзмөгүңүзбү?
+Invited by {}	Чакырган: {}
+Head Admin	Башкы администратор
+Exchanging pictures	Сүрөт алмашуу
+Has everything	Баары бар
+1 picture to go	1 сүрөт калды
+{} pictures to go	{} сүрөт калды
+you	сиз
+Online	Тармакта
+Further Family or Group	Башка үй-бүлө же топ
+With its own people and albums	Өз адамдары жана альбомдору менен
+Delete “{}” from This Device	«{}» бул түзмөктөн өчүрүү
+Delete “{}”	«{}» өчүрүү
+Leave “{}”	«{}» ичинен чыгуу
+Add “{}”?	«{}» кошулсунбу?
+It will belong to you and see everything. Confirm only if you are adding a device yourself right now.	Ал сизге таандык болуп, баарын көрөт. Дал азыр түзмөктү өзүңүз кошуп жатсаңыз гана ырастаңыз.
+Let {} In?	{} киргизилсинби?
+Invited by {1}. {0} will then see all photos of “{2}”.	Чакырган: {1}. Ошондо {0} «{2}» тобунун бардык сүрөтүн көрөт.
+Later	Кийинчерээк
+Decline	Четке кагуу
+Add	Кошуу
+Let In	Киргизүү
+Cancel	Жокко чыгаруу
+Delete “{}” from This Device?	«{}» бул түзмөктөн өчүрүлсүнбү?
+You are no longer in this family. What is here will be gone for good. The others keep everything.	Сиз эми бул үй-бүлөдө эмессиз. Бул жердегинин баары биротоло өчөт. Башкаларда баары калат.
+Delete	Өчүрүү
+Delete “{}”?	«{}» өчүрүлсүнбү?
+You are alone in this family. All albums and pictures in it will be gone for good.	Бул үй-бүлөдө өзүңүз гана калдыңыз. Анын бардык альбому жана сүрөтү биротоло өчөт.
+The family disappears from here at once. Your pictures stay with the others.	Үй-бүлө бул жерден дароо жоголот. Сүрөттөрүңүз башкаларда калат.
+ 1 picture is only on this device so far. It still goes to the others in the background.	1 сүрөт азырынча бул түзмөктө гана. Ал фондо башкаларга дагы эле жөнөтүлөт.
+ {} pictures are only on this device so far. They still go to the others in the background.	{} сүрөт азырынча бул түзмөктө гана. Алар фондо башкаларга дагы эле жөнөтүлөт.
+Leave “{}”?	«{}» ичинен чыгасызбы?
+Leave	Чыгуу
+New Head Admin	Жаңы башкы администратор
+Delete “{}” for Everybody?	«{}» баарынан өчүрүлсүнбү?
+The family disappears from here at once. On the devices of the others, all albums and pictures are deleted in 30 days. You can take it back until then.	Үй-бүлө бул жерден дароо жоголот. Башкалардын түзмөктөрүндө бардык альбом жана сүрөт 30 күндөн кийин өчөт. Ага чейин жокко чыгара аласыз.
+Your Name	Атыңыз
+Name and Picture	Аты жана сүрөтү
+Done	Даяр
+Name of the Family or Group	Үй-бүлөнүн же топтун аталышы
+No Longer Admin	Эми администратор эмес
+Hand the Head Role to {}?	Башкы администратор ролу {} дегенге өткөрүп берилсинби?
+Only {} can give it back to you. You stay an admin.	Аны сизге {} гана кайтара алат. Сиз администратор бойдон каласыз.
+Hand Over	Өткөрүп берүү
+Hand Over Head Role…	Башкы администратор ролун өткөрүп берүү…
+Make Admin	Администратор кылуу
+Remove {}?	{} чыгарылсынбы?
+{} keeps what has arrived already but gets nothing new.	{} келгенин сактайт, бирок жаңы эч нерсе албайт.
+Remove	Чыгаруу
+Remove…	Чыгаруу…
+Manage {}	Башкаруу: {}
+Copy as Text	Текст катары көчүрүү
+Scan it with Leporello on the other device. The invitation is for one person, and you confirm them afterwards.	Аны башка түзмөктө Leporello менен скандаңыз. Чакыруу бир адамга арналган, кийин аны өзүңүз ырастайсыз.
+Invitation	Чакыруу
+Invitation copied	Чакыруу көчүрүлдү
+Receive new pictures of the family	Үй-бүлөнүн жаңы сүрөттөрүн кабыл алуу
+Start a Family	Үй-бүлө түзүү
+Invitation No Longer Valid	Чакыруу эми жараксыз
+It was already used or is too old. Ask in “{}” for a new one.	Ал колдонулуп калган же өтө эски. «{}» ичинен жаңысын сураңыз.
+Almost There	Аз калды
+Confirm this device on your other one.	Бул түзмөктү башка түзмөгүңүздө ырастаңыз.
+An admin of “{}” still has to confirm you.	«{}» администратору сизди дагы ырасташы керек.
+Choose a Picture of Yourself	Өз сүрөтүңүздү тандаңыз
+Remove Picture	Сүрөттү алып салуу
+This picture cannot be read.	Бул сүрөттү окуу мүмкүн эмес.
+Scan the code of the invitation, open a picture of it or paste it as text.	Чакыруунун кодун скандаңыз, анын сүрөтүн ачыңыз же текст катары чаптаңыз.
+Open Picture	Сүрөттү ачуу
+Scan with the Camera	Камера менен скандоо
+{} invites you to “{}”.	{} сизди «{}» тобуна чакырып жатат.
+There is no code in this picture.	Бул сүрөттө код жок.
+An admin still has to confirm you.	Администратор сизди дагы ырасташы керек.
+{} changed your text	{} текстиңизди өзгөрттү
+Edit Text	Текстти өзгөртүү
+Text	Текст
+Changes by {}	Өзгөртүүлөрдүн автору: {}
+Restore My Text	Текстимди калыбына келтирүү
+Fine	Макул
+“{0}” will be deleted for everybody in {1} days. Save what you want to keep.	«{0}» {1} күндөн кийин баарынан өчүрүлөт. Калтыргыңыз келгенин сактап алыңыз.
+invitation no longer valid	чакыруу эми жараксыз
+waits for confirmation	ырастоону күтүүдө
+being deleted	өчүрүлүүдө
+being left	чыгып жатасыз
+news	жаңылык
+Gone for everybody in {} days.	{} күндөн кийин баарынан жоголот.
+It goes on in the background until the others know and have all pictures. Then everything here deletes itself.	Башкалар билип, бардык сүрөттү алганча бул фондо уланат. Андан кийин бул жердегинин баары өзү өчөт.
+It goes on in the background until the others have all pictures. Nobody else has {} of them yet, they would be lost now.	Башкалар бардык сүрөттү алганча бул фондо уланат. {} сүрөт азырынча эч кимде жок, азыр алар жоголмок.
+Close	Жабуу
+Delete from Here Now	Бул жерден азыр өчүрүү
+Keep the Family	Үй-бүлөнү калтыруу
+Withdraw the Request?	Өтүнүч кайтарып алынсынбы?
+You will then not join “{}”.	Анда «{}» тобуна кошулбайсыз.
+Withdraw	Кайтарып алуу
+{} wants to join	{} кошулгусу келет
+{} of {} added	{} / {} кошулду
+1 new picture	1 жаңы сүрөт
+{} new pictures	{} жаңы сүрөт
+Start at _Login	Системага _киргенде иштетүү
+_Keyboard Shortcuts	_Баскыч айкалыштары
+_About Leporello	Leporello _жөнүндө
+_Quit	_Чыгуу
+Leporello Cannot Start	Leporello ишке кирбей жатат
+Photos	Сүрөттөр
+Albums	Альбомдор
+Family	Үй-бүлө
+Album, month or person	Альбом, ай же адам
+_New Album…	_Жаңы альбом…
+Add Pictures	Сүрөт кошуу
+More	Дагы
+Main Menu	Башкы меню
+Search	Издөө
+Families	Үй-бүлөлөр
+Limited data: originals wait for another network	Чектелген трафик: түпнускалар башка тармакты күтөт
+Load Anyway	Баары бир жүктөө
+From now on, Leporello also receives pictures after you log in	Мындан ары Leporello системага киргенден кийин да сүрөттөрдү кабыл алат
+Fullscreen	Толук экран
+Keyboard Shortcuts	Баскыч айкалыштары
+Quit	Чыгуу

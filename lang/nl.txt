@@ -1,0 +1,496 @@
+photos	Foto’s
+albums	Albums
+family	Familie
+trip	Reis
+trip_end	Einde van %1$s
+open	Openen
+close	Sluiten
+photo_on	Foto, %1$s
+video_on	Video, %1$s
+range	%1$s tot %2$s
+back	Terug
+info	Info
+loading	Origineel laden
+taken	Gemaakt
+added_by	Toegevoegd door
+album	Album
+no_album	Geen
+size	Grootte
+invite	Uitnodigen
+invitation	Uitnodiging
+scan	Scan met de andere telefoon.
+then_you	Daarna bevestig jij.
+then_admin	Daarna bevestigt een beheerder.
+qr	QR-code van de uitnodiging
+wants_in	%1$s wil meedoen
+invited_by	Uitgenodigd door %1$s
+sees_all	%1$s ziet dan alle foto’s van de familie.
+admin_decides	Een beheerder moet %1$s nog bevestigen.
+let_in	%1$s bevestigen
+confirm	Bevestigen
+decline	Weigeren
+you	%1$s (jij)
+admin	Beheerder
+founded	Heeft de familie opgericht
+complete	Heeft alles
+just_joined	Nieuw in de familie
+make_admin	Beheerder maken
+make_admin_what	Mag voor iedereen bevestigen en verwijderen
+no_admin	Geen beheerder meer
+no_admin_what	Blijft in de familie
+remove	Uit de familie verwijderen
+remove_what	Krijgt niets nieuws meer
+remove_ask	%1$s verwijderen?
+remove_why	%1$s houdt de al ontvangen foto’s, maar krijgt niets nieuws meer.
+remove_yes	Verwijderen
+cancel	Annuleren
+no_lock	Je telefoon heeft geen schermvergrendeling
+no_lock_why	Zonder kan iedereen met je telefoon in de hand mensen in de familie binnenlaten.
+set_lock	Vergrendeling instellen
+app_line	Jouw foto’s, alleen op jullie apparaten.
+found	Familie beginnen
+join	Meedoen
+preparing	Instellen · %1$d van %2$d MB
+no_internet	Geen internet
+no_internet_why	Voor het instellen is één keer internet nodig. Daarna gaat het vanzelf verder.
+volla_ask	Met Volla Cloud verbinden?
+volla_why	Die draait al op deze telefoon. Dat bespaart opslag en batterij.
+volla_yes	Verbinden
+volla_no	Zonder Volla Cloud
+your_name	Je naam
+your_family	Naam van de familie of groep
+name_face	Naam en foto
+choose_face	Kies een foto van jezelf
+remove_face	Foto verwijderen
+face_unreadable	Deze foto kan niet worden gelezen.
+name_hint	Zo zien de anderen je, bijvoorbeeld Mama of Lina.
+scan_hint	Houd de code van de ander in het kader.
+scan_wrong	Dat is geen uitnodiging van Leporello.
+camera_why	Om de code te scannen heeft de app de camera nodig.
+camera_allow	Camera toestaan
+invitation_from	Uitnodiging van %1$s
+pictures_label	Foto’s
+needs	Het album heeft nodig
+free	Vrij op deze telefoon
+soon	Bijna klaar
+coming	De foto’s komen beetje bij beetje binnen, het snelst via wifi.
+too_little	Er ontbreekt %1$s. Tot er ruimte is, wachten nieuwe originelen.
+be_there	Ik doe mee
+almost	Bijna klaar
+almost_why	Een beheerder van ‘%1$s’ moet je nog bevestigen. Je kunt de app sluiten.
+spent	Uitnodiging niet meer geldig
+spent_why	Ze is al gebruikt of te oud. Vraag in ‘%1$s’ om een nieuwe.
+scan_new	Nieuwe scannen
+dismiss	Sluiten
+select	Selecteren
+into_album	In album
+share	Delen
+delete	Verwijderen
+delete_why	Ze verdwijnen voor iedereen in de familie. Dit kan niet ongedaan worden gemaakt.
+new_album	Nieuw album
+new_album_what	Reis of gelegenheid
+album_name	Naam van het album
+create_album	Album maken
+fits_date	Past bij de datum
+last_used	Laatst gebruikt
+only_timeline	Alleen tijdlijn
+only_timeline_what	In geen enkel album
+no_albums	Nog geen albums
+no_albums_why	Voeg foto’s toe en kies ‘Nieuw album’.
+fetch_ask	‘%1$s’ terughalen?
+fetch_why	Er is %1$s op deze telefoon voor nodig.
+fetch	Terughalen
+not_here	Niet op deze telefoon · %1$s
+empty	Nog leeg
+write_text	Tekst schrijven
+edit_text	Tekst bewerken
+text_changed	%1$s heeft je tekst gewijzigd
+look	Bekijken
+look_changes	Bekijk de wijzigingen
+done	Klaar
+more	Meer
+rename	Naam wijzigen
+delete_album_ask	‘%1$s’ voor iedereen verwijderen?
+export	Exporteren
+export_what	Om te printen of te bewaren
+drop	Van deze telefoon halen
+drop_what	Maakt %1$s vrij
+drop_ask	Van deze telefoon halen?
+drop_why	Dit maakt %1$s vrij. De familie houdt ‘%2$s’ en je kunt het weer terughalen.
+only_admin	Alleen als beheerder
+search	Zoeken
+search_hint	Album, maand of persoon
+remove_filter	Filter verwijderen
+videos	Video’s
+people	Personen
+years	Jaren
+kind	Soort
+nothing_found	Niets gevonden
+p_new_comments.one	Nieuwe reactie
+p_new_comments.other	%d nieuwe reacties
+new_pictures	Nieuw
+settings	Instellingen
+your_devices	Je apparaten
+background	Op de achtergrond ontvangen
+background_what	Ook nadat de telefoon is aangezet
+mobile_data	Mobiele data gebruiken
+mobile_data_what	Anders op de achtergrond alleen via wifi
+storage	Opslag
+used_free	%1$s gebruikt · %2$s vrij
+bin	Prullenbak
+notices	Meldingen
+in_android	Instellen in Android
+about	Over Leporello
+version	Versie %1$s · Licenties
+leave_yes	Verlaten
+storage_used	gebruikt door het album op deze telefoon
+storage_free	%1$s vrij
+by_album	Per album
+loose	Zonder album %1$d
+storage_hint	Tik om een album van deze telefoon te halen. De familie houdt het.
+this_device	Dit apparaat
+other_device	Een ander apparaat
+since	Sinds: %1$s
+add_device	Apparaat toevoegen
+device_hint	Voor je andere apparaat. De code is 10 minuten geldig.
+sign_out_ask	Dit apparaat afmelden?
+sign_out_why	Het krijgt niets nieuws meer. Meld het pas af als alles hier is aangekomen.
+sign_out	Afmelden
+bin_empty	De prullenbak is leeg.
+bin_hint	Tik om een album terug te halen.
+bin_hint_member	Een beheerder kan een album terughalen.
+restore_ask	‘%1$s’ terughalen?
+restore_why	Iedereen ziet het dan weer.
+restore	Terughalen
+about_text	De foto’s worden versleuteld bewaard, alleen op de apparaten van je familie. Geen account, geen cloud, geen reclame.
+built_with	Gemaakt met
+changes	Wijzigingen
+by	door %1$s
+fine	Ziet er goed uit
+my_text_back	Mijn tekst terugzetten
+book	Fotoboek (PDF)
+book_what	Pagina’s klaar om te printen
+originals	Originelen
+originals_what	Alle foto’s en video’s in een map
+not_encrypted	Geëxporteerde bestanden zijn niet meer versleuteld.
+exporting	Bezig met exporteren. Houd de app open.
+exported	Geëxporteerd
+export_failed	Dat is niet gelukt. Is er genoeg ruimte?
+save_pdf	PDF opslaan
+comments_in_book	Reacties: %1$d van %2$d
+which_comments	Welke reacties komen in het boek?
+comments	Reacties
+no_comments	Nog geen. Schrijf de eerste.
+write_comment	Schrijf een reactie
+send	Versturen
+delete_comment	Reactie verwijderen?
+today	vandaag
+yesterday	gisteren
+play	Afspelen
+pause	Pauzeren
+other_album	Ander album
+as_cover	Als omslag gebruiken
+cannot_show	Deze telefoon kan het origineel niet tonen. Je kunt het delen of exporteren.
+empty_title	Nog leeg
+empty_why	Voeg de eerste foto’s toe of haal de familie erbij.
+add_pictures	Foto’s toevoegen
+removed_title	Je zit niet meer in ‘%1$s’
+removed_why	Wat hier staat, blijft. Er komt niets nieuws bij.
+added	Toegevoegd
+almost_full	Opslag bijna vol
+almost_full_why	Nieuwe foto’s wachten. Haal albums van de telefoon om ruimte te maken.
+no_net	Geen netwerk
+no_net_why	Nieuwe foto’s worden verstuurd zodra je weer verbinding hebt.
+joined	Nieuw in de familie: %1$s
+new_device	%1$s heeft een nieuw apparaat
+new_device_why	Vraag het na als dat niet klopt.
+was_removed	%1$s heeft %2$s verwijderd
+and	%1$s en %2$s
+make_trip	Er een reis van maken?
+head	Hoofdbeheerder
+takeover	Overname aangevraagd
+take_over	Hoofdbeheerder worden
+take_back	Aanvraag intrekken
+may_take_over	Als beheerder kun je de hoofdrol aanvragen.
+head_away	%1$s is al %2$d dagen weg
+hand_over	Hoofdrol overdragen
+hand_over_what	Je blijft beheerder
+stay_head	Stoppen, ik blijf
+back_again	Je bent terug
+let_take_over	%1$s laten overnemen
+notice_confirm	Uitgenodigd door %1$s. Tik om te bevestigen.
+notice_takeover	%1$s heeft erom gevraagd. Tik om te kijken.
+p_pictures.one	%1$d foto
+p_pictures.other	%1$d foto’s
+p_on_the_way.one	%1$d foto onderweg
+p_on_the_way.other	%1$d foto’s onderweg
+p_away.one	%1$d dag niet gezien
+p_away.other	%1$d dagen niet gezien
+p_move.one	%1$d foto verplaatsen
+p_move.other	%1$d foto’s verplaatsen
+p_add.one	%1$d foto toevoegen
+p_add.other	%1$d foto’s toevoegen
+p_delete_ask.one	%1$d foto voor iedereen verwijderen?
+p_delete_ask.other	%1$d foto’s voor iedereen verwijderen?
+p_delete_album_why.one	%1$d foto verdwijnt voor iedereen. Beheerders kunnen het album nog 30 dagen terughalen.
+p_delete_album_why.other	%1$d foto’s verdwijnen voor iedereen. Beheerders kunnen het album nog 30 dagen terughalen.
+p_devices.one	%1$d apparaat
+p_devices.other	%1$d apparaten
+p_gone_in.one	Over %1$d dag definitief weg
+p_gone_in.other	Over %1$d dagen definitief weg
+p_pages.one	%1$d pagina · A4 · dag voor dag
+p_pages.other	%1$d pagina’s · A4 · dag voor dag
+p_adding.one	Toevoegen
+p_adding.other	%1$d van %2$d toegevoegd
+p_not_added.one	%1$d bestand is niet gelukt
+p_not_added.other	%1$d bestanden zijn niet gelukt
+p_pictures_from.one	%1$d foto van %2$s
+p_pictures_from.other	%1$d foto’s van %2$s
+p_takeover_why.one	%1$s wordt over %2$d dag hoofdbeheerder, tenzij %3$s het tegenhoudt.
+p_takeover_why.other	%1$s wordt over %2$d dagen hoofdbeheerder, tenzij %3$s het tegenhoudt.
+p_back_again_why.one	%1$s wil hoofdbeheerder worden. Zeg je geen nee, dan gebeurt dat over %2$d dag.
+p_back_again_why.other	%1$s wil hoofdbeheerder worden. Zeg je geen nee, dan gebeurt dat over %2$d dagen.
+p_albums.one	%1$d album
+p_albums.other	%1$d albums
+further	Een andere familie of groep
+found_further	Familie of groep beginnen
+found_new	Beginnen
+found_new_what	Met eigen mensen en albums
+join_what	Een uitnodiging scannen
+families	Je families en groepen
+waits	Wacht op bevestiging
+not_in	Je zit er niet meer in
+shown_now	Nu getoond
+withdraw_ask	Aanvraag intrekken?
+withdraw_why	Je komt dan niet in ‘%1$s’.
+withdraw	Intrekken
+let_in_now	Je zit nu in ‘%1$s’
+look_there	Tik om te kijken
+seen_by	Iedereen in ‘%1$s’ kan dit zien.
+p_people.one	%d persoon
+p_people.other	%d personen
+auto_update	Automatisch bijwerken
+auto_update_what	Nieuwe versies komen via wifi
+new_version	Nieuwe versie %1$s
+update_now	Tik om bij te werken
+update_allow	Android vraagt één keer om toestemming
+updating	Bijwerken
+update_failed	Bijwerken is niet gelukt
+try_again	Tik om het opnieuw te proberen
+syncs_with	Synchroniseren met %1$s
+sync	Synchroniseren
+pictures_of	%1$d van %2$d foto’s
+arrived_at	Aangekomen bij %1$d van %2$d
+has_it	Heeft hem
+not_yet	Onderweg
+reply	Beantwoorden
+edit_comment	Bewerken
+edited	bewerkt
+reply_to	%1$s antwoorden
+react	Reageren met %1$s
+to_gallery	Opslaan in galerij
+in_gallery	Opgeslagen in de galerij
+saving	%1$d van %2$d in de galerij
+p_not_in_gallery.one	Eén foto is hier nog niet helemaal
+p_not_in_gallery.other	%d foto’s zijn hier nog niet helemaal
+arriving	Er komen foto’s binnen
+leave	‘%1$s’ verlaten
+leave_ask	‘%1$s’ verlaten?
+leave_why	De familie verdwijnt hier meteen. Je foto’s blijven bij de anderen.
+delete_all	Voor iedereen verwijderen
+delete_all_what	Iedereen krijgt 30 dagen om foto’s op te slaan
+delete_all_ask	‘%1$s’ voor iedereen verwijderen?
+delete_all_why	De familie verdwijnt hier meteen. Op de telefoons van de anderen worden alle albums en foto’s over 30 dagen verwijderd. Tot die tijd kun je het terugdraaien.
+delete_only	‘%1$s’ verwijderen
+delete_only_ask	‘%1$s’ verwijderen?
+leave_alone	Je bent alleen in deze familie. Alle albums en foto’s erin zijn dan voorgoed weg.
+delete_here	Van deze telefoon verwijderen
+delete_here_ask	‘%1$s’ van deze telefoon verwijderen?
+delete_here_why	Je zit niet meer in deze familie. Wat hier staat, is dan voorgoed weg. De anderen houden alles.
+delete_yes	Verwijderen
+heir	Wie wordt hoofdbeheerder?
+heir_why	Tot nu toe ben jij dat. Iemand moet verder met ‘%1$s’.
+leave_heir	%1$s wordt hoofdbeheerder.
+leaving	Wordt verlaten
+leaving_why	Het gaat op de achtergrond door tot de anderen het weten en alle foto’s hebben. Daarna wordt hier alles vanzelf verwijderd.
+ending	Wordt verwijderd
+delete_now	Nu hier verwijderen
+stay	Familie behouden
+rename_family	Naam van de familie wijzigen
+has_left	%1$s heeft de familie verlaten
+ends_title	‘%1$s’ wordt verwijderd
+ends_soon	Sla op wat je wilt bewaren.
+p_leave_only.one	%d foto staat tot nu toe alleen op deze telefoon. Hij gaat op de achtergrond nog naar de anderen.
+p_leave_only.other	%d foto’s staan tot nu toe alleen op deze telefoon. Ze gaan op de achtergrond nog naar de anderen.
+p_ends_in.one	Over %d dag voor iedereen weg.
+p_ends_in.other	Over %d dagen voor iedereen weg.
+p_now_loses.one	%d foto zou verloren gaan, omdat niemand anders hem al heeft.
+p_now_loses.other	%d foto’s zouden verloren gaan, omdat niemand anders ze al heeft.
+support	Leporello steunen
+support_what	Een kleine gift
+support_why	Leporello is gratis, zonder reclame en zonder verkoop van gegevens. Een kleine gift helpt om door te gaan.
+copy	Kopiëren
+copied	Gekopieerd
+as_text	Als tekst delen
+brightness	Helderheid
+own_in	‘%1$s’ toevoegen?
+own_in_why	Het wordt van jou en ziet alles. Bevestig alleen als je nu zelf een apparaat toevoegt.
+almost_own	Bevestig dit apparaat op je andere. Je kunt de app sluiten.
+g_f54abc	Code van de uitnodiging
+g_491957	De camera werkt nu niet. Open in plaats daarvan een afbeelding van de code.
+g_6b38ed	Houd de code op de telefoon voor de camera. Zie je alleen een felle vlek, dim dan met de schuifregelaar eronder.
+g_308e60	Code scannen
+g_4dacae	Leporello draait al zonder venster.
+g_fdf8a1	Het origineel is nog niet helemaal aangekomen.
+g_a3eae5	Dit formaat kan hier niet worden gelezen.
+g_71e27a	%-d %B %Y
+g_df99e8	Nog leeg
+g_fcb48f	Sleep foto’s of video’s hierheen of open ze met de plusknop.
+g_4cadb0	Geen resultaten
+g_c4b86f	Zoek naar een album, een maand of een persoon.
+g_3a54aa	%A %-d %B %Y
+g_d534be	Video
+g_d84eeb	Foto
+g_c550bf	Tekst bij het album
+g_13e71f	Tekst schrijven
+g_ce27a4	Nog geen reacties
+g_b9509b	Schrijf een reactie
+g_f6f468	Versturen
+g_ee0eaa	Kan hier niet worden getoond
+g_4b5cfc	Het origineel is hier en kan worden opgeslagen.
+g_ad260c	Vorige foto
+g_d885cc	Volgende foto
+g_61a1e4	Origineel opslaan
+g_355f79	Reacties
+g_7fd909	Origineel opgeslagen
+g_efb503	Nog geen albums
+g_2cea27	foto
+g_752f50	foto’s
+g_9cb87b	Foto’s aan dit album toevoegen
+g_243092	Nieuw album
+g_475949	Maken
+g_dcd1d5	Naam
+g_94c70a	Jouw foto’s, alleen op jullie apparaten.
+g_1c2686	Voor iedereen verwijderen
+g_1fd9ae	Uitnodigen
+g_e4bb9f	Beginnen
+g_fd30fe	Meedoen
+g_f1c553	Familie hernoemen
+g_b14bf1	Willen meedoen
+g_e6b752	Je nieuwe apparaat?
+g_340ad7	Uitgenodigd door {}
+g_55cc67	Hoofdbeheerder
+g_0ad460	Foto’s uitwisselen
+g_baf223	Heeft alles
+g_d0bde7	Nog 1 foto
+g_1456c4	Nog {} foto’s
+g_bb0347	jij
+g_0d21bd	Online
+g_47cefe	Nog een familie of groep
+g_ce0640	Met eigen mensen en albums
+g_ce1211	‘{}’ van dit apparaat verwijderen
+g_6ce372	‘{}’ verwijderen
+g_15bcab	‘{}’ verlaten
+g_347443	‘{}’ toevoegen?
+g_bdd482	Het wordt van jou en ziet alles. Bevestig alleen als je nu zelf een apparaat toevoegt.
+g_0d8010	{} binnenlaten?
+g_90ec61	Uitgenodigd door {1}. {0} ziet dan alle foto’s van ‘{2}’.
+g_73b6e4	Later
+g_a2d285	Weigeren
+g_9fd728	Toevoegen
+g_967e07	Binnenlaten
+g_19766e	Annuleren
+g_a3ec52	‘{}’ van dit apparaat verwijderen?
+g_0f78dc	Je zit niet meer in deze familie. Wat hier staat, is dan voorgoed weg. De anderen houden alles.
+g_e2d0a5	Verwijderen
+g_ebad8b	‘{}’ verwijderen?
+g_4290bd	Je bent alleen in deze familie. Alle albums en foto’s erin zijn dan voorgoed weg.
+g_fb1b7f	De familie verdwijnt hier meteen. Je foto’s blijven bij de anderen.
+g_9d1b6c	 1 foto staat tot nu toe alleen op dit apparaat. Hij gaat op de achtergrond nog naar de anderen.
+g_3c1c72	 {} foto’s staan tot nu toe alleen op dit apparaat. Ze gaan op de achtergrond nog naar de anderen.
+g_3cfda5	‘{}’ verlaten?
+g_fc6e4a	Verlaten
+g_18623d	Nieuwe hoofdbeheerder
+g_708fae	‘{}’ voor iedereen verwijderen?
+g_0232a7	De familie verdwijnt hier meteen. Op de apparaten van de anderen worden alle albums en foto’s over 30 dagen verwijderd. Tot die tijd kun je het terugdraaien.
+g_9cd26b	Je naam
+g_52d0db	Naam en foto
+g_11a676	Klaar
+g_19f6e7	Naam van de familie of groep
+g_cc036a	Geen beheerder meer
+g_0da0b3	Hoofdrol aan {} overdragen?
+g_62139f	Alleen {} kan die aan je teruggeven. Je blijft beheerder.
+g_e54e55	Overdragen
+g_9f0276	Hoofdrol overdragen…
+g_f60d9e	Beheerder maken
+g_9861b6	{} verwijderen?
+g_c538ca	{} houdt wat al is aangekomen, maar krijgt niets nieuws meer.
+g_c3812f	Verwijderen
+g_708d25	Verwijderen…
+g_5af3f8	{} beheren
+g_d31e23	Als tekst kopiëren
+g_dd69a6	Scan het met Leporello op het andere apparaat. De uitnodiging is voor één persoon en daarna bevestig je die.
+g_af4ea0	Uitnodiging
+g_a4c64c	Uitnodiging gekopieerd
+g_870a17	Nieuwe foto’s van de familie ontvangen
+g_fc70e2	Familie beginnen
+g_248911	Uitnodiging niet meer geldig
+g_d5ba5f	Ze is al gebruikt of te oud. Vraag in ‘{}’ om een nieuwe.
+g_50f2ec	Bijna klaar
+g_9c3452	Bevestig dit apparaat op je andere.
+g_4f90bd	Een beheerder van ‘{}’ moet je nog bevestigen.
+g_6d0d18	Kies een foto van jezelf
+g_41ce87	Foto verwijderen
+g_7cbf9c	Deze foto kan niet worden gelezen.
+g_46b4bf	Scan de code van de uitnodiging, open er een afbeelding van of plak hem als tekst.
+g_69cd7e	Afbeelding openen
+g_10969f	Scannen met de camera
+g_8b561c	{} nodigt je uit voor ‘{}’.
+g_bd1b93	Er staat geen code op deze afbeelding.
+g_1227db	Een beheerder moet je nog bevestigen.
+g_a9b719	{} heeft je tekst gewijzigd
+g_eb25bd	Tekst bewerken
+g_71988c	Tekst
+g_40c842	Wijzigingen van {}
+g_4d2c53	Mijn tekst terugzetten
+g_fa6730	Prima
+g_a45446	‘{0}’ wordt over {1} dagen voor iedereen verwijderd. Sla op wat je wilt bewaren.
+g_39aa38	uitnodiging niet meer geldig
+g_ce5603	wacht op bevestiging
+g_5f784e	wordt verwijderd
+g_7a2ddf	wordt verlaten
+g_19fba0	nieuws
+g_7fb8c3	Over {} dagen voor iedereen weg.
+g_31b0ad	Het gaat op de achtergrond door tot de anderen het weten en alle foto’s hebben. Daarna wordt hier alles vanzelf verwijderd.
+g_964725	Het gaat op de achtergrond door tot de anderen alle foto’s hebben. Niemand anders heeft {} ervan al, die zouden nu verloren gaan.
+g_7d9eb7	Sluiten
+g_51cc46	Nu hier verwijderen
+g_4acc2d	Familie behouden
+g_974283	Aanvraag intrekken?
+g_afc7f9	Je komt dan niet in ‘{}’.
+g_164546	Intrekken
+g_05248f	{} wil meedoen
+g_4909e4	{} van {} toegevoegd
+g_37096c	1 nieuwe foto
+g_c350df	{} nieuwe foto’s
+g_54cadb	Starten bij aan_melden
+g_aee09a	_Sneltoetsen
+g_7827e2	_Over Leporello
+g_8e6e1e	Af_sluiten
+g_5153a5	Leporello kan niet starten
+g_5e3147	Foto’s
+g_57bca6	Albums
+g_bd2d67	Familie
+g_65f172	Album, maand of persoon
+g_e5f307	_Nieuw album…
+g_424810	Foto’s toevoegen
+g_d47d7c	Meer
+g_35f989	Hoofdmenu
+g_49c266	Zoeken
+g_e23e04	Families
+g_410763	Beperkte data: originelen wachten op een ander netwerk
+g_2fa9c5	Toch laden
+g_6ee8f7	Vanaf nu ontvangt Leporello ook foto’s nadat je je hebt aangemeld
+g_c461db	Volledig scherm
+g_59cdaa	Sneltoetsen
+g_b3eb37	Afsluiten

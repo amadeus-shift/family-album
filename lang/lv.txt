@@ -1,0 +1,518 @@
+photos	Fotoattēli
+albums	Albumi
+family	Ģimene
+trip	Ceļojums
+trip_end	Beigas: %1$s
+open	Atvērt
+close	Aizvērt
+photo_on	Fotoattēls, %1$s
+video_on	Video, %1$s
+range	%1$s – %2$s
+back	Atpakaļ
+info	Informācija
+loading	Ielādē oriģinālu
+taken	Uzņemts
+added_by	Pievienoja
+album	Albums
+no_album	Nav
+size	Izmērs
+invite	Uzaicināt
+invitation	Uzaicinājums
+scan	Noskenē ar otru tālruni.
+then_you	Tad tu apstiprināsi.
+then_admin	Tad apstiprinās administrators.
+qr	Uzaicinājuma QR kods
+wants_in	%1$s vēlas pievienoties
+invited_by	Uzaicināja: %1$s
+sees_all	%1$s redzēs visus ģimenes fotoattēlus.
+admin_decides	Vēl jāapstiprina administratoram: %1$s.
+let_in	Apstiprināt: %1$s
+confirm	Apstiprināt
+decline	Noraidīt
+you	%1$s (tu)
+admin	Administrators
+founded	Izveidoja ģimeni
+complete	Ir viss
+just_joined	Jauns ģimenē
+make_admin	Iecelt par administratoru
+make_admin_what	Varēs apstiprināt un dzēst visiem
+no_admin	Vairs nav administrators
+no_admin_what	Paliek ģimenē
+remove	Izņemt no ģimenes
+remove_what	Vairs nesaņems neko jaunu
+remove_ask	Izņemt: %1$s?
+remove_why	%1$s paturēs jau saņemtos fotoattēlus, bet nesaņems neko jaunu.
+remove_yes	Izņemt
+cancel	Atcelt
+no_lock	Tālrunim nav ekrāna bloķēšanas
+no_lock_why	Bez tās ikviens, kam ir tavs tālrunis, varētu ielaist ģimenē cilvēkus.
+set_lock	Iestatīt bloķēšanu
+app_line	Tavi fotoattēli – tikai tavās ierīcēs.
+found	Izveidot ģimeni
+join	Pievienoties
+preparing	Iestata · %1$d no %2$d MB
+no_internet	Nav interneta
+no_internet_why	Iestatīšanai internets vajadzīgs vienreiz. Pēc tam viss turpinās pats.
+volla_ask	Savienot ar Volla Cloud?
+volla_why	Tā jau darbojas šajā tālrunī. Tas taupa vietu un akumulatoru.
+volla_yes	Savienot
+volla_no	Bez Volla Cloud
+your_name	Tavs vārds
+your_family	Ģimenes vai grupas nosaukums
+name_face	Vārds un attēls
+choose_face	Izvēlies savu attēlu
+remove_face	Noņemt attēlu
+face_unreadable	Šo attēlu nevar nolasīt.
+name_hint	Tā tevi redzēs pārējie, piemēram, Mamma vai Lina.
+scan_hint	Turi otra cilvēka kodu rāmī.
+scan_wrong	Tas nav Leporello uzaicinājums.
+camera_why	Lai noskenētu kodu, lietotnei vajag kameru.
+camera_allow	Atļaut kameru
+invitation_from	Uzaicinājums no: %1$s
+pictures_label	Attēli
+needs	Albumam vajag
+free	Brīvs šajā tālrunī
+soon	Gandrīz gatavs
+coming	Attēli pienāk pamazām, visātrāk ar Wi-Fi.
+too_little	Pietrūkst %1$s. Kamēr nav vietas, jaunie oriģināli gaida.
+be_there	Esmu klāt
+almost	Gandrīz gatavs
+almost_why	Ģimenes “%1$s” administratoram vēl jāapstiprina tevi. Vari aizvērt lietotni.
+spent	Uzaicinājums vairs nav derīgs
+spent_why	Tas jau ir izmantots vai ir par vecu. Palūdz jaunu ģimenē “%1$s”.
+scan_new	Skenēt jaunu
+dismiss	Nerādīt
+select	Atlasīt
+into_album	Albumā
+share	Kopīgot
+delete	Dzēst
+delete_why	Tie pazudīs visiem ģimenē. To nevar atsaukt.
+new_album	Jauns albums
+new_album_what	Ceļojums vai notikums
+album_name	Albuma nosaukums
+create_album	Izveidot albumu
+fits_date	Atbilst datumam
+last_used	Pēdējais lietotais
+only_timeline	Tikai laika skalā
+only_timeline_what	Nevienā albumā
+no_albums	Albumu vēl nav
+no_albums_why	Pievieno attēlus un izvēlies “Jauns albums”.
+fetch_ask	Atgūt “%1$s”?
+fetch_why	Šajā tālrunī vajadzēs %1$s.
+fetch	Atgūt
+not_here	Nav šajā tālrunī · %1$s
+empty	Vēl tukšs
+write_text	Uzrakstīt tekstu
+edit_text	Rediģēt tekstu
+text_changed	%1$s mainīja tavu tekstu
+look	Skatīt
+look_changes	Apskati izmaiņas
+done	Gatavs
+more	Vairāk
+rename	Pārdēvēt
+delete_album_ask	Dzēst “%1$s” visiem?
+export	Eksportēt
+export_what	Drukāšanai vai saglabāšanai
+drop	Noņemt no šī tālruņa
+drop_what	Atbrīvos %1$s
+drop_ask	Noņemt no šī tālruņa?
+drop_why	Tas atbrīvos %1$s. Ģimene patur “%2$s”, un tu varēsi to atgūt.
+only_admin	Tikai administratoram
+search	Meklēt
+search_hint	Albums, mēnesis vai cilvēks
+remove_filter	Noņemt filtru
+videos	Video
+people	Cilvēki
+years	Gadi
+kind	Veids
+nothing_found	Nekas nav atrasts
+p_new_comments.zero	%d jaunu komentāru
+p_new_comments.one	%d jauns komentārs
+p_new_comments.other	%d jauni komentāri
+new_pictures	Jaunumi
+settings	Iestatījumi
+your_devices	Tavas ierīces
+background	Saņemt fonā
+background_what	Arī pēc tālruņa ieslēgšanas
+mobile_data	Izmantot mobilos datus
+mobile_data_what	Citādi fonā tikai ar Wi-Fi
+storage	Krātuve
+used_free	Aizņemts %1$s · brīvs %2$s
+bin	Atkritne
+notices	Paziņojumi
+in_android	Iestatāms Android sistēmā
+about	Par Leporello
+version	Versija %1$s · Licences
+leave_yes	Pamest
+storage_used	aizņem albums šajā tālrunī
+storage_free	Brīvs %1$s
+by_album	Pa albumiem
+loose	Bez albuma %1$d
+storage_hint	Pieskaries, lai noņemtu albumu no šī tālruņa. Ģimene to patur.
+this_device	Šī ierīce
+other_device	Cita ierīce
+since	Kopš: %1$s
+add_device	Pievienot ierīci
+device_hint	Tavai otrai ierīcei. Kods ir derīgs 10 minūtes.
+sign_out_ask	Atteikt šo ierīci?
+sign_out_why	Tā vairs nesaņems neko jaunu. Atsaki to tikai tad, kad viss ir pienācis šeit.
+sign_out	Atteikt
+bin_empty	Atkritne ir tukša.
+bin_hint	Pieskaries, lai atgūtu albumu.
+bin_hint_member	Albumu var atgūt administrators.
+restore_ask	Atjaunot “%1$s”?
+restore_why	Visi to atkal redzēs.
+restore	Atjaunot
+about_text	Attēli tiek glabāti šifrēti un tikai tavas ģimenes ierīcēs. Bez konta, bez mākoņa, bez reklāmām.
+built_with	Veidots ar
+changes	Izmaiņas
+by	autors: %1$s
+fine	Izskatās labi
+my_text_back	Atjaunot manu tekstu
+book	Fotogrāmata (PDF)
+book_what	Drukāšanai gatavas lapas
+originals	Oriģināli
+originals_what	Visi fotoattēli un video vienā mapē
+not_encrypted	Eksportētie faili vairs nav šifrēti.
+exporting	Eksportē. Neaizver lietotni.
+exported	Eksportēts
+export_failed	Neizdevās. Vai vietas pietiek?
+save_pdf	Saglabāt PDF
+comments_in_book	Komentāri: %1$d no %2$d
+which_comments	Kurus komentārus likt grāmatā?
+comments	Komentāri
+no_comments	Vēl nav. Uzraksti pirmais.
+write_comment	Rakstīt komentāru
+send	Sūtīt
+delete_comment	Dzēst komentāru?
+today	šodien
+yesterday	vakar
+play	Atskaņot
+pause	Pauzēt
+other_album	Cits albums
+as_cover	Izmantot kā vāku
+cannot_show	Šis tālrunis nevar parādīt oriģinālu. Vari to kopīgot vai eksportēt.
+empty_title	Vēl tukšs
+empty_why	Pievieno pirmos attēlus vai aicini ģimeni.
+add_pictures	Pievienot attēlus
+removed_title	Tu vairs neesi ģimenē “%1$s”
+removed_why	Kas ir šeit, paliek. Nekas jauns nepienāks.
+added	Pievienots
+almost_full	Krātuve gandrīz pilna
+almost_full_why	Jaunie attēli gaida. Noņem albumus no tālruņa, lai atbrīvotu vietu.
+no_net	Nav tīkla
+no_net_why	Jaunie attēli tiks nosūtīti, kad atkal būsi savienots.
+joined	Jauns ģimenē: %1$s
+new_device	%1$s: jauna ierīce
+new_device_why	Ja tas šķiet aizdomīgi, pajautā.
+was_removed	%1$s izņēma: %2$s
+and	%1$s un %2$s
+make_trip	Veidot no tā ceļojumu?
+head	Galvenais administrators
+takeover	Pieprasīta pārņemšana
+take_over	Kļūt par galveno administratoru
+take_back	Atsaukt pieprasījumu
+may_take_over	Kā administrators vari pieprasīt galveno lomu.
+head_away	%1$s prombūtne dienās: %2$d
+hand_over	Nodot galveno lomu
+hand_over_what	Tu paliec administrators
+stay_head	Apturēt, es palieku
+back_again	Tu atgriezies
+let_take_over	Ļaut pārņemt: %1$s
+notice_confirm	Uzaicināja: %1$s. Pieskaries, lai apstiprinātu.
+notice_takeover	Pieprasa: %1$s. Pieskaries, lai apskatītu.
+p_pictures.zero	%1$d attēlu
+p_pictures.one	%1$d attēls
+p_pictures.other	%1$d attēli
+p_on_the_way.zero	%1$d attēlu ceļā
+p_on_the_way.one	%1$d attēls ceļā
+p_on_the_way.other	%1$d attēli ceļā
+p_away.zero	Nav manīts %1$d dienu
+p_away.one	Nav manīts %1$d dienu
+p_away.other	Nav manīts %1$d dienas
+p_move.zero	Pārvietot %1$d attēlu
+p_move.one	Pārvietot %1$d attēlu
+p_move.other	Pārvietot %1$d attēlus
+p_add.zero	Pievienot %1$d attēlu
+p_add.one	Pievienot %1$d attēlu
+p_add.other	Pievienot %1$d attēlus
+p_delete_ask.zero	Dzēst %1$d attēlu visiem?
+p_delete_ask.one	Dzēst %1$d attēlu visiem?
+p_delete_ask.other	Dzēst %1$d attēlus visiem?
+p_delete_album_why.zero	%1$d attēlu pazudīs visiem. Administratori var atjaunot albumu 30 dienas.
+p_delete_album_why.one	%1$d attēls pazudīs visiem. Administratori var atjaunot albumu 30 dienas.
+p_delete_album_why.other	%1$d attēli pazudīs visiem. Administratori var atjaunot albumu 30 dienas.
+p_devices.zero	%1$d ierīču
+p_devices.one	%1$d ierīce
+p_devices.other	%1$d ierīces
+p_gone_in.zero	Pazudīs neatgriezeniski pēc %1$d dienām
+p_gone_in.one	Pazudīs neatgriezeniski pēc %1$d dienas
+p_gone_in.other	Pazudīs neatgriezeniski pēc %1$d dienām
+p_pages.zero	%1$d lappušu · A4 · dienu pa dienai
+p_pages.one	%1$d lappuse · A4 · dienu pa dienai
+p_pages.other	%1$d lappuses · A4 · dienu pa dienai
+p_adding.zero	Pievienoti %1$d no %2$d
+p_adding.one	Pievienoti %1$d no %2$d
+p_adding.other	Pievienoti %1$d no %2$d
+p_not_added.zero	%1$d failu neizdevās pievienot
+p_not_added.one	%1$d failu neizdevās pievienot
+p_not_added.other	%1$d failus neizdevās pievienot
+p_pictures_from.zero	%1$d attēlu, avots: %2$s
+p_pictures_from.one	%1$d attēls, avots: %2$s
+p_pictures_from.other	%1$d attēli, avots: %2$s
+p_takeover_why.zero	%1$s kļūs par galveno administratoru pēc %2$d dienām, ja vien %3$s to neapturēs.
+p_takeover_why.one	%1$s kļūs par galveno administratoru pēc %2$d dienas, ja vien %3$s to neapturēs.
+p_takeover_why.other	%1$s kļūs par galveno administratoru pēc %2$d dienām, ja vien %3$s to neapturēs.
+p_back_again_why.zero	%1$s vēlas kļūt par galveno administratoru. Ja neiebildīsi, tas notiks pēc %2$d dienām.
+p_back_again_why.one	%1$s vēlas kļūt par galveno administratoru. Ja neiebildīsi, tas notiks pēc %2$d dienas.
+p_back_again_why.other	%1$s vēlas kļūt par galveno administratoru. Ja neiebildīsi, tas notiks pēc %2$d dienām.
+p_albums.zero	%1$d albumu
+p_albums.one	%1$d albums
+p_albums.other	%1$d albumi
+further	Cita ģimene vai grupa
+found_further	Izveidot ģimeni vai grupu
+found_new	Izveidot
+found_new_what	Ar saviem cilvēkiem un albumiem
+join_what	Skenēt uzaicinājumu
+families	Tavas ģimenes un grupas
+waits	Gaida apstiprinājumu
+not_in	Tu tur vairs neesi
+shown_now	Pašlaik rāda
+withdraw_ask	Atsaukt pieprasījumu?
+withdraw_why	Tad tu nepievienosies ģimenei “%1$s”.
+withdraw	Atsaukt
+let_in_now	Tagad tu esi ģimenē “%1$s”
+look_there	Pieskaries, lai apskatītu
+seen_by	To redz visi ģimenē “%1$s”.
+p_people.zero	%d cilvēku
+p_people.one	%d cilvēks
+p_people.other	%d cilvēki
+auto_update	Atjaunināt automātiski
+auto_update_what	Jaunas versijas pienāk ar Wi-Fi
+new_version	Jauna versija %1$s
+update_now	Pieskaries, lai atjauninātu
+update_allow	Android atļauju prasīs vienreiz
+updating	Atjaunina
+update_failed	Atjaunināt neizdevās
+try_again	Pieskaries, lai mēģinātu vēlreiz
+syncs_with	Sinhronizē ar: %1$s
+sync	Sinhronizēt
+pictures_of	%1$d no %2$d attēliem
+arrived_at	Saņemts: %1$d no %2$d
+has_it	Jau ir
+not_yet	Ceļā
+reply	Atbildēt
+edit_comment	Rediģēt
+edited	rediģēts
+reply_to	Atbilde: %1$s
+react	Reaģēt: %1$s
+to_gallery	Saglabāt galerijā
+in_gallery	Saglabāts galerijā
+saving	%1$d no %2$d galerijā
+p_not_in_gallery.zero	%d attēlu vēl nav pilnībā saņemti
+p_not_in_gallery.one	%d attēls vēl nav pilnībā saņemts
+p_not_in_gallery.other	%d attēli vēl nav pilnībā saņemti
+arriving	Pienāk attēli
+leave	Pamest “%1$s”
+leave_ask	Pamest “%1$s”?
+leave_why	Ģimene uzreiz pazudīs no šejienes. Tavi attēli paliks pie pārējiem.
+delete_all	Dzēst visiem
+delete_all_what	Visiem būs 30 dienas, lai saglabātu attēlus
+delete_all_ask	Dzēst “%1$s” visiem?
+delete_all_why	Ģimene uzreiz pazudīs no šejienes. Pārējo tālruņos visi albumi un attēli tiks dzēsti pēc 30 dienām. Līdz tam vari to atsaukt.
+delete_only	Dzēst “%1$s”
+delete_only_ask	Dzēst “%1$s”?
+leave_alone	Šajā ģimenē esi tikai tu. Visi tās albumi un attēli pazudīs neatgriezeniski.
+delete_here	Dzēst no šī tālruņa
+delete_here_ask	Dzēst “%1$s” no šī tālruņa?
+delete_here_why	Tu vairs neesi šajā ģimenē. Kas ir šeit, pazudīs neatgriezeniski. Pārējie paturēs visu.
+delete_yes	Dzēst
+heir	Kurš būs galvenais administrators?
+heir_why	Pagaidām tas esi tu. Kādam jāturpina rūpēties par ģimeni “%1$s”.
+leave_heir	%1$s kļūs par galveno administratoru.
+leaving	Notiek pamešana
+leaving_why	Tas turpinās fonā, līdz pārējie to uzzina un viņiem ir visi attēli. Tad viss šeit izdzēsīsies pats.
+ending	Notiek dzēšana
+delete_now	Dzēst no šejienes tagad
+stay	Paturēt ģimeni
+rename_family	Pārdēvēt ģimeni
+has_left	%1$s pameta ģimeni
+ends_title	“%1$s” tiek dzēsta
+ends_soon	Saglabā, ko vēlies paturēt.
+p_leave_only.zero	%d attēlu pagaidām ir tikai šajā tālrunī. Tie vēl tiks nosūtīti pārējiem fonā.
+p_leave_only.one	%d attēls pagaidām ir tikai šajā tālrunī. Tas vēl tiks nosūtīts pārējiem fonā.
+p_leave_only.other	%d attēli pagaidām ir tikai šajā tālrunī. Tie vēl tiks nosūtīti pārējiem fonā.
+p_ends_in.zero	Visiem pazudīs pēc %d dienām.
+p_ends_in.one	Visiem pazudīs pēc %d dienas.
+p_ends_in.other	Visiem pazudīs pēc %d dienām.
+p_now_loses.zero	%d attēlu pazustu, jo nevienam citam to vēl nav.
+p_now_loses.one	%d attēls pazustu, jo nevienam citam tā vēl nav.
+p_now_loses.other	%d attēli pazustu, jo nevienam citam to vēl nav.
+support	Atbalstīt Leporello
+support_what	Neliels ziedojums
+support_why	Leporello ir bez maksas, bez reklāmām un nepārdod datus. Neliels ziedojums palīdz tai turpināties.
+copy	Kopēt
+copied	Nokopēts
+as_text	Kopīgot kā tekstu
+brightness	Spilgtums
+own_in	Pievienot “%1$s”?
+own_in_why	Šī ierīce piederēs tev un redzēs visu. Apstiprini tikai tad, ja pats šobrīd pievieno ierīci.
+almost_own	Apstiprini šo ierīci savā otrā ierīcē. Vari aizvērt lietotni.
+g_f54abc	Uzaicinājuma kods
+g_491957	Kamera pašlaik nedarbojas. Tā vietā atver koda attēlu.
+g_6b38ed	Turi tālrunī redzamo kodu kameras priekšā. Ja redzi tikai spilgtu plankumu, aptumšo to ar slīdni zem tā.
+g_308e60	Skenēt kodu
+g_4dacae	Leporello jau darbojas bez loga.
+g_fdf8a1	Oriģināls vēl nav pilnībā saņemts.
+g_a3eae5	Šo formātu šeit nevar nolasīt.
+g_71e27a	%Y. gada %-d. %B
+g_df99e8	Vēl tukšs
+g_fcb48f	Ievelc šeit attēlus vai video, vai atver tos ar plusa pogu.
+g_4cadb0	Nekas nav atrasts
+g_c4b86f	Meklē albumu, mēnesi vai cilvēku.
+g_3a54aa	%A, %Y. gada %-d. %B
+g_d534be	Video
+g_d84eeb	Fotoattēls
+g_c550bf	Albuma teksts
+g_13e71f	Rakstīt tekstu
+g_ce27a4	Komentāru vēl nav
+g_b9509b	Rakstīt komentāru
+g_f6f468	Sūtīt
+g_ee0eaa	Šeit nevar parādīt
+g_4b5cfc	Oriģināls ir šeit, un to var saglabāt.
+g_ad260c	Iepriekšējais attēls
+g_d885cc	Nākamais attēls
+g_61a1e4	Saglabāt oriģinālu
+g_355f79	Komentāri
+g_7fd909	Oriģināls saglabāts
+g_efb503	Albumu vēl nav
+g_2cea27	attēls
+g_752f50	attēli
+g_9cb87b	Pievienot attēlus šim albumam
+g_243092	Jauns albums
+g_475949	Izveidot
+g_dcd1d5	Nosaukums
+g_94c70a	Tavi fotoattēli – tikai tavās ierīcēs.
+g_1c2686	Dzēst visiem
+g_1fd9ae	Uzaicināt
+g_e4bb9f	Izveidot
+g_fd30fe	Pievienoties
+g_f1c553	Pārdēvēt ģimeni
+g_b14bf1	Vēlas pievienoties
+g_e6b752	Tava jaunā ierīce?
+g_340ad7	Uzaicināja: {}
+g_55cc67	Galvenais administrators
+g_0ad460	Apmainās ar attēliem
+g_baf223	Ir viss
+g_d0bde7	Atlicis 1 attēls
+g_1456c4	Atlikušie attēli: {}
+g_bb0347	tu
+g_0d21bd	Tiešsaistē
+g_47cefe	Cita ģimene vai grupa
+g_ce0640	Ar saviem cilvēkiem un albumiem
+g_ce1211	Dzēst “{}” no šīs ierīces
+g_6ce372	Dzēst “{}”
+g_15bcab	Pamest “{}”
+g_347443	Pievienot “{}”?
+g_bdd482	Šī ierīce piederēs tev un redzēs visu. Apstiprini tikai tad, ja pats šobrīd pievieno ierīci.
+g_0d8010	Ielaist: {}?
+g_90ec61	Uzaicināja: {1}. {0} redzēs visus ģimenes “{2}” fotoattēlus.
+g_73b6e4	Vēlāk
+g_a2d285	Noraidīt
+g_9fd728	Pievienot
+g_967e07	Ielaist
+g_19766e	Atcelt
+g_a3ec52	Dzēst “{}” no šīs ierīces?
+g_0f78dc	Tu vairs neesi šajā ģimenē. Kas ir šeit, pazudīs neatgriezeniski. Pārējie paturēs visu.
+g_e2d0a5	Dzēst
+g_ebad8b	Dzēst “{}”?
+g_4290bd	Šajā ģimenē esi tikai tu. Visi tās albumi un attēli pazudīs neatgriezeniski.
+g_fb1b7f	Ģimene uzreiz pazudīs no šejienes. Tavi attēli paliks pie pārējiem.
+g_9d1b6c	 1 attēls pagaidām ir tikai šajā ierīcē. Tas vēl tiks nosūtīts pārējiem fonā.
+g_3c1c72	 Attēli, kas pagaidām ir tikai šajā ierīcē: {}. Tie vēl tiks nosūtīti pārējiem fonā.
+g_3cfda5	Pamest “{}”?
+g_fc6e4a	Pamest
+g_18623d	Jauns galvenais administrators
+g_708fae	Dzēst “{}” visiem?
+g_0232a7	Ģimene uzreiz pazudīs no šejienes. Pārējo ierīcēs visi albumi un attēli tiks dzēsti pēc 30 dienām. Līdz tam vari to atsaukt.
+g_9cd26b	Tavs vārds
+g_52d0db	Vārds un attēls
+g_11a676	Gatavs
+g_19f6e7	Ģimenes vai grupas nosaukums
+g_cc036a	Vairs nav administrators
+g_0da0b3	Nodot galveno lomu: {}?
+g_62139f	Atdot to tev varēs tikai {}. Tu paliec administrators.
+g_e54e55	Nodot
+g_9f0276	Nodot galveno lomu…
+g_f60d9e	Iecelt par administratoru
+g_9861b6	Izņemt: {}?
+g_c538ca	{} paturēs jau saņemto, bet nesaņems neko jaunu.
+g_c3812f	Izņemt
+g_708d25	Izņemt…
+g_5af3f8	Pārvaldīt: {}
+g_d31e23	Kopēt kā tekstu
+g_dd69a6	Noskenē ar Leporello otrā ierīcē. Uzaicinājums ir vienam cilvēkam, un pēc tam tu viņu apstiprini.
+g_af4ea0	Uzaicinājums
+g_a4c64c	Uzaicinājums nokopēts
+g_870a17	Saņemt jaunos ģimenes attēlus
+g_fc70e2	Izveidot ģimeni
+g_248911	Uzaicinājums vairs nav derīgs
+g_d5ba5f	Tas jau ir izmantots vai ir par vecu. Palūdz jaunu ģimenē “{}”.
+g_50f2ec	Gandrīz gatavs
+g_9c3452	Apstiprini šo ierīci savā otrā ierīcē.
+g_4f90bd	Ģimenes “{}” administratoram vēl jāapstiprina tevi.
+g_6d0d18	Izvēlies savu attēlu
+g_41ce87	Noņemt attēlu
+g_7cbf9c	Šo attēlu nevar nolasīt.
+g_46b4bf	Noskenē uzaicinājuma kodu, atver tā attēlu vai ielīmē to kā tekstu.
+g_69cd7e	Atvērt attēlu
+g_10969f	Skenēt ar kameru
+g_8b561c	{} aicina tevi ģimenē “{}”.
+g_bd1b93	Šajā attēlā nav koda.
+g_1227db	Administratoram vēl jāapstiprina tevi.
+g_a9b719	{} mainīja tavu tekstu
+g_eb25bd	Rediģēt tekstu
+g_71988c	Teksts
+g_40c842	Izmaiņu autors: {}
+g_4d2c53	Atjaunot manu tekstu
+g_fa6730	Labi
+g_a45446	“{0}” tiks dzēsta visiem pēc {1} dienām. Saglabā, ko vēlies paturēt.
+g_39aa38	uzaicinājums vairs nav derīgs
+g_ce5603	gaida apstiprinājumu
+g_5f784e	tiek dzēsta
+g_7a2ddf	tiek pamesta
+g_19fba0	jaunumi
+g_7fb8c3	Visiem pazudīs pēc {} dienām.
+g_31b0ad	Tas turpinās fonā, līdz pārējie to uzzina un viņiem ir visi attēli. Tad viss šeit izdzēsīsies pats.
+g_964725	Tas turpinās fonā, līdz pārējiem ir visi attēli. Attēli, kuru nevienam citam vēl nav: {}. Dzēšot tagad, tie pazustu.
+g_7d9eb7	Aizvērt
+g_51cc46	Dzēst no šejienes tagad
+g_4acc2d	Paturēt ģimeni
+g_974283	Atsaukt pieprasījumu?
+g_afc7f9	Tad tu nepievienosies ģimenei “{}”.
+g_164546	Atsaukt
+g_05248f	{} vēlas pievienoties
+g_4909e4	Pievienoti {} no {}
+g_37096c	1 jauns attēls
+g_c350df	Jauni attēli: {}
+g_54cadb	Palaist, _piesakoties
+g_aee09a	_Tastatūras saīsnes
+g_7827e2	_Par Leporello
+g_8e6e1e	_Iziet
+g_5153a5	Leporello nevar palaist
+g_5e3147	Fotoattēli
+g_57bca6	Albumi
+g_bd2d67	Ģimene
+g_65f172	Albums, mēnesis vai cilvēks
+g_e5f307	_Jauns albums…
+g_424810	Pievienot attēlus
+g_d47d7c	Vairāk
+g_35f989	Galvenā izvēlne
+g_49c266	Meklēt
+g_e23e04	Ģimenes
+g_410763	Ierobežoti dati: oriģināli gaida citu tīklu
+g_2fa9c5	Tomēr ielādēt
+g_6ee8f7	Turpmāk Leporello saņems attēlus arī pēc tam, kad piesakies
+g_c461db	Pilnekrāns
+g_59cdaa	Tastatūras saīsnes
+g_b3eb37	Iziet

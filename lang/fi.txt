@@ -1,0 +1,496 @@
+photos	Kuvat
+albums	Albumit
+family	Perhe
+trip	Matka
+trip_end	%1$s – loppu
+open	Avaa
+close	Sulje
+photo_on	Kuva, %1$s
+video_on	Video, %1$s
+range	%1$s – %2$s
+back	Takaisin
+info	Tiedot
+loading	Ladataan alkuperäistä
+taken	Otettu
+added_by	Lisääjä
+album	Albumi
+no_album	Ei mitään
+size	Koko
+invite	Kutsu
+invitation	Kutsu
+scan	Skannaa toisella puhelimella.
+then_you	Sitten sinä vahvistat.
+then_admin	Sitten ylläpitäjä vahvistaa.
+qr	Kutsun QR-koodi
+wants_in	%1$s haluaa liittyä
+invited_by	Kutsuja: %1$s
+sees_all	%1$s näkee sen jälkeen kaikki perheen kuvat.
+admin_decides	Ylläpitäjän täytyy vielä vahvistaa: %1$s.
+let_in	Vahvista: %1$s
+confirm	Vahvista
+decline	Hylkää
+you	%1$s (sinä)
+admin	Ylläpitäjä
+founded	Perusti perheen
+complete	Kaikki on saatu
+just_joined	Uusi perheessä
+make_admin	Tee ylläpitäjäksi
+make_admin_what	Saa vahvistaa ja poistaa kaikilta
+no_admin	Ei enää ylläpitäjä
+no_admin_what	Pysyy perheessä
+remove	Poista perheestä
+remove_what	Ei saa enää mitään uutta
+remove_ask	Poistetaanko %1$s?
+remove_why	%1$s säilyttää jo saadut kuvat, mutta ei saa enää uusia.
+remove_yes	Poista
+cancel	Peruuta
+no_lock	Puhelimessasi ei ole näytön lukitusta
+no_lock_why	Ilman sitä kuka tahansa puhelimesi käsiinsä saava voisi päästää ihmisiä perheeseen.
+set_lock	Ota lukitus käyttöön
+app_line	Kuvasi, vain omilla laitteillanne.
+found	Perusta perhe
+join	Liity
+preparing	Valmistellaan · %1$d/%2$d Mt
+no_internet	Ei internetiä
+no_internet_why	Valmistelu tarvitsee internetin kerran. Sen jälkeen se jatkuu itsestään.
+volla_ask	Yhdistetäänkö Volla Cloud?
+volla_why	Se on jo käynnissä tässä puhelimessa. Se säästää tilaa ja akkua.
+volla_yes	Yhdistä
+volla_no	Ilman Volla Cloud -palvelua
+your_name	Nimesi
+your_family	Perheen tai ryhmän nimi
+name_face	Nimi ja kuva
+choose_face	Valitse kuva itsestäsi
+remove_face	Poista kuva
+face_unreadable	Tätä kuvaa ei voi lukea.
+name_hint	Näin muut näkevät sinut, esimerkiksi Äiti tai Lina.
+scan_hint	Pidä toisen koodi kehyksen sisällä.
+scan_wrong	Tämä ei ole Leporello-kutsu.
+camera_why	Sovellus tarvitsee kameran koodin skannaamiseen.
+camera_allow	Salli kamera
+invitation_from	Kutsu lähettäjältä %1$s
+pictures_label	Kuvat
+needs	Albumi tarvitsee
+free	Vapaana puhelimessa
+soon	Melkein valmista
+coming	Kuvat saapuvat vähitellen, nopeimmin Wi-Fi-verkossa.
+too_little	Tilaa puuttuu %1$s. Uudet alkuperäiset odottavat, kunnes tilaa on.
+be_there	Olen mukana
+almost	Melkein valmista
+almost_why	Ryhmän ”%1$s” ylläpitäjän täytyy vielä vahvistaa sinut. Voit sulkea sovelluksen.
+spent	Kutsu ei ole enää voimassa
+spent_why	Se on jo käytetty tai liian vanha. Pyydä uusi: ”%1$s”.
+scan_new	Skannaa uusi
+dismiss	Ohita
+select	Valitse
+into_album	Albumiin
+share	Jaa
+delete	Poista
+delete_why	Ne häviävät kaikilta perheessä. Tätä ei voi kumota.
+new_album	Uusi albumi
+new_album_what	Matka tai tilaisuus
+album_name	Albumin nimi
+create_album	Luo albumi
+fits_date	Sopii päivämäärään
+last_used	Viimeksi käytetty
+only_timeline	Vain aikajana
+only_timeline_what	Ei missään albumissa
+no_albums	Ei vielä albumeja
+no_albums_why	Lisää kuvia ja valitse ”Uusi albumi”.
+fetch_ask	Haetaanko ”%1$s” takaisin?
+fetch_why	Se tarvitsee tästä puhelimesta %1$s.
+fetch	Hae
+not_here	Ei tässä puhelimessa · %1$s
+empty	Vielä tyhjä
+write_text	Kirjoita teksti
+edit_text	Muokkaa tekstiä
+text_changed	%1$s muutti tekstiäsi
+look	Katso
+look_changes	Katso muutokset
+done	Valmis
+more	Lisää
+rename	Nimeä uudelleen
+delete_album_ask	Poistetaanko ”%1$s” kaikilta?
+export	Vie
+export_what	Tulostettavaksi tai talteen
+drop	Poista tästä puhelimesta
+drop_what	Vapauttaa %1$s
+drop_ask	Poistetaanko tästä puhelimesta?
+drop_why	Tämä vapauttaa %1$s. ”%2$s” säilyy perheellä, ja voit hakea sen takaisin.
+only_admin	Vain ylläpitäjä
+search	Haku
+search_hint	Albumi, kuukausi tai henkilö
+remove_filter	Poista suodatin
+videos	Videot
+people	Henkilöt
+years	Vuodet
+kind	Tyyppi
+nothing_found	Mitään ei löytynyt
+p_new_comments.one	Uusi kommentti
+p_new_comments.other	%d uutta kommenttia
+new_pictures	Uutta
+settings	Asetukset
+your_devices	Omat laitteet
+background	Vastaanota taustalla
+background_what	Myös puhelimen käynnistyksen jälkeen
+mobile_data	Käytä mobiilidataa
+mobile_data_what	Muuten taustalla vain Wi-Fi-verkossa
+storage	Tallennustila
+used_free	%1$s käytössä · %2$s vapaana
+bin	Roskakori
+notices	Ilmoitukset
+in_android	Asetetaan Androidissa
+about	Tietoja Leporellosta
+version	Versio %1$s · Lisenssit
+leave_yes	Poistu
+storage_used	albumin käytössä tässä puhelimessa
+storage_free	%1$s vapaana
+by_album	Albumeittain
+loose	Ilman albumia %1$d
+storage_hint	Napauta poistaaksesi albumi tästä puhelimesta. Perheellä se säilyy.
+this_device	Tämä laite
+other_device	Toinen laite
+since	Alkaen: %1$s
+add_device	Lisää laite
+device_hint	Toista laitettasi varten. Koodi on voimassa 10 minuuttia.
+sign_out_ask	Kirjataanko tämä laite ulos?
+sign_out_why	Se ei saa enää mitään uutta. Kirjaa se ulos vasta, kun kaikki on saapunut tänne.
+sign_out	Kirjaa ulos
+bin_empty	Roskakori on tyhjä.
+bin_hint	Napauta palauttaaksesi albumin.
+bin_hint_member	Ylläpitäjä voi palauttaa albumin.
+restore_ask	Palautetaanko ”%1$s”?
+restore_why	Kaikki näkevät sen taas.
+restore	Palauta
+about_text	Kuvat tallennetaan salattuina vain perheesi laitteille. Ei tiliä, ei pilveä, ei mainoksia.
+built_with	Tehty näillä
+changes	Muutokset
+by	tekijä %1$s
+fine	Hyvältä näyttää
+my_text_back	Palauta tekstini
+book	Kuvakirja (PDF)
+book_what	Valmiit sivut tulostettavaksi
+originals	Alkuperäiset
+originals_what	Kaikki kuvat ja videot yhdessä kansiossa
+not_encrypted	Viedyt tiedostot eivät ole enää salattuja.
+exporting	Viedään. Pidä sovellus auki.
+exported	Viety
+export_failed	Se ei onnistunut. Onko tilaa tarpeeksi?
+save_pdf	Tallenna PDF
+comments_in_book	Kommentit: %1$d/%2$d
+which_comments	Mitkä kommentit tulevat kirjaan?
+comments	Kommentit
+no_comments	Ei vielä yhtään. Kirjoita ensimmäinen.
+write_comment	Kirjoita kommentti
+send	Lähetä
+delete_comment	Poistetaanko kommentti?
+today	tänään
+yesterday	eilen
+play	Toista
+pause	Tauko
+other_album	Toinen albumi
+as_cover	Käytä kansikuvana
+cannot_show	Tämä puhelin ei voi näyttää alkuperäistä. Voit jakaa tai viedä sen.
+empty_title	Vielä tyhjä
+empty_why	Lisää ensimmäiset kuvat tai kutsu perhe mukaan.
+add_pictures	Lisää kuvia
+removed_title	Et ole enää ryhmässä ”%1$s”
+removed_why	Täällä olevat säilyvät. Uutta ei enää saavu.
+added	Lisätty
+almost_full	Tallennustila lähes täynnä
+almost_full_why	Uudet kuvat odottavat. Poista albumeja puhelimesta saadaksesi tilaa.
+no_net	Ei verkkoa
+no_net_why	Uudet kuvat lähtevät heti, kun yhteys palaa.
+joined	Uusi perheessä: %1$s
+new_device	%1$s: uusi laite
+new_device_why	Jos se tuntuu oudolta, kysy.
+was_removed	%1$s poisti: %2$s
+and	%1$s ja %2$s
+make_trip	Tehdäänkö tästä matka?
+head	Pääylläpitäjä
+takeover	Vaihtoa pyydetty
+take_over	Ryhdy pääylläpitäjäksi
+take_back	Peru pyyntö
+may_take_over	Ylläpitäjänä voit pyytää pääroolia.
+head_away	%1$s on ollut poissa %2$d päivää
+hand_over	Luovuta päärooli
+hand_over_what	Pysyt ylläpitäjänä
+stay_head	Keskeytä, minä jään
+back_again	Olet taas täällä
+let_take_over	Anna vuoro: %1$s
+notice_confirm	Kutsuja: %1$s. Napauta vahvistaaksesi.
+notice_takeover	%1$s pyysi sitä. Napauta katsoaksesi.
+p_pictures.one	%1$d kuva
+p_pictures.other	%1$d kuvaa
+p_on_the_way.one	%1$d kuva matkalla
+p_on_the_way.other	%1$d kuvaa matkalla
+p_away.one	Ei näkynyt %1$d päivään
+p_away.other	Ei näkynyt %1$d päivään
+p_move.one	Siirrä %1$d kuva
+p_move.other	Siirrä %1$d kuvaa
+p_add.one	Lisää %1$d kuva
+p_add.other	Lisää %1$d kuvaa
+p_delete_ask.one	Poistetaanko %1$d kuva kaikilta?
+p_delete_ask.other	Poistetaanko %1$d kuvaa kaikilta?
+p_delete_album_why.one	%1$d kuva häviää kaikilta. Ylläpitäjät voivat palauttaa albumin 30 päivän ajan.
+p_delete_album_why.other	%1$d kuvaa häviää kaikilta. Ylläpitäjät voivat palauttaa albumin 30 päivän ajan.
+p_devices.one	%1$d laite
+p_devices.other	%1$d laitetta
+p_gone_in.one	Poistuu lopullisesti %1$d päivän päästä
+p_gone_in.other	Poistuu lopullisesti %1$d päivän päästä
+p_pages.one	%1$d sivu · A4 · päivä kerrallaan
+p_pages.other	%1$d sivua · A4 · päivä kerrallaan
+p_adding.one	Lisätään
+p_adding.other	Lisätty %1$d/%2$d
+p_not_added.one	%1$d tiedosto ei onnistunut
+p_not_added.other	%1$d tiedostoa ei onnistunut
+p_pictures_from.one	%1$d kuva, lähettäjä %2$s
+p_pictures_from.other	%1$d kuvaa, lähettäjä %2$s
+p_takeover_why.one	%1$s on pääylläpitäjä %2$d päivän päästä, ellei %3$s estä sitä.
+p_takeover_why.other	%1$s on pääylläpitäjä %2$d päivän päästä, ellei %3$s estä sitä.
+p_back_again_why.one	%1$s pyysi päästä pääylläpitäjäksi. Ellet kiellä, se tapahtuu %2$d päivän päästä.
+p_back_again_why.other	%1$s pyysi päästä pääylläpitäjäksi. Ellet kiellä, se tapahtuu %2$d päivän päästä.
+p_albums.one	%1$d albumi
+p_albums.other	%1$d albumia
+further	Toinen perhe tai ryhmä
+found_further	Perusta perhe tai ryhmä
+found_new	Perusta
+found_new_what	Omat ihmiset ja albumit
+join_what	Skannaa kutsu
+families	Perheesi ja ryhmäsi
+waits	Odottaa vahvistusta
+not_in	Et ole enää mukana
+shown_now	Näytetään nyt
+withdraw_ask	Perutaanko pyyntö?
+withdraw_why	Silloin et liity ryhmään ”%1$s”.
+withdraw	Peru
+let_in_now	Olet nyt ryhmässä ”%1$s”
+look_there	Napauta katsoaksesi
+seen_by	Kaikki ryhmässä ”%1$s” näkevät tämän.
+p_people.one	%d henkilö
+p_people.other	%d henkilöä
+auto_update	Päivitä automaattisesti
+auto_update_what	Uudet versiot tulevat Wi-Fi-verkossa
+new_version	Uusi versio %1$s
+update_now	Päivitä napauttamalla
+update_allow	Android pyytää luvan kerran
+updating	Päivitetään
+update_failed	Päivitys ei onnistunut
+try_again	Yritä uudelleen napauttamalla
+syncs_with	Synkronoidaan: %1$s
+sync	Synkronoi
+pictures_of	%1$d/%2$d kuvaa
+arrived_at	Perillä %1$d/%2$d
+has_it	On saanut
+not_yet	Matkalla
+reply	Vastaa
+edit_comment	Muokkaa
+edited	muokattu
+reply_to	Vastaa: %1$s
+react	Reagoi: %1$s
+to_gallery	Tallenna galleriaan
+in_gallery	Tallennettu galleriaan
+saving	%1$d/%2$d galleriaan
+p_not_in_gallery.one	Yksi kuva ei ole vielä kokonaan täällä
+p_not_in_gallery.other	%d kuvaa ei ole vielä kokonaan täällä
+arriving	Kuvia saapuu
+leave	Poistu: ”%1$s”
+leave_ask	Poistutaanko: ”%1$s”?
+leave_why	Perhe häviää täältä heti. Kuvasi jäävät muille.
+delete_all	Poista kaikilta
+delete_all_what	Kaikilla on 30 päivää aikaa tallentaa kuvat
+delete_all_ask	Poistetaanko ”%1$s” kaikilta?
+delete_all_why	Perhe häviää täältä heti. Muiden puhelimista kaikki albumit ja kuvat poistetaan 30 päivän kuluttua. Siihen asti voit perua.
+delete_only	Poista ”%1$s”
+delete_only_ask	Poistetaanko ”%1$s”?
+leave_alone	Olet yksin tässä perheessä. Kaikki sen albumit ja kuvat häviävät lopullisesti.
+delete_here	Poista tästä puhelimesta
+delete_here_ask	Poistetaanko ”%1$s” tästä puhelimesta?
+delete_here_why	Et ole enää tässä perheessä. Täällä olevat häviävät lopullisesti. Muilla säilyy kaikki.
+delete_yes	Poista
+heir	Kenestä tulee pääylläpitäjä?
+heir_why	Toistaiseksi se olet sinä. Jonkun täytyy jatkaa: ”%1$s”.
+leave_heir	Uusi pääylläpitäjä: %1$s.
+leaving	Poistutaan
+leaving_why	Tämä jatkuu taustalla, kunnes muut tietävät ja heillä on kaikki kuvat. Sitten kaikki täällä poistuu itsestään.
+ending	Poistetaan
+delete_now	Poista täältä nyt
+stay	Säilytä perhe
+rename_family	Nimeä perhe uudelleen
+has_left	%1$s poistui perheestä
+ends_title	”%1$s” poistetaan
+ends_soon	Tallenna, mitä haluat säilyttää.
+p_leave_only.one	%d kuva on toistaiseksi vain tässä puhelimessa. Se lähtee silti muille taustalla.
+p_leave_only.other	%d kuvaa on toistaiseksi vain tässä puhelimessa. Ne lähtevät silti muille taustalla.
+p_ends_in.one	Häviää kaikilta %d päivän päästä.
+p_ends_in.other	Häviää kaikilta %d päivän päästä.
+p_now_loses.one	%d kuva menetettäisiin, koska sitä ei ole vielä kellään muulla.
+p_now_loses.other	%d kuvaa menetettäisiin, koska niitä ei ole vielä kellään muulla.
+support	Tue Leporelloa
+support_what	Pieni lahjoitus
+support_why	Leporello on maksuton, mainokseton eikä myy tietoja. Pieni lahjoitus auttaa sitä jatkumaan.
+copy	Kopioi
+copied	Kopioitu
+as_text	Jaa tekstinä
+brightness	Kirkkaus
+own_in	Lisätäänkö ”%1$s”?
+own_in_why	Se kuuluu sinulle ja näkee kaiken. Vahvista vain, jos olet itse juuri lisäämässä laitetta.
+almost_own	Vahvista tämä laite toisella laitteellasi. Voit sulkea sovelluksen.
+g_f54abc	Kutsun koodi
+g_491957	Kamera ei toimi juuri nyt. Avaa sen sijaan kuva koodista.
+g_6b38ed	Pidä puhelimessa näkyvä koodi kameran edessä. Jos näet vain kirkkaan läiskän, himmennä sitä alla olevalla liukusäätimellä.
+g_308e60	Skannaa koodi
+g_4dacae	Leporello on jo käynnissä ilman ikkunaa.
+g_fdf8a1	Alkuperäinen ei ole vielä saapunut kokonaan.
+g_a3eae5	Tätä muotoa ei voi lukea täällä.
+g_71e27a	%-d. %B %Y
+g_df99e8	Vielä tyhjä
+g_fcb48f	Vedä kuvia tai videoita tähän tai avaa ne plus-painikkeella.
+g_4cadb0	Ei tuloksia
+g_c4b86f	Hae albumia, kuukautta tai henkilöä.
+g_3a54aa	%A %-d. %B %Y
+g_d534be	Video
+g_d84eeb	Kuva
+g_c550bf	Albumin teksti
+g_13e71f	Kirjoita teksti
+g_ce27a4	Ei vielä kommentteja
+g_b9509b	Kirjoita kommentti
+g_f6f468	Lähetä
+g_ee0eaa	Ei voi näyttää täällä
+g_4b5cfc	Alkuperäinen on täällä ja sen voi tallentaa.
+g_ad260c	Edellinen kuva
+g_d885cc	Seuraava kuva
+g_61a1e4	Tallenna alkuperäinen
+g_355f79	Kommentit
+g_7fd909	Alkuperäinen tallennettu
+g_efb503	Ei vielä albumeja
+g_2cea27	kuva
+g_752f50	kuvaa
+g_9cb87b	Lisää kuvia tähän albumiin
+g_243092	Uusi albumi
+g_475949	Luo
+g_dcd1d5	Nimi
+g_94c70a	Kuvasi, vain omilla laitteillanne.
+g_1c2686	Poista kaikilta
+g_1fd9ae	Kutsu
+g_e4bb9f	Perusta
+g_fd30fe	Liity
+g_f1c553	Nimeä perhe uudelleen
+g_b14bf1	Haluavat liittyä
+g_e6b752	Uusi laitteesi?
+g_340ad7	Kutsuja: {}
+g_55cc67	Pääylläpitäjä
+g_0ad460	Vaihdetaan kuvia
+g_baf223	Kaikki on saatu
+g_d0bde7	1 kuva jäljellä
+g_1456c4	{} kuvaa jäljellä
+g_bb0347	sinä
+g_0d21bd	Paikalla
+g_47cefe	Uusi perhe tai ryhmä
+g_ce0640	Omat ihmiset ja albumit
+g_ce1211	Poista ”{}” tältä laitteelta
+g_6ce372	Poista ”{}”
+g_15bcab	Poistu: ”{}”
+g_347443	Lisätäänkö ”{}”?
+g_bdd482	Se kuuluu sinulle ja näkee kaiken. Vahvista vain, jos olet itse juuri lisäämässä laitetta.
+g_0d8010	Päästetäänkö sisään: {}?
+g_90ec61	Kutsuja: {1}. {0} näkee sen jälkeen kaikki ryhmän ”{2}” kuvat.
+g_73b6e4	Myöhemmin
+g_a2d285	Hylkää
+g_9fd728	Lisää
+g_967e07	Päästä sisään
+g_19766e	Peruuta
+g_a3ec52	Poistetaanko ”{}” tältä laitteelta?
+g_0f78dc	Et ole enää tässä perheessä. Täällä olevat häviävät lopullisesti. Muilla säilyy kaikki.
+g_e2d0a5	Poista
+g_ebad8b	Poistetaanko ”{}”?
+g_4290bd	Olet yksin tässä perheessä. Kaikki sen albumit ja kuvat häviävät lopullisesti.
+g_fb1b7f	Perhe häviää täältä heti. Kuvasi jäävät muille.
+g_9d1b6c	 1 kuva on toistaiseksi vain tällä laitteella. Se lähtee silti muille taustalla.
+g_3c1c72	 {} kuvaa on toistaiseksi vain tällä laitteella. Ne lähtevät silti muille taustalla.
+g_3cfda5	Poistutaanko: ”{}”?
+g_fc6e4a	Poistu
+g_18623d	Uusi pääylläpitäjä
+g_708fae	Poistetaanko ”{}” kaikilta?
+g_0232a7	Perhe häviää täältä heti. Muiden laitteilta kaikki albumit ja kuvat poistetaan 30 päivän kuluttua. Siihen asti voit perua.
+g_9cd26b	Nimesi
+g_52d0db	Nimi ja kuva
+g_11a676	Valmis
+g_19f6e7	Perheen tai ryhmän nimi
+g_cc036a	Ei enää ylläpitäjä
+g_0da0b3	Luovutetaanko päärooli: {}?
+g_62139f	Vain {} voi antaa sen sinulle takaisin. Pysyt ylläpitäjänä.
+g_e54e55	Luovuta
+g_9f0276	Luovuta päärooli…
+g_f60d9e	Tee ylläpitäjäksi
+g_9861b6	Poistetaanko {}?
+g_c538ca	{} säilyttää jo saapuneet, mutta ei saa enää uusia.
+g_c3812f	Poista
+g_708d25	Poista…
+g_5af3f8	Hallitse: {}
+g_d31e23	Kopioi tekstinä
+g_dd69a6	Skannaa se toisen laitteen Leporellolla. Kutsu on yhdelle henkilölle, ja vahvistat hänet jälkeenpäin.
+g_af4ea0	Kutsu
+g_a4c64c	Kutsu kopioitu
+g_870a17	Vastaanota perheen uudet kuvat
+g_fc70e2	Perusta perhe
+g_248911	Kutsu ei ole enää voimassa
+g_d5ba5f	Se on jo käytetty tai liian vanha. Pyydä uusi: ”{}”.
+g_50f2ec	Melkein valmista
+g_9c3452	Vahvista tämä laite toisella laitteellasi.
+g_4f90bd	Ryhmän ”{}” ylläpitäjän täytyy vielä vahvistaa sinut.
+g_6d0d18	Valitse kuva itsestäsi
+g_41ce87	Poista kuva
+g_7cbf9c	Tätä kuvaa ei voi lukea.
+g_46b4bf	Skannaa kutsun koodi, avaa siitä kuva tai liitä se tekstinä.
+g_69cd7e	Avaa kuva
+g_10969f	Skannaa kameralla
+g_8b561c	{} kutsuu sinut ryhmään ”{}”.
+g_bd1b93	Tässä kuvassa ei ole koodia.
+g_1227db	Ylläpitäjän täytyy vielä vahvistaa sinut.
+g_a9b719	{} muutti tekstiäsi
+g_eb25bd	Muokkaa tekstiä
+g_71988c	Teksti
+g_40c842	Muutokset: {}
+g_4d2c53	Palauta tekstini
+g_fa6730	Hyvä
+g_a45446	”{0}” poistetaan kaikilta {1} päivän kuluttua. Tallenna, mitä haluat säilyttää.
+g_39aa38	kutsu ei ole enää voimassa
+g_ce5603	odottaa vahvistusta
+g_5f784e	poistetaan
+g_7a2ddf	poistutaan
+g_19fba0	uutta
+g_7fb8c3	Häviää kaikilta {} päivän päästä.
+g_31b0ad	Tämä jatkuu taustalla, kunnes muut tietävät ja heillä on kaikki kuvat. Sitten kaikki täällä poistuu itsestään.
+g_964725	Tämä jatkuu taustalla, kunnes muilla on kaikki kuvat. Niistä {} ei ole vielä kellään muulla, ne menetettäisiin nyt.
+g_7d9eb7	Sulje
+g_51cc46	Poista täältä nyt
+g_4acc2d	Säilytä perhe
+g_974283	Perutaanko pyyntö?
+g_afc7f9	Silloin et liity ryhmään ”{}”.
+g_164546	Peru
+g_05248f	{} haluaa liittyä
+g_4909e4	{}/{} lisätty
+g_37096c	1 uusi kuva
+g_c350df	{} uutta kuvaa
+g_54cadb	Käynnistä sisään_kirjautuessa
+g_aee09a	_Pikanäppäimet
+g_7827e2	_Tietoja Leporellosta
+g_8e6e1e	_Lopeta
+g_5153a5	Leporello ei voi käynnistyä
+g_5e3147	Kuvat
+g_57bca6	Albumit
+g_bd2d67	Perhe
+g_65f172	Albumi, kuukausi tai henkilö
+g_e5f307	_Uusi albumi…
+g_424810	Lisää kuvia
+g_d47d7c	Lisää
+g_35f989	Päävalikko
+g_49c266	Haku
+g_e23e04	Perheet
+g_410763	Rajoitettu data: alkuperäiset odottavat toista verkkoa
+g_2fa9c5	Lataa silti
+g_6ee8f7	Tästä lähtien Leporello vastaanottaa kuvia myös sisäänkirjautumisen jälkeen
+g_c461db	Koko näyttö
+g_59cdaa	Pikanäppäimet
+g_b3eb37	Lopeta

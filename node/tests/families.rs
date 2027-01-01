@@ -46,9 +46,9 @@ fn several_families() {
     let (mama, papa) = (open(one.path()), open(two.path()));
     assert!(mama.view().families.is_empty());
 
-    mama.found("Mama".into(), "Muster".into()).unwrap();
+    mama.found("Mama".into(), "Muster".into(), Some(vec![1; 300])).unwrap();
     let muster = mama.view().id;
-    mama.found("Anna".into(), "Wandern".into()).unwrap();
+    mama.found("Anna".into(), "Wandern".into(), None).unwrap();
     let wandern = mama.view().id;
     assert_eq!(names(&mama.view()), ["Muster", "Wandern"]);
     assert_eq!((mama.view().family.as_str(), mama.view().people[0].name.as_str()), ("Wandern", "Anna"));
@@ -59,8 +59,8 @@ fn several_families() {
     add(&mama, wandern, Some(album), b"for the group");
     assert_eq!(count(&mama.view()), 1);
 
-    papa.found("Papa".into(), "Arbeit".into()).unwrap();
-    papa.join(mama.invite(false).unwrap(), "Peter".into()).unwrap();
+    papa.found("Papa".into(), "Arbeit".into(), None).unwrap();
+    papa.join(mama.invite(false).unwrap(), "Peter".into(), Some(vec![2; 300])).unwrap();
     let view = papa.view();
     assert!(view.family == "Arbeit" && matches!(view.place, Where::Inside), "stays where he was while waiting");
     assert!(view.families[1].waiting && view.families[1].name == "Wandern");
@@ -77,6 +77,14 @@ fn several_families() {
     let view = papa.view();
     assert_eq!(view.people.iter().map(|p| p.name.as_str()).collect::<Vec<_>>(), ["Anna", "Peter"], "nothing of the other family shows");
     let picture = view.blocks[0].pictures[0].id;
+    let peter = view.people[1].id;
+    until("Mama sees Peter's face", || mama.view().families[1].id == wandern && { mama.switch_to(wandern).unwrap(); mama.face(peter) == Some(vec![2; 300]) });
+    assert!(view.people[0].face.is_none() && mama.view().people[1].face.is_some());
+    mama.switch_to(muster).unwrap();
+    assert!(mama.view().people[0].face.is_some() && mama.face(peter).is_none(), "each family has its own faces");
+    assert!(mama.set_face(vec![0; 200_000]).is_err());
+    mama.set_face(vec![]).unwrap();
+    assert!(mama.view().people[0].face.is_none());
     until("the original is there", || papa.progress(picture).is_ok_and(|p| p.here == p.all));
     assert_eq!(papa.read(picture, 0, 100).unwrap(), b"for the group");
 
@@ -101,7 +109,7 @@ fn several_families() {
     assert_eq!(count(&papa.view()), 1);
     // Papa ends the other family for everybody, thinks better of it, and does it all the same.
     papa.invite(false).unwrap();
-    mama.join(papa.invite(false).unwrap(), "Anna".into()).unwrap();
+    mama.join(papa.invite(false).unwrap(), "Anna".into(), None).unwrap();
     until("Anna is back at the door", || papa.view().asking.len() == 1);
     papa.confirm(papa.view().asking[0].id).unwrap();
     until("Anna is in again", || mama.view().families.iter().any(|f| f.fresh));

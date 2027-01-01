@@ -1,0 +1,158 @@
+Code of the invitation	Kod zaproszenia
+The camera does not work right now. Open a picture of the code instead.	Aparat teraz nie działa. Zamiast tego otwórz zdjęcie kodu.
+Hold the code on the phone in front of the camera. If you only see a bright spot, dim it with the slider below it.	Trzymaj kod z telefonu przed kamerą. Jeśli widzisz tylko jasną plamę, przyciemnij go suwakiem poniżej.
+Scan Code	Skanuj kod
+Leporello is running already without a window.	Leporello już działa bez okna.
+The original has not arrived completely yet.	Oryginał nie dotarł jeszcze w całości.
+This format cannot be read here.	Nie można tu odczytać tego formatu.
+%-d %B %Y	%-d %B %Y
+Still Empty	Jeszcze pusto
+Drag pictures or videos here or open them with the plus.	Przeciągnij tu zdjęcia lub filmy albo otwórz je przyciskiem plus.
+No Results Found	Brak wyników
+Search for an album, a month or a person.	Wyszukaj album, miesiąc lub osobę.
+%A, %-d %B %Y	%A, %-d %B %Y
+Video	Film
+Photo	Zdjęcie
+Text for the Album	Tekst do albumu
+Write Text	Napisz tekst
+No Comments Yet	Nie ma jeszcze komentarzy
+Write a Comment	Napisz komentarz
+Send	Wyślij
+Cannot Be Shown Here	Nie można tu wyświetlić
+The original is here and can be saved.	Oryginał jest tutaj i można go zapisać.
+Previous Picture	Poprzednie zdjęcie
+Next Picture	Następne zdjęcie
+Save Original	Zapisz oryginał
+Comments	Komentarze
+Original saved	Zapisano oryginał
+No Albums Yet	Nie ma jeszcze albumów
+picture	zdjęcie
+pictures	zdjęcia
+Add Pictures to This Album	Dodaj zdjęcia do tego albumu
+New Album	Nowy album
+Create	Utwórz
+Name	Nazwa
+Your photos, only on your devices.	Twoje zdjęcia, tylko na twoich urządzeniach.
+Delete for Everybody	Usuń dla wszystkich
+Invite	Zaproś
+Start	Załóż
+Join	Dołącz
+Rename Family	Zmień nazwę rodziny
+Want to Join	Chce dołączyć
+Your new device?	Twoje nowe urządzenie?
+Invited by {}	Zaproszenie od: {}
+Head Admin	Główny administrator
+Exchanging pictures	Wymiana zdjęć
+Has everything	Ma wszystko
+1 picture to go	Zostało 1 zdjęcie
+{} pictures to go	Pozostałe zdjęcia: {}
+you	ty
+Online	Online
+Further Family or Group	Kolejna rodzina lub grupa
+With its own people and albums	Z własnymi osobami i albumami
+Delete “{}” from This Device	Usuń „{}” z tego urządzenia
+Delete “{}”	Usuń „{}”
+Leave “{}”	Opuść „{}”
+Add “{}”?	Dodać „{}”?
+It will belong to you and see everything. Confirm only if you are adding a device yourself right now.	Będzie należeć do ciebie i widzieć wszystko. Potwierdź tylko wtedy, gdy właśnie samodzielnie dodajesz urządzenie.
+Let {} In?	Wpuścić: {}?
+Invited by {1}. {0} will then see all photos of “{2}”.	Zaproszenie od: {1}. {0} zobaczy wtedy wszystkie zdjęcia „{2}”.
+Later	Później
+Decline	Odrzuć
+Add	Dodaj
+Let In	Wpuść
+Cancel	Anuluj
+Delete “{}” from This Device?	Usunąć „{}” z tego urządzenia?
+You are no longer in this family. What is here will be gone for good. The others keep everything.	Nie należysz już do tej rodziny. To, co tu jest, zniknie na zawsze. Inni zachowają wszystko.
+Delete	Usuń
+Delete “{}”?	Usunąć „{}”?
+You are alone in this family. All albums and pictures in it will be gone for good.	Jesteś sam(a) w tej rodzinie. Wszystkie albumy i zdjęcia znikną na zawsze.
+The family disappears from here at once. Your pictures stay with the others.	Rodzina od razu stąd zniknie. Twoje zdjęcia zostają u innych.
+ 1 picture is only on this device so far. It still goes to the others in the background.	1 zdjęcie jest na razie tylko na tym urządzeniu. Nadal dotrze do innych w tle.
+ {} pictures are only on this device so far. They still go to the others in the background.	Zdjęcia tylko na tym urządzeniu: {}. Nadal dotrą do innych w tle.
+Leave “{}”?	Opuścić „{}”?
+Leave	Opuść
+New Head Admin	Nowy główny administrator
+Delete “{}” for Everybody?	Usunąć „{}” dla wszystkich?
+The family disappears from here at once. On the devices of the others, all albums and pictures are deleted in 30 days. You can take it back until then.	Rodzina od razu stąd zniknie. Na urządzeniach innych wszystkie albumy i zdjęcia zostaną usunięte za 30 dni. Do tego czasu możesz to cofnąć.
+Your Name	Twoje imię
+Name and Picture	Imię i zdjęcie
+Done	Gotowe
+Name of the Family or Group	Nazwa rodziny lub grupy
+No Longer Admin	Odbierz rolę administratora
+Hand the Head Role to {}?	Przekazać główną rolę: {}?
+Only {} can give it back to you. You stay an admin.	Tylko {} może ci ją oddać. Zostajesz administratorem.
+Hand Over	Przekaż
+Hand Over Head Role…	Przekaż główną rolę…
+Make Admin	Mianuj administratorem
+Remove {}?	Usunąć: {}?
+{} keeps what has arrived already but gets nothing new.	{} zachowa to, co już dotarło, ale nie dostanie nic nowego.
+Remove	Usuń
+Remove…	Usuń…
+Manage {}	Zarządzaj: {}
+Copy as Text	Kopiuj jako tekst
+Scan it with Leporello on the other device. The invitation is for one person, and you confirm them afterwards.	Zeskanuj go Leporello na drugim urządzeniu. Zaproszenie jest dla jednej osoby, potem ją potwierdzasz.
+Invitation	Zaproszenie
+Invitation copied	Skopiowano zaproszenie
+Receive new pictures of the family	Odbieraj nowe zdjęcia rodziny
+Start a Family	Załóż rodzinę
+Invitation No Longer Valid	Zaproszenie już nieważne
+It was already used or is too old. Ask in “{}” for a new one.	Zostało już użyte albo jest za stare. Poproś w „{}” o nowe.
+Almost There	Już prawie
+Confirm this device on your other one.	Potwierdź to urządzenie na swoim drugim.
+An admin of “{}” still has to confirm you.	Administrator z „{}” musi cię jeszcze potwierdzić.
+Choose a Picture of Yourself	Wybierz swoje zdjęcie
+Remove Picture	Usuń zdjęcie
+This picture cannot be read.	Nie można odczytać tego zdjęcia.
+Scan the code of the invitation, open a picture of it or paste it as text.	Zeskanuj kod zaproszenia, otwórz jego zdjęcie albo wklej go jako tekst.
+Open Picture	Otwórz zdjęcie
+Scan with the Camera	Skanuj aparatem
+{} invites you to “{}”.	{} zaprasza cię do „{}”.
+There is no code in this picture.	Na tym zdjęciu nie ma kodu.
+An admin still has to confirm you.	Administrator musi cię jeszcze potwierdzić.
+{} changed your text	{} – zmiana w twoim tekście
+Edit Text	Edytuj tekst
+Text	Tekst
+Changes by {}	Zmiany: {}
+Restore My Text	Przywróć mój tekst
+Fine	W porządku
+“{0}” will be deleted for everybody in {1} days. Save what you want to keep.	„{0}” zostanie usunięta dla wszystkich za {1} dni. Zapisz to, co chcesz zachować.
+invitation no longer valid	zaproszenie już nieważne
+waits for confirmation	czeka na potwierdzenie
+being deleted	usuwanie
+being left	opuszczanie
+news	nowości
+Gone for everybody in {} days.	Zniknie dla wszystkich za {} dni.
+It goes on in the background until the others know and have all pictures. Then everything here deletes itself.	Trwa to w tle, aż inni się dowiedzą i dostaną wszystkie zdjęcia. Potem wszystko tutaj samo się usunie.
+It goes on in the background until the others have all pictures. Nobody else has {} of them yet, they would be lost now.	Trwa to w tle, aż inni dostaną wszystkie zdjęcia. Zdjęcia, których nikt inny jeszcze nie ma: {}. Teraz by przepadły.
+Close	Zamknij
+Delete from Here Now	Usuń stąd teraz
+Keep the Family	Zachowaj rodzinę
+Withdraw the Request?	Wycofać prośbę?
+You will then not join “{}”.	Nie dołączysz wtedy do „{}”.
+Withdraw	Wycofaj
+{} wants to join	{} chce dołączyć
+{} of {} added	Dodano {} z {}
+1 new picture	1 nowe zdjęcie
+{} new pictures	Nowe zdjęcia: {}
+Start at _Login	Uruchamiaj przy _logowaniu
+_Keyboard Shortcuts	_Skróty klawiszowe
+_About Leporello	_O Leporello
+_Quit	Za_kończ
+Leporello Cannot Start	Nie można uruchomić Leporello
+Photos	Zdjęcia
+Albums	Albumy
+Family	Rodzina
+Album, month or person	Album, miesiąc lub osoba
+_New Album…	_Nowy album…
+Add Pictures	Dodaj zdjęcia
+More	Więcej
+Main Menu	Menu główne
+Search	Szukaj
+Families	Rodziny
+Limited data: originals wait for another network	Transfer ograniczony: oryginały czekają na inną sieć
+Load Anyway	Wczytaj mimo to
+From now on, Leporello also receives pictures after you log in	Od teraz Leporello odbiera zdjęcia także po zalogowaniu
+Fullscreen	Pełny ekran
+Keyboard Shortcuts	Skróty klawiszowe
+Quit	Zakończ

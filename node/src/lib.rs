@@ -71,6 +71,8 @@ pub struct PersonView {
     pub online: bool,
     /// Pictures are flowing to or fro.
     pub busy: bool,
+    /// Changes with every new picture of the person, see [`Album::face`].
+    pub face: Option<i64>,
 }
 
 #[derive(uniffi::Record)]
@@ -453,18 +455,21 @@ impl Album {
     // ---- Families ----
 
     /// Starts a further family if there is one already, and shows it.
-    pub fn found(&self, name: String, family: String) -> Result<()> {
+    pub fn found(&self, name: String, family: String, face: Option<Vec<u8>>) -> Result<()> {
         self.run(async {
             let _moving = self.moving.lock().await;
             let home = self.empty_home().await?;
             home.engine.found(&name, &family).await?;
+            if let Some(face) = face {
+                home.engine.say(family::Fact::Face { picture: face }).await?;
+            }
             self.keep(&home);
             self.show(&home)
         })
     }
 
     /// Asks to be let in. Until then a family that is already here stays in view.
-    pub fn join(&self, code: String, name: String) -> Result<()> {
+    pub fn join(&self, code: String, name: String, face: Option<Vec<u8>>) -> Result<()> {
         let ticket = Ticket::read(&code).ok_or_else(|| fail("not an invitation"))?;
         self.run(async {
             let _moving = self.moving.lock().await;
@@ -479,6 +484,9 @@ impl Album {
                 None => self.empty_home().await?,
             };
             home.engine.join(&ticket, &name).await?;
+            if let Some(face) = face.filter(|_| !ticket.own) {
+                home.engine.keep_face(face)?;
+            }
             self.keep(&home);
             let shown = self.home();
             match self.all().iter().find(|h| h.inside()) {
@@ -601,6 +609,18 @@ impl Album {
 
     pub fn rename(&self, name: String) -> Result<()> {
         self.say(family::Fact::Name { name })
+    }
+
+    /// The own picture in the family being shown. Nothing takes it away.
+    pub fn set_face(&self, picture: Vec<u8>) -> Result<()> {
+        if picture.len() > family::MAX_FACE {
+            return Err(fail("this picture is too large"));
+        }
+        self.say(family::Fact::Face { picture })
+    }
+
+    pub fn face(&self, person: i64) -> Option<Vec<u8>> {
+        self.home().engine.see(|s| s.family.people.values().find(|p| id(&p.id) == person).and_then(|p| Some(p.face.as_ref()?.1.clone())))
     }
 
     /// The person opened the app. Told to each family at most once a day.
@@ -1092,6 +1112,7 @@ fn view(s: &State) -> (View, Index) {
             missing: missing(&p.id),
             online: s.around.contains_key(&p.id),
             busy: s.around.get(&p.id).copied().unwrap_or(false),
+            face: p.face.as_ref().map(|(since, _)| *since),
             days_away: if p.id == my { 0 } else { ((now() - p.opened) / DAY).max(0) as u32 },
         })
         .collect();

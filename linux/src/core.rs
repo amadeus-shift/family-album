@@ -80,9 +80,12 @@ impl Core {
             let bytes = album.preview(picture).ok()??;
             Some(image::load_from_memory(&bytes).ok()?.to_rgba8())
         }).await.ok()??;
-        let (width, height) = pixels.dimensions();
-        let bytes = glib::Bytes::from_owned(pixels.into_raw());
-        Some(gdk::MemoryTexture::new(width as i32, height as i32, gdk::MemoryFormat::R8g8b8a8, &bytes, width as usize * 4).upcast())
+        Some(texture(pixels))
+    }
+
+    /// The picture of a person in the family being shown.
+    pub fn face(&self, person: i64) -> Option<gdk::Texture> {
+        face_texture(&self.album.face(person)?)
     }
 
     /// The whole original. None as long as it has not arrived completely.
@@ -190,6 +193,30 @@ fn taken(file: &Path) -> Option<i64> {
     let time = exif::DateTime::from_ascii(lines.first()?).ok()?;
     let day = chrono::NaiveDate::from_ymd_opt(time.year.into(), time.month.into(), time.day.into())?;
     Some(day.and_hms_opt(time.hour.into(), time.minute.into(), time.second.into())?.and_utc().timestamp())
+}
+
+fn texture(pixels: image::RgbaImage) -> gdk::Texture {
+    let (width, height) = pixels.dimensions();
+    let bytes = glib::Bytes::from_owned(pixels.into_raw());
+    gdk::MemoryTexture::new(width as i32, height as i32, gdk::MemoryFormat::R8g8b8a8, &bytes, width as usize * 4).upcast()
+}
+
+/// None if it is no picture or one far too large, whoever sent it.
+pub fn face_texture(bytes: &[u8]) -> Option<gdk::Texture> {
+    let size = image::ImageReader::new(Cursor::new(bytes)).with_guessed_format().ok()?.into_dimensions().ok()?;
+    (size.0 <= 1024 && size.1 <= 1024).then(|| image::load_from_memory(bytes).ok()).flatten().map(|p| texture(p.to_rgba8()))
+}
+
+/// The middle of a picture, small and without anything the camera wrote into it.
+pub fn face_of(file: &Path) -> Option<Vec<u8>> {
+    let picture = decode(&std::fs::read(file).ok()?)?;
+    let side = picture.width().min(picture.height());
+    let small = picture.crop_imm((picture.width() - side) / 2, (picture.height() - side) / 2, side, side).thumbnail_exact(384, 384).into_rgb8();
+    [85, 60, 30].into_iter().find_map(|quality| {
+        let mut out = Cursor::new(Vec::new());
+        image::codecs::jpeg::JpegEncoder::new_with_quality(&mut out, quality).encode_image(&small).ok()?;
+        Some(out.into_inner()).filter(|o| o.len() <= 100_000)
+    })
 }
 
 fn describe(file: &Path) -> Result<NewPicture> {

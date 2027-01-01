@@ -1,0 +1,158 @@
+Code of the invitation	Invitationens kode
+The camera does not work right now. Open a picture of the code instead.	Kameraet virker ikke lige nu. Åbn et billede af koden i stedet.
+Hold the code on the phone in front of the camera. If you only see a bright spot, dim it with the slider below it.	Hold koden på telefonen foran kameraet. Ser du kun en lys plet, så dæmp den med skyderen nedenunder.
+Scan Code	Scan kode
+Leporello is running already without a window.	Leporello kører allerede uden vindue.
+The original has not arrived completely yet.	Originalen er ikke kommet helt frem endnu.
+This format cannot be read here.	Formatet kan ikke læses her.
+%-d %B %Y	%-d. %B %Y
+Still Empty	Stadig tomt
+Drag pictures or videos here or open them with the plus.	Træk billeder eller videoer herhen, eller åbn dem med plusknappen.
+No Results Found	Ingen resultater
+Search for an album, a month or a person.	Søg efter et album, en måned eller en person.
+%A, %-d %B %Y	%A den %-d. %B %Y
+Video	Video
+Photo	Foto
+Text for the Album	Tekst til albummet
+Write Text	Skriv tekst
+No Comments Yet	Ingen kommentarer endnu
+Write a Comment	Skriv en kommentar
+Send	Send
+Cannot Be Shown Here	Kan ikke vises her
+The original is here and can be saved.	Originalen er her og kan gemmes.
+Previous Picture	Forrige billede
+Next Picture	Næste billede
+Save Original	Gem original
+Comments	Kommentarer
+Original saved	Original gemt
+No Albums Yet	Ingen album endnu
+picture	billede
+pictures	billeder
+Add Pictures to This Album	Føj billeder til albummet
+New Album	Nyt album
+Create	Opret
+Name	Navn
+Your photos, only on your devices.	Dine billeder, kun på jeres enheder.
+Delete for Everybody	Slet for alle
+Invite	Inviter
+Start	Start
+Join	Vær med
+Rename Family	Omdøb familie
+Want to Join	Vil være med
+Your new device?	Din nye enhed?
+Invited by {}	Inviteret af {}
+Head Admin	Hovedadministrator
+Exchanging pictures	Udveksler billeder
+Has everything	Har det hele
+1 picture to go	1 billede tilbage
+{} pictures to go	{} billeder tilbage
+you	dig
+Online	Online
+Further Family or Group	Endnu en familie eller gruppe
+With its own people and albums	Med egne folk og album
+Delete “{}” from This Device	Slet “{}” fra denne enhed
+Delete “{}”	Slet “{}”
+Leave “{}”	Forlad “{}”
+Add “{}”?	Tilføj “{}”?
+It will belong to you and see everything. Confirm only if you are adding a device yourself right now.	Den kommer til at tilhøre dig og se alt. Bekræft kun, hvis du selv er ved at tilføje en enhed.
+Let {} In?	Luk {} ind?
+Invited by {1}. {0} will then see all photos of “{2}”.	Inviteret af {1}. {0} kan så se alle billeder i “{2}”.
+Later	Senere
+Decline	Afvis
+Add	Tilføj
+Let In	Luk ind
+Cancel	Annuller
+Delete “{}” from This Device?	Slet “{}” fra denne enhed?
+You are no longer in this family. What is here will be gone for good. The others keep everything.	Du er ikke længere med i familien. Det, der er her, forsvinder for altid. De andre beholder det hele.
+Delete	Slet
+Delete “{}”?	Slet “{}”?
+You are alone in this family. All albums and pictures in it will be gone for good.	Du er alene i denne familie. Alle dens album og billeder forsvinder for altid.
+The family disappears from here at once. Your pictures stay with the others.	Familien forsvinder herfra med det samme. Dine billeder bliver hos de andre.
+ 1 picture is only on this device so far. It still goes to the others in the background.	1 billede findes indtil videre kun på denne enhed. Det sendes stadig til de andre i baggrunden.
+ {} pictures are only on this device so far. They still go to the others in the background.	{} billeder findes indtil videre kun på denne enhed. De sendes stadig til de andre i baggrunden.
+Leave “{}”?	Forlad “{}”?
+Leave	Forlad
+New Head Admin	Ny hovedadministrator
+Delete “{}” for Everybody?	Slet “{}” for alle?
+The family disappears from here at once. On the devices of the others, all albums and pictures are deleted in 30 days. You can take it back until then.	Familien forsvinder herfra med det samme. På de andres enheder slettes alle album og billeder om 30 dage. Indtil da kan du fortryde.
+Your Name	Dit navn
+Name and Picture	Navn og billede
+Done	Færdig
+Name of the Family or Group	Navn på familien eller gruppen
+No Longer Admin	Ikke længere administrator
+Hand the Head Role to {}?	Giv hovedrollen til {}?
+Only {} can give it back to you. You stay an admin.	Kun {} kan give den tilbage til dig. Du er stadig administrator.
+Hand Over	Giv videre
+Hand Over Head Role…	Giv hovedrollen videre…
+Make Admin	Gør til administrator
+Remove {}?	Fjern {}?
+{} keeps what has arrived already but gets nothing new.	{} beholder det, der allerede er kommet frem, men får ikke noget nyt.
+Remove	Fjern
+Remove…	Fjern…
+Manage {}	Administrer {}
+Copy as Text	Kopiér som tekst
+Scan it with Leporello on the other device. The invitation is for one person, and you confirm them afterwards.	Scan den med Leporello på den anden enhed. Invitationen er til én person, og bagefter bekræfter du vedkommende.
+Invitation	Invitation
+Invitation copied	Invitation kopieret
+Receive new pictures of the family	Modtag familiens nye billeder
+Start a Family	Start en familie
+Invitation No Longer Valid	Invitationen gælder ikke længere
+It was already used or is too old. Ask in “{}” for a new one.	Den er allerede brugt eller for gammel. Bed om en ny i “{}”.
+Almost There	Næsten klar
+Confirm this device on your other one.	Bekræft denne enhed på din anden.
+An admin of “{}” still has to confirm you.	En administrator i “{}” skal stadig bekræfte dig.
+Choose a Picture of Yourself	Vælg et billede af dig selv
+Remove Picture	Fjern billedet
+This picture cannot be read.	Billedet kan ikke læses.
+Scan the code of the invitation, open a picture of it or paste it as text.	Scan invitationens kode, åbn et billede af den, eller indsæt den som tekst.
+Open Picture	Åbn billede
+Scan with the Camera	Scan med kameraet
+{} invites you to “{}”.	{} inviterer dig til “{}”.
+There is no code in this picture.	Der er ingen kode på dette billede.
+An admin still has to confirm you.	En administrator skal stadig bekræfte dig.
+{} changed your text	{} har ændret din tekst
+Edit Text	Rediger tekst
+Text	Tekst
+Changes by {}	Ændringer af {}
+Restore My Text	Gendan min tekst
+Fine	Fint
+“{0}” will be deleted for everybody in {1} days. Save what you want to keep.	“{0}” slettes for alle om {1} dage. Gem det, du vil beholde.
+invitation no longer valid	invitationen gælder ikke længere
+waits for confirmation	venter på bekræftelse
+being deleted	slettes
+being left	forlades
+news	nyt
+Gone for everybody in {} days.	Væk for alle om {} dage.
+It goes on in the background until the others know and have all pictures. Then everything here deletes itself.	Det fortsætter i baggrunden, indtil de andre ved det og har alle billeder. Derefter slettes alt her af sig selv.
+It goes on in the background until the others have all pictures. Nobody else has {} of them yet, they would be lost now.	Det fortsætter i baggrunden, indtil de andre har alle billeder. Ingen andre har {} af dem endnu, de ville gå tabt nu.
+Close	Luk
+Delete from Here Now	Slet herfra nu
+Keep the Family	Behold familien
+Withdraw the Request?	Træk anmodningen tilbage?
+You will then not join “{}”.	Så kommer du ikke med i “{}”.
+Withdraw	Træk tilbage
+{} wants to join	{} vil være med
+{} of {} added	{} af {} tilføjet
+1 new picture	1 nyt billede
+{} new pictures	{} nye billeder
+Start at _Login	Start ved _login
+_Keyboard Shortcuts	_Tastaturgenveje
+_About Leporello	_Om Leporello
+_Quit	_Afslut
+Leporello Cannot Start	Leporello kan ikke starte
+Photos	Billeder
+Albums	Album
+Family	Familie
+Album, month or person	Album, måned eller person
+_New Album…	_Nyt album…
+Add Pictures	Tilføj billeder
+More	Mere
+Main Menu	Hovedmenu
+Search	Søg
+Families	Familier
+Limited data: originals wait for another network	Begrænset data: originaler venter på et andet netværk
+Load Anyway	Hent alligevel
+From now on, Leporello also receives pictures after you log in	Fra nu af modtager Leporello også billeder, når du er logget ind
+Fullscreen	Fuld skærm
+Keyboard Shortcuts	Tastaturgenveje
+Quit	Afslut

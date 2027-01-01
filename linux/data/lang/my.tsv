@@ -1,0 +1,158 @@
+Code of the invitation	ဖိတ်စာ၏ ကုဒ်
+The camera does not work right now. Open a picture of the code instead.	ကင်မရာ ယခု အလုပ်မလုပ်ပါ။ ကုဒ်ပါသော ပုံကို ဖွင့်ပါ။
+Hold the code on the phone in front of the camera. If you only see a bright spot, dim it with the slider below it.	ဖုန်းပေါ်ရှိ ကုဒ်ကို ကင်မရာရှေ့တွင် ကိုင်ပါ။ အလင်းကွက်သာ မြင်ရလျှင် အောက်ရှိ စလိုက်ဒါဖြင့် အလင်းလျှော့ပါ။
+Scan Code	ကုဒ် စကင်ဖတ်ရန်
+Leporello is running already without a window.	Leporello သည် ဝင်းဒိုးမပါဘဲ အလုပ်လုပ်နေပြီးသားဖြစ်သည်။
+The original has not arrived completely yet.	မူရင်းဖိုင် အပြည့်အစုံ မရောက်သေးပါ။
+This format cannot be read here.	ဤဖော်မတ်ကို ဤနေရာတွင် ဖတ်၍မရပါ။
+%-d %B %Y	%-d %B %Y
+Still Empty	ဗလာပဲ ရှိသေးသည်
+Drag pictures or videos here or open them with the plus.	ပုံ သို့မဟုတ် ဗီဒီယိုများကို ဤနေရာသို့ ဆွဲချပါ သို့မဟုတ် အပေါင်းခလုတ်ဖြင့် ဖွင့်ပါ။
+No Results Found	ရလဒ် မတွေ့ပါ
+Search for an album, a month or a person.	အယ်လ်ဘမ်၊ လ သို့မဟုတ် လူကို ရှာပါ။
+%A, %-d %B %Y	%A၊ %-d %B %Y
+Video	ဗီဒီယို
+Photo	ဓာတ်ပုံ
+Text for the Album	အယ်လ်ဘမ်အတွက် စာ
+Write Text	စာရေးရန်
+No Comments Yet	မှတ်ချက် မရှိသေးပါ
+Write a Comment	မှတ်ချက်ရေးရန်
+Send	ပို့ရန်
+Cannot Be Shown Here	ဤနေရာတွင် မပြနိုင်ပါ
+The original is here and can be saved.	မူရင်းဖိုင် ဤနေရာတွင်ရှိပြီး သိမ်းနိုင်ပါသည်။
+Previous Picture	ယခင်ပုံ
+Next Picture	နောက်ပုံ
+Save Original	မူရင်းဖိုင် သိမ်းရန်
+Comments	မှတ်ချက်များ
+Original saved	မူရင်းဖိုင် သိမ်းပြီး
+No Albums Yet	အယ်လ်ဘမ် မရှိသေးပါ
+picture	ပုံ
+pictures	ပုံများ
+Add Pictures to This Album	ဤအယ်လ်ဘမ်သို့ ပုံထည့်ရန်
+New Album	အယ်လ်ဘမ်အသစ်
+Create	ဖန်တီးရန်
+Name	အမည်
+Your photos, only on your devices.	သင့်ဓာတ်ပုံများ၊ သင့်စက်များတွင်သာ။
+Delete for Everybody	အားလုံးအတွက် ဖျက်ရန်
+Invite	ဖိတ်ရန်
+Start	စတင်ရန်
+Join	ဝင်ရန်
+Rename Family	မိသားစုအမည် ပြောင်းရန်
+Want to Join	ဝင်ချင်သူများ
+Your new device?	သင့်စက်အသစ်လား။
+Invited by {}	{} ဖိတ်ထားသည်
+Head Admin	အက်ဒမင်ချုပ်
+Exchanging pictures	ပုံများ ဖလှယ်နေသည်
+Has everything	အကုန်ရှိပြီ
+1 picture to go	ပုံ 1 ပုံ ကျန်သေးသည်
+{} pictures to go	ပုံ {} ပုံ ကျန်သေးသည်
+you	သင်
+Online	အွန်လိုင်း
+Further Family or Group	နောက်ထပ် မိသားစု သို့မဟုတ် အဖွဲ့
+With its own people and albums	သီးသန့် လူများ၊ အယ်လ်ဘမ်များဖြင့်
+Delete “{}” from This Device	“{}” ကို ဤစက်မှ ဖျက်ရန်
+Delete “{}”	“{}” ကို ဖျက်ရန်
+Leave “{}”	“{}” မှ ထွက်ရန်
+Add “{}”?	“{}” ကို ထည့်မလား။
+It will belong to you and see everything. Confirm only if you are adding a device yourself right now.	၎င်းသည် သင့်စက်ဖြစ်လာပြီး အရာအားလုံး မြင်ရမည်။ ယခု သင်ကိုယ်တိုင် စက်ထည့်နေမှသာ အတည်ပြုပါ။
+Let {} In?	{} ကို ဝင်ခွင့်ပြုမလား။
+Invited by {1}. {0} will then see all photos of “{2}”.	{1} ဖိတ်ထားသည်။ ထို့နောက် {0} သည် “{2}” ၏ ဓာတ်ပုံအားလုံးကို မြင်ရပါမည်။
+Later	နောက်မှ
+Decline	ငြင်းပယ်ရန်
+Add	ထည့်ရန်
+Let In	ဝင်ခွင့်ပြုရန်
+Cancel	မလုပ်တော့ပါ
+Delete “{}” from This Device?	“{}” ကို ဤစက်မှ ဖျက်မလား။
+You are no longer in this family. What is here will be gone for good. The others keep everything.	သင် ဤမိသားစုထဲတွင် မရှိတော့ပါ။ ဤနေရာရှိသမျှ အပြီးပျက်မည်။ အခြားသူများထံ အားလုံး ကျန်နေမည်။
+Delete	ဖျက်ရန်
+Delete “{}”?	“{}” ကို ဖျက်မလား။
+You are alone in this family. All albums and pictures in it will be gone for good.	ဤမိသားစုတွင် သင်တစ်ဦးတည်းသာ ရှိသည်။ အယ်လ်ဘမ်နှင့် ပုံအားလုံး အပြီးပျက်သွားပါမည်။
+The family disappears from here at once. Your pictures stay with the others.	မိသားစုသည် ဤနေရာမှ ချက်ချင်း ပျောက်သွားမည်။ သင့်ပုံများ အခြားသူများထံ ကျန်နေမည်။
+ 1 picture is only on this device so far. It still goes to the others in the background.	ပုံ 1 ပုံသည် ယခုအထိ ဤစက်တွင်သာ ရှိသည်။ နောက်ကွယ်တွင် အခြားသူများထံ ဆက်ပို့ပါမည်။
+ {} pictures are only on this device so far. They still go to the others in the background.	ပုံ {} ပုံသည် ယခုအထိ ဤစက်တွင်သာ ရှိသည်။ နောက်ကွယ်တွင် အခြားသူများထံ ဆက်ပို့ပါမည်။
+Leave “{}”?	“{}” မှ ထွက်မလား။
+Leave	ထွက်ရန်
+New Head Admin	အက်ဒမင်ချုပ်အသစ်
+Delete “{}” for Everybody?	“{}” ကို အားလုံးအတွက် ဖျက်မလား။
+The family disappears from here at once. On the devices of the others, all albums and pictures are deleted in 30 days. You can take it back until then.	မိသားစုသည် ဤနေရာမှ ချက်ချင်း ပျောက်သွားမည်။ အခြားသူများ၏ စက်များတွင် အယ်လ်ဘမ်နှင့် ပုံအားလုံး ရက် ၃၀ အတွင်း ဖျက်ခံရမည်။ ထိုအချိန်အထိ သင် ပြန်ရုပ်သိမ်းနိုင်သည်။
+Your Name	သင့်အမည်
+Name and Picture	အမည်နှင့် ပုံ
+Done	ပြီးပြီ
+Name of the Family or Group	မိသားစု သို့မဟုတ် အဖွဲ့အမည်
+No Longer Admin	အက်ဒမင်မှ ရုပ်သိမ်းရန်
+Hand the Head Role to {}?	ချုပ်တာဝန်ကို {} ထံ လွှဲပေးမလား။
+Only {} can give it back to you. You stay an admin.	{} ကသာ သင့်ကို ပြန်ပေးနိုင်ပါသည်။ သင် အက်ဒမင် ဆက်ဖြစ်ပါမည်။
+Hand Over	လွှဲပေးရန်
+Hand Over Head Role…	ချုပ်တာဝန် လွှဲပေးရန်…
+Make Admin	အက်ဒမင် ခန့်ရန်
+Remove {}?	{} ကို ဖယ်ရှားမလား။
+{} keeps what has arrived already but gets nothing new.	{} ထံတွင် ရောက်ပြီးသားများ ကျန်နေမည်၊ သို့သော် အသစ်မရတော့ပါ။
+Remove	ဖယ်ရှားရန်
+Remove…	ဖယ်ရှားရန်…
+Manage {}	{} ကို စီမံရန်
+Copy as Text	စာသားအဖြစ် ကူးရန်
+Scan it with Leporello on the other device. The invitation is for one person, and you confirm them afterwards.	အခြားစက်ရှိ Leporello ဖြင့် စကင်ဖတ်ပါ။ ဖိတ်စာသည် လူတစ်ဦးအတွက်ဖြစ်ပြီး ထို့နောက် သင် အတည်ပြုရပါမည်။
+Invitation	ဖိတ်စာ
+Invitation copied	ဖိတ်စာ ကူးပြီးပြီ
+Receive new pictures of the family	မိသားစု၏ ပုံအသစ်များ လက်ခံရန်
+Start a Family	မိသားစု စတင်ရန်
+Invitation No Longer Valid	ဖိတ်စာ သုံး၍မရတော့ပါ
+It was already used or is too old. Ask in “{}” for a new one.	သုံးပြီးသား သို့မဟုတ် သက်တမ်းကုန်နေပါပြီ။ “{}” တွင် အသစ်တောင်းပါ။
+Almost There	ပြီးခါနီးပါပြီ
+Confirm this device on your other one.	သင့်အခြားစက်တွင် အတည်ပြုပါ။
+An admin of “{}” still has to confirm you.	“{}” ၏ အက်ဒမင်က သင့်ကို အတည်ပြုရန် ကျန်ပါသေးသည်။
+Choose a Picture of Yourself	သင့်ပုံတစ်ပုံ ရွေးပါ
+Remove Picture	ပုံ ဖယ်ရှားရန်
+This picture cannot be read.	ဤပုံကို ဖတ်၍မရပါ။
+Scan the code of the invitation, open a picture of it or paste it as text.	ဖိတ်စာ၏ ကုဒ်ကို စကင်ဖတ်ပါ၊ ၎င်း၏ပုံကို ဖွင့်ပါ သို့မဟုတ် စာသားအဖြစ် ကူးထည့်ပါ။
+Open Picture	ပုံ ဖွင့်ရန်
+Scan with the Camera	ကင်မရာဖြင့် စကင်ဖတ်ရန်
+{} invites you to “{}”.	{} က သင့်ကို “{}” သို့ ဖိတ်ထားသည်။
+There is no code in this picture.	ဤပုံတွင် ကုဒ်မပါပါ။
+An admin still has to confirm you.	အက်ဒမင်တစ်ဦးက သင့်ကို အတည်ပြုရန် ကျန်ပါသေးသည်။
+{} changed your text	{} က သင့်စာကို ပြင်လိုက်သည်
+Edit Text	စာပြင်ရန်
+Text	စာ
+Changes by {}	{} ၏ ပြင်ဆင်ချက်များ
+Restore My Text	ကျွန်ုပ်စာကို ပြန်ထားရန်
+Fine	အိုကေ
+“{0}” will be deleted for everybody in {1} days. Save what you want to keep.	“{0}” ကို {1} ရက်အတွင်း အားလုံးအတွက် ဖျက်ပါမည်။ သိမ်းထားချင်သည်များကို သိမ်းပါ။
+invitation no longer valid	ဖိတ်စာ သုံး၍မရတော့ပါ
+waits for confirmation	အတည်ပြုချက် စောင့်နေသည်
+being deleted	ဖျက်နေသည်
+being left	ထွက်နေသည်
+news	အသစ်
+Gone for everybody in {} days.	{} ရက်အတွင်း အားလုံးထံမှ ပျောက်ပါမည်။
+It goes on in the background until the others know and have all pictures. Then everything here deletes itself.	အခြားသူများ သိပြီး ပုံအားလုံး ရသည်အထိ နောက်ကွယ်တွင် ဆက်လုပ်မည်။ ပြီးလျှင် ဤနေရာရှိသမျှ အလိုအလျောက် ဖျက်ပါမည်။
+It goes on in the background until the others have all pictures. Nobody else has {} of them yet, they would be lost now.	အခြားသူများ ပုံအားလုံး ရသည်အထိ နောက်ကွယ်တွင် ဆက်လုပ်မည်။ ၎င်းတို့အနက် {} ပုံကို အခြားမည်သူမျှ မရသေးပါ၊ ယခုဖျက်လျှင် ဆုံးရှုံးပါမည်။
+Close	ပိတ်ရန်
+Delete from Here Now	ဤနေရာမှ ယခုဖျက်ရန်
+Keep the Family	မိသားစုကို ဆက်ထားရန်
+Withdraw the Request?	တောင်းဆိုချက်ကို ရုပ်သိမ်းမလား။
+You will then not join “{}”.	ထိုသို့ဆိုလျှင် သင် “{}” သို့ ဝင်မည်မဟုတ်ပါ။
+Withdraw	ရုပ်သိမ်းရန်
+{} wants to join	{} ဝင်ချင်ပါသည်
+{} of {} added	ထည့်ပြီး- {} / {}
+1 new picture	ပုံအသစ် 1 ပုံ
+{} new pictures	ပုံအသစ် {} ပုံ
+Start at _Login	လော့ဂ်အင်ဝင်ချိန်တွင် စတင်ရန် (_L)
+_Keyboard Shortcuts	ကီးဘုတ် ဖြတ်လမ်းများ (_K)
+_About Leporello	Leporello အကြောင်း (_A)
+_Quit	ထွက်ရန် (_Q)
+Leporello Cannot Start	Leporello ကို စတင်၍မရပါ
+Photos	ဓာတ်ပုံများ
+Albums	အယ်လ်ဘမ်များ
+Family	မိသားစု
+Album, month or person	အယ်လ်ဘမ်၊ လ သို့မဟုတ် လူ
+_New Album…	အယ်လ်ဘမ်အသစ်… (_N)
+Add Pictures	ပုံများထည့်ရန်
+More	နောက်ထပ်
+Main Menu	ပင်မ မီနူး
+Search	ရှာရန်
+Families	မိသားစုများ
+Limited data: originals wait for another network	ဒေတာ ကန့်သတ်ထား- မူရင်းဖိုင်များ အခြားကွန်ရက်ကို စောင့်နေသည်
+Load Anyway	မည်သို့ပင်ဖြစ်စေ ဖွင့်ရန်
+From now on, Leporello also receives pictures after you log in	ယခုမှစ၍ သင် လော့ဂ်အင်ဝင်ပြီးနောက်လည်း Leporello က ပုံများ လက်ခံပါမည်
+Fullscreen	မျက်နှာပြင်အပြည့်
+Keyboard Shortcuts	ကီးဘုတ် ဖြတ်လမ်းများ
+Quit	ထွက်ရန်

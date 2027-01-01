@@ -1,0 +1,158 @@
+Code of the invitation	Cód an chuiridh
+The camera does not work right now. Open a picture of the code instead.	Níl an ceamara ag obair faoi láthair. Oscail pictiúr den chód ina ionad.
+Hold the code on the phone in front of the camera. If you only see a bright spot, dim it with the slider below it.	Coinnigh an cód ar an bhfón os comhair an cheamara. Mura bhfeiceann tú ach spota geal, maolaigh é leis an sleamhnán faoi.
+Scan Code	Scan an cód
+Leporello is running already without a window.	Tá Leporello ag rith cheana féin gan fuinneog.
+The original has not arrived completely yet.	Níl an bunchomhad tagtha go hiomlán fós.
+This format cannot be read here.	Ní féidir an fhormáid seo a léamh anseo.
+%-d %B %Y	%-d %B %Y
+Still Empty	Folamh fós
+Drag pictures or videos here or open them with the plus.	Tarraing pictiúir nó físeáin anseo nó oscail iad leis an gcomhartha suimithe.
+No Results Found	Níor aimsíodh torthaí
+Search for an album, a month or a person.	Cuardaigh albam, mí nó duine.
+%A, %-d %B %Y	%A, %-d %B %Y
+Video	Físeán
+Photo	Grianghraf
+Text for the Album	Téacs don albam
+Write Text	Scríobh téacs
+No Comments Yet	Níl aon trácht ann fós
+Write a Comment	Scríobh trácht
+Send	Seol
+Cannot Be Shown Here	Ní féidir é a thaispeáint anseo
+The original is here and can be saved.	Tá an bunchomhad anseo agus is féidir é a shábháil.
+Previous Picture	An pictiúr roimhe
+Next Picture	An chéad phictiúr eile
+Save Original	Sábháil an bunchomhad
+Comments	Tráchtanna
+Original saved	Sábháladh an bunchomhad
+No Albums Yet	Níl aon albam ann fós
+picture	pictiúr
+pictures	pictiúir
+Add Pictures to This Album	Cuir pictiúir leis an albam seo
+New Album	Albam nua
+Create	Cruthaigh
+Name	Ainm
+Your photos, only on your devices.	Do ghrianghraif, ar bhur ngléasanna amháin.
+Delete for Everybody	Scrios do chách
+Invite	Tabhair cuireadh
+Start	Bunaigh
+Join	Glac páirt
+Rename Family	Athainmnigh an teaghlach
+Want to Join	Ag iarraidh páirt a ghlacadh
+Your new device?	Do ghléas nua?
+Invited by {}	Cuireadh ó {}
+Head Admin	Príomhriarthóir
+Exchanging pictures	Pictiúir á malartú
+Has everything	Tá gach rud aige/aici
+1 picture to go	1 phictiúr le teacht
+{} pictures to go	{} pictiúr le teacht
+you	tusa
+Online	Ar líne
+Further Family or Group	Teaghlach nó grúpa eile
+With its own people and albums	Lena dhaoine agus a albaim féin
+Delete “{}” from This Device	Scrios “{}” den ghléas seo
+Delete “{}”	Scrios “{}”
+Leave “{}”	Fág “{}”
+Add “{}”?	Cuir “{}” leis?
+It will belong to you and see everything. Confirm only if you are adding a device yourself right now.	Is leatsa a bheidh sé agus feicfidh sé gach rud. Ná deimhnigh ach má tá tú féin ag cur gléis leis faoi láthair.
+Let {} In?	Lig {} isteach?
+Invited by {1}. {0} will then see all photos of “{2}”.	Cuireadh ó {1}. Feicfidh {0} grianghraif uile “{2}” ansin.
+Later	Níos déanaí
+Decline	Diúltaigh
+Add	Cuir leis
+Let In	Lig isteach
+Cancel	Cealaigh
+Delete “{}” from This Device?	Scrios “{}” den ghléas seo?
+You are no longer in this family. What is here will be gone for good. The others keep everything.	Níl tú sa teaghlach seo a thuilleadh. Beidh a bhfuil anseo imithe go deo. Coinníonn na daoine eile gach rud.
+Delete	Scrios
+Delete “{}”?	Scrios “{}”?
+You are alone in this family. All albums and pictures in it will be gone for good.	Tá tú i d'aonar sa teaghlach seo. Beidh gach albam agus pictiúr ann imithe go deo.
+The family disappears from here at once. Your pictures stay with the others.	Imíonn an teaghlach as seo láithreach. Fanann do phictiúir ag na daoine eile.
+ 1 picture is only on this device so far. It still goes to the others in the background.	Níl 1 phictiúr ach ar an ngléas seo go fóill. Téann sé chuig na daoine eile fós sa chúlra.
+ {} pictures are only on this device so far. They still go to the others in the background.	Níl {} pictiúr ach ar an ngléas seo go fóill. Téann siad chuig na daoine eile fós sa chúlra.
+Leave “{}”?	Fág “{}”?
+Leave	Fág
+New Head Admin	Príomhriarthóir nua
+Delete “{}” for Everybody?	Scrios “{}” do chách?
+The family disappears from here at once. On the devices of the others, all albums and pictures are deleted in 30 days. You can take it back until then.	Imíonn an teaghlach as seo láithreach. Ar ghléasanna na ndaoine eile, scriosfar na halbaim agus na pictiúir go léir i gceann 30 lá. Is féidir leat é a chealú go dtí sin.
+Your Name	D'ainm
+Name and Picture	Ainm agus pictiúr
+Done	Déanta
+Name of the Family or Group	Ainm an teaghlaigh nó an ghrúpa
+No Longer Admin	Ní riarthóir a thuilleadh
+Hand the Head Role to {}?	Tabhair an príomhról do {}?
+Only {} can give it back to you. You stay an admin.	Ní féidir ach le {} é a thabhairt ar ais duit. Fanann tú i do riarthóir.
+Hand Over	Tabhair ar aghaidh
+Hand Over Head Role…	Tabhair an príomhról ar aghaidh…
+Make Admin	Déan riarthóir de/di
+Remove {}?	Bain {} amach?
+{} keeps what has arrived already but gets nothing new.	Coinníonn {} a bhfuil tagtha cheana ach ní bhfaighidh aon rud nua.
+Remove	Bain
+Remove…	Bain…
+Manage {}	Bainistigh {}
+Copy as Text	Cóipeáil mar théacs
+Scan it with Leporello on the other device. The invitation is for one person, and you confirm them afterwards.	Scan é le Leporello ar an ngléas eile. Do dhuine amháin atá an cuireadh, agus deimhníonn tú é ina dhiaidh sin.
+Invitation	Cuireadh
+Invitation copied	Cóipeáladh an cuireadh
+Receive new pictures of the family	Faigh pictiúir nua an teaghlaigh
+Start a Family	Bunaigh teaghlach
+Invitation No Longer Valid	Níl an cuireadh bailí a thuilleadh
+It was already used or is too old. Ask in “{}” for a new one.	Úsáideadh cheana é nó tá sé róshean. Iarr ceann nua in “{}”.
+Almost There	Beagnach ann
+Confirm this device on your other one.	Deimhnigh an gléas seo ar do cheann eile.
+An admin of “{}” still has to confirm you.	Caithfidh riarthóir de chuid “{}” tú a dheimhniú fós.
+Choose a Picture of Yourself	Roghnaigh pictiúr díot féin
+Remove Picture	Bain an pictiúr
+This picture cannot be read.	Ní féidir an pictiúr seo a léamh.
+Scan the code of the invitation, open a picture of it or paste it as text.	Scan cód an chuiridh, oscail pictiúr de nó greamaigh mar théacs é.
+Open Picture	Oscail pictiúr
+Scan with the Camera	Scan leis an gceamara
+{} invites you to “{}”.	Tá {} ag tabhairt cuireadh duit chuig “{}”.
+There is no code in this picture.	Níl aon chód sa phictiúr seo.
+An admin still has to confirm you.	Caithfidh riarthóir tú a dheimhniú fós.
+{} changed your text	D'athraigh {} do théacs
+Edit Text	Cuir an téacs in eagar
+Text	Téacs
+Changes by {}	Athruithe le {}
+Restore My Text	Cuir mo théacs ar ais
+Fine	Ceart go leor
+“{0}” will be deleted for everybody in {1} days. Save what you want to keep.	Scriosfar “{0}” do chách i gceann {1} lá. Sábháil a bhfuil uait a choinneáil.
+invitation no longer valid	níl an cuireadh bailí a thuilleadh
+waits for confirmation	ag fanacht le deimhniú
+being deleted	á scriosadh
+being left	á fhágáil
+news	nuacht
+Gone for everybody in {} days.	Imithe do chách i gceann {} lá.
+It goes on in the background until the others know and have all pictures. Then everything here deletes itself.	Leanann sé ar aghaidh sa chúlra go dtí go mbeidh a fhios ag na daoine eile agus go mbeidh na pictiúir go léir acu. Ansin scriosann gach rud anseo é féin.
+It goes on in the background until the others have all pictures. Nobody else has {} of them yet, they would be lost now.	Leanann sé ar aghaidh sa chúlra go dtí go mbeidh na pictiúir go léir ag na daoine eile. Níl {} díobh ag aon duine eile fós, chaillfí anois iad.
+Close	Dún
+Delete from Here Now	Scrios as seo anois
+Keep the Family	Coinnigh an teaghlach
+Withdraw the Request?	Tarraing siar an iarraidh?
+You will then not join “{}”.	Ní ghlacfaidh tú páirt in “{}” ansin.
+Withdraw	Tarraing siar
+{} wants to join	Tá {} ag iarraidh páirt a ghlacadh
+{} of {} added	{} as {} curtha leis
+1 new picture	1 phictiúr nua
+{} new pictures	{} pictiúr nua
+Start at _Login	Tosaigh ag _logáil isteach
+_Keyboard Shortcuts	_Aicearraí méarchláir
+_About Leporello	_Maidir le Leporello
+_Quit	_Scoir
+Leporello Cannot Start	Ní féidir Leporello a thosú
+Photos	Grianghraif
+Albums	Albaim
+Family	Teaghlach
+Album, month or person	Albam, mí nó duine
+_New Album…	Albam _nua…
+Add Pictures	Cuir pictiúir leis
+More	Tuilleadh
+Main Menu	Príomhroghchlár
+Search	Cuardaigh
+Families	Teaghlaigh
+Limited data: originals wait for another network	Sonraí teoranta: tá bunchomhaid ag fanacht le líonra eile
+Load Anyway	Lódáil mar sin féin
+From now on, Leporello also receives pictures after you log in	As seo amach, gheobhaidh Leporello pictiúir freisin tar éis duit logáil isteach
+Fullscreen	Lánscáileán
+Keyboard Shortcuts	Aicearraí méarchláir
+Quit	Scoir

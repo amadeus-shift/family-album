@@ -1,0 +1,496 @@
+photos	Fotók
+albums	Albumok
+family	Család
+trip	Utazás
+trip_end	Vége: %1$s
+open	Megnyitás
+close	Bezárás
+photo_on	Fotó, %1$s
+video_on	Videó, %1$s
+range	%1$s – %2$s
+back	Vissza
+info	Infó
+loading	Eredeti betöltése
+taken	Készült
+added_by	Hozzáadta
+album	Album
+no_album	Nincs
+size	Méret
+invite	Meghívás
+invitation	Meghívó
+scan	Olvasd be a másik telefonnal.
+then_you	Aztán te jóváhagyod.
+then_admin	Aztán egy admin jóváhagyja.
+qr	A meghívó QR-kódja
+wants_in	%1$s csatlakozni szeretne
+invited_by	Meghívta: %1$s
+sees_all	%1$s ezután a család összes fotóját látja.
+admin_decides	Egy adminnak még jóvá kell hagynia: %1$s.
+let_in	Jóváhagyás: %1$s
+confirm	Jóváhagyás
+decline	Elutasítás
+you	%1$s (te)
+admin	Admin
+founded	Megalapította a családot
+complete	Mindene megvan
+just_joined	Új a családban
+make_admin	Legyen admin
+make_admin_what	Mindenki számára jóváhagyhat és törölhet
+no_admin	Admin szerep elvétele
+no_admin_what	A családban marad
+remove	Eltávolítás a családból
+remove_what	Nem kap többé semmi újat
+remove_ask	Eltávolítod: %1$s?
+remove_why	%1$s megtartja a már megkapott fotókat, de újat nem kap.
+remove_yes	Eltávolítás
+cancel	Mégse
+no_lock	A telefonodon nincs képernyőzár
+no_lock_why	Nélküle bárki, aki kézbe veszi a telefonod, beengedhet embereket a családba.
+set_lock	Zár beállítása
+app_line	A fotóid, csak a saját eszközeiden.
+found	Család alapítása
+join	Csatlakozás
+preparing	Előkészítés · %1$d / %2$d MB
+no_internet	Nincs internet
+no_internet_why	Az előkészítéshez egyszer internet kell. Utána magától folytatódik.
+volla_ask	Csatlakozol a Volla Cloud szolgáltatáshoz?
+volla_why	Ezen a telefonon már fut. Ez tárhelyet és akkumulátort takarít meg.
+volla_yes	Csatlakozás
+volla_no	Volla Cloud nélkül
+your_name	A neved
+your_family	A család vagy csoport neve
+name_face	Név és kép
+choose_face	Válassz képet magadról
+remove_face	Kép eltávolítása
+face_unreadable	Ez a kép nem olvasható.
+name_hint	Így látnak a többiek, például Anya vagy Lina.
+scan_hint	Tartsd a másik kódját a keretben.
+scan_wrong	Ez nem Leporello-meghívó.
+camera_why	A kód beolvasásához az alkalmazásnak kamera kell.
+camera_allow	Kamera engedélyezése
+invitation_from	Meghívó tőle: %1$s
+pictures_label	Képek
+needs	Az album mérete
+free	Szabad hely a telefonon
+soon	Mindjárt kész
+coming	A képek apránként érkeznek, Wi-Fi-n a leggyorsabban.
+too_little	Hiányzik %1$s. Amíg nincs hely, az új eredetik várnak.
+be_there	Benne vagyok
+almost	Mindjárt kész
+almost_why	A(z) „%1$s” egyik adminjának még jóvá kell hagynia. Bezárhatod az alkalmazást.
+spent	A meghívó már nem érvényes
+spent_why	Már felhasználták, vagy túl régi. Kérj újat itt: „%1$s”.
+scan_new	Új beolvasása
+dismiss	Elvetés
+select	Kijelölés
+into_album	Albumba
+share	Megosztás
+delete	Törlés
+delete_why	Eltűnnek mindenkinél a családban. Ezt nem lehet visszavonni.
+new_album	Új album
+new_album_what	Utazás vagy alkalom
+album_name	Az album neve
+create_album	Album létrehozása
+fits_date	Illik a dátumhoz
+last_used	Utoljára használt
+only_timeline	Csak idővonal
+only_timeline_what	Egyik albumban sem
+no_albums	Még nincs album
+no_albums_why	Adj hozzá képeket, és válaszd az „Új album” lehetőséget.
+fetch_ask	Visszahozod: „%1$s”?
+fetch_why	%1$s kell hozzá ezen a telefonon.
+fetch	Letöltés
+not_here	Nincs ezen a telefonon · %1$s
+empty	Még üres
+write_text	Szöveg írása
+edit_text	Szöveg szerkesztése
+text_changed	%1$s módosította a szövegedet
+look	Megnézem
+look_changes	Nézd meg a módosításokat
+done	Kész
+more	Több
+rename	Átnevezés
+delete_album_ask	Törlöd mindenkinél: „%1$s”?
+export	Exportálás
+export_what	Nyomtatásra vagy megőrzésre
+drop	Levétel erről a telefonról
+drop_what	Felszabadít: %1$s
+drop_ask	Leveszed erről a telefonról?
+drop_why	Ez %1$s helyet szabadít fel. A család megtartja („%2$s”), és visszahozhatod.
+only_admin	Csak adminként
+search	Keresés
+search_hint	Album, hónap vagy személy
+remove_filter	Szűrő törlése
+videos	Videók
+people	Emberek
+years	Évek
+kind	Típus
+nothing_found	Nincs találat
+p_new_comments.one	Új megjegyzés
+p_new_comments.other	%d új megjegyzés
+new_pictures	Újdonságok
+settings	Beállítások
+your_devices	Eszközeid
+background	Fogadás a háttérben
+background_what	A telefon bekapcsolása után is
+mobile_data	Mobiladat használata
+mobile_data_what	Különben a háttérben csak Wi-Fi
+storage	Tárhely
+used_free	%1$s foglalt · %2$s szabad
+bin	Kuka
+notices	Értesítések
+in_android	Beállítás az Androidban
+about	A Leporello névjegye
+version	%1$s verzió · Licencek
+leave_yes	Kilépés
+storage_used	ennyit foglal az album ezen a telefonon
+storage_free	%1$s szabad
+by_album	Albumonként
+loose	Album nélkül %1$d
+storage_hint	Koppints, hogy levegyél egy albumot erről a telefonról. A család megtartja.
+this_device	Ez az eszköz
+other_device	Másik eszköz
+since	Ettől: %1$s
+add_device	Eszköz hozzáadása
+device_hint	A másik eszközödhöz. A kód 10 percig érvényes.
+sign_out_ask	Kijelentkezteted ezt az eszközt?
+sign_out_why	Nem kap többé semmi újat. Csak akkor jelentkeztesd ki, ha már minden megérkezett ide.
+sign_out	Kijelentkeztetés
+bin_empty	A kuka üres.
+bin_hint	Koppints egy album visszaállításához.
+bin_hint_member	Albumot egy admin állíthat vissza.
+restore_ask	Visszaállítod: „%1$s”?
+restore_why	Újra mindenki látni fogja.
+restore	Visszaállítás
+about_text	A képek titkosítva tárolódnak, csak a családod eszközein. Nincs fiók, nincs felhő, nincs reklám.
+built_with	Felhasznált elemek
+changes	Módosítások
+by	szerző: %1$s
+fine	Jónak tűnik
+my_text_back	Az én szövegem vissza
+book	Fotókönyv (PDF)
+book_what	Nyomtatásra kész oldalak
+originals	Eredetik
+originals_what	Minden fotó és videó egy mappában
+not_encrypted	Az exportált fájlok már nincsenek titkosítva.
+exporting	Exportálás. Hagyd nyitva az alkalmazást.
+exported	Exportálva
+export_failed	Nem sikerült. Van elég hely?
+save_pdf	PDF mentése
+comments_in_book	Megjegyzések: %1$d / %2$d
+which_comments	Mely megjegyzések kerüljenek a könyvbe?
+comments	Megjegyzések
+no_comments	Még nincs. Írd meg az elsőt.
+write_comment	Megjegyzés írása
+send	Küldés
+delete_comment	Törlöd a megjegyzést?
+today	ma
+yesterday	tegnap
+play	Lejátszás
+pause	Szünet
+other_album	Másik album
+as_cover	Legyen borító
+cannot_show	Ez a telefon nem tudja megjeleníteni az eredetit. Megoszthatod vagy exportálhatod.
+empty_title	Még üres
+empty_why	Add hozzá az első képeket, vagy hívd meg a családot.
+add_pictures	Képek hozzáadása
+removed_title	Már nem vagy tagja: „%1$s”
+removed_why	Ami itt van, megmarad. Új nem érkezik.
+added	Hozzáadva
+almost_full	A tárhely majdnem megtelt
+almost_full_why	Az új képek várnak. Vegyél le albumokat a telefonról, hogy legyen hely.
+no_net	Nincs hálózat
+no_net_why	Az új képek elindulnak, amint újra van kapcsolat.
+joined	Új a családban: %1$s
+new_device	%1$s új eszközt használ
+new_device_why	Ha ez furcsának tűnik, kérdezz rá.
+was_removed	%1$s eltávolította: %2$s
+and	%1$s és %2$s
+make_trip	Legyen belőle utazás?
+head	Főadmin
+takeover	Átvételt kértek
+take_over	Legyek főadmin
+take_back	Kérés visszavonása
+may_take_over	Adminként kérheted a főadmin szerepet.
+head_away	%1$s %2$d napja nem jelentkezett
+hand_over	Főadmin szerep átadása
+hand_over_what	Admin maradsz
+stay_head	Állítsd le, maradok
+back_again	Újra itt vagy
+let_take_over	Átveheti: %1$s
+notice_confirm	Meghívta: %1$s. Koppints a jóváhagyáshoz.
+notice_takeover	%1$s kérte. Koppints a megtekintéshez.
+p_pictures.one	%1$d kép
+p_pictures.other	%1$d kép
+p_on_the_way.one	%1$d kép úton van
+p_on_the_way.other	%1$d kép úton van
+p_away.one	%1$d napja nem láttuk
+p_away.other	%1$d napja nem láttuk
+p_move.one	%1$d kép áthelyezése
+p_move.other	%1$d kép áthelyezése
+p_add.one	%1$d kép hozzáadása
+p_add.other	%1$d kép hozzáadása
+p_delete_ask.one	Törölsz %1$d képet mindenkinél?
+p_delete_ask.other	Törölsz %1$d képet mindenkinél?
+p_delete_album_why.one	%1$d kép mindenkinél eltűnik. Az adminok 30 napig visszaállíthatják az albumot.
+p_delete_album_why.other	%1$d kép mindenkinél eltűnik. Az adminok 30 napig visszaállíthatják az albumot.
+p_devices.one	%1$d eszköz
+p_devices.other	%1$d eszköz
+p_gone_in.one	%1$d nap múlva végleg eltűnik
+p_gone_in.other	%1$d nap múlva végleg eltűnik
+p_pages.one	%1$d oldal · A4 · napról napra
+p_pages.other	%1$d oldal · A4 · napról napra
+p_adding.one	Hozzáadás
+p_adding.other	Hozzáadva: %1$d / %2$d
+p_not_added.one	%1$d fájl nem sikerült
+p_not_added.other	%1$d fájl nem sikerült
+p_pictures_from.one	%1$d kép tőle: %2$s
+p_pictures_from.other	%1$d kép tőle: %2$s
+p_takeover_why.one	%1$s %2$d nap múlva főadmin lesz, hacsak %3$s le nem állítja.
+p_takeover_why.other	%1$s %2$d nap múlva főadmin lesz, hacsak %3$s le nem állítja.
+p_back_again_why.one	%1$s főadmin szeretne lenni. Ha nem tiltakozol, ez %2$d nap múlva megtörténik.
+p_back_again_why.other	%1$s főadmin szeretne lenni. Ha nem tiltakozol, ez %2$d nap múlva megtörténik.
+p_albums.one	%1$d album
+p_albums.other	%1$d album
+further	Másik család vagy csoport
+found_further	Család vagy csoport alapítása
+found_new	Alapítás
+found_new_what	Saját emberekkel és albumokkal
+join_what	Meghívó beolvasása
+families	Családjaid és csoportjaid
+waits	Jóváhagyásra vár
+not_in	Már nem vagy benne
+shown_now	Ez látható most
+withdraw_ask	Visszavonod a kérést?
+withdraw_why	Akkor nem csatlakozol ide: „%1$s”.
+withdraw	Visszavonás
+let_in_now	Már tagja vagy: „%1$s”
+look_there	Koppints, és nézd meg
+seen_by	Ezt itt mindenki látja: „%1$s”.
+p_people.one	%d személy
+p_people.other	%d személy
+auto_update	Automatikus frissítés
+auto_update_what	Az új verziók Wi-Fi-n érkeznek
+new_version	Új verzió: %1$s
+update_now	Koppints a frissítéshez
+update_allow	Az Android egyszer engedélyt kér
+updating	Frissítés
+update_failed	A frissítés nem sikerült
+try_again	Koppints az újrapróbáláshoz
+syncs_with	Szinkronizálás vele: %1$s
+sync	Szinkronizálás
+pictures_of	%1$d / %2$d kép
+arrived_at	Megérkezett: %1$d / %2$d
+has_it	Megvan neki
+not_yet	Úton van
+reply	Válasz
+edit_comment	Szerkesztés
+edited	szerkesztve
+reply_to	Válasz neki: %1$s
+react	Reagálás: %1$s
+to_gallery	Mentés a galériába
+in_gallery	Elmentve a galériába
+saving	%1$d / %2$d a galériába
+p_not_in_gallery.one	Egy kép még nem érkezett meg teljesen
+p_not_in_gallery.other	%d kép még nem érkezett meg teljesen
+arriving	Képek érkeznek
+leave	Kilépés: „%1$s”
+leave_ask	Kilépsz innen: „%1$s”?
+leave_why	A család azonnal eltűnik innen. A képeid a többieknél megmaradnak.
+delete_all	Törlés mindenkinél
+delete_all_what	Mindenkinek 30 napja van menteni a képeket
+delete_all_ask	Törlöd mindenkinél: „%1$s”?
+delete_all_why	A család azonnal eltűnik innen. A többiek telefonján 30 nap múlva törlődik minden album és kép. Addig visszavonhatod.
+delete_only	„%1$s” törlése
+delete_only_ask	Törlöd: „%1$s”?
+leave_alone	Egyedül vagy ebben a családban. Minden albuma és képe végleg eltűnik.
+delete_here	Törlés erről a telefonról
+delete_here_ask	Törlöd erről a telefonról: „%1$s”?
+delete_here_why	Már nem vagy tagja ennek a családnak. Ami itt van, végleg eltűnik. A többiek mindent megtartanak.
+delete_yes	Törlés
+heir	Ki legyen a főadmin?
+heir_why	Eddig te vagy az. Valakinek tovább kell vinnie: „%1$s”.
+leave_heir	%1$s lesz a főadmin.
+leaving	Kilépés folyamatban
+leaving_why	A háttérben folytatódik, amíg a többiek meg nem tudják, és meg nem kapnak minden képet. Utána itt minden magától törlődik.
+ending	Törlés folyamatban
+delete_now	Törlés innen most
+stay	Család megtartása
+rename_family	Család átnevezése
+has_left	%1$s kilépett a családból
+ends_title	„%1$s” törlés alatt
+ends_soon	Mentsd el, amit meg szeretnél tartani.
+p_leave_only.one	%d kép egyelőre csak ezen a telefonon van meg. A háttérben még eljut a többiekhez.
+p_leave_only.other	%d kép egyelőre csak ezen a telefonon van meg. A háttérben még eljut a többiekhez.
+p_ends_in.one	%d nap múlva mindenkinél eltűnik.
+p_ends_in.other	%d nap múlva mindenkinél eltűnik.
+p_now_loses.one	%d kép elveszne, mert még senki másnak nincs meg.
+p_now_loses.other	%d kép elveszne, mert még senki másnak nincs meg.
+support	Támogasd a Leporellót
+support_what	Egy kis adomány
+support_why	A Leporello ingyenes, reklámmentes, és nem ad el adatokat. Egy kis adomány segít, hogy folytatódhasson.
+copy	Másolás
+copied	Másolva
+as_text	Megosztás szövegként
+brightness	Fényerő
+own_in	Hozzáadod: „%1$s”?
+own_in_why	Hozzád fog tartozni, és mindent látni fog. Csak akkor hagyd jóvá, ha most te magad adsz hozzá eszközt.
+almost_own	Hagyd jóvá ezt az eszközt a másikon. Bezárhatod az alkalmazást.
+g_f54abc	A meghívó kódja
+g_491957	A kamera most nem működik. Nyiss meg helyette egy képet a kódról.
+g_6b38ed	Tartsd a telefonon lévő kódot a kamera elé. Ha csak egy fényes foltot látsz, halványítsd a lenti csúszkával.
+g_308e60	Kód beolvasása
+g_4dacae	A Leporello már fut ablak nélkül.
+g_fdf8a1	Az eredeti még nem érkezett meg teljesen.
+g_a3eae5	Ez a formátum itt nem olvasható.
+g_71e27a	%Y. %B %-d.
+g_df99e8	Még üres
+g_fcb48f	Húzz ide képeket vagy videókat, vagy nyisd meg őket a pluszjellel.
+g_4cadb0	Nincs találat
+g_c4b86f	Keress albumot, hónapot vagy személyt.
+g_3a54aa	%Y. %B %-d., %A
+g_d534be	Videó
+g_d84eeb	Fotó
+g_c550bf	Szöveg az albumhoz
+g_13e71f	Szöveg írása
+g_ce27a4	Még nincs megjegyzés
+g_b9509b	Megjegyzés írása
+g_f6f468	Küldés
+g_ee0eaa	Itt nem jeleníthető meg
+g_4b5cfc	Az eredeti itt van, és elmenthető.
+g_ad260c	Előző kép
+g_d885cc	Következő kép
+g_61a1e4	Eredeti mentése
+g_355f79	Megjegyzések
+g_7fd909	Eredeti elmentve
+g_efb503	Még nincs album
+g_2cea27	kép
+g_752f50	kép
+g_9cb87b	Képek hozzáadása ehhez az albumhoz
+g_243092	Új album
+g_475949	Létrehozás
+g_dcd1d5	Név
+g_94c70a	A fotóid, csak a saját eszközeiden.
+g_1c2686	Törlés mindenkinél
+g_1fd9ae	Meghívás
+g_e4bb9f	Alapítás
+g_fd30fe	Csatlakozás
+g_f1c553	Család átnevezése
+g_b14bf1	Csatlakozni szeretnének
+g_e6b752	Az új eszközöd?
+g_340ad7	Meghívta: {}
+g_55cc67	Főadmin
+g_0ad460	Képek cseréje
+g_baf223	Mindene megvan
+g_d0bde7	Még 1 kép
+g_1456c4	Még {} kép
+g_bb0347	te
+g_0d21bd	Online
+g_47cefe	Másik család vagy csoport
+g_ce0640	Saját emberekkel és albumokkal
+g_ce1211	„{}” törlése erről az eszközről
+g_6ce372	„{}” törlése
+g_15bcab	Kilépés: „{}”
+g_347443	Hozzáadod: „{}”?
+g_bdd482	Hozzád fog tartozni, és mindent látni fog. Csak akkor hagyd jóvá, ha most te magad adsz hozzá eszközt.
+g_0d8010	Beengeded: {}?
+g_90ec61	Meghívta: {1}. {0} ezután látja az összes fotót itt: „{2}”.
+g_73b6e4	Később
+g_a2d285	Elutasítás
+g_9fd728	Hozzáadás
+g_967e07	Beengedés
+g_19766e	Mégse
+g_a3ec52	Törlöd erről az eszközről: „{}”?
+g_0f78dc	Már nem vagy tagja ennek a családnak. Ami itt van, végleg eltűnik. A többiek mindent megtartanak.
+g_e2d0a5	Törlés
+g_ebad8b	Törlöd: „{}”?
+g_4290bd	Egyedül vagy ebben a családban. Minden albuma és képe végleg eltűnik.
+g_fb1b7f	A család azonnal eltűnik innen. A képeid a többieknél megmaradnak.
+g_9d1b6c	 1 kép egyelőre csak ezen az eszközön van meg. A háttérben még eljut a többiekhez.
+g_3c1c72	 {} kép egyelőre csak ezen az eszközön van meg. A háttérben még eljut a többiekhez.
+g_3cfda5	Kilépsz innen: „{}”?
+g_fc6e4a	Kilépés
+g_18623d	Új főadmin
+g_708fae	Törlöd mindenkinél: „{}”?
+g_0232a7	A család azonnal eltűnik innen. A többiek eszközein 30 nap múlva törlődik minden album és kép. Addig visszavonhatod.
+g_9cd26b	A neved
+g_52d0db	Név és kép
+g_11a676	Kész
+g_19f6e7	A család vagy csoport neve
+g_cc036a	Admin szerep elvétele
+g_0da0b3	Átadod a főadmin szerepet neki: {}?
+g_62139f	Csak {} adhatja vissza neked. Admin maradsz.
+g_e54e55	Átadás
+g_9f0276	Főadmin szerep átadása…
+g_f60d9e	Legyen admin
+g_9861b6	Eltávolítod: {}?
+g_c538ca	{} megtartja, ami már megérkezett, de újat nem kap.
+g_c3812f	Eltávolítás
+g_708d25	Eltávolítás…
+g_5af3f8	Kezelés: {}
+g_d31e23	Másolás szövegként
+g_dd69a6	Olvasd be a Leporellóval a másik eszközön. A meghívó egy személynek szól, akit utána jóváhagysz.
+g_af4ea0	Meghívó
+g_a4c64c	Meghívó másolva
+g_870a17	A család új képeinek fogadása
+g_fc70e2	Család alapítása
+g_248911	A meghívó már nem érvényes
+g_d5ba5f	Már felhasználták, vagy túl régi. Kérj újat itt: „{}”.
+g_50f2ec	Mindjárt kész
+g_9c3452	Hagyd jóvá ezt az eszközt a másikon.
+g_4f90bd	A(z) „{}” egyik adminjának még jóvá kell hagynia.
+g_6d0d18	Válassz képet magadról
+g_41ce87	Kép eltávolítása
+g_7cbf9c	Ez a kép nem olvasható.
+g_46b4bf	Olvasd be a meghívó kódját, nyiss meg róla egy képet, vagy illeszd be szövegként.
+g_69cd7e	Kép megnyitása
+g_10969f	Beolvasás kamerával
+g_8b561c	{} meghív ide: „{}”.
+g_bd1b93	Ezen a képen nincs kód.
+g_1227db	Egy adminnak még jóvá kell hagynia.
+g_a9b719	{} módosította a szövegedet
+g_eb25bd	Szöveg szerkesztése
+g_71988c	Szöveg
+g_40c842	Módosította: {}
+g_4d2c53	Szövegem visszaállítása
+g_fa6730	Rendben
+g_a45446	„{0}” {1} nap múlva mindenkinél törlődik. Mentsd el, amit meg szeretnél tartani.
+g_39aa38	a meghívó már nem érvényes
+g_ce5603	jóváhagyásra vár
+g_5f784e	törlés alatt
+g_7a2ddf	kilépés folyamatban
+g_19fba0	újdonságok
+g_7fb8c3	{} nap múlva mindenkinél eltűnik.
+g_31b0ad	A háttérben folytatódik, amíg a többiek meg nem tudják, és meg nem kapnak minden képet. Utána itt minden magától törlődik.
+g_964725	A háttérben folytatódik, amíg a többiek meg nem kapnak minden képet. {} kép még senki másnak nincs meg, ezek most elvesznének.
+g_7d9eb7	Bezárás
+g_51cc46	Törlés innen most
+g_4acc2d	Család megtartása
+g_974283	Visszavonod a kérést?
+g_afc7f9	Akkor nem csatlakozol ide: „{}”.
+g_164546	Visszavonás
+g_05248f	{} csatlakozni szeretne
+g_4909e4	{} / {} hozzáadva
+g_37096c	1 új kép
+g_c350df	{} új kép
+g_54cadb	Indítás _bejelentkezéskor
+g_aee09a	_Gyorsbillentyűk
+g_7827e2	A Leporello _névjegye
+g_8e6e1e	_Kilépés
+g_5153a5	A Leporello nem tud elindulni
+g_5e3147	Fotók
+g_57bca6	Albumok
+g_bd2d67	Család
+g_65f172	Album, hónap vagy személy
+g_e5f307	Ú_j album…
+g_424810	Képek hozzáadása
+g_d47d7c	Több
+g_35f989	Főmenü
+g_49c266	Keresés
+g_e23e04	Családok
+g_410763	Forgalomkorlátos hálózat: az eredetik másik hálózatra várnak
+g_2fa9c5	Betöltés mégis
+g_6ee8f7	Mostantól a Leporello bejelentkezés után is fogad képeket
+g_c461db	Teljes képernyő
+g_59cdaa	Gyorsbillentyűk
+g_b3eb37	Kilépés

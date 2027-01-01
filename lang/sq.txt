@@ -1,0 +1,496 @@
+photos	Fotot
+albums	Albumet
+family	Familja
+trip	Udhëtim
+trip_end	Fundi i %1$s
+open	Hap
+close	Mbyll
+photo_on	Foto, %1$s
+video_on	Video, %1$s
+range	%1$s deri më %2$s
+back	Mbrapa
+info	Informacion
+loading	Po ngarkohet origjinali
+taken	Shkrepur
+added_by	Shtuar nga
+album	Albumi
+no_album	Asnjë
+size	Madhësia
+invite	Fto
+invitation	Ftesë
+scan	Skanoje me telefonin tjetër.
+then_you	Pastaj ti e konfirmon.
+then_admin	Pastaj e konfirmon një administrator.
+qr	Kodi QR i ftesës
+wants_in	%1$s dëshiron të bashkohet
+invited_by	Ftuar nga %1$s
+sees_all	%1$s do t’i shohë të gjitha fotot e familjes.
+admin_decides	Një administrator duhet ende të konfirmojë %1$s.
+let_in	Konfirmo %1$s
+confirm	Konfirmo
+decline	Refuzo
+you	%1$s (ti)
+admin	Administrator
+founded	Krijoi familjen
+complete	I ka të gjitha
+just_joined	Rishtas në familje
+make_admin	Bëje administrator
+make_admin_what	Mund të konfirmojë dhe fshijë për të gjithë
+no_admin	Hiqe si administrator
+no_admin_what	Mbetet në familje
+remove	Hiqe nga familja
+remove_what	Nuk merr më asgjë të re
+remove_ask	Të hiqet %1$s?
+remove_why	%1$s i mban fotot e marra, por nuk merr të reja.
+remove_yes	Hiq
+cancel	Anulo
+no_lock	Telefoni yt nuk ka kyçje ekrani
+no_lock_why	Pa të, kushdo që ka telefonin tënd mund të pranojë njerëz në familje.
+set_lock	Vendos një kyçje
+app_line	Fotot e tua, vetëm në pajisjet e tua.
+found	Krijo një familje
+join	Bashkohu
+preparing	Po përgatitet · %1$d nga %2$d MB
+no_internet	Pa internet
+no_internet_why	Konfigurimi kërkon internet vetëm një herë. Pastaj vazhdon vetë.
+volla_ask	Të lidhet me Volla Cloud?
+volla_why	Tashmë funksionon në këtë telefon. Kursen hapësirë dhe bateri.
+volla_yes	Lidhu
+volla_no	Pa Volla Cloud
+your_name	Emri yt
+your_family	Emri i familjes ose grupit
+name_face	Emri dhe fotoja
+choose_face	Zgjidh një foto tënden
+remove_face	Hiq foton
+face_unreadable	Kjo foto nuk mund të lexohet.
+name_hint	Kështu të shohin të tjerët, për shembull Mami ose Lina.
+scan_hint	Mbaje kodin e personit tjetër brenda kornizës.
+scan_wrong	Kjo nuk është ftesë e Leporello.
+camera_why	Për të skanuar kodin, aplikacionit i duhet kamera.
+camera_allow	Lejo kamerën
+invitation_from	Ftesë nga %1$s
+pictures_label	Fotot
+needs	Albumit i duhen
+free	Të lira në këtë telefon
+soon	Gati
+coming	Fotot vijnë pak nga pak, më shpejt me Wi-Fi.
+too_little	Mungojnë %1$s. Derisa të ketë vend, origjinalet e reja presin.
+be_there	Jam brenda
+almost	Edhe pak
+almost_why	Një administrator i «%1$s» duhet ende të të konfirmojë. Mund ta mbyllësh aplikacionin.
+spent	Ftesa nuk vlen më
+spent_why	Është përdorur tashmë ose është shumë e vjetër. Kërko një të re te «%1$s».
+scan_new	Skano një të re
+dismiss	Hiqe
+select	Zgjidh
+into_album	Në album
+share	Ndaj
+delete	Fshi
+delete_why	Zhduken për të gjithë në familje. Kjo nuk mund të zhbëhet.
+new_album	Album i ri
+new_album_what	Udhëtim ose rast
+album_name	Emri i albumit
+create_album	Krijo album
+fits_date	Përputhet me datën
+last_used	I përdorur i fundit
+only_timeline	Vetëm kronologjia
+only_timeline_what	Në asnjë album
+no_albums	Ende pa albume
+no_albums_why	Shto foto dhe zgjidh «Album i ri».
+fetch_ask	Të rikthehet «%1$s»?
+fetch_why	Duhen %1$s në këtë telefon.
+fetch	Riktheje
+not_here	Jo në këtë telefon · %1$s
+empty	Ende bosh
+write_text	Shkruaj një tekst
+edit_text	Ndrysho tekstin
+text_changed	%1$s ndryshoi tekstin tënd
+look	Shiko
+look_changes	Hidhu një sy ndryshimeve
+done	U krye
+more	Më shumë
+rename	Riemërto
+delete_album_ask	Të fshihet «%1$s» për të gjithë?
+export	Eksporto
+export_what	Për ta printuar ose ruajtur
+drop	Hiqe nga telefoni
+drop_what	Liron %1$s
+drop_ask	Të hiqet nga ky telefon?
+drop_why	Lirohen %1$s. Familja e mban «%2$s» dhe mund ta rikthesh.
+only_admin	Vetëm si administrator
+search	Kërko
+search_hint	Album, muaj ose person
+remove_filter	Hiq filtrin
+videos	Videot
+people	Personat
+years	Vitet
+kind	Lloji
+nothing_found	Nuk u gjet asgjë
+p_new_comments.one	Koment i ri
+p_new_comments.other	%d komente të reja
+new_pictures	Të reja
+settings	Cilësimet
+your_devices	Pajisjet e tua
+background	Merr në sfond
+background_what	Edhe pasi ndizet telefoni
+mobile_data	Përdor të dhënat celulare
+mobile_data_what	Ndryshe, në sfond vetëm Wi-Fi
+storage	Hapësira
+used_free	%1$s të përdorura · %2$s të lira
+bin	Koshi
+notices	Njoftimet
+in_android	Caktohet në Android
+about	Rreth Leporello
+version	Versioni %1$s · Licencat
+leave_yes	Largohu
+storage_used	e zënë nga albumi në këtë telefon
+storage_free	%1$s të lira
+by_album	Sipas albumit
+loose	Pa album %1$d
+storage_hint	Prek për ta hequr një album nga telefoni. Familja e mban.
+this_device	Kjo pajisje
+other_device	Pajisje tjetër
+since	Që nga %1$s
+add_device	Shto pajisje
+device_hint	Për pajisjen tënde tjetër. Kodi vlen 10 minuta.
+sign_out_ask	Të dalë kjo pajisje?
+sign_out_why	Nuk merr më asgjë të re. Nxirre vetëm pasi të ketë mbërritur gjithçka këtu.
+sign_out	Dil
+bin_empty	Koshi është bosh.
+bin_hint	Prek për të rikthyer një album.
+bin_hint_member	Një administrator mund ta rikthejë një album.
+restore_ask	Të rikthehet «%1$s»?
+restore_why	Të gjithë do ta shohin përsëri.
+restore	Rikthe
+about_text	Fotot ruhen të enkriptuara, vetëm në pajisjet e familjes tënde. Pa llogari, pa cloud, pa reklama.
+built_with	Ndërtuar me
+changes	Ndryshimet
+by	nga %1$s
+fine	Duket mirë
+my_text_back	Rikthe tekstin tim
+book	Libër fotografik (PDF)
+book_what	Faqe gati për printim
+originals	Origjinalet
+originals_what	Të gjitha fotot dhe videot në një dosje
+not_encrypted	Skedarët e eksportuar nuk janë më të enkriptuar.
+exporting	Po eksportohet. Mbaje aplikacionin hapur.
+exported	U eksportua
+export_failed	Nuk funksionoi. A ka hapësirë të mjaftueshme?
+save_pdf	Ruaj PDF
+comments_in_book	Komentet: %1$d nga %2$d
+which_comments	Cilat komente të hyjnë në libër?
+comments	Komentet
+no_comments	Ende asnjë. Shkruaj të parin.
+write_comment	Shkruaj një koment
+send	Dërgo
+delete_comment	Të fshihet komenti?
+today	sot
+yesterday	dje
+play	Luaj
+pause	Pauzë
+other_album	Album tjetër
+as_cover	Përdor si kopertinë
+cannot_show	Ky telefon nuk mund ta shfaqë origjinalin. Mund ta ndash ose ta eksportosh.
+empty_title	Ende bosh
+empty_why	Shto fotot e para ose sill familjen.
+add_pictures	Shto foto
+removed_title	Nuk je më në «%1$s»
+removed_why	Ajo që është këtu mbetet. Nuk vjen asgjë e re.
+added	U shtua
+almost_full	Hapësira gati plot
+almost_full_why	Fotot e reja presin. Hiq albume nga telefoni për të liruar vend.
+no_net	Pa rrjet
+no_net_why	Fotot e reja nisen sapo të lidhesh përsëri.
+joined	Rishtas në familje: %1$s
+new_device	%1$s ka një pajisje të re
+new_device_why	Nëse të duket e çuditshme, pyet.
+was_removed	%1$s e hoqi %2$s
+and	%1$s dhe %2$s
+make_trip	Të bëhet udhëtim?
+head	Administratori kryesor
+takeover	U kërkua marrja e rolit
+take_over	Bëhu administrator kryesor
+take_back	Tërhiq kërkesën
+may_take_over	Si administrator mund ta kërkosh rolin kryesor.
+head_away	%1$s mungon prej %2$d ditësh
+hand_over	Dorëzo rolin kryesor
+hand_over_what	Mbetesh administrator
+stay_head	Ndale, unë po qëndroj
+back_again	U ktheve
+let_take_over	Lëre %1$s ta marrë
+notice_confirm	Ftuar nga %1$s. Prek për të konfirmuar.
+notice_takeover	%1$s e kërkoi. Prek për ta parë.
+p_pictures.one	%1$d foto
+p_pictures.other	%1$d foto
+p_on_the_way.one	%1$d foto në rrugë
+p_on_the_way.other	%1$d foto në rrugë
+p_away.one	Nuk është parë prej %1$d dite
+p_away.other	Nuk është parë prej %1$d ditësh
+p_move.one	Zhvendos %1$d foto
+p_move.other	Zhvendos %1$d foto
+p_add.one	Shto %1$d foto
+p_add.other	Shto %1$d foto
+p_delete_ask.one	Të fshihet %1$d foto për të gjithë?
+p_delete_ask.other	Të fshihen %1$d foto për të gjithë?
+p_delete_album_why.one	%1$d foto zhduket për të gjithë. Administratorët mund ta rikthejnë albumin për 30 ditë.
+p_delete_album_why.other	%1$d foto zhduken për të gjithë. Administratorët mund ta rikthejnë albumin për 30 ditë.
+p_devices.one	%1$d pajisje
+p_devices.other	%1$d pajisje
+p_gone_in.one	Zhduket përgjithmonë pas %1$d dite
+p_gone_in.other	Zhduket përgjithmonë pas %1$d ditësh
+p_pages.one	%1$d faqe · A4 · ditë pas dite
+p_pages.other	%1$d faqe · A4 · ditë pas dite
+p_adding.one	Po shtohet
+p_adding.other	U shtuan %1$d nga %2$d
+p_not_added.one	%1$d skedar nuk u shtua
+p_not_added.other	%1$d skedarë nuk u shtuan
+p_pictures_from.one	%1$d foto nga %2$s
+p_pictures_from.other	%1$d foto nga %2$s
+p_takeover_why.one	%1$s bëhet administrator kryesor pas %2$d dite, nëse %3$s nuk e ndalon.
+p_takeover_why.other	%1$s bëhet administrator kryesor pas %2$d ditësh, nëse %3$s nuk e ndalon.
+p_back_again_why.one	%1$s kërkoi të bëhet administrator kryesor. Pa «jo»-në tënde, kjo ndodh pas %2$d dite.
+p_back_again_why.other	%1$s kërkoi të bëhet administrator kryesor. Pa «jo»-në tënde, kjo ndodh pas %2$d ditësh.
+p_albums.one	%1$d album
+p_albums.other	%1$d albume
+further	Një familje ose grup tjetër
+found_further	Krijo familje ose grup
+found_new	Krijo
+found_new_what	Me njerëzit dhe albumet e veta
+join_what	Skano një ftesë
+families	Familjet dhe grupet e tua
+waits	Pret konfirmimin
+not_in	Nuk je më pjesë
+shown_now	Po shfaqet tani
+withdraw_ask	Të tërhiqet kërkesa?
+withdraw_why	Atëherë nuk do të bashkohesh me «%1$s».
+withdraw	Tërhiq
+let_in_now	Tani je në «%1$s»
+look_there	Prek për ta parë
+seen_by	Të gjithë në «%1$s» mund ta shohin këtë.
+p_people.one	%d person
+p_people.other	%d persona
+auto_update	Përditëso automatikisht
+auto_update_what	Versionet e reja vijnë me Wi-Fi
+new_version	Version i ri %1$s
+update_now	Prek për të përditësuar
+update_allow	Android kërkon leje një herë
+updating	Po përditësohet
+update_failed	Përditësimi nuk funksionoi
+try_again	Prek për të provuar përsëri
+syncs_with	Po sinkronizohet me %1$s
+sync	Sinkronizo
+pictures_of	%1$d nga %2$d foto
+arrived_at	Mbërritur: %1$d nga %2$d
+has_it	E ka
+not_yet	Në rrugë
+reply	Përgjigju
+edit_comment	Ndrysho
+edited	ndryshuar
+reply_to	Përgjigje për %1$s
+react	Reago me %1$s
+to_gallery	Ruaj në galeri
+in_gallery	U ruajt në galeri
+saving	%1$d nga %2$d në galeri
+p_not_in_gallery.one	Një foto nuk ka mbërritur ende plotësisht
+p_not_in_gallery.other	%d foto nuk kanë mbërritur ende plotësisht
+arriving	Po mbërrijnë foto
+leave	Largohu nga «%1$s»
+leave_ask	Të largohesh nga «%1$s»?
+leave_why	Familja zhduket menjëherë nga këtu. Fotot e tua mbeten te të tjerët.
+delete_all	Fshi për të gjithë
+delete_all_what	Të gjithë kanë 30 ditë për të ruajtur foto
+delete_all_ask	Të fshihet «%1$s» për të gjithë?
+delete_all_why	Familja zhduket menjëherë nga këtu. Në telefonat e të tjerëve, të gjitha albumet dhe fotot fshihen pas 30 ditësh. Deri atëherë mund ta zhbësh.
+delete_only	Fshi «%1$s»
+delete_only_ask	Të fshihet «%1$s»?
+leave_alone	Je vetëm në këtë familje. Të gjitha albumet dhe fotot në të do të zhduken përgjithmonë.
+delete_here	Fshi nga ky telefon
+delete_here_ask	Të fshihet «%1$s» nga ky telefon?
+delete_here_why	Nuk je më në këtë familje. Ajo që është këtu do të zhduket përgjithmonë. Të tjerët mbajnë gjithçka.
+delete_yes	Fshi
+heir	Kush bëhet administrator kryesor?
+heir_why	Deri tani je ti. Dikush duhet ta çojë më tej «%1$s».
+leave_heir	%1$s bëhet administrator kryesor.
+leaving	Po largohesh
+leaving_why	Vazhdon në sfond derisa të tjerët ta marrin vesh dhe t’i kenë të gjitha fotot. Pastaj gjithçka këtu fshihet vetë.
+ending	Po fshihet
+delete_now	Fshi nga këtu tani
+stay	Mbaje familjen
+rename_family	Riemërto familjen
+has_left	%1$s u largua nga familja
+ends_title	«%1$s» po fshihet
+ends_soon	Ruaj atë që dëshiron të mbash.
+p_leave_only.one	%d foto është për momentin vetëm në këtë telefon. Ajo do të shkojë prapë te të tjerët në sfond.
+p_leave_only.other	%d foto janë për momentin vetëm në këtë telefon. Ato do të shkojnë prapë te të tjerët në sfond.
+p_ends_in.one	Zhduket për të gjithë pas %d dite.
+p_ends_in.other	Zhduket për të gjithë pas %d ditësh.
+p_now_loses.one	%d foto do të humbiste, sepse askush tjetër nuk e ka ende.
+p_now_loses.other	%d foto do të humbisnin, sepse askush tjetër nuk i ka ende.
+support	Mbështet Leporello
+support_what	Një dhurim i vogël
+support_why	Leporello është falas, pa reklama dhe pa shitje të dhënash. Një dhurim i vogël e ndihmon të vazhdojë.
+copy	Kopjo
+copied	U kopjua
+as_text	Ndaje si tekst
+brightness	Ndriçimi
+own_in	Të shtohet «%1$s»?
+own_in_why	Do të jetë jotja dhe do të shohë gjithçka. Konfirmo vetëm nëse po shton vetë një pajisje tani.
+almost_own	Konfirmoje këtë pajisje në tjetrën tënde. Mund ta mbyllësh aplikacionin.
+g_f54abc	Kodi i ftesës
+g_491957	Kamera nuk funksionon tani. Hap në vend të saj një foto të kodit.
+g_6b38ed	Mbaje kodin në telefon para kamerës. Nëse sheh vetëm një njollë të ndritshme, errësoje me rrëshqitësin poshtë tij.
+g_308e60	Skano kodin
+g_4dacae	Leporello po funksionon tashmë pa dritare.
+g_fdf8a1	Origjinali nuk ka mbërritur ende plotësisht.
+g_a3eae5	Ky format nuk mund të lexohet këtu.
+g_71e27a	%-d %B %Y
+g_df99e8	Ende bosh
+g_fcb48f	Tërhiq foto ose video këtu ose hapi me plusin.
+g_4cadb0	Nuk u gjet asnjë rezultat
+g_c4b86f	Kërko një album, muaj ose person.
+g_3a54aa	%A, %-d %B %Y
+g_d534be	Video
+g_d84eeb	Foto
+g_c550bf	Tekst për albumin
+g_13e71f	Shkruaj tekst
+g_ce27a4	Ende pa komente
+g_b9509b	Shkruaj një koment
+g_f6f468	Dërgo
+g_ee0eaa	Nuk mund të shfaqet këtu
+g_4b5cfc	Origjinali është këtu dhe mund të ruhet.
+g_ad260c	Fotoja e mëparshme
+g_d885cc	Fotoja tjetër
+g_61a1e4	Ruaj origjinalin
+g_355f79	Komentet
+g_7fd909	Origjinali u ruajt
+g_efb503	Ende pa albume
+g_2cea27	foto
+g_752f50	foto
+g_9cb87b	Shto foto në këtë album
+g_243092	Album i ri
+g_475949	Krijo
+g_dcd1d5	Emri
+g_94c70a	Fotot e tua, vetëm në pajisjet e tua.
+g_1c2686	Fshi për të gjithë
+g_1fd9ae	Fto
+g_e4bb9f	Krijo
+g_fd30fe	Bashkohu
+g_f1c553	Riemërto familjen
+g_b14bf1	Duan të bashkohen
+g_e6b752	Pajisja jote e re?
+g_340ad7	Ftuar nga {}
+g_55cc67	Administratori kryesor
+g_0ad460	Po shkëmbehen foto
+g_baf223	I ka të gjitha
+g_d0bde7	Edhe 1 foto
+g_1456c4	Edhe {} foto
+g_bb0347	ti
+g_0d21bd	Në linjë
+g_47cefe	Familje ose grup tjetër
+g_ce0640	Me njerëzit dhe albumet e veta
+g_ce1211	Fshi «{}» nga kjo pajisje
+g_6ce372	Fshi «{}»
+g_15bcab	Largohu nga «{}»
+g_347443	Të shtohet «{}»?
+g_bdd482	Do të jetë jotja dhe do të shohë gjithçka. Konfirmo vetëm nëse po shton vetë një pajisje tani.
+g_0d8010	Të pranohet {}?
+g_90ec61	Ftuar nga {1}. {0} do t’i shohë të gjitha fotot e «{2}».
+g_73b6e4	Më vonë
+g_a2d285	Refuzo
+g_9fd728	Shto
+g_967e07	Prano
+g_19766e	Anulo
+g_a3ec52	Të fshihet «{}» nga kjo pajisje?
+g_0f78dc	Nuk je më në këtë familje. Ajo që është këtu do të zhduket përgjithmonë. Të tjerët mbajnë gjithçka.
+g_e2d0a5	Fshi
+g_ebad8b	Të fshihet «{}»?
+g_4290bd	Je vetëm në këtë familje. Të gjitha albumet dhe fotot në të do të zhduken përgjithmonë.
+g_fb1b7f	Familja zhduket menjëherë nga këtu. Fotot e tua mbeten te të tjerët.
+g_9d1b6c	1 foto është për momentin vetëm në këtë pajisje. Ajo do të shkojë prapë te të tjerët në sfond.
+g_3c1c72	{} foto janë për momentin vetëm në këtë pajisje. Ato do të shkojnë prapë te të tjerët në sfond.
+g_3cfda5	Të largohesh nga «{}»?
+g_fc6e4a	Largohu
+g_18623d	Administrator kryesor i ri
+g_708fae	Të fshihet «{}» për të gjithë?
+g_0232a7	Familja zhduket menjëherë nga këtu. Në pajisjet e të tjerëve, të gjitha albumet dhe fotot fshihen pas 30 ditësh. Deri atëherë mund ta zhbësh.
+g_9cd26b	Emri yt
+g_52d0db	Emri dhe fotoja
+g_11a676	U krye
+g_19f6e7	Emri i familjes ose grupit
+g_cc036a	Hiqe si administrator
+g_0da0b3	T’i dorëzohet roli kryesor {}?
+g_62139f	Vetëm {} mund ta kthejë. Mbetesh administrator.
+g_e54e55	Dorëzo
+g_9f0276	Dorëzo rolin kryesor…
+g_f60d9e	Bëje administrator
+g_9861b6	Të hiqet {}?
+g_c538ca	{} mban atë që ka mbërritur, por nuk merr asgjë të re.
+g_c3812f	Hiq
+g_708d25	Hiq…
+g_5af3f8	Menaxho {}
+g_d31e23	Kopjo si tekst
+g_dd69a6	Skanoje me Leporello në pajisjen tjetër. Ftesa është për një person, të cilin e konfirmon më pas.
+g_af4ea0	Ftesë
+g_a4c64c	Ftesa u kopjua
+g_870a17	Merr fotot e reja të familjes
+g_fc70e2	Krijo një familje
+g_248911	Ftesa nuk vlen më
+g_d5ba5f	Është përdorur tashmë ose është shumë e vjetër. Kërko një të re te «{}».
+g_50f2ec	Edhe pak
+g_9c3452	Konfirmoje këtë pajisje në tjetrën tënde.
+g_4f90bd	Një administrator i «{}» duhet ende të të konfirmojë.
+g_6d0d18	Zgjidh një foto tënden
+g_41ce87	Hiq foton
+g_7cbf9c	Kjo foto nuk mund të lexohet.
+g_46b4bf	Skano kodin e ftesës, hap një foto të tij ose ngjite si tekst.
+g_69cd7e	Hap foto
+g_10969f	Skano me kamerë
+g_8b561c	{} të fton te «{}».
+g_bd1b93	Nuk ka kod në këtë foto.
+g_1227db	Një administrator duhet ende të të konfirmojë.
+g_a9b719	{} ndryshoi tekstin tënd
+g_eb25bd	Ndrysho tekstin
+g_71988c	Tekst
+g_40c842	Ndryshime nga {}
+g_4d2c53	Rikthe tekstin tim
+g_fa6730	Në rregull
+g_a45446	«{0}» do të fshihet për të gjithë pas {1} ditësh. Ruaj atë që dëshiron të mbash.
+g_39aa38	ftesa nuk vlen më
+g_ce5603	pret konfirmimin
+g_5f784e	po fshihet
+g_7a2ddf	po largohesh
+g_19fba0	të reja
+g_7fb8c3	Zhduket për të gjithë pas {} ditësh.
+g_31b0ad	Vazhdon në sfond derisa të tjerët ta marrin vesh dhe t’i kenë të gjitha fotot. Pastaj gjithçka këtu fshihet vetë.
+g_964725	Vazhdon në sfond derisa të tjerët t’i kenë të gjitha fotot. {} prej tyre nuk i ka ende askush tjetër, tani do të humbnin.
+g_7d9eb7	Mbyll
+g_51cc46	Fshi nga këtu tani
+g_4acc2d	Mbaje familjen
+g_974283	Të tërhiqet kërkesa?
+g_afc7f9	Atëherë nuk do të bashkohesh me «{}».
+g_164546	Tërhiq
+g_05248f	{} dëshiron të bashkohet
+g_4909e4	U shtuan {} nga {}
+g_37096c	1 foto e re
+g_c350df	{} foto të reja
+g_54cadb	Nise gjatë _hyrjes
+g_aee09a	_Shkurtoret e tastierës
+g_7827e2	_Rreth Leporello
+g_8e6e1e	_Dil
+g_5153a5	Leporello nuk mund të niset
+g_5e3147	Fotot
+g_57bca6	Albumet
+g_bd2d67	Familja
+g_65f172	Album, muaj ose person
+g_e5f307	Album i _ri…
+g_424810	Shto foto
+g_d47d7c	Më shumë
+g_35f989	Menyja kryesore
+g_49c266	Kërko
+g_e23e04	Familjet
+g_410763	Të dhëna të kufizuara: origjinalet presin një rrjet tjetër
+g_2fa9c5	Ngarko sidoqoftë
+g_6ee8f7	Tani e tutje Leporello merr foto edhe pasi të hysh në sistem
+g_c461db	Ekran i plotë
+g_59cdaa	Shkurtoret e tastierës
+g_b3eb37	Dil

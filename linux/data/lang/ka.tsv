@@ -1,0 +1,158 @@
+Code of the invitation	მოსაწვევის კოდი
+The camera does not work right now. Open a picture of the code instead.	კამერა ახლა არ მუშაობს. სანაცვლოდ გახსენი კოდის სურათი.
+Hold the code on the phone in front of the camera. If you only see a bright spot, dim it with the slider below it.	ტელეფონზე ნაჩვენები კოდი კამერის წინ გეჭიროს. თუ მხოლოდ კაშკაშა ლაქას ხედავ, ქვემოთ სლაიდერით დააბნელე.
+Scan Code	კოდის დასკანერება
+Leporello is running already without a window.	Leporello უკვე გაშვებულია ფანჯრის გარეშე.
+The original has not arrived completely yet.	ორიგინალი ჯერ სრულად არ მოსულა.
+This format cannot be read here.	ამ ფორმატის წაკითხვა აქ შეუძლებელია.
+%-d %B %Y	%-d %B, %Y
+Still Empty	ჯერ ცარიელია
+Drag pictures or videos here or open them with the plus.	ჩააგდე სურათები ან ვიდეოები აქ, ან გახსენი პლუსით.
+No Results Found	შედეგები ვერ მოიძებნა
+Search for an album, a month or a person.	მოძებნე ალბომი, თვე ან ადამიანი.
+%A, %-d %B %Y	%A, %-d %B, %Y
+Video	ვიდეო
+Photo	ფოტო
+Text for the Album	ალბომის ტექსტი
+Write Text	ტექსტის დაწერა
+No Comments Yet	კომენტარები ჯერ არ არის
+Write a Comment	კომენტარის დაწერა
+Send	გაგზავნა
+Cannot Be Shown Here	აქ ვერ ჩანს
+The original is here and can be saved.	ორიგინალი აქ არის და შეგიძლია შეინახო.
+Previous Picture	წინა სურათი
+Next Picture	შემდეგი სურათი
+Save Original	ორიგინალის შენახვა
+Comments	კომენტარები
+Original saved	ორიგინალი შენახულია
+No Albums Yet	ალბომები ჯერ არ არის
+picture	სურათი
+pictures	სურათი
+Add Pictures to This Album	ამ ალბომში სურათების დამატება
+New Album	ახალი ალბომი
+Create	შექმნა
+Name	სახელი
+Your photos, only on your devices.	შენი ფოტოები — მხოლოდ თქვენს მოწყობილობებზე.
+Delete for Everybody	ყველასთვის წაშლა
+Invite	მოწვევა
+Start	შექმნა
+Join	შემოერთება
+Rename Family	ოჯახის სახელის შეცვლა
+Want to Join	შემოერთება სურთ
+Your new device?	ეს შენი ახალი მოწყობილობაა?
+Invited by {}	მოიწვია {}-მა
+Head Admin	მთავარი ადმინი
+Exchanging pictures	სურათების გაცვლა
+Has everything	ყველაფერი აქვს
+1 picture to go	დარჩა 1 სურათი
+{} pictures to go	დარჩა {} სურათი
+you	შენ
+Online	ონლაინ
+Further Family or Group	სხვა ოჯახი ან ჯგუფი
+With its own people and albums	თავისი ხალხითა და ალბომებით
+Delete “{}” from This Device	„{}“-ის წაშლა ამ მოწყობილობიდან
+Delete “{}”	„{}“-ის წაშლა
+Leave “{}”	„{}“-დან გასვლა
+Add “{}”?	დავამატოთ „{}“?
+It will belong to you and see everything. Confirm only if you are adding a device yourself right now.	ის შენ გეკუთვნება და ყველაფერს ნახავს. დაადასტურე მხოლოდ მაშინ, თუ ახლა თავად ამატებ მოწყობილობას.
+Let {} In?	შემოვუშვათ {}?
+Invited by {1}. {0} will then see all photos of “{2}”.	მოიწვია {1}-მა. ამის შემდეგ {0} „{2}“-ის ყველა ფოტოს ნახავს.
+Later	მოგვიანებით
+Decline	უარყოფა
+Add	დამატება
+Let In	შემოშვება
+Cancel	გაუქმება
+Delete “{}” from This Device?	წავშალოთ „{}“ ამ მოწყობილობიდან?
+You are no longer in this family. What is here will be gone for good. The others keep everything.	შენ აღარ ხარ ამ ოჯახში. რაც აქ არის, სამუდამოდ წაიშლება. სხვებს ყველაფერი რჩებათ.
+Delete	წაშლა
+Delete “{}”?	წავშალოთ „{}“?
+You are alone in this family. All albums and pictures in it will be gone for good.	ამ ოჯახში მარტო ხარ. მისი ყველა ალბომი და სურათი სამუდამოდ წაიშლება.
+The family disappears from here at once. Your pictures stay with the others.	ოჯახი აქედან მაშინვე გაქრება. შენი სურათები სხვებთან დარჩება.
+ 1 picture is only on this device so far. It still goes to the others in the background.	1 სურათი ჯერ მხოლოდ ამ მოწყობილობაზეა. ის სხვებს ფონურად მაინც გაეგზავნება.
+ {} pictures are only on this device so far. They still go to the others in the background.	{} სურათი ჯერ მხოლოდ ამ მოწყობილობაზეა. ისინი სხვებს ფონურად მაინც გაეგზავნება.
+Leave “{}”?	გახვალ „{}“-დან?
+Leave	გასვლა
+New Head Admin	ახალი მთავარი ადმინი
+Delete “{}” for Everybody?	წავშალოთ „{}“ ყველასთვის?
+The family disappears from here at once. On the devices of the others, all albums and pictures are deleted in 30 days. You can take it back until then.	ოჯახი აქედან მაშინვე გაქრება. სხვების მოწყობილობებზე ყველა ალბომი და სურათი 30 დღეში წაიშლება. მანამდე შეგიძლია გააუქმო.
+Your Name	შენი სახელი
+Name and Picture	სახელი და სურათი
+Done	მზადაა
+Name of the Family or Group	ოჯახის ან ჯგუფის სახელი
+No Longer Admin	აღარ არის ადმინი
+Hand the Head Role to {}?	გადავცეთ მთავარის როლი {}-ს?
+Only {} can give it back to you. You stay an admin.	მისი დაბრუნება მხოლოდ {}-ს შეუძლია. ადმინად დარჩები.
+Hand Over	გადაცემა
+Hand Over Head Role…	მთავარის როლის გადაცემა…
+Make Admin	ადმინად დანიშვნა
+Remove {}?	ამოვშალოთ {}?
+{} keeps what has arrived already but gets nothing new.	{} შეინარჩუნებს უკვე მიღებულს, მაგრამ ახალს აღარ მიიღებს.
+Remove	ამოშლა
+Remove…	ამოშლა…
+Manage {}	მართვა: {}
+Copy as Text	ტექსტად კოპირება
+Scan it with Leporello on the other device. The invitation is for one person, and you confirm them afterwards.	დაასკანერე Leporello-თი მეორე მოწყობილობაზე. მოსაწვევი ერთი ადამიანისთვისაა, შემდეგ შენ დაადასტურებ მას.
+Invitation	მოსაწვევი
+Invitation copied	მოსაწვევი კოპირებულია
+Receive new pictures of the family	ოჯახის ახალი სურათების მიღება
+Start a Family	ოჯახის შექმნა
+Invitation No Longer Valid	მოსაწვევი აღარ მოქმედებს
+It was already used or is too old. Ask in “{}” for a new one.	ის უკვე გამოყენებულია ან ძალიან ძველია. ახალი სთხოვე „{}“-ში.
+Almost There	თითქმის მზადაა
+Confirm this device on your other one.	დაადასტურე ეს მოწყობილობა შენს მეორეზე.
+An admin of “{}” still has to confirm you.	„{}“-ის ადმინმა ჯერ კიდევ უნდა დაგადასტუროს.
+Choose a Picture of Yourself	აირჩიე შენი სურათი
+Remove Picture	სურათის წაშლა
+This picture cannot be read.	ამ სურათის წაკითხვა ვერ ხერხდება.
+Scan the code of the invitation, open a picture of it or paste it as text.	დაასკანერე მოსაწვევის კოდი, გახსენი მისი სურათი ან ჩასვი ტექსტად.
+Open Picture	სურათის გახსნა
+Scan with the Camera	კამერით დასკანერება
+{} invites you to “{}”.	{} გიწვევს „{}“-ში.
+There is no code in this picture.	ამ სურათში კოდი არ არის.
+An admin still has to confirm you.	ადმინმა ჯერ კიდევ უნდა დაგადასტუროს.
+{} changed your text	{}-მა შენი ტექსტი შეცვალა
+Edit Text	ტექსტის რედაქტირება
+Text	ტექსტი
+Changes by {}	ცვლილებები: {}
+Restore My Text	ჩემი ტექსტის აღდგენა
+Fine	კარგი
+“{0}” will be deleted for everybody in {1} days. Save what you want to keep.	„{0}“ ყველასთვის წაიშლება {1} დღეში. შეინახე, რისი დატოვებაც გინდა.
+invitation no longer valid	მოსაწვევი აღარ მოქმედებს
+waits for confirmation	ელოდება დადასტურებას
+being deleted	იშლება
+being left	მიდიხარ
+news	სიახლე
+Gone for everybody in {} days.	ყველასთვის გაქრება {} დღეში.
+It goes on in the background until the others know and have all pictures. Then everything here deletes itself.	ეს ფონურად გრძელდება, სანამ სხვები გაიგებენ და ყველა სურათს მიიღებენ. შემდეგ აქ ყველაფერი თავისით წაიშლება.
+It goes on in the background until the others have all pictures. Nobody else has {} of them yet, they would be lost now.	ეს ფონურად გრძელდება, სანამ სხვები ყველა სურათს მიიღებენ. {} სურათი ჯერ არავის აქვს, ახლა ისინი დაიკარგებოდა.
+Close	დახურვა
+Delete from Here Now	აქედან ახლავე წაშლა
+Keep the Family	ოჯახის შენარჩუნება
+Withdraw the Request?	გავაუქმოთ მოთხოვნა?
+You will then not join “{}”.	მაშინ „{}“-ს არ შეუერთდები.
+Withdraw	გაუქმება
+{} wants to join	{}-ს სურს შემოერთება
+{} of {} added	დაემატა {} / {}
+1 new picture	1 ახალი სურათი
+{} new pictures	{} ახალი სურათი
+Start at _Login	_შესვლისას გაშვება
+_Keyboard Shortcuts	_კლავიატურის მალსახმობები
+_About Leporello	Leporello-ს _შესახებ
+_Quit	_გასვლა
+Leporello Cannot Start	Leporello ვერ ეშვება
+Photos	ფოტოები
+Albums	ალბომები
+Family	ოჯახი
+Album, month or person	ალბომი, თვე ან ადამიანი
+_New Album…	_ახალი ალბომი…
+Add Pictures	სურათების დამატება
+More	მეტი
+Main Menu	მთავარი მენიუ
+Search	ძიება
+Families	ოჯახები
+Limited data: originals wait for another network	ლიმიტირებული ინტერნეტი: ორიგინალები სხვა ქსელს ელოდება
+Load Anyway	მაინც ჩამოტვირთვა
+From now on, Leporello also receives pictures after you log in	ამიერიდან Leporello სურათებს შენი სისტემაში შესვლის შემდეგაც იღებს
+Fullscreen	სრულ ეკრანზე
+Keyboard Shortcuts	კლავიატურის მალსახმობები
+Quit	გასვლა

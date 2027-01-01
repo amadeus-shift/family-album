@@ -1,0 +1,158 @@
+Code of the invitation	Kód pozvánky
+The camera does not work right now. Open a picture of the code instead.	Fotoaparát teraz nefunguje. Namiesto toho otvor obrázok kódu.
+Hold the code on the phone in front of the camera. If you only see a bright spot, dim it with the slider below it.	Podrž kód na telefóne pred kamerou. Ak vidíš len svetlú škvrnu, stlm ho posúvačom pod obrazom.
+Scan Code	Naskenovať kód
+Leporello is running already without a window.	Leporello už beží bez okna.
+The original has not arrived completely yet.	Originál ešte nedorazil celý.
+This format cannot be read here.	Tento formát tu nemožno prečítať.
+%-d %B %Y	%-d. %B %Y
+Still Empty	Zatiaľ prázdne
+Drag pictures or videos here or open them with the plus.	Pretiahni sem fotky alebo videá, alebo ich otvor tlačidlom plus.
+No Results Found	Žiadne výsledky
+Search for an album, a month or a person.	Hľadaj album, mesiac alebo osobu.
+%A, %-d %B %Y	%A %-d. %B %Y
+Video	Video
+Photo	Fotka
+Text for the Album	Text k albumu
+Write Text	Napísať text
+No Comments Yet	Zatiaľ žiadne komentáre
+Write a Comment	Napísať komentár
+Send	Odoslať
+Cannot Be Shown Here	Tu sa nedá zobraziť
+The original is here and can be saved.	Originál je tu a dá sa uložiť.
+Previous Picture	Predchádzajúca fotka
+Next Picture	Nasledujúca fotka
+Save Original	Uložiť originál
+Comments	Komentáre
+Original saved	Originál uložený
+No Albums Yet	Zatiaľ žiadne albumy
+picture	fotka
+pictures	fotky
+Add Pictures to This Album	Pridať fotky do tohto albumu
+New Album	Nový album
+Create	Vytvoriť
+Name	Názov
+Your photos, only on your devices.	Tvoje fotky len na tvojich zariadeniach.
+Delete for Everybody	Odstrániť pre všetkých
+Invite	Pozvať
+Start	Založiť
+Join	Pridať sa
+Rename Family	Premenovať rodinu
+Want to Join	Chcú sa pridať
+Your new device?	Tvoje nové zariadenie?
+Invited by {}	Pozvanie od: {}
+Head Admin	Hlavný správca
+Exchanging pictures	Výmena fotiek
+Has everything	Má všetko
+1 picture to go	Zostáva 1 fotka
+{} pictures to go	Zostávajúce fotky: {}
+you	ty
+Online	Online
+Further Family or Group	Ďalšia rodina alebo skupina
+With its own people and albums	S vlastnými ľuďmi a albumami
+Delete “{}” from This Device	Odstrániť „{}“ z tohto zariadenia
+Delete “{}”	Odstrániť „{}“
+Leave “{}”	Opustiť „{}“
+Add “{}”?	Pridať „{}“?
+It will belong to you and see everything. Confirm only if you are adding a device yourself right now.	Bude patriť tebe a uvidí všetko. Potvrď, len ak práve sám/sama pridávaš zariadenie.
+Let {} In?	Pustiť dnu: {}?
+Invited by {1}. {0} will then see all photos of “{2}”.	Pozvanie od: {1}. {0} potom uvidí všetky fotky „{2}“.
+Later	Neskôr
+Decline	Odmietnuť
+Add	Pridať
+Let In	Pustiť dnu
+Cancel	Zrušiť
+Delete “{}” from This Device?	Odstrániť „{}“ z tohto zariadenia?
+You are no longer in this family. What is here will be gone for good. The others keep everything.	V tejto rodine už nie si. Čo tu je, navždy zmizne. Ostatní si nechajú všetko.
+Delete	Odstrániť
+Delete “{}”?	Odstrániť „{}“?
+You are alone in this family. All albums and pictures in it will be gone for good.	V tejto rodine si len ty. Všetky albumy a fotky navždy zmiznú.
+The family disappears from here at once. Your pictures stay with the others.	Rodina odtiaľto hneď zmizne. Tvoje fotky ostatným zostanú.
+ 1 picture is only on this device so far. It still goes to the others in the background.	1 fotka je zatiaľ len v tomto zariadení. K ostatným sa ešte dostane na pozadí.
+ {} pictures are only on this device so far. They still go to the others in the background.	Fotky len v tomto zariadení: {}. K ostatným sa ešte dostanú na pozadí.
+Leave “{}”?	Opustiť „{}“?
+Leave	Opustiť
+New Head Admin	Nový hlavný správca
+Delete “{}” for Everybody?	Odstrániť „{}“ pre všetkých?
+The family disappears from here at once. On the devices of the others, all albums and pictures are deleted in 30 days. You can take it back until then.	Rodina odtiaľto hneď zmizne. V zariadeniach ostatných sa všetky albumy a fotky odstránia o 30 dní. Dovtedy to môžeš vziať späť.
+Your Name	Tvoje meno
+Name and Picture	Meno a fotka
+Done	Hotovo
+Name of the Family or Group	Názov rodiny alebo skupiny
+No Longer Admin	Odobrať rolu správcu
+Hand the Head Role to {}?	Odovzdať hlavnú rolu: {}?
+Only {} can give it back to you. You stay an admin.	Vrátiť ti ju môže len {}. Zostaneš správcom.
+Hand Over	Odovzdať
+Hand Over Head Role…	Odovzdať hlavnú rolu…
+Make Admin	Nastaviť ako správcu
+Remove {}?	Odstrániť: {}?
+{} keeps what has arrived already but gets nothing new.	{} si nechá, čo už dorazilo, ale nedostane nič nové.
+Remove	Odstrániť
+Remove…	Odstrániť…
+Manage {}	Spravovať: {}
+Copy as Text	Kopírovať ako text
+Scan it with Leporello on the other device. The invitation is for one person, and you confirm them afterwards.	Naskenuj ho aplikáciou Leporello na druhom zariadení. Pozvánka je pre jednu osobu, ktorú potom potvrdíš.
+Invitation	Pozvánka
+Invitation copied	Pozvánka skopírovaná
+Receive new pictures of the family	Prijímať nové fotky rodiny
+Start a Family	Založiť rodinu
+Invitation No Longer Valid	Pozvánka už neplatí
+It was already used or is too old. Ask in “{}” for a new one.	Už bola použitá alebo je príliš stará. Popros v „{}“ o novú.
+Almost There	Už to bude
+Confirm this device on your other one.	Potvrď toto zariadenie na svojom druhom.
+An admin of “{}” still has to confirm you.	Správca skupiny „{}“ ťa ešte musí potvrdiť.
+Choose a Picture of Yourself	Vyber svoju fotku
+Remove Picture	Odstrániť fotku
+This picture cannot be read.	Túto fotku nemožno načítať.
+Scan the code of the invitation, open a picture of it or paste it as text.	Naskenuj kód pozvánky, otvor jeho obrázok alebo ho vlož ako text.
+Open Picture	Otvoriť obrázok
+Scan with the Camera	Skenovať fotoaparátom
+{} invites you to “{}”.	{} ťa pozýva do „{}“.
+There is no code in this picture.	Na tomto obrázku nie je žiadny kód.
+An admin still has to confirm you.	Správca ťa ešte musí potvrdiť.
+{} changed your text	{} – zmena v tvojom texte
+Edit Text	Upraviť text
+Text	Text
+Changes by {}	Zmeny od: {}
+Restore My Text	Obnoviť môj text
+Fine	V poriadku
+“{0}” will be deleted for everybody in {1} days. Save what you want to keep.	„{0}“ sa o {1} dní odstráni pre všetkých. Ulož si, čo si chceš nechať.
+invitation no longer valid	pozvánka už neplatí
+waits for confirmation	čaká na potvrdenie
+being deleted	odstraňuje sa
+being left	prebieha odchod
+news	novinky
+Gone for everybody in {} days.	Všetkým zmizne o {} dní.
+It goes on in the background until the others know and have all pictures. Then everything here deletes itself.	Beží to na pozadí, kým sa to ostatní nedozvedia a nebudú mať všetky fotky. Potom sa tu všetko samo odstráni.
+It goes on in the background until the others have all pictures. Nobody else has {} of them yet, they would be lost now.	Beží to na pozadí, kým ostatní nebudú mať všetky fotky. Fotky, ktoré ešte nikto iný nemá: {}. Teraz by sa stratili.
+Close	Zavrieť
+Delete from Here Now	Odstrániť odtiaľto hneď
+Keep the Family	Ponechať rodinu
+Withdraw the Request?	Stiahnuť žiadosť?
+You will then not join “{}”.	Potom sa do „{}“ nepridáš.
+Withdraw	Stiahnuť
+{} wants to join	{} sa chce pridať
+{} of {} added	Pridané {} z {}
+1 new picture	1 nová fotka
+{} new pictures	Nové fotky: {}
+Start at _Login	Spúšťať po _prihlásení
+_Keyboard Shortcuts	_Klávesové skratky
+_About Leporello	_O aplikácii Leporello
+_Quit	U_končiť
+Leporello Cannot Start	Leporello sa nedá spustiť
+Photos	Fotky
+Albums	Albumy
+Family	Rodina
+Album, month or person	Album, mesiac alebo osoba
+_New Album…	_Nový album…
+Add Pictures	Pridať fotky
+More	Viac
+Main Menu	Hlavná ponuka
+Search	Hľadať
+Families	Rodiny
+Limited data: originals wait for another network	Obmedzené dáta: originály čakajú na inú sieť
+Load Anyway	Aj tak načítať
+From now on, Leporello also receives pictures after you log in	Leporello teraz prijíma fotky aj po tvojom prihlásení
+Fullscreen	Celá obrazovka
+Keyboard Shortcuts	Klávesové skratky
+Quit	Ukončiť

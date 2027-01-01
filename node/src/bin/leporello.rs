@@ -87,7 +87,7 @@ fn run() -> Result<(), String> {
     if let Some(code) = given {
         // Only matters for an invitation to another person, not for a further device.
         let name = std::env::args().nth(2).unwrap_or_else(|| if german { "Zuhause" } else { "Home" }.into());
-        album.join(code, name).map_err(|e| e.to_string())?;
+        album.join(code, name, None).map_err(|e| e.to_string())?;
     }
     let mut last = String::new();
     loop {

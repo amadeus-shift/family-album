@@ -54,6 +54,10 @@ pub struct State {
     pub around: BTreeMap<PersonId, bool>,
     /// Since when it is known here that this person has left.
     left: Option<Instant>,
+    /// Since when the current family key is missing here, and whether something was done about it.
+    lost: Option<(Instant, bool)>,
+    /// Whether another device of this person is in touch.
+    company: bool,
 }
 
 /// So long the others get to hear that somebody left.
@@ -160,6 +164,18 @@ impl State {
         self.album(album)?.pictures.get(picture)
     }
 
+    /// Whether this device belongs to the family. Only then does anybody listen to it.
+    pub fn inside(&self) -> bool {
+        let Some(me) = self.device().filter(|_| self.saved.waiting.is_none()) else { return false };
+        self.family.devices_now().any(|(a, _)| *a == me)
+    }
+
+    /// Further devices of this person.
+    pub fn more_devices(&self) -> bool {
+        let (device, me) = (self.device(), self.me());
+        self.family.devices_now().any(|(a, d)| Some(d.person) == me && Some(*a) != device)
+    }
+
     /// Nobody else would notice if this person were gone.
     fn alone(&self) -> bool {
         let me = self.me().filter(|me| self.saved.waiting.is_none() && self.family.active(me));
@@ -176,7 +192,9 @@ impl State {
         let me = self.me();
         let open = self.albums.iter().filter(|(id, _)| self.family.albums.get(*id).is_some_and(|a| a.deleted.is_none()));
         let others = |who: &std::collections::BTreeSet<PersonId>| who.iter().any(|p| Some(*p) != me && self.family.active(p));
-        open.map(|(_, a)| a.contents.pictures.keys().filter(|p| self.saved.complete.contains(*p) && !a.contents.got.get(*p).is_some_and(others)).count()).sum()
+        // One's own tablet may have everything, too.
+        let elsewhere = |id: &AlbumId, n: usize| self.family.devices_now().any(|(a, _)| Some(*a) != self.device() && self.family.albums[id].has.get(a).is_some_and(|has| *has as usize == n));
+        open.filter(|(id, a)| !elsewhere(id, a.contents.pictures.len())).map(|(_, a)| a.contents.pictures.keys().filter(|p| self.saved.complete.contains(*p) && !a.contents.got.get(*p).is_some_and(others)).count()).sum()
     }
 
     pub fn arrived(&self, album: &AlbumId, picture: &Hash) -> i64 {
@@ -195,6 +213,30 @@ impl State {
 
     fn key(&self) -> Result<&FamilyKey> {
         self.ring.get(&self.family.key).ok_or_else(|| fail("the current family key has not arrived yet"))
+    }
+
+    /// Helps to find out why a key is missing. Names nobody and shows no key.
+    fn tell_about_key(&self) {
+        let (Some(me), Some(place)) = (self.device(), &self.saved.family) else { return };
+        let mut unread = 0;
+        for i in &self.log.items {
+            let Content::Fact(data) = &i.item.content else { continue };
+            let Some(fact) = self.ring.open(&place.seed, &i.item.author, data).ok().and_then(|plain| decode(&plain).ok()) else {
+                unread += 1;
+                continue;
+            };
+            let (kind, keys) = match fact {
+                family::Fact::Remove { keys, .. } => ("remove", keys),
+                family::Fact::RemoveDevice { keys, .. } => ("device", keys),
+                family::Fact::NewKey(keys) => ("new", keys),
+                family::Fact::Rekey(keys) => ("handed on", keys),
+                _ => continue,
+            };
+            let (here, current) = (self.ring.get(&keys.key).is_some(), keys.key == self.family.key);
+            let (mine, own, known) = (keys.wrapped.iter().any(|(to, _)| *to == me), i.item.author == me, self.family.devices.get(&i.item.author).map(|d| d.removed.is_none()));
+            tracing::warn!("key by {kind}: current {current}, here {here}, for me {mine}, by me {own}, author there {known:?}, for {} devices, {} s ago", keys.wrapped.len(), (now() - i.item.time) / 1_000_000);
+        }
+        tracing::warn!("the current key is missing: {} keys here, {unread} facts unreadable, founder {}, devices {}", self.ring.keys().len(), place.founder == me, self.family.devices.len());
     }
 
     fn replay_family(&mut self) {
@@ -263,6 +305,9 @@ impl State {
         new
     }
 }
+
+/// How long to wait until another device hands on a missing key.
+const KEY_COMES: Duration = Duration::from_secs(20);
 
 fn family_key(bytes: &[u8]) -> Option<FamilyKey> {
     bytes.try_into().ok().map(FamilyKey::from_bytes)
@@ -409,6 +454,12 @@ impl Engine {
         self.ask().await
     }
 
+    /// Keeps the own picture on this device until the family may see it.
+    pub fn keep_face(&self, picture: Vec<u8>) -> Result<()> {
+        self.change(|s| s.saved.face = Some(ByteBuf::from(picture)));
+        self.save()
+    }
+
     async fn ask(&self) -> Result<()> {
         let Some(waiting) = self.see(|s| s.saved.waiting.clone()).filter(|w| !w.asked) else { return Ok(()) };
         let net = self.family_net()?;
@@ -454,10 +505,18 @@ impl Engine {
     }
 
     async fn say_only(&self, fact: &family::Fact) -> Result<Hash> {
+        if !self.see(State::inside) {
+            return Err(fail("this device is not in the family"));
+        }
+        let key = self.see(|s| s.key().cloned())?;
+        self.say_with(&key, fact).await
+    }
+
+    async fn say_with(&self, key: &FamilyKey, fact: &family::Fact) -> Result<Hash> {
         let net = self.family_net()?;
         let (sealed, proof) = self.see(|s| {
             let place = s.saved.family.as_ref().ok_or_else(|| fail("not in a family"))?;
-            Ok::<_, crate::Failure>((seal(s.key()?, &place.seed, &net.agent, &encode(fact)).map_err(fail)?, s.proof()))
+            Ok::<_, crate::Failure>((seal(key, &place.seed, &net.agent, &encode(fact)).map_err(fail)?, s.proof()))
         })?;
         net.add_fact(&sealed, proof.as_ref()).await
     }
@@ -525,21 +584,34 @@ impl Engine {
 
     /// The person wants out. True if nothing keeps this device from forgetting the family at once.
     /// The head names who comes after.
+    ///
+    /// With further devices only this one goes. Nobody may lose the family on their phone because
+    /// they took it off their computer.
     pub async fn leave(&self, heir: Option<PersonId>) -> Result<bool> {
-        let head = self.see(|s| s.family.head() == s.me());
+        if self.see(|s| s.inside() && s.more_devices()) {
+            self.change(|s| s.saved.leaving = Some(now()));
+            self.save()?;
+            return Ok(false);
+        }
         if self.see(State::alone) {
             return Ok(true);
         }
-        if head {
-            let heir = heir.filter(|h| self.see(|s| s.family.active(h) && Some(*h) != s.me())).ok_or_else(|| fail("somebody has to become head first"))?;
-            if !self.see(|s| s.family.admin(&heir)) {
-                self.set_admin(heir, true).await?;
-            }
-            self.say(family::Fact::Head { person: heir }).await?;
+        if self.see(|s| s.family.head() == s.me()) {
+            self.crown(heir.ok_or_else(|| fail("somebody has to become head first"))?).await?;
         }
         self.change(|s| s.saved.leaving = Some(now()));
         self.save()?;
         Ok(false)
+    }
+
+    async fn crown(&self, heir: PersonId) -> Result<()> {
+        if !self.see(|s| s.family.active(&heir) && Some(heir) != s.me()) {
+            return Err(fail("somebody has to become head first"));
+        }
+        if !self.see(|s| s.family.admin(&heir)) {
+            self.set_admin(heir, true).await?;
+        }
+        self.say(family::Fact::Head { person: heir }).await.map(|_| ())
     }
 
     /// The head ends the family for everybody. They get some time to save what they want to keep.
@@ -554,7 +626,7 @@ impl Engine {
 
     /// Changed their mind in time. False if the others know already.
     pub async fn stay(&self) -> Result<bool> {
-        if !self.see(|s| s.me().is_some_and(|me| s.family.active(&me))) {
+        if !self.see(State::inside) {
             return Ok(false);
         }
         if self.see(|s| s.family.dissolved.is_some() && s.family.head() == s.me()) {
@@ -586,19 +658,30 @@ impl Engine {
             self.change(|s| s.saved.ends_since = ends.then(now));
             self.save()?;
         }
-        let heard = |s: &mut State| s.left.get_or_insert_with(Instant::now).elapsed() > GOODBYE && !s.around.is_empty();
+        let heard = |s: &mut State| s.left.get_or_insert_with(Instant::now).elapsed() > GOODBYE && (s.company || !s.around.is_empty());
         if ends {
             return Ok(self.change(|s| s.saved.ends_since.is_some_and(|t| t + family::BIN < now()) || s.saved.hurry && heard(s)));
         }
         let Some(since) = self.see(|s| s.saved.leaving) else { return Ok(false) };
         let late = since + GIVE_UP < now();
-        if self.see(|s| s.family.active(&me)) {
-            if late || self.see(|s| s.only_here()) == 0 {
+        if self.see(State::inside) {
+            if !late && self.see(|s| s.only_here()) > 0 {
+                return Ok(false);
+            }
+            if let Some(device) = self.see(|s| s.device().filter(|_| s.more_devices())) {
+                self.remove_device(device).await?;
+            } else if self.see(State::alone) {
+                return Ok(true);
+            } else {
+                // The other devices went meanwhile, and nobody was asked who comes after.
+                if let Some(heir) = self.see(|s| s.family.head().filter(|h| *h == me).and_then(|_| s.family.next_head())) {
+                    self.crown(heir).await?;
+                }
                 self.remove(me).await?;
             }
             return Ok(false);
         }
-        Ok(self.change(|s| late || !s.family.left(&me) || heard(s)))
+        Ok(self.change(|s| late || !s.family.active(&me) && !s.family.left(&me) || heard(s)))
     }
 
     async fn with_new_key(&self, stays: impl Fn(&family::Device, &Agent) -> bool, fact: impl FnOnce(Rekey) -> family::Fact) -> Result<()> {
@@ -873,14 +956,20 @@ impl Engine {
         if self.see(|s| s.saved.waiting.is_some()) {
             return Ok(changed);
         }
-        changed |= timed("do_duties", self.do_duties()).await?;
-        if !self.held.load(Ordering::Relaxed) {
+        // Nobody listens to a device that is out. What it has stays readable.
+        let inside = self.see(State::inside);
+        if inside {
+            changed |= timed("do_duties", self.do_duties()).await?;
+        }
+        if inside && !self.held.load(Ordering::Relaxed) {
             changed |= timed("enter_albums", self.enter_albums()).await?;
         }
         for id in self.see(|s| s.albums.keys().copied().collect::<Vec<_>>()) {
             changed |= timed("refresh_album", self.refresh_album(&id)).await?;
         }
-        changed |= timed("count_complete", self.count_complete()).await?;
+        if inside {
+            changed |= timed("count_complete", self.count_complete()).await?;
+        }
         changed |= timed("look_around", self.look_around()).await?;
         Ok(changed)
     }
@@ -906,11 +995,15 @@ impl Engine {
         Ok(self.change(|s| {
             let me = s.me();
             let mut around = BTreeMap::new();
-            for (device, agent) in others {
-                let Some(line) = lines.get(&device).filter(|l| lately(l.heard, SILENT)) else { continue };
-                let Some(d) = s.family.devices.get(&agent).filter(|d| d.removed.is_none() && Some(d.person) != me && s.family.active(&d.person)) else { continue };
+            for (device, agent) in &others {
+                let Some(line) = lines.get(device).filter(|l| lately(l.heard, SILENT)) else { continue };
+                let Some(d) = s.family.devices.get(agent).filter(|d| d.removed.is_none() && Some(d.person) != me && s.family.active(&d.person)) else { continue };
                 *around.entry(d.person).or_default() |= lately(line.flowed, Duration::from_secs(4));
             }
+            s.company = others.iter().any(|(device, agent)| {
+                let mine = s.family.devices.get(agent).is_some_and(|d| d.removed.is_none() && Some(d.person) == me) && Some(*agent) != s.device();
+                mine && lines.get(device).is_some_and(|l| lately(l.heard, SILENT))
+            });
             let changed = around != s.around;
             s.around = around;
             changed
@@ -975,9 +1068,32 @@ impl Engine {
         Ok(true)
     }
 
+    /// Without the current key a device can say nothing. Usually another one hands it on within
+    /// seconds; if nobody does, this one makes a new key for all.
+    async fn find_key(&self) -> Result<bool> {
+        let missing = self.see(|s| s.key().is_err());
+        let (since, done) = self.change(|s| {
+            if !missing {
+                s.lost = None;
+            } else if s.lost.is_none() {
+                s.tell_about_key();
+            }
+            missing.then(|| *s.lost.get_or_insert((Instant::now(), false)))
+        }).unwrap_or((Instant::now(), true));
+        if done || since.elapsed() < KEY_COMES {
+            return Ok(false);
+        }
+        self.change(|s| s.lost = Some((since, true)));
+        let Some(old) = self.see(|s| s.ring.keys().last().cloned()) else { return Ok(false) };
+        let key = FamilyKey::generate().map_err(fail)?;
+        let keys = self.see(|s| wrap_for(&key, s.family.devices_now().map(|(a, d)| (a, &d.keys))))?;
+        self.say_with(&old, &family::Fact::NewKey(keys)).await?;
+        Ok(true)
+    }
+
     /// What devices do for each other without asking anybody. Letting somebody in is never among it.
     async fn do_duties(&self) -> Result<bool> {
-        let mut did = false;
+        let mut did = self.find_key().await?;
         let lacking = self.see(|s| {
             let mut by_key: BTreeMap<KeyId, Vec<(Agent, DevicePublic)>> = BTreeMap::new();
             for (agent, key) in s.family.lacking() {
@@ -989,6 +1105,13 @@ impl Engine {
         })?;
         for keys in lacking {
             self.say_only(&family::Fact::Rekey(keys)).await?;
+            did = true;
+        }
+        let face = self.see(|s| s.saved.face.clone().filter(|_| s.me().is_some_and(|me| s.family.active(&me))));
+        if let Some(face) = face {
+            self.say_only(&family::Fact::Face { picture: face.into_vec() }).await?;
+            self.change(|s| s.saved.face = None);
+            self.save()?;
             did = true;
         }
         // Whoever left made the key for the others, so they know it.

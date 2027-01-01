@@ -165,7 +165,7 @@ private fun TripCard(blocks: List<Block>, node: Node, previews: Previews) {
         val create = {
             if (name.isNotBlank()) {
                 naming = false
-                scope.launch { node.move(photos.map { it.id }, node.newAlbum(name.trim())) }
+                scope.launch { node.newAlbum(name.trim())?.let { album -> node.move(photos.map { it.id }, album) } }
             }
         }
         Sheet(stringResource(R.string.new_album), { naming = false }) {

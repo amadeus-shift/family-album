@@ -1,0 +1,158 @@
+Code of the invitation	የግብዣው ኮድ
+The camera does not work right now. Open a picture of the code instead.	ካሜራው አሁን አይሠራም። በምትኩ የኮዱን ሥዕል ይክፈቱ።
+Hold the code on the phone in front of the camera. If you only see a bright spot, dim it with the slider below it.	በስልኩ ላይ ያለውን ኮድ በካሜራው ፊት ይያዙ። ደማቅ ነጥብ ብቻ ካዩ ከታች ባለው ተንሸራታች ብርሃኑን ይቀንሱ።
+Scan Code	ኮድ ቃኝ
+Leporello is running already without a window.	Leporello ያለ መስኮት አስቀድሞ እየሠራ ነው።
+The original has not arrived completely yet.	ዋናው ፋይል ገና ሙሉ በሙሉ አልደረሰም።
+This format cannot be read here.	ይህ ቅርጸት እዚህ ሊነበብ አይችልም።
+%-d %B %Y	%-d %B %Y
+Still Empty	ገና ባዶ ነው
+Drag pictures or videos here or open them with the plus.	ሥዕሎችን ወይም ቪዲዮዎችን ወደዚህ ይጎትቱ ወይም በመደመር ምልክቱ ይክፈቱ።
+No Results Found	ምንም ውጤት አልተገኘም
+Search for an album, a month or a person.	አልበም፣ ወር ወይም ሰው ይፈልጉ።
+%A, %-d %B %Y	%A፣ %-d %B %Y
+Video	ቪዲዮ
+Photo	ፎቶ
+Text for the Album	ለአልበሙ ጽሑፍ
+Write Text	ጽሑፍ ጻፍ
+No Comments Yet	እስካሁን አስተያየት የለም
+Write a Comment	አስተያየት ጻፍ
+Send	ላክ
+Cannot Be Shown Here	እዚህ ሊታይ አይችልም
+The original is here and can be saved.	ዋናው ፋይል እዚህ አለ፣ ማስቀመጥም ይቻላል።
+Previous Picture	ቀዳሚ ሥዕል
+Next Picture	ቀጣይ ሥዕል
+Save Original	ዋናውን ፋይል አስቀምጥ
+Comments	አስተያየቶች
+Original saved	ዋናው ፋይል ተቀምጧል
+No Albums Yet	እስካሁን አልበም የለም
+picture	ሥዕል
+pictures	ሥዕሎች
+Add Pictures to This Album	ወደዚህ አልበም ሥዕሎች ጨምር
+New Album	አዲስ አልበም
+Create	ፍጠር
+Name	ስም
+Your photos, only on your devices.	ፎቶዎችዎ፣ በመሣሪያዎችዎ ላይ ብቻ።
+Delete for Everybody	ለሁሉም ሰርዝ
+Invite	ጋብዝ
+Start	ፍጠር
+Join	ተቀላቀል
+Rename Family	የቤተሰቡን ስም ቀይር
+Want to Join	መቀላቀል ይፈልጋሉ
+Your new device?	አዲሱ መሣሪያዎ ነው?
+Invited by {}	በ{} የተጋበዘ
+Head Admin	ዋና አስተዳዳሪ
+Exchanging pictures	ሥዕሎችን በመለዋወጥ ላይ
+Has everything	ሁሉም አለው
+1 picture to go	1 ሥዕል ቀርቷል
+{} pictures to go	{} ሥዕሎች ቀርተዋል
+you	እርስዎ
+Online	መስመር ላይ
+Further Family or Group	ሌላ ቤተሰብ ወይም ቡድን
+With its own people and albums	ከራሱ ሰዎችና አልበሞች ጋር
+Delete “{}” from This Device	“{}” ከዚህ መሣሪያ ሰርዝ
+Delete “{}”	“{}” ሰርዝ
+Leave “{}”	ከ“{}” ውጣ
+Add “{}”?	“{}” ይጨመር?
+It will belong to you and see everything. Confirm only if you are adding a device yourself right now.	የእርስዎ ይሆናል፣ ሁሉንም ያያል። አሁን እርስዎ ራስዎ መሣሪያ እየጨመሩ ከሆነ ብቻ ያረጋግጡ።
+Let {} In?	{} ይግባ?
+Invited by {1}. {0} will then see all photos of “{2}”.	በ{1} የተጋበዘ። ከዚያ {0} የ“{2}” ፎቶዎችን በሙሉ ያያል።
+Later	በኋላ
+Decline	አትቀበል
+Add	ጨምር
+Let In	አስገባ
+Cancel	ይቅር
+Delete “{}” from This Device?	“{}” ከዚህ መሣሪያ ይሰረዝ?
+You are no longer in this family. What is here will be gone for good. The others keep everything.	ከአሁን በኋላ በዚህ ቤተሰብ ውስጥ አይደሉም። እዚህ ያለው ለዘላለም ይጠፋል። ሌሎቹ ሁሉንም ይይዛሉ።
+Delete	ሰርዝ
+Delete “{}”?	“{}” ይሰረዝ?
+You are alone in this family. All albums and pictures in it will be gone for good.	በዚህ ቤተሰብ ውስጥ ብቻዎን ነዎት። በውስጡ ያሉ ሁሉም አልበሞችና ሥዕሎች ለዘላለም ይጠፋሉ።
+The family disappears from here at once. Your pictures stay with the others.	ቤተሰቡ ከዚህ ወዲያውኑ ይጠፋል። ሥዕሎችዎ ከሌሎቹ ጋር ይቆያሉ።
+ 1 picture is only on this device so far. It still goes to the others in the background.	1 ሥዕል እስካሁን በዚህ መሣሪያ ላይ ብቻ ነው። ከበስተጀርባ ወደ ሌሎቹ መሄዱን ይቀጥላል።
+ {} pictures are only on this device so far. They still go to the others in the background.	{} ሥዕሎች እስካሁን በዚህ መሣሪያ ላይ ብቻ ናቸው። ከበስተጀርባ ወደ ሌሎቹ መሄዳቸውን ይቀጥላሉ።
+Leave “{}”?	ከ“{}” ይውጡ?
+Leave	ውጣ
+New Head Admin	አዲስ ዋና አስተዳዳሪ
+Delete “{}” for Everybody?	“{}” ለሁሉም ይሰረዝ?
+The family disappears from here at once. On the devices of the others, all albums and pictures are deleted in 30 days. You can take it back until then.	ቤተሰቡ ከዚህ ወዲያውኑ ይጠፋል። በሌሎቹ መሣሪያዎች ላይ ሁሉም አልበሞችና ሥዕሎች በ30 ቀናት ውስጥ ይሰረዛሉ። እስከዚያ ድረስ መመለስ ይችላሉ።
+Your Name	ስምዎ
+Name and Picture	ስምና ሥዕል
+Done	ተከናውኗል
+Name of the Family or Group	የቤተሰቡ ወይም የቡድኑ ስም
+No Longer Admin	አስተዳዳሪነት አንሳ
+Hand the Head Role to {}?	ዋና ኃላፊነቱ ለ{} ይተላለፍ?
+Only {} can give it back to you. You stay an admin.	መልሶ ሊሰጥዎ የሚችለው {} ብቻ ነው። እርስዎ አስተዳዳሪ ሆነው ይቆያሉ።
+Hand Over	አስረክብ
+Hand Over Head Role…	ዋና ኃላፊነቱን አስረክብ…
+Make Admin	አስተዳዳሪ አድርግ
+Remove {}?	{} ይወገድ?
+{} keeps what has arrived already but gets nothing new.	{} እስካሁን የደረሰውን ይይዛል፣ ግን አዲስ አይደርሰውም።
+Remove	አስወግድ
+Remove…	አስወግድ…
+Manage {}	{} ን አስተዳድር
+Copy as Text	እንደ ጽሑፍ ቅዳ
+Scan it with Leporello on the other device. The invitation is for one person, and you confirm them afterwards.	በሌላኛው መሣሪያ ላይ በLeporello ይቃኙት። ግብዣው ለአንድ ሰው ነው፣ በኋላም እርስዎ ያረጋግጡታል።
+Invitation	ግብዣ
+Invitation copied	ግብዣው ተቀድቷል
+Receive new pictures of the family	የቤተሰቡን አዳዲስ ሥዕሎች ተቀበል
+Start a Family	ቤተሰብ ፍጠር
+Invitation No Longer Valid	ግብዣው ከአሁን በኋላ አይሠራም
+It was already used or is too old. Ask in “{}” for a new one.	አስቀድሞ ጥቅም ላይ ውሏል ወይም በጣም ቆይቷል። በ“{}” አዲስ ይጠይቁ።
+Almost There	ሊያልቅ ነው
+Confirm this device on your other one.	ይህን መሣሪያ በሌላኛው ላይ ያረጋግጡ።
+An admin of “{}” still has to confirm you.	የ“{}” አስተዳዳሪ አሁንም እርስዎን ማረጋገጥ አለበት።
+Choose a Picture of Yourself	የራስዎን ሥዕል ይምረጡ
+Remove Picture	ሥዕል አስወግድ
+This picture cannot be read.	ይህ ሥዕል ሊነበብ አይችልም።
+Scan the code of the invitation, open a picture of it or paste it as text.	የግብዣውን ኮድ ይቃኙ፣ ሥዕሉን ይክፈቱ ወይም እንደ ጽሑፍ ይለጥፉ።
+Open Picture	ሥዕል ክፈት
+Scan with the Camera	በካሜራ ቃኝ
+{} invites you to “{}”.	{} ወደ “{}” ይጋብዝዎታል።
+There is no code in this picture.	በዚህ ሥዕል ውስጥ ኮድ የለም።
+An admin still has to confirm you.	አስተዳዳሪ አሁንም እርስዎን ማረጋገጥ አለበት።
+{} changed your text	{} ጽሑፍዎን ቀይሯል
+Edit Text	ጽሑፍ አርትዕ
+Text	ጽሑፍ
+Changes by {}	በ{} የተደረጉ ለውጦች
+Restore My Text	ጽሑፌን መልስ
+Fine	እሺ
+“{0}” will be deleted for everybody in {1} days. Save what you want to keep.	“{0}” በ{1} ቀናት ውስጥ ለሁሉም ይሰረዛል። ማቆየት የሚፈልጉትን ያስቀምጡ።
+invitation no longer valid	ግብዣው ከአሁን በኋላ አይሠራም
+waits for confirmation	ማረጋገጫ በመጠበቅ ላይ
+being deleted	በመሰረዝ ላይ
+being left	በመውጣት ላይ
+news	ዜና
+Gone for everybody in {} days.	በ{} ቀናት ውስጥ ለሁሉም ይጠፋል።
+It goes on in the background until the others know and have all pictures. Then everything here deletes itself.	ሌሎቹ እስኪያውቁና ሁሉም ሥዕሎች እስኪደርሳቸው ከበስተጀርባ ይቀጥላል። ከዚያ እዚህ ያለው ሁሉ በራሱ ይሰረዛል።
+It goes on in the background until the others have all pictures. Nobody else has {} of them yet, they would be lost now.	ሌሎቹ ሁሉም ሥዕሎች እስኪደርሳቸው ከበስተጀርባ ይቀጥላል። ከእነሱ {} ሌላ ማንም ገና የለውም፣ አሁን ከሆነ ይጠፋሉ።
+Close	ዝጋ
+Delete from Here Now	አሁን ከዚህ ሰርዝ
+Keep the Family	ቤተሰቡን አቆይ
+Withdraw the Request?	ጥያቄው ይመለስ?
+You will then not join “{}”.	ከዚያ “{}” ን አይቀላቀሉም።
+Withdraw	መልስ
+{} wants to join	{} መቀላቀል ይፈልጋል
+{} of {} added	{} ከ{} ተጨምሯል
+1 new picture	1 አዲስ ሥዕል
+{} new pictures	{} አዳዲስ ሥዕሎች
+Start at _Login	_ሲገቡ አስጀምር
+_Keyboard Shortcuts	_የቁልፍ ሰሌዳ አቋራጮች
+_About Leporello	_ስለ Leporello
+_Quit	_ውጣ
+Leporello Cannot Start	Leporello መጀመር አይችልም
+Photos	ፎቶዎች
+Albums	አልበሞች
+Family	ቤተሰብ
+Album, month or person	አልበም፣ ወር ወይም ሰው
+_New Album…	_አዲስ አልበም…
+Add Pictures	ሥዕሎች ጨምር
+More	ተጨማሪ
+Main Menu	ዋና ምናሌ
+Search	ፈልግ
+Families	ቤተሰቦች
+Limited data: originals wait for another network	የተገደበ ዳታ፦ ዋና ፋይሎች ሌላ አውታረ መረብ እየጠበቁ ነው
+Load Anyway	ቢሆንም ጫን
+From now on, Leporello also receives pictures after you log in	ከአሁን ጀምሮ Leporello ከገቡ በኋላም ሥዕሎችን ይቀበላል
+Fullscreen	ሙሉ ማያ ገጽ
+Keyboard Shortcuts	የቁልፍ ሰሌዳ አቋራጮች
+Quit	ውጣ

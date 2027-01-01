@@ -1,0 +1,158 @@
+Code of the invitation	邀請碼
+The camera does not work right now. Open a picture of the code instead.	相機目前無法使用。請改為開啟 QR 碼圖片。
+Hold the code on the phone in front of the camera. If you only see a bright spot, dim it with the slider below it.	把手機上的 QR 碼對準鏡頭。如果只看到一個亮點，請用下方的滑桿調暗。
+Scan Code	掃描 QR 碼
+Leporello is running already without a window.	Leporello 已在沒有視窗的情況下執行。
+The original has not arrived completely yet.	原始檔尚未完整傳到。
+This format cannot be read here.	這裡無法讀取此格式。
+%-d %B %Y	%Y年%-m月%-d日
+Still Empty	還是空的
+Drag pictures or videos here or open them with the plus.	將照片或影片拖曳到這裡，或用加號開啟。
+No Results Found	找不到結果
+Search for an album, a month or a person.	搜尋相簿、月份或人物。
+%A, %-d %B %Y	%Y年%-m月%-d日 %A
+Video	影片
+Photo	照片
+Text for the Album	相簿文字
+Write Text	寫文字
+No Comments Yet	還沒有留言
+Write a Comment	撰寫留言
+Send	傳送
+Cannot Be Shown Here	這裡無法顯示
+The original is here and can be saved.	原始檔在這裡，可以儲存。
+Previous Picture	上一張照片
+Next Picture	下一張照片
+Save Original	儲存原始檔
+Comments	留言
+Original saved	原始檔已儲存
+No Albums Yet	還沒有相簿
+picture	張照片
+pictures	張照片
+Add Pictures to This Album	新增照片到此相簿
+New Album	新增相簿
+Create	建立
+Name	名稱
+Your photos, only on your devices.	你的照片，只在你們的裝置上。
+Delete for Everybody	為所有人刪除
+Invite	邀請
+Start	建立
+Join	加入
+Rename Family	重新命名家庭
+Want to Join	想加入
+Your new device?	是你的新裝置嗎？
+Invited by {}	{}發出的邀請
+Head Admin	主要管理員
+Exchanging pictures	正在交換照片
+Has everything	內容齊全
+1 picture to go	還有1張照片
+{} pictures to go	還有{}張照片
+you	你
+Online	線上
+Further Family or Group	另一個家庭或群組
+With its own people and albums	有自己的成員和相簿
+Delete “{}” from This Device	從這部裝置刪除「{}」
+Delete “{}”	刪除「{}」
+Leave “{}”	退出「{}」
+Add “{}”?	要新增「{}」嗎？
+It will belong to you and see everything. Confirm only if you are adding a device yourself right now.	它會屬於你，並能看到所有內容。只有當你自己正在新增裝置時才確認。
+Let {} In?	要讓{}加入嗎？
+Invited by {1}. {0} will then see all photos of “{2}”.	{1}發出的邀請。之後{0}就能看到「{2}」的所有照片。
+Later	稍後
+Decline	拒絕
+Add	新增
+Let In	讓他加入
+Cancel	取消
+Delete “{}” from This Device?	要從這部裝置刪除「{}」嗎？
+You are no longer in this family. What is here will be gone for good. The others keep everything.	你已不在這個家庭中。這裡的內容將永久消失，其他人仍保留全部內容。
+Delete	刪除
+Delete “{}”?	要刪除「{}」嗎？
+You are alone in this family. All albums and pictures in it will be gone for good.	這個家庭只有你一個人。其中的所有相簿和照片將永久消失。
+The family disappears from here at once. Your pictures stay with the others.	這個家庭會立即從這裡消失。你的照片仍保留在其他人那裡。
+ 1 picture is only on this device so far. It still goes to the others in the background.	目前有1張照片只在這部裝置上，仍會在背景傳給其他人。
+ {} pictures are only on this device so far. They still go to the others in the background.	目前有{}張照片只在這部裝置上，仍會在背景傳給其他人。
+Leave “{}”?	要退出「{}」嗎？
+Leave	退出
+New Head Admin	新的主要管理員
+Delete “{}” for Everybody?	要為所有人刪除「{}」嗎？
+The family disappears from here at once. On the devices of the others, all albums and pictures are deleted in 30 days. You can take it back until then.	這個家庭會立即從這裡消失。其他人裝置上的所有相簿和照片將在30天後刪除。在那之前你可以反悔。
+Your Name	你的名字
+Name and Picture	名字和大頭照
+Done	完成
+Name of the Family or Group	家庭或群組名稱
+No Longer Admin	取消管理員
+Hand the Head Role to {}?	要將主要管理員身分移交給{}嗎？
+Only {} can give it back to you. You stay an admin.	只有{}能把它交還給你。你仍是管理員。
+Hand Over	移交
+Hand Over Head Role…	移交主要管理員身分…
+Make Admin	設為管理員
+Remove {}?	要移除{}嗎？
+{} keeps what has arrived already but gets nothing new.	{}會保留已收到的內容，但不再收到新內容。
+Remove	移除
+Remove…	移除…
+Manage {}	管理{}
+Copy as Text	複製為文字
+Scan it with Leporello on the other device. The invitation is for one person, and you confirm them afterwards.	在另一部裝置上用 Leporello 掃描它。邀請僅供一人使用，之後由你確認。
+Invitation	邀請
+Invitation copied	已複製邀請
+Receive new pictures of the family	接收家庭的新照片
+Start a Family	建立家庭
+Invitation No Longer Valid	邀請已失效
+It was already used or is too old. Ask in “{}” for a new one.	邀請已使用過或已過期。請向「{}」索取新的邀請。
+Almost There	只差一步
+Confirm this device on your other one.	請在你的另一部裝置上確認這部裝置。
+An admin of “{}” still has to confirm you.	還需要「{}」的一位管理員確認你。
+Choose a Picture of Yourself	選擇一張你自己的照片
+Remove Picture	移除大頭照
+This picture cannot be read.	無法讀取這張圖片。
+Scan the code of the invitation, open a picture of it or paste it as text.	掃描邀請的 QR 碼、開啟它的圖片，或以文字貼上。
+Open Picture	開啟圖片
+Scan with the Camera	用相機掃描
+{} invites you to “{}”.	{}邀請你加入「{}」。
+There is no code in this picture.	這張圖片裡沒有 QR 碼。
+An admin still has to confirm you.	還需要一位管理員確認你。
+{} changed your text	{}修改了你的文字
+Edit Text	編輯文字
+Text	文字
+Changes by {}	{}的變更
+Restore My Text	還原我的文字
+Fine	沒問題
+“{0}” will be deleted for everybody in {1} days. Save what you want to keep.	「{0}」將在{1}天後為所有人刪除。請儲存你想留下的內容。
+invitation no longer valid	邀請已失效
+waits for confirmation	等待確認
+being deleted	刪除中
+being left	退出中
+news	新內容
+Gone for everybody in {} days.	{}天後為所有人刪除。
+It goes on in the background until the others know and have all pictures. Then everything here deletes itself.	會在背景繼續進行，直到其他人得知並拿到所有照片。之後這裡的內容會自動刪除。
+It goes on in the background until the others have all pictures. Nobody else has {} of them yet, they would be lost now.	會在背景繼續進行，直到其他人拿到所有照片。其中{}張別人還沒有，現在會遺失。
+Close	關閉
+Delete from Here Now	立即從這裡刪除
+Keep the Family	保留家庭
+Withdraw the Request?	要撤回要求嗎？
+You will then not join “{}”.	撤回後你就不會加入「{}」。
+Withdraw	撤回
+{} wants to join	{}想加入
+{} of {} added	已新增 {}/{}
+1 new picture	1張新照片
+{} new pictures	{}張新照片
+Start at _Login	登入時啟動(_L)
+_Keyboard Shortcuts	鍵盤快捷鍵(_K)
+_About Leporello	關於 Leporello(_A)
+_Quit	結束(_Q)
+Leporello Cannot Start	Leporello 無法啟動
+Photos	照片
+Albums	相簿
+Family	家庭
+Album, month or person	相簿、月份或人物
+_New Album…	新增相簿(_N)…
+Add Pictures	新增照片
+More	更多
+Main Menu	主選單
+Search	搜尋
+Families	家庭
+Limited data: originals wait for another network	流量受限：原始檔等待其他網路
+Load Anyway	仍要載入
+From now on, Leporello also receives pictures after you log in	從現在起，登入後 Leporello 也會接收照片
+Fullscreen	全螢幕
+Keyboard Shortcuts	鍵盤快捷鍵
+Quit	結束

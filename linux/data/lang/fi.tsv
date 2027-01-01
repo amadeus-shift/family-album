@@ -1,0 +1,158 @@
+Code of the invitation	Kutsun koodi
+The camera does not work right now. Open a picture of the code instead.	Kamera ei toimi juuri nyt. Avaa sen sijaan kuva koodista.
+Hold the code on the phone in front of the camera. If you only see a bright spot, dim it with the slider below it.	Pidä puhelimessa näkyvä koodi kameran edessä. Jos näet vain kirkkaan läiskän, himmennä sitä alla olevalla liukusäätimellä.
+Scan Code	Skannaa koodi
+Leporello is running already without a window.	Leporello on jo käynnissä ilman ikkunaa.
+The original has not arrived completely yet.	Alkuperäinen ei ole vielä saapunut kokonaan.
+This format cannot be read here.	Tätä muotoa ei voi lukea täällä.
+%-d %B %Y	%-d. %B %Y
+Still Empty	Vielä tyhjä
+Drag pictures or videos here or open them with the plus.	Vedä kuvia tai videoita tähän tai avaa ne plus-painikkeella.
+No Results Found	Ei tuloksia
+Search for an album, a month or a person.	Hae albumia, kuukautta tai henkilöä.
+%A, %-d %B %Y	%A %-d. %B %Y
+Video	Video
+Photo	Kuva
+Text for the Album	Albumin teksti
+Write Text	Kirjoita teksti
+No Comments Yet	Ei vielä kommentteja
+Write a Comment	Kirjoita kommentti
+Send	Lähetä
+Cannot Be Shown Here	Ei voi näyttää täällä
+The original is here and can be saved.	Alkuperäinen on täällä ja sen voi tallentaa.
+Previous Picture	Edellinen kuva
+Next Picture	Seuraava kuva
+Save Original	Tallenna alkuperäinen
+Comments	Kommentit
+Original saved	Alkuperäinen tallennettu
+No Albums Yet	Ei vielä albumeja
+picture	kuva
+pictures	kuvaa
+Add Pictures to This Album	Lisää kuvia tähän albumiin
+New Album	Uusi albumi
+Create	Luo
+Name	Nimi
+Your photos, only on your devices.	Kuvasi, vain omilla laitteillanne.
+Delete for Everybody	Poista kaikilta
+Invite	Kutsu
+Start	Perusta
+Join	Liity
+Rename Family	Nimeä perhe uudelleen
+Want to Join	Haluavat liittyä
+Your new device?	Uusi laitteesi?
+Invited by {}	Kutsuja: {}
+Head Admin	Pääylläpitäjä
+Exchanging pictures	Vaihdetaan kuvia
+Has everything	Kaikki on saatu
+1 picture to go	1 kuva jäljellä
+{} pictures to go	{} kuvaa jäljellä
+you	sinä
+Online	Paikalla
+Further Family or Group	Uusi perhe tai ryhmä
+With its own people and albums	Omat ihmiset ja albumit
+Delete “{}” from This Device	Poista ”{}” tältä laitteelta
+Delete “{}”	Poista ”{}”
+Leave “{}”	Poistu: ”{}”
+Add “{}”?	Lisätäänkö ”{}”?
+It will belong to you and see everything. Confirm only if you are adding a device yourself right now.	Se kuuluu sinulle ja näkee kaiken. Vahvista vain, jos olet itse juuri lisäämässä laitetta.
+Let {} In?	Päästetäänkö sisään: {}?
+Invited by {1}. {0} will then see all photos of “{2}”.	Kutsuja: {1}. {0} näkee sen jälkeen kaikki ryhmän ”{2}” kuvat.
+Later	Myöhemmin
+Decline	Hylkää
+Add	Lisää
+Let In	Päästä sisään
+Cancel	Peruuta
+Delete “{}” from This Device?	Poistetaanko ”{}” tältä laitteelta?
+You are no longer in this family. What is here will be gone for good. The others keep everything.	Et ole enää tässä perheessä. Täällä olevat häviävät lopullisesti. Muilla säilyy kaikki.
+Delete	Poista
+Delete “{}”?	Poistetaanko ”{}”?
+You are alone in this family. All albums and pictures in it will be gone for good.	Olet yksin tässä perheessä. Kaikki sen albumit ja kuvat häviävät lopullisesti.
+The family disappears from here at once. Your pictures stay with the others.	Perhe häviää täältä heti. Kuvasi jäävät muille.
+ 1 picture is only on this device so far. It still goes to the others in the background.	1 kuva on toistaiseksi vain tällä laitteella. Se lähtee silti muille taustalla.
+ {} pictures are only on this device so far. They still go to the others in the background.	{} kuvaa on toistaiseksi vain tällä laitteella. Ne lähtevät silti muille taustalla.
+Leave “{}”?	Poistutaanko: ”{}”?
+Leave	Poistu
+New Head Admin	Uusi pääylläpitäjä
+Delete “{}” for Everybody?	Poistetaanko ”{}” kaikilta?
+The family disappears from here at once. On the devices of the others, all albums and pictures are deleted in 30 days. You can take it back until then.	Perhe häviää täältä heti. Muiden laitteilta kaikki albumit ja kuvat poistetaan 30 päivän kuluttua. Siihen asti voit perua.
+Your Name	Nimesi
+Name and Picture	Nimi ja kuva
+Done	Valmis
+Name of the Family or Group	Perheen tai ryhmän nimi
+No Longer Admin	Ei enää ylläpitäjä
+Hand the Head Role to {}?	Luovutetaanko päärooli: {}?
+Only {} can give it back to you. You stay an admin.	Vain {} voi antaa sen sinulle takaisin. Pysyt ylläpitäjänä.
+Hand Over	Luovuta
+Hand Over Head Role…	Luovuta päärooli…
+Make Admin	Tee ylläpitäjäksi
+Remove {}?	Poistetaanko {}?
+{} keeps what has arrived already but gets nothing new.	{} säilyttää jo saapuneet, mutta ei saa enää uusia.
+Remove	Poista
+Remove…	Poista…
+Manage {}	Hallitse: {}
+Copy as Text	Kopioi tekstinä
+Scan it with Leporello on the other device. The invitation is for one person, and you confirm them afterwards.	Skannaa se toisen laitteen Leporellolla. Kutsu on yhdelle henkilölle, ja vahvistat hänet jälkeenpäin.
+Invitation	Kutsu
+Invitation copied	Kutsu kopioitu
+Receive new pictures of the family	Vastaanota perheen uudet kuvat
+Start a Family	Perusta perhe
+Invitation No Longer Valid	Kutsu ei ole enää voimassa
+It was already used or is too old. Ask in “{}” for a new one.	Se on jo käytetty tai liian vanha. Pyydä uusi: ”{}”.
+Almost There	Melkein valmista
+Confirm this device on your other one.	Vahvista tämä laite toisella laitteellasi.
+An admin of “{}” still has to confirm you.	Ryhmän ”{}” ylläpitäjän täytyy vielä vahvistaa sinut.
+Choose a Picture of Yourself	Valitse kuva itsestäsi
+Remove Picture	Poista kuva
+This picture cannot be read.	Tätä kuvaa ei voi lukea.
+Scan the code of the invitation, open a picture of it or paste it as text.	Skannaa kutsun koodi, avaa siitä kuva tai liitä se tekstinä.
+Open Picture	Avaa kuva
+Scan with the Camera	Skannaa kameralla
+{} invites you to “{}”.	{} kutsuu sinut ryhmään ”{}”.
+There is no code in this picture.	Tässä kuvassa ei ole koodia.
+An admin still has to confirm you.	Ylläpitäjän täytyy vielä vahvistaa sinut.
+{} changed your text	{} muutti tekstiäsi
+Edit Text	Muokkaa tekstiä
+Text	Teksti
+Changes by {}	Muutokset: {}
+Restore My Text	Palauta tekstini
+Fine	Hyvä
+“{0}” will be deleted for everybody in {1} days. Save what you want to keep.	”{0}” poistetaan kaikilta {1} päivän kuluttua. Tallenna, mitä haluat säilyttää.
+invitation no longer valid	kutsu ei ole enää voimassa
+waits for confirmation	odottaa vahvistusta
+being deleted	poistetaan
+being left	poistutaan
+news	uutta
+Gone for everybody in {} days.	Häviää kaikilta {} päivän päästä.
+It goes on in the background until the others know and have all pictures. Then everything here deletes itself.	Tämä jatkuu taustalla, kunnes muut tietävät ja heillä on kaikki kuvat. Sitten kaikki täällä poistuu itsestään.
+It goes on in the background until the others have all pictures. Nobody else has {} of them yet, they would be lost now.	Tämä jatkuu taustalla, kunnes muilla on kaikki kuvat. Niistä {} ei ole vielä kellään muulla, ne menetettäisiin nyt.
+Close	Sulje
+Delete from Here Now	Poista täältä nyt
+Keep the Family	Säilytä perhe
+Withdraw the Request?	Perutaanko pyyntö?
+You will then not join “{}”.	Silloin et liity ryhmään ”{}”.
+Withdraw	Peru
+{} wants to join	{} haluaa liittyä
+{} of {} added	{}/{} lisätty
+1 new picture	1 uusi kuva
+{} new pictures	{} uutta kuvaa
+Start at _Login	Käynnistä sisään_kirjautuessa
+_Keyboard Shortcuts	_Pikanäppäimet
+_About Leporello	_Tietoja Leporellosta
+_Quit	_Lopeta
+Leporello Cannot Start	Leporello ei voi käynnistyä
+Photos	Kuvat
+Albums	Albumit
+Family	Perhe
+Album, month or person	Albumi, kuukausi tai henkilö
+_New Album…	_Uusi albumi…
+Add Pictures	Lisää kuvia
+More	Lisää
+Main Menu	Päävalikko
+Search	Haku
+Families	Perheet
+Limited data: originals wait for another network	Rajoitettu data: alkuperäiset odottavat toista verkkoa
+Load Anyway	Lataa silti
+From now on, Leporello also receives pictures after you log in	Tästä lähtien Leporello vastaanottaa kuvia myös sisäänkirjautumisen jälkeen
+Fullscreen	Koko näyttö
+Keyboard Shortcuts	Pikanäppäimet
+Quit	Lopeta

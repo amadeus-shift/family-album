@@ -1,0 +1,496 @@
+photos	ፎቶዎች
+albums	አልበሞች
+family	ቤተሰብ
+trip	ጉዞ
+trip_end	የ%1$s መጨረሻ
+open	ክፈት
+close	ዝጋ
+photo_on	ፎቶ፣ %1$s
+video_on	ቪዲዮ፣ %1$s
+range	%1$s እስከ %2$s
+back	ተመለስ
+info	መረጃ
+loading	ዋናውን ፋይል በመጫን ላይ
+taken	የተነሳበት
+added_by	የጨመረው
+album	አልበም
+no_album	የለም
+size	መጠን
+invite	ጋብዝ
+invitation	ግብዣ
+scan	በሌላኛው ስልክ ይቃኙ።
+then_you	ከዚያ እርስዎ ያረጋግጣሉ።
+then_admin	ከዚያ አስተዳዳሪ ያረጋግጣል።
+qr	የግብዣው QR ኮድ
+wants_in	%1$s መቀላቀል ይፈልጋል
+invited_by	በ%1$s የተጋበዘ
+sees_all	ከዚያ %1$s የቤተሰቡን ፎቶዎች በሙሉ ያያል።
+admin_decides	አስተዳዳሪ አሁንም %1$s ን ማረጋገጥ አለበት።
+let_in	%1$s ን አረጋግጥ
+confirm	አረጋግጥ
+decline	አትቀበል
+you	%1$s (እርስዎ)
+admin	አስተዳዳሪ
+founded	ቤተሰቡን የመሰረተ
+complete	ሁሉም አለው
+just_joined	በቤተሰቡ አዲስ
+make_admin	አስተዳዳሪ አድርግ
+make_admin_what	ለሁሉም ማረጋገጥና መሰረዝ ይችላል
+no_admin	አስተዳዳሪነት አንሳ
+no_admin_what	በቤተሰቡ ውስጥ ይቆያል
+remove	ከቤተሰቡ አስወግድ
+remove_what	ከአሁን በኋላ አዲስ ነገር አይደርሰውም
+remove_ask	%1$s ይወገድ?
+remove_why	%1$s እስካሁን የደረሱትን ፎቶዎች ይይዛል፣ ግን አዲስ አይደርሰውም።
+remove_yes	አስወግድ
+cancel	ይቅር
+no_lock	ስልክዎ የማያ ገጽ መቆለፊያ የለውም
+no_lock_why	ያለ እሱ ስልክዎን የያዘ ማንኛውም ሰው ሰዎችን ወደ ቤተሰቡ ማስገባት ይችላል።
+set_lock	መቆለፊያ አዘጋጅ
+app_line	ፎቶዎችዎ፣ በመሣሪያዎችዎ ላይ ብቻ።
+found	ቤተሰብ ፍጠር
+join	ተቀላቀል
+preparing	በማዘጋጀት ላይ · %1$d ከ%2$d MB
+no_internet	ኢንተርኔት የለም
+no_internet_why	ለማዘጋጀት አንድ ጊዜ ኢንተርኔት ያስፈልጋል። ከዚያ በራሱ ይቀጥላል።
+volla_ask	ከVolla Cloud ጋር ይገናኝ?
+volla_why	በዚህ ስልክ ላይ አስቀድሞ እየሠራ ነው። ይህ ማከማቻና ባትሪ ይቆጥባል።
+volla_yes	አገናኝ
+volla_no	ያለ Volla Cloud
+your_name	ስምዎ
+your_family	የቤተሰቡ ወይም የቡድኑ ስም
+name_face	ስምና ሥዕል
+choose_face	የራስዎን ሥዕል ይምረጡ
+remove_face	ሥዕል አስወግድ
+face_unreadable	ይህ ሥዕል ሊነበብ አይችልም።
+name_hint	ሌሎቹ እርስዎን የሚያዩት እንዲህ ነው፣ ለምሳሌ እማማ ወይም ሊና።
+scan_hint	የሌላውን ሰው ኮድ በክፈፉ ውስጥ ይያዙ።
+scan_wrong	ይህ የLeporello ግብዣ አይደለም።
+camera_why	ኮዱን ለመቃኘት መተግበሪያው ካሜራ ያስፈልገዋል።
+camera_allow	ካሜራ ፍቀድ
+invitation_from	ከ%1$s የመጣ ግብዣ
+pictures_label	ሥዕሎች
+needs	አልበሙ የሚያስፈልገው
+free	በዚህ ስልክ ላይ ነጻ
+soon	ሊያልቅ ነው
+coming	ሥዕሎቹ ቀስ በቀስ ይደርሳሉ፣ በWi-Fi በጣም በፍጥነት።
+too_little	%1$s ይጎድላል። ቦታ እስኪኖር አዳዲስ ዋና ፋይሎች ይጠብቃሉ።
+be_there	እኔም አለሁ
+almost	ሊያልቅ ነው
+almost_why	የ“%1$s” አስተዳዳሪ አሁንም እርስዎን ማረጋገጥ አለበት። መተግበሪያውን መዝጋት ይችላሉ።
+spent	ግብዣው ከአሁን በኋላ አይሠራም
+spent_why	አስቀድሞ ጥቅም ላይ ውሏል ወይም በጣም ቆይቷል። በ“%1$s” አዲስ ይጠይቁ።
+scan_new	አዲስ ቃኝ
+dismiss	አስወግድ
+select	ምረጥ
+into_album	ወደ አልበም
+share	አጋራ
+delete	ሰርዝ
+delete_why	በቤተሰቡ ውስጥ ላሉ ሁሉ ይጠፋሉ። ይህ ሊቀለበስ አይችልም።
+new_album	አዲስ አልበም
+new_album_what	ጉዞ ወይም ዝግጅት
+album_name	የአልበሙ ስም
+create_album	አልበም ፍጠር
+fits_date	ከቀኑ ጋር ይስማማል
+last_used	መጨረሻ ጥቅም ላይ የዋለ
+only_timeline	የጊዜ መስመር ብቻ
+only_timeline_what	በምንም አልበም ውስጥ የለም
+no_albums	እስካሁን አልበም የለም
+no_albums_why	ሥዕሎች ይጨምሩና “አዲስ አልበም” ይምረጡ።
+fetch_ask	“%1$s” ይመለስ?
+fetch_why	በዚህ ስልክ ላይ %1$s ያስፈልገዋል።
+fetch	አምጣ
+not_here	በዚህ ስልክ ላይ የለም · %1$s
+empty	ገና ባዶ ነው
+write_text	ጽሑፍ ጻፍ
+edit_text	ጽሑፍ አርትዕ
+text_changed	%1$s ጽሑፍዎን ቀይሯል
+look	ተመልከት
+look_changes	ለውጦቹን ይመልከቱ
+done	ተከናውኗል
+more	ተጨማሪ
+rename	ስም ቀይር
+delete_album_ask	“%1$s” ለሁሉም ይሰረዝ?
+export	ወደ ውጭ ላክ
+export_what	ለማተም ወይም ለማስቀመጥ
+drop	ከዚህ ስልክ አንሳ
+drop_what	%1$s ነጻ ያደርጋል
+drop_ask	ከዚህ ስልክ ይነሳ?
+drop_why	ይህ %1$s ነጻ ያደርጋል። ቤተሰቡ “%2$s” ን ይይዛል፣ መልሰው ማምጣትም ይችላሉ።
+only_admin	እንደ አስተዳዳሪ ብቻ
+search	ፈልግ
+search_hint	አልበም፣ ወር ወይም ሰው
+remove_filter	ማጣሪያ አስወግድ
+videos	ቪዲዮዎች
+people	ሰዎች
+years	ዓመታት
+kind	ዓይነት
+nothing_found	ምንም አልተገኘም
+p_new_comments.one	%d አዲስ አስተያየት
+p_new_comments.other	%d አዳዲስ አስተያየቶች
+new_pictures	እዚህ አዲስ
+settings	ቅንብሮች
+your_devices	መሣሪያዎችዎ
+background	ከበስተጀርባ ተቀበል
+background_what	ስልኩ ከተከፈተ በኋላም
+mobile_data	የሞባይል ዳታ ተጠቀም
+mobile_data_what	አለበለዚያ ከበስተጀርባ በWi-Fi ብቻ
+storage	ማከማቻ
+used_free	%1$s ጥቅም ላይ ውሏል · %2$s ነጻ
+bin	መጣያ
+notices	ማሳወቂያዎች
+in_android	በAndroid ውስጥ ያዘጋጁ
+about	ስለ Leporello
+version	ሥሪት %1$s · ፈቃዶች
+leave_yes	ውጣ
+storage_used	በዚህ ስልክ ላይ አልበሙ የያዘው
+storage_free	%1$s ነጻ
+by_album	በአልበም
+loose	ያለ አልበም %1$d
+storage_hint	አልበምን ከዚህ ስልክ ለማንሳት ይንኩ። ቤተሰቡ ይይዘዋል።
+this_device	ይህ መሣሪያ
+other_device	ሌላ መሣሪያ
+since	ከ፦ %1$s ጀምሮ
+add_device	መሣሪያ ጨምር
+device_hint	ለሌላኛው መሣሪያዎ። ኮዱ ለ10 ደቂቃ ይሠራል።
+sign_out_ask	ይህ መሣሪያ ዘግቶ ይውጣ?
+sign_out_why	ከአሁን በኋላ አዲስ ነገር አይደርሰውም። ሁሉም እዚህ ከደረሰ በኋላ ብቻ ያስወጡት።
+sign_out	ዘግተህ ውጣ
+bin_empty	መጣያው ባዶ ነው።
+bin_hint	አልበም ለመመለስ ይንኩ።
+bin_hint_member	አስተዳዳሪ አልበም መመለስ ይችላል።
+restore_ask	“%1$s” ይመለስ?
+restore_why	ሁሉም እንደገና ያየዋል።
+restore	መልስ
+about_text	ሥዕሎቹ በተመሰጠረ መልኩ በቤተሰብዎ መሣሪያዎች ላይ ብቻ ይቀመጣሉ። መለያ የለም፣ ክላውድ የለም፣ ማስታወቂያ የለም።
+built_with	የተገነባበት
+changes	ለውጦች
+by	በ%1$s
+fine	ጥሩ ነው
+my_text_back	ጽሑፌን መልስ
+book	የፎቶ መጽሐፍ (PDF)
+book_what	ለህትመት የተዘጋጁ ገጾች
+originals	ዋና ፋይሎች
+originals_what	ሁሉም ፎቶዎችና ቪዲዮዎች በአንድ አቃፊ
+not_encrypted	ወደ ውጭ የተላኩ ፋይሎች ከአሁን በኋላ አልተመሰጠሩም።
+exporting	ወደ ውጭ በመላክ ላይ። መተግበሪያውን ክፍት ያድርጉት።
+exported	ወደ ውጭ ተልኳል
+export_failed	አልተሳካም። በቂ ቦታ አለ?
+save_pdf	PDF አስቀምጥ
+comments_in_book	አስተያየቶች፦ %1$d ከ%2$d
+which_comments	የትኞቹ አስተያየቶች ወደ መጽሐፉ ይግቡ?
+comments	አስተያየቶች
+no_comments	እስካሁን የለም። የመጀመሪያውን ይጻፉ።
+write_comment	አስተያየት ጻፍ
+send	ላክ
+delete_comment	አስተያየቱ ይሰረዝ?
+today	ዛሬ
+yesterday	ትናንት
+play	አጫውት
+pause	ለአፍታ አቁም
+other_album	ሌላ አልበም
+as_cover	እንደ ሽፋን ተጠቀም
+cannot_show	ይህ ስልክ ዋናውን ፋይል ማሳየት አይችልም። ማጋራት ወይም ወደ ውጭ መላክ ይችላሉ።
+empty_title	ገና ባዶ ነው
+empty_why	የመጀመሪያዎቹን ሥዕሎች ይጨምሩ ወይም ቤተሰቡን ያስገቡ።
+add_pictures	ሥዕሎች ጨምር
+removed_title	ከአሁን በኋላ በ“%1$s” ውስጥ አይደሉም
+removed_why	እዚህ ያለው ይቆያል። አዲስ ነገር አይደርስም።
+added	ተጨምሯል
+almost_full	ማከማቻው ሊሞላ ነው
+almost_full_why	አዳዲስ ሥዕሎች እየጠበቁ ነው። ቦታ ለማግኘት አልበሞችን ከስልኩ ያንሱ።
+no_net	አውታረ መረብ የለም
+no_net_why	እንደገና ሲገናኙ አዳዲስ ሥዕሎች ይላካሉ።
+joined	በቤተሰቡ አዲስ፦ %1$s
+new_device	%1$s አዲስ መሣሪያ አለው
+new_device_why	ይህ ስህተት ከመሰለ ይጠይቁ።
+was_removed	%1$s %2$s ን አስወግዷል
+and	%1$s እና %2$s
+make_trip	ከዚህ ጉዞ እንፍጠር?
+head	ዋና አስተዳዳሪ
+takeover	ኃላፊነት ለመረከብ ተጠይቋል
+take_over	ዋና አስተዳዳሪ ሁን
+take_back	ጥያቄውን መልስ
+may_take_over	እንደ አስተዳዳሪ የዋና ኃላፊነቱን መጠየቅ ይችላሉ።
+head_away	%1$s ለ%2$d ቀናት አልታየም
+hand_over	ዋና ኃላፊነቱን አስረክብ
+hand_over_what	እርስዎ አስተዳዳሪ ሆነው ይቆያሉ
+stay_head	አቁም፣ እኔ እቆያለሁ
+back_again	ተመልሰዋል
+let_take_over	%1$s ይረከብ
+notice_confirm	በ%1$s የተጋበዘ። ለማረጋገጥ ይንኩ።
+notice_takeover	%1$s ይህን ጠይቋል። ለማየት ይንኩ።
+p_pictures.one	%1$d ሥዕል
+p_pictures.other	%1$d ሥዕሎች
+p_on_the_way.one	%1$d ሥዕል በመንገድ ላይ
+p_on_the_way.other	%1$d ሥዕሎች በመንገድ ላይ
+p_away.one	ለ%1$d ቀን አልታየም
+p_away.other	ለ%1$d ቀናት አልታየም
+p_move.one	%1$d ሥዕል አዛውር
+p_move.other	%1$d ሥዕሎች አዛውር
+p_add.one	%1$d ሥዕል ጨምር
+p_add.other	%1$d ሥዕሎች ጨምር
+p_delete_ask.one	%1$d ሥዕል ለሁሉም ይሰረዝ?
+p_delete_ask.other	%1$d ሥዕሎች ለሁሉም ይሰረዙ?
+p_delete_album_why.one	%1$d ሥዕል ለሁሉም ይጠፋል። አስተዳዳሪዎች አልበሙን በ30 ቀናት ውስጥ መመለስ ይችላሉ።
+p_delete_album_why.other	%1$d ሥዕሎች ለሁሉም ይጠፋሉ። አስተዳዳሪዎች አልበሙን በ30 ቀናት ውስጥ መመለስ ይችላሉ።
+p_devices.one	%1$d መሣሪያ
+p_devices.other	%1$d መሣሪያዎች
+p_gone_in.one	በ%1$d ቀን ውስጥ እስከ መጨረሻው ይጠፋል
+p_gone_in.other	በ%1$d ቀናት ውስጥ እስከ መጨረሻው ይጠፋል
+p_pages.one	%1$d ገጽ · A4 · ቀን በቀን
+p_pages.other	%1$d ገጾች · A4 · ቀን በቀን
+p_adding.one	%1$d ከ%2$d ተጨምሯል
+p_adding.other	%1$d ከ%2$d ተጨምሯል
+p_not_added.one	%1$d ፋይል አልተሳካም
+p_not_added.other	%1$d ፋይሎች አልተሳኩም
+p_pictures_from.one	%1$d ሥዕል ከ%2$s
+p_pictures_from.other	%1$d ሥዕሎች ከ%2$s
+p_takeover_why.one	%3$s ካላስቆመው %1$s በ%2$d ቀን ውስጥ ዋና አስተዳዳሪ ይሆናል።
+p_takeover_why.other	%3$s ካላስቆመው %1$s በ%2$d ቀናት ውስጥ ዋና አስተዳዳሪ ይሆናል።
+p_back_again_why.one	%1$s ዋና አስተዳዳሪ ለመሆን ጠይቋል። እርስዎ እምቢ ካላሉ ይህ በ%2$d ቀን ውስጥ ይሆናል።
+p_back_again_why.other	%1$s ዋና አስተዳዳሪ ለመሆን ጠይቋል። እርስዎ እምቢ ካላሉ ይህ በ%2$d ቀናት ውስጥ ይሆናል።
+p_albums.one	%1$d አልበም
+p_albums.other	%1$d አልበሞች
+further	ሌላ ቤተሰብ ወይም ቡድን
+found_further	ቤተሰብ ወይም ቡድን ፍጠር
+found_new	ፍጠር
+found_new_what	ከራሱ ሰዎችና አልበሞች ጋር
+join_what	ግብዣ ቃኝ
+families	ቤተሰቦችዎና ቡድኖችዎ
+waits	ማረጋገጫ በመጠበቅ ላይ
+not_in	ከአሁን በኋላ በውስጡ አይደሉም
+shown_now	አሁን የሚታየው
+withdraw_ask	ጥያቄው ይመለስ?
+withdraw_why	ከዚያ “%1$s” ን አይቀላቀሉም።
+withdraw	መልስ
+let_in_now	አሁን በ“%1$s” ውስጥ ነዎት
+look_there	ለማየት ይንኩ
+seen_by	በ“%1$s” ውስጥ ያሉ ሁሉ ይህን ማየት ይችላሉ።
+p_people.one	%d ሰው
+p_people.other	%d ሰዎች
+auto_update	በራስ-ሰር አዘምን
+auto_update_what	አዳዲስ ሥሪቶች በWi-Fi ይመጣሉ
+new_version	አዲስ ሥሪት %1$s
+update_now	ለማዘመን ይንኩ
+update_allow	Android አንድ ጊዜ ፈቃድ ይጠይቃል
+updating	በማዘመን ላይ
+update_failed	ማዘመኑ አልተሳካም
+try_again	እንደገና ለመሞከር ይንኩ
+syncs_with	ከ%1$s ጋር በማመሳሰል ላይ
+sync	አመሳስል
+pictures_of	%1$d ከ%2$d ሥዕሎች
+arrived_at	ደርሷል፦ %1$d ከ%2$d
+has_it	ደርሶታል
+not_yet	በመንገድ ላይ
+reply	መልስ ስጥ
+edit_comment	አርትዕ
+edited	ተስተካክሏል
+reply_to	ለ%1$s መልስ ስጥ
+react	በ%1$s ምላሽ ስጥ
+to_gallery	ወደ ሥዕል ማዕከል አስቀምጥ
+in_gallery	ወደ ሥዕል ማዕከል ተቀምጧል
+saving	ወደ ሥዕል ማዕከል %1$d ከ%2$d
+p_not_in_gallery.one	%d ሥዕል ገና ሙሉ በሙሉ አልደረሰም
+p_not_in_gallery.other	%d ሥዕሎች ገና ሙሉ በሙሉ አልደረሱም
+arriving	ሥዕሎች እየደረሱ ነው
+leave	ከ“%1$s” ውጣ
+leave_ask	ከ“%1$s” ይውጡ?
+leave_why	ቤተሰቡ ከዚህ ወዲያውኑ ይጠፋል። ሥዕሎችዎ ከሌሎቹ ጋር ይቆያሉ።
+delete_all	ለሁሉም ሰርዝ
+delete_all_what	ሁሉም ሥዕሎችን ለማስቀመጥ 30 ቀናት ያገኛሉ
+delete_all_ask	“%1$s” ለሁሉም ይሰረዝ?
+delete_all_why	ቤተሰቡ ከዚህ ወዲያውኑ ይጠፋል። በሌሎቹ ስልኮች ላይ ሁሉም አልበሞችና ሥዕሎች በ30 ቀናት ውስጥ ይሰረዛሉ። እስከዚያ ድረስ መመለስ ይችላሉ።
+delete_only	“%1$s” ሰርዝ
+delete_only_ask	“%1$s” ይሰረዝ?
+leave_alone	በዚህ ቤተሰብ ውስጥ ብቻዎን ነዎት። በውስጡ ያሉ ሁሉም አልበሞችና ሥዕሎች ለዘላለም ይጠፋሉ።
+delete_here	ከዚህ ስልክ ሰርዝ
+delete_here_ask	“%1$s” ከዚህ ስልክ ይሰረዝ?
+delete_here_why	ከአሁን በኋላ በዚህ ቤተሰብ ውስጥ አይደሉም። እዚህ ያለው ለዘላለም ይጠፋል። ሌሎቹ ሁሉንም ይይዛሉ።
+delete_yes	ሰርዝ
+heir	ዋና አስተዳዳሪ ማን ይሁን?
+heir_why	እስካሁን እርስዎ ነዎት። አንድ ሰው “%1$s” ን ማስቀጠል አለበት።
+leave_heir	%1$s ዋና አስተዳዳሪ ይሆናል።
+leaving	በመውጣት ላይ
+leaving_why	ሌሎቹ እስኪያውቁና ሁሉም ሥዕሎች እስኪደርሳቸው ከበስተጀርባ ይቀጥላል። ከዚያ እዚህ ያለው ሁሉ በራሱ ይሰረዛል።
+ending	በመሰረዝ ላይ
+delete_now	አሁን ከዚህ ሰርዝ
+stay	ቤተሰቡን አቆይ
+rename_family	የቤተሰቡን ስም ቀይር
+has_left	%1$s ከቤተሰቡ ወጥቷል
+ends_title	“%1$s” እየተሰረዘ ነው
+ends_soon	ማቆየት የሚፈልጉትን ያስቀምጡ።
+p_leave_only.one	%d ሥዕል እስካሁን በዚህ ስልክ ላይ ብቻ ነው። ከበስተጀርባ ወደ ሌሎቹ መሄዱን ይቀጥላል።
+p_leave_only.other	%d ሥዕሎች እስካሁን በዚህ ስልክ ላይ ብቻ ናቸው። ከበስተጀርባ ወደ ሌሎቹ መሄዳቸውን ይቀጥላሉ።
+p_ends_in.one	በ%d ቀን ውስጥ ለሁሉም ይጠፋል።
+p_ends_in.other	በ%d ቀናት ውስጥ ለሁሉም ይጠፋል።
+p_now_loses.one	ሌላ ማንም ገና ስለሌለው %d ሥዕል ይጠፋ ነበር።
+p_now_loses.other	ሌላ ማንም ገና ስለሌላቸው %d ሥዕሎች ይጠፉ ነበር።
+support	Leporelloን ደግፍ
+support_what	ትንሽ ልገሳ
+support_why	Leporello ነጻ ነው፣ ማስታወቂያ የለውም፣ ውሂብም አይሸጥም። ትንሽ ልገሳ እንዲቀጥል ይረዳል።
+copy	ቅዳ
+copied	ተቀድቷል
+as_text	እንደ ጽሑፍ አጋራ
+brightness	ብሩህነት
+own_in	“%1$s” ይጨመር?
+own_in_why	የእርስዎ ይሆናል፣ ሁሉንም ያያል። አሁን እርስዎ ራስዎ መሣሪያ እየጨመሩ ከሆነ ብቻ ያረጋግጡ።
+almost_own	ይህን መሣሪያ በሌላኛው ላይ ያረጋግጡ። መተግበሪያውን መዝጋት ይችላሉ።
+g_f54abc	የግብዣው ኮድ
+g_491957	ካሜራው አሁን አይሠራም። በምትኩ የኮዱን ሥዕል ይክፈቱ።
+g_6b38ed	በስልኩ ላይ ያለውን ኮድ በካሜራው ፊት ይያዙ። ደማቅ ነጥብ ብቻ ካዩ ከታች ባለው ተንሸራታች ብርሃኑን ይቀንሱ።
+g_308e60	ኮድ ቃኝ
+g_4dacae	Leporello ያለ መስኮት አስቀድሞ እየሠራ ነው።
+g_fdf8a1	ዋናው ፋይል ገና ሙሉ በሙሉ አልደረሰም።
+g_a3eae5	ይህ ቅርጸት እዚህ ሊነበብ አይችልም።
+g_71e27a	%-d %B %Y
+g_df99e8	ገና ባዶ ነው
+g_fcb48f	ሥዕሎችን ወይም ቪዲዮዎችን ወደዚህ ይጎትቱ ወይም በመደመር ምልክቱ ይክፈቱ።
+g_4cadb0	ምንም ውጤት አልተገኘም
+g_c4b86f	አልበም፣ ወር ወይም ሰው ይፈልጉ።
+g_3a54aa	%A፣ %-d %B %Y
+g_d534be	ቪዲዮ
+g_d84eeb	ፎቶ
+g_c550bf	ለአልበሙ ጽሑፍ
+g_13e71f	ጽሑፍ ጻፍ
+g_ce27a4	እስካሁን አስተያየት የለም
+g_b9509b	አስተያየት ጻፍ
+g_f6f468	ላክ
+g_ee0eaa	እዚህ ሊታይ አይችልም
+g_4b5cfc	ዋናው ፋይል እዚህ አለ፣ ማስቀመጥም ይቻላል።
+g_ad260c	ቀዳሚ ሥዕል
+g_d885cc	ቀጣይ ሥዕል
+g_61a1e4	ዋናውን ፋይል አስቀምጥ
+g_355f79	አስተያየቶች
+g_7fd909	ዋናው ፋይል ተቀምጧል
+g_efb503	እስካሁን አልበም የለም
+g_2cea27	ሥዕል
+g_752f50	ሥዕሎች
+g_9cb87b	ወደዚህ አልበም ሥዕሎች ጨምር
+g_243092	አዲስ አልበም
+g_475949	ፍጠር
+g_dcd1d5	ስም
+g_94c70a	ፎቶዎችዎ፣ በመሣሪያዎችዎ ላይ ብቻ።
+g_1c2686	ለሁሉም ሰርዝ
+g_1fd9ae	ጋብዝ
+g_e4bb9f	ፍጠር
+g_fd30fe	ተቀላቀል
+g_f1c553	የቤተሰቡን ስም ቀይር
+g_b14bf1	መቀላቀል ይፈልጋሉ
+g_e6b752	አዲሱ መሣሪያዎ ነው?
+g_340ad7	በ{} የተጋበዘ
+g_55cc67	ዋና አስተዳዳሪ
+g_0ad460	ሥዕሎችን በመለዋወጥ ላይ
+g_baf223	ሁሉም አለው
+g_d0bde7	1 ሥዕል ቀርቷል
+g_1456c4	{} ሥዕሎች ቀርተዋል
+g_bb0347	እርስዎ
+g_0d21bd	መስመር ላይ
+g_47cefe	ሌላ ቤተሰብ ወይም ቡድን
+g_ce0640	ከራሱ ሰዎችና አልበሞች ጋር
+g_ce1211	“{}” ከዚህ መሣሪያ ሰርዝ
+g_6ce372	“{}” ሰርዝ
+g_15bcab	ከ“{}” ውጣ
+g_347443	“{}” ይጨመር?
+g_bdd482	የእርስዎ ይሆናል፣ ሁሉንም ያያል። አሁን እርስዎ ራስዎ መሣሪያ እየጨመሩ ከሆነ ብቻ ያረጋግጡ።
+g_0d8010	{} ይግባ?
+g_90ec61	በ{1} የተጋበዘ። ከዚያ {0} የ“{2}” ፎቶዎችን በሙሉ ያያል።
+g_73b6e4	በኋላ
+g_a2d285	አትቀበል
+g_9fd728	ጨምር
+g_967e07	አስገባ
+g_19766e	ይቅር
+g_a3ec52	“{}” ከዚህ መሣሪያ ይሰረዝ?
+g_0f78dc	ከአሁን በኋላ በዚህ ቤተሰብ ውስጥ አይደሉም። እዚህ ያለው ለዘላለም ይጠፋል። ሌሎቹ ሁሉንም ይይዛሉ።
+g_e2d0a5	ሰርዝ
+g_ebad8b	“{}” ይሰረዝ?
+g_4290bd	በዚህ ቤተሰብ ውስጥ ብቻዎን ነዎት። በውስጡ ያሉ ሁሉም አልበሞችና ሥዕሎች ለዘላለም ይጠፋሉ።
+g_fb1b7f	ቤተሰቡ ከዚህ ወዲያውኑ ይጠፋል። ሥዕሎችዎ ከሌሎቹ ጋር ይቆያሉ።
+g_9d1b6c	 1 ሥዕል እስካሁን በዚህ መሣሪያ ላይ ብቻ ነው። ከበስተጀርባ ወደ ሌሎቹ መሄዱን ይቀጥላል።
+g_3c1c72	 {} ሥዕሎች እስካሁን በዚህ መሣሪያ ላይ ብቻ ናቸው። ከበስተጀርባ ወደ ሌሎቹ መሄዳቸውን ይቀጥላሉ።
+g_3cfda5	ከ“{}” ይውጡ?
+g_fc6e4a	ውጣ
+g_18623d	አዲስ ዋና አስተዳዳሪ
+g_708fae	“{}” ለሁሉም ይሰረዝ?
+g_0232a7	ቤተሰቡ ከዚህ ወዲያውኑ ይጠፋል። በሌሎቹ መሣሪያዎች ላይ ሁሉም አልበሞችና ሥዕሎች በ30 ቀናት ውስጥ ይሰረዛሉ። እስከዚያ ድረስ መመለስ ይችላሉ።
+g_9cd26b	ስምዎ
+g_52d0db	ስምና ሥዕል
+g_11a676	ተከናውኗል
+g_19f6e7	የቤተሰቡ ወይም የቡድኑ ስም
+g_cc036a	አስተዳዳሪነት አንሳ
+g_0da0b3	ዋና ኃላፊነቱ ለ{} ይተላለፍ?
+g_62139f	መልሶ ሊሰጥዎ የሚችለው {} ብቻ ነው። እርስዎ አስተዳዳሪ ሆነው ይቆያሉ።
+g_e54e55	አስረክብ
+g_9f0276	ዋና ኃላፊነቱን አስረክብ…
+g_f60d9e	አስተዳዳሪ አድርግ
+g_9861b6	{} ይወገድ?
+g_c538ca	{} እስካሁን የደረሰውን ይይዛል፣ ግን አዲስ አይደርሰውም።
+g_c3812f	አስወግድ
+g_708d25	አስወግድ…
+g_5af3f8	{} ን አስተዳድር
+g_d31e23	እንደ ጽሑፍ ቅዳ
+g_dd69a6	በሌላኛው መሣሪያ ላይ በLeporello ይቃኙት። ግብዣው ለአንድ ሰው ነው፣ በኋላም እርስዎ ያረጋግጡታል።
+g_af4ea0	ግብዣ
+g_a4c64c	ግብዣው ተቀድቷል
+g_870a17	የቤተሰቡን አዳዲስ ሥዕሎች ተቀበል
+g_fc70e2	ቤተሰብ ፍጠር
+g_248911	ግብዣው ከአሁን በኋላ አይሠራም
+g_d5ba5f	አስቀድሞ ጥቅም ላይ ውሏል ወይም በጣም ቆይቷል። በ“{}” አዲስ ይጠይቁ።
+g_50f2ec	ሊያልቅ ነው
+g_9c3452	ይህን መሣሪያ በሌላኛው ላይ ያረጋግጡ።
+g_4f90bd	የ“{}” አስተዳዳሪ አሁንም እርስዎን ማረጋገጥ አለበት።
+g_6d0d18	የራስዎን ሥዕል ይምረጡ
+g_41ce87	ሥዕል አስወግድ
+g_7cbf9c	ይህ ሥዕል ሊነበብ አይችልም።
+g_46b4bf	የግብዣውን ኮድ ይቃኙ፣ ሥዕሉን ይክፈቱ ወይም እንደ ጽሑፍ ይለጥፉ።
+g_69cd7e	ሥዕል ክፈት
+g_10969f	በካሜራ ቃኝ
+g_8b561c	{} ወደ “{}” ይጋብዝዎታል።
+g_bd1b93	በዚህ ሥዕል ውስጥ ኮድ የለም።
+g_1227db	አስተዳዳሪ አሁንም እርስዎን ማረጋገጥ አለበት።
+g_a9b719	{} ጽሑፍዎን ቀይሯል
+g_eb25bd	ጽሑፍ አርትዕ
+g_71988c	ጽሑፍ
+g_40c842	በ{} የተደረጉ ለውጦች
+g_4d2c53	ጽሑፌን መልስ
+g_fa6730	እሺ
+g_a45446	“{0}” በ{1} ቀናት ውስጥ ለሁሉም ይሰረዛል። ማቆየት የሚፈልጉትን ያስቀምጡ።
+g_39aa38	ግብዣው ከአሁን በኋላ አይሠራም
+g_ce5603	ማረጋገጫ በመጠበቅ ላይ
+g_5f784e	በመሰረዝ ላይ
+g_7a2ddf	በመውጣት ላይ
+g_19fba0	ዜና
+g_7fb8c3	በ{} ቀናት ውስጥ ለሁሉም ይጠፋል።
+g_31b0ad	ሌሎቹ እስኪያውቁና ሁሉም ሥዕሎች እስኪደርሳቸው ከበስተጀርባ ይቀጥላል። ከዚያ እዚህ ያለው ሁሉ በራሱ ይሰረዛል።
+g_964725	ሌሎቹ ሁሉም ሥዕሎች እስኪደርሳቸው ከበስተጀርባ ይቀጥላል። ከእነሱ {} ሌላ ማንም ገና የለውም፣ አሁን ከሆነ ይጠፋሉ።
+g_7d9eb7	ዝጋ
+g_51cc46	አሁን ከዚህ ሰርዝ
+g_4acc2d	ቤተሰቡን አቆይ
+g_974283	ጥያቄው ይመለስ?
+g_afc7f9	ከዚያ “{}” ን አይቀላቀሉም።
+g_164546	መልስ
+g_05248f	{} መቀላቀል ይፈልጋል
+g_4909e4	{} ከ{} ተጨምሯል
+g_37096c	1 አዲስ ሥዕል
+g_c350df	{} አዳዲስ ሥዕሎች
+g_54cadb	_ሲገቡ አስጀምር
+g_aee09a	_የቁልፍ ሰሌዳ አቋራጮች
+g_7827e2	_ስለ Leporello
+g_8e6e1e	_ውጣ
+g_5153a5	Leporello መጀመር አይችልም
+g_5e3147	ፎቶዎች
+g_57bca6	አልበሞች
+g_bd2d67	ቤተሰብ
+g_65f172	አልበም፣ ወር ወይም ሰው
+g_e5f307	_አዲስ አልበም…
+g_424810	ሥዕሎች ጨምር
+g_d47d7c	ተጨማሪ
+g_35f989	ዋና ምናሌ
+g_49c266	ፈልግ
+g_e23e04	ቤተሰቦች
+g_410763	የተገደበ ዳታ፦ ዋና ፋይሎች ሌላ አውታረ መረብ እየጠበቁ ነው
+g_2fa9c5	ቢሆንም ጫን
+g_6ee8f7	ከአሁን ጀምሮ Leporello ከገቡ በኋላም ሥዕሎችን ይቀበላል
+g_c461db	ሙሉ ማያ ገጽ
+g_59cdaa	የቁልፍ ሰሌዳ አቋራጮች
+g_b3eb37	ውጣ

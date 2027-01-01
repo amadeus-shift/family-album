@@ -1,0 +1,540 @@
+photos	Fotografije
+albums	Albumi
+family	Družina
+trip	Izlet
+trip_end	Konec: %1$s
+open	Odpri
+close	Zapri
+photo_on	Fotografija, %1$s
+video_on	Videoposnetek, %1$s
+range	%1$s – %2$s
+back	Nazaj
+info	Podatki
+loading	Nalaganje izvirnika
+taken	Posneto
+added_by	Dodal(a)
+album	Album
+no_album	Brez
+size	Velikost
+invite	Povabi
+invitation	Povabilo
+scan	Skeniraj z drugim telefonom.
+then_you	Nato potrdiš.
+then_admin	Nato potrdi skrbnik.
+qr	QR koda povabila
+wants_in	%1$s se želi pridružiti
+invited_by	Povabilo od: %1$s
+sees_all	%1$s bo nato videl(a) vse fotografije družine.
+admin_decides	Skrbnik mora še potrditi: %1$s.
+let_in	Potrdi: %1$s
+confirm	Potrdi
+decline	Zavrni
+you	%1$s (ti)
+admin	Skrbnik
+founded	Ustanovitev družine
+complete	Ima vse
+just_joined	Novo v družini
+make_admin	Naredi za skrbnika
+make_admin_what	Lahko potrjuje in briše za vse
+no_admin	Odvzemi vlogo skrbnika
+no_admin_what	Ostane v družini
+remove	Odstrani iz družine
+remove_what	Ne dobi več nič novega
+remove_ask	Odstranim: %1$s?
+remove_why	%1$s obdrži že prejete fotografije, a ne dobi nič novega.
+remove_yes	Odstrani
+cancel	Prekliči
+no_lock	Tvoj telefon nima zaklepa zaslona
+no_lock_why	Brez njega lahko vsak s tvojim telefonom spusti ljudi v družino.
+set_lock	Nastavi zaklep
+app_line	Tvoje fotografije, samo na tvojih napravah.
+found	Ustanovi družino
+join	Pridruži se
+preparing	Priprava · %1$d od %2$d MB
+no_internet	Ni interneta
+no_internet_why	Za pripravo je enkrat potreben internet. Nato se nadaljuje sama.
+volla_ask	Se povežem z Volla Cloud?
+volla_why	Na tem telefonu že deluje. To varčuje s prostorom in baterijo.
+volla_yes	Poveži
+volla_no	Brez Volla Cloud
+your_name	Tvoje ime
+your_family	Ime družine ali skupine
+name_face	Ime in slika
+choose_face	Izberi svojo sliko
+remove_face	Odstrani sliko
+face_unreadable	Te slike ni mogoče prebrati.
+name_hint	Tako te vidijo drugi, na primer Mami ali Lina.
+scan_hint	Kodo druge osebe drži v okvirju.
+scan_wrong	To ni povabilo za Leporello.
+camera_why	Za skeniranje kode aplikacija potrebuje kamero.
+camera_allow	Dovoli kamero
+invitation_from	Povabilo od: %1$s
+pictures_label	Slike
+needs	Album potrebuje
+free	Prosto na telefonu
+soon	Skoraj
+coming	Slike prihajajo postopoma, najhitreje prek Wi-Fi.
+too_little	Manjka %1$s. Dokler ni prostora, novi izvirniki čakajo.
+be_there	Zraven sem
+almost	Skoraj
+almost_why	Skrbnik skupine »%1$s« te mora še potrditi. Aplikacijo lahko zapreš.
+spent	Povabilo ni več veljavno
+spent_why	Že je uporabljeno ali prestaro. V »%1$s« prosi za novo.
+scan_new	Skeniraj novo
+dismiss	Opusti
+select	Izberi
+into_album	V album
+share	Deli
+delete	Izbriši
+delete_why	Izginejo vsem v družini. Tega ni mogoče razveljaviti.
+new_album	Nov album
+new_album_what	Izlet ali priložnost
+album_name	Ime albuma
+create_album	Ustvari album
+fits_date	Ustreza datumu
+last_used	Nazadnje uporabljen
+only_timeline	Samo časovnica
+only_timeline_what	Brez albuma
+no_albums	Ni še albumov
+no_albums_why	Dodaj slike in izberi »Nov album«.
+fetch_ask	Pridobim »%1$s« nazaj?
+fetch_why	Na tem telefonu potrebuje %1$s.
+fetch	Pridobi
+not_here	Ni na tem telefonu · %1$s
+empty	Še prazno
+write_text	Napiši besedilo
+edit_text	Uredi besedilo
+text_changed	%1$s – sprememba tvojega besedila
+look	Poglej
+look_changes	Oglej si spremembe
+done	Končano
+more	Več
+rename	Preimenuj
+delete_album_ask	Izbrišem »%1$s« za vse?
+export	Izvozi
+export_what	Za tisk ali za spomin
+drop	Odstrani s tega telefona
+drop_what	Sprosti %1$s
+drop_ask	Odstranim s tega telefona?
+drop_why	To sprosti %1$s. Družina obdrži »%2$s« in lahko ga dobiš nazaj.
+only_admin	Samo kot skrbnik
+search	Išči
+search_hint	Album, mesec ali oseba
+remove_filter	Odstrani filter
+videos	Videoposnetki
+people	Osebe
+years	Leta
+kind	Vrsta
+nothing_found	Ni zadetkov
+p_new_comments.one	%d nov komentar
+p_new_comments.two	%d nova komentarja
+p_new_comments.few	%d novi komentarji
+p_new_comments.other	%d novih komentarjev
+new_pictures	Novo
+settings	Nastavitve
+your_devices	Tvoje naprave
+background	Prejemaj v ozadju
+background_what	Tudi po vklopu telefona
+mobile_data	Uporabljaj mobilne podatke
+mobile_data_what	Sicer v ozadju samo Wi-Fi
+storage	Shramba
+used_free	Zasedeno %1$s · prosto %2$s
+bin	Koš
+notices	Obvestila
+in_android	Nastavi v Androidu
+about	O aplikaciji Leporello
+version	Različica %1$s · Licence
+leave_yes	Zapusti
+storage_used	zaseda album na tem telefonu
+storage_free	%1$s prosto
+by_album	Po albumih
+loose	Brez albuma %1$d
+storage_hint	Dotakni se, da album odstraniš s tega telefona. Družina ga obdrži.
+this_device	Ta naprava
+other_device	Druga naprava
+since	Od: %1$s
+add_device	Dodaj napravo
+device_hint	Za tvojo drugo napravo. Koda velja 10 minut.
+sign_out_ask	Odjavim to napravo?
+sign_out_why	Ne dobi več nič novega. Odjavi jo šele, ko je vse prispelo sem.
+sign_out	Odjavi
+bin_empty	Koš je prazen.
+bin_hint	Dotakni se, da obnoviš album.
+bin_hint_member	Album lahko obnovi skrbnik.
+restore_ask	Obnovim »%1$s«?
+restore_why	Vsi ga bodo spet videli.
+restore	Obnovi
+about_text	Slike so shranjene šifrirano in samo na napravah tvoje družine. Brez računa, oblaka in oglasov.
+built_with	Izdelano z
+changes	Spremembe
+by	avtor: %1$s
+fine	Videti je dobro
+my_text_back	Vrni moje besedilo
+book	Fotoknjiga (PDF)
+book_what	Strani, pripravljene za tisk
+originals	Izvirniki
+originals_what	Vse fotografije in videi v mapi
+not_encrypted	Izvožene datoteke niso več šifrirane.
+exporting	Izvažanje. Pusti aplikacijo odprto.
+exported	Izvoženo
+export_failed	Ni uspelo. Je dovolj prostora?
+save_pdf	Shrani PDF
+comments_in_book	Komentarji: %1$d od %2$d
+which_comments	Kateri komentarji gredo v knjigo?
+comments	Komentarji
+no_comments	Še ni nobenega. Napiši prvega.
+write_comment	Napiši komentar
+send	Pošlji
+delete_comment	Izbrišem komentar?
+today	danes
+yesterday	včeraj
+play	Predvajaj
+pause	Premor
+other_album	Drug album
+as_cover	Uporabi za naslovnico
+cannot_show	Ta telefon ne more prikazati izvirnika. Lahko ga deliš ali izvoziš.
+empty_title	Še prazno
+empty_why	Dodaj prve slike ali povabi družino.
+add_pictures	Dodaj slike
+removed_title	Nisi več v »%1$s«
+removed_why	Kar je tu, ostane. Nič novega ne pride.
+added	Dodano
+almost_full	Shramba je skoraj polna
+almost_full_why	Nove slike čakajo. Odstrani albume s telefona, da bo prostor.
+no_net	Ni omrežja
+no_net_why	Nove slike se pošljejo, ko bo povezava spet na voljo.
+joined	Novo v družini: %1$s
+new_device	%1$s ima novo napravo
+new_device_why	Če se ti zdi narobe, vprašaj.
+was_removed	%1$s odstranjuje: %2$s
+and	%1$s in %2$s
+make_trip	Naj bo to izlet?
+head	Glavni skrbnik
+takeover	Zahtevan prevzem
+take_over	Postani glavni skrbnik
+take_back	Umakni prošnjo
+may_take_over	Kot skrbnik lahko prosiš za glavno vlogo.
+head_away	%1$s – odsotnost %2$d dni
+hand_over	Predaj glavno vlogo
+hand_over_what	Ostaneš skrbnik
+stay_head	Ustavi, ostanem
+back_again	Spet si tu
+let_take_over	Pusti prevzeti: %1$s
+notice_confirm	Povabilo od: %1$s. Dotakni se za potrditev.
+notice_takeover	Prošnja od: %1$s. Dotakni se za ogled.
+p_pictures.one	%1$d slika
+p_pictures.two	%1$d sliki
+p_pictures.few	%1$d slike
+p_pictures.other	%1$d slik
+p_on_the_way.one	%1$d slika na poti
+p_on_the_way.two	%1$d sliki na poti
+p_on_the_way.few	%1$d slike na poti
+p_on_the_way.other	%1$d slik na poti
+p_away.one	Ni bilo videti %1$d dan
+p_away.two	Ni bilo videti %1$d dneva
+p_away.few	Ni bilo videti %1$d dni
+p_away.other	Ni bilo videti %1$d dni
+p_move.one	Premakni %1$d sliko
+p_move.two	Premakni %1$d sliki
+p_move.few	Premakni %1$d slike
+p_move.other	Premakni %1$d slik
+p_add.one	Dodaj %1$d sliko
+p_add.two	Dodaj %1$d sliki
+p_add.few	Dodaj %1$d slike
+p_add.other	Dodaj %1$d slik
+p_delete_ask.one	Izbrišem %1$d sliko za vse?
+p_delete_ask.two	Izbrišem %1$d sliki za vse?
+p_delete_ask.few	Izbrišem %1$d slike za vse?
+p_delete_ask.other	Izbrišem %1$d slik za vse?
+p_delete_album_why.one	%1$d slika izgine vsem. Skrbniki lahko album obnovijo še 30 dni.
+p_delete_album_why.two	%1$d sliki izgineta vsem. Skrbniki lahko album obnovijo še 30 dni.
+p_delete_album_why.few	%1$d slike izginejo vsem. Skrbniki lahko album obnovijo še 30 dni.
+p_delete_album_why.other	%1$d slik izgine vsem. Skrbniki lahko album obnovijo še 30 dni.
+p_devices.one	%1$d naprava
+p_devices.two	%1$d napravi
+p_devices.few	%1$d naprave
+p_devices.other	%1$d naprav
+p_gone_in.one	Dokončno izgine čez %1$d dan
+p_gone_in.two	Dokončno izgine čez %1$d dneva
+p_gone_in.few	Dokončno izgine čez %1$d dni
+p_gone_in.other	Dokončno izgine čez %1$d dni
+p_pages.one	%1$d stran · A4 · dan za dnem
+p_pages.two	%1$d strani · A4 · dan za dnem
+p_pages.few	%1$d strani · A4 · dan za dnem
+p_pages.other	%1$d strani · A4 · dan za dnem
+p_adding.one	Dodano %1$d od %2$d
+p_adding.two	Dodano %1$d od %2$d
+p_adding.few	Dodano %1$d od %2$d
+p_adding.other	Dodano %1$d od %2$d
+p_not_added.one	%1$d datoteka ni uspela
+p_not_added.two	%1$d datoteki nista uspeli
+p_not_added.few	%1$d datoteke niso uspele
+p_not_added.other	%1$d datotek ni uspelo
+p_pictures_from.one	%1$d slika od: %2$s
+p_pictures_from.two	%1$d sliki od: %2$s
+p_pictures_from.few	%1$d slike od: %2$s
+p_pictures_from.other	%1$d slik od: %2$s
+p_takeover_why.one	%1$s čez %2$d dan postane glavni skrbnik, če %3$s tega ne ustavi.
+p_takeover_why.two	%1$s čez %2$d dneva postane glavni skrbnik, če %3$s tega ne ustavi.
+p_takeover_why.few	%1$s čez %2$d dni postane glavni skrbnik, če %3$s tega ne ustavi.
+p_takeover_why.other	%1$s čez %2$d dni postane glavni skrbnik, če %3$s tega ne ustavi.
+p_back_again_why.one	%1$s prosi za vlogo glavnega skrbnika. Brez tvojega ugovora se to zgodi čez %2$d dan.
+p_back_again_why.two	%1$s prosi za vlogo glavnega skrbnika. Brez tvojega ugovora se to zgodi čez %2$d dneva.
+p_back_again_why.few	%1$s prosi za vlogo glavnega skrbnika. Brez tvojega ugovora se to zgodi čez %2$d dni.
+p_back_again_why.other	%1$s prosi za vlogo glavnega skrbnika. Brez tvojega ugovora se to zgodi čez %2$d dni.
+p_albums.one	%1$d album
+p_albums.two	%1$d albuma
+p_albums.few	%1$d albumi
+p_albums.other	%1$d albumov
+further	Še ena družina ali skupina
+found_further	Ustanovi družino ali skupino
+found_new	Ustanovi
+found_new_what	S svojimi ljudmi in albumi
+join_what	Skeniraj povabilo
+families	Tvoje družine in skupine
+waits	Čaka na potrditev
+not_in	Nisi več v njej
+shown_now	Trenutno prikazana
+withdraw_ask	Umaknem prošnjo?
+withdraw_why	Potem se ne pridružiš »%1$s«.
+withdraw	Umakni
+let_in_now	Zdaj si v »%1$s«
+look_there	Dotakni se za ogled
+seen_by	To vidijo vsi v »%1$s«.
+p_people.one	%d oseba
+p_people.two	%d osebi
+p_people.few	%d osebe
+p_people.other	%d oseb
+auto_update	Samodejno posodabljaj
+auto_update_what	Nove različice pridejo prek Wi-Fi
+new_version	Nova različica %1$s
+update_now	Dotakni se za posodobitev
+update_allow	Android enkrat vpraša za dovoljenje
+updating	Posodabljanje
+update_failed	Posodobitev ni uspela
+try_again	Dotakni se za nov poskus
+syncs_with	Sinhronizacija z: %1$s
+sync	Sinhroniziraj
+pictures_of	%1$d od %2$d slik
+arrived_at	Prispelo: %1$d od %2$d
+has_it	Že ima
+not_yet	Na poti
+reply	Odgovori
+edit_comment	Uredi
+edited	urejeno
+reply_to	Odgovori: %1$s
+react	Odzovi se z %1$s
+to_gallery	Shrani v galerijo
+in_gallery	Shranjeno v galerijo
+saving	%1$d od %2$d v galerijo
+p_not_in_gallery.one	%d slika še ni v celoti tukaj
+p_not_in_gallery.two	%d sliki še nista v celoti tukaj
+p_not_in_gallery.few	%d slike še niso v celoti tukaj
+p_not_in_gallery.other	%d slik še ni v celoti tukaj
+arriving	Prihajajo slike
+leave	Zapusti »%1$s«
+leave_ask	Zapustim »%1$s«?
+leave_why	Družina takoj izgine od tukaj. Tvoje slike ostanejo pri drugih.
+delete_all	Izbriši za vse
+delete_all_what	Vsi imajo 30 dni, da shranijo slike
+delete_all_ask	Izbrišem »%1$s« za vse?
+delete_all_why	Družina takoj izgine od tukaj. Na telefonih drugih se vsi albumi in slike izbrišejo čez 30 dni. Do takrat lahko to prekličeš.
+delete_only	Izbriši »%1$s«
+delete_only_ask	Izbrišem »%1$s«?
+leave_alone	V tej družini si samo ti. Vsi albumi in slike bodo za vedno izginili.
+delete_here	Izbriši s tega telefona
+delete_here_ask	Izbrišem »%1$s« s tega telefona?
+delete_here_why	Nisi več v tej družini. Kar je tu, bo za vedno izginilo. Drugi obdržijo vse.
+delete_yes	Izbriši
+heir	Kdo bo glavni skrbnik?
+heir_why	Za zdaj si to ti. Nekdo mora voditi »%1$s« naprej.
+leave_heir	%1$s postane glavni skrbnik.
+leaving	Zapuščanje
+leaving_why	Poteka v ozadju, dokler drugi ne izvedo in nimajo vseh slik. Nato se tu vse samo izbriše.
+ending	Brisanje
+delete_now	Izbriši od tukaj zdaj
+stay	Obdrži družino
+rename_family	Preimenuj družino
+has_left	%1$s ni več v družini
+ends_title	»%1$s« se briše
+ends_soon	Shrani, kar želiš obdržati.
+p_leave_only.one	%d slika je za zdaj samo na tem telefonu. V ozadju bo še prišla do drugih.
+p_leave_only.two	%d sliki sta za zdaj samo na tem telefonu. V ozadju bosta še prišli do drugih.
+p_leave_only.few	%d slike so za zdaj samo na tem telefonu. V ozadju bodo še prišle do drugih.
+p_leave_only.other	%d slik je za zdaj samo na tem telefonu. V ozadju bodo še prišle do drugih.
+p_ends_in.one	Za vse izgine čez %d dan.
+p_ends_in.two	Za vse izgine čez %d dneva.
+p_ends_in.few	Za vse izgine čez %d dni.
+p_ends_in.other	Za vse izgine čez %d dni.
+p_now_loses.one	%d slika bi se izgubila, ker je nima še nihče drug.
+p_now_loses.two	%d sliki bi se izgubili, ker ju nima še nihče drug.
+p_now_loses.few	%d slike bi se izgubile, ker jih nima še nihče drug.
+p_now_loses.other	%d slik bi se izgubilo, ker jih nima še nihče drug.
+support	Podpri Leporello
+support_what	Majhen prispevek
+support_why	Leporello je brezplačen, brez oglasov in brez prodaje podatkov. Majhen prispevek mu pomaga naprej.
+copy	Kopiraj
+copied	Kopirano
+as_text	Deli kot besedilo
+brightness	Svetlost
+own_in	Dodam »%1$s«?
+own_in_why	Pripadala bo tebi in videla vse. Potrdi samo, če prav zdaj sam(a) dodajaš napravo.
+almost_own	Potrdi to napravo na svoji drugi. Aplikacijo lahko zapreš.
+g_f54abc	Koda povabila
+g_491957	Kamera trenutno ne deluje. Raje odpri sliko kode.
+g_6b38ed	Kodo na telefonu drži pred kamero. Če vidiš le svetlo liso, jo zatemni z drsnikom spodaj.
+g_308e60	Skeniraj kodo
+g_4dacae	Leporello že teče brez okna.
+g_fdf8a1	Izvirnik še ni v celoti prispel.
+g_a3eae5	Te oblike tu ni mogoče prebrati.
+g_71e27a	%-d. %B %Y
+g_df99e8	Še prazno
+g_fcb48f	Povleci slike ali videe sem ali jih odpri s plusom.
+g_4cadb0	Ni zadetkov
+g_c4b86f	Poišči album, mesec ali osebo.
+g_3a54aa	%A, %-d. %B %Y
+g_d534be	Videoposnetek
+g_d84eeb	Fotografija
+g_c550bf	Besedilo za album
+g_13e71f	Napiši besedilo
+g_ce27a4	Ni še komentarjev
+g_b9509b	Napiši komentar
+g_f6f468	Pošlji
+g_ee0eaa	Tu ni mogoče prikazati
+g_4b5cfc	Izvirnik je tu in ga je mogoče shraniti.
+g_ad260c	Prejšnja slika
+g_d885cc	Naslednja slika
+g_61a1e4	Shrani izvirnik
+g_355f79	Komentarji
+g_7fd909	Izvirnik shranjen
+g_efb503	Ni še albumov
+g_2cea27	slika
+g_752f50	slike
+g_9cb87b	Dodaj slike v ta album
+g_243092	Nov album
+g_475949	Ustvari
+g_dcd1d5	Ime
+g_94c70a	Tvoje fotografije, samo na tvojih napravah.
+g_1c2686	Izbriši za vse
+g_1fd9ae	Povabi
+g_e4bb9f	Ustanovi
+g_fd30fe	Pridruži se
+g_f1c553	Preimenuj družino
+g_b14bf1	Želijo se pridružiti
+g_e6b752	Tvoja nova naprava?
+g_340ad7	Povabilo od: {}
+g_55cc67	Glavni skrbnik
+g_0ad460	Izmenjava slik
+g_baf223	Ima vse
+g_d0bde7	Še 1 slika
+g_1456c4	Preostale slike: {}
+g_bb0347	ti
+g_0d21bd	Na spletu
+g_47cefe	Še ena družina ali skupina
+g_ce0640	S svojimi ljudmi in albumi
+g_ce1211	Izbriši »{}« s te naprave
+g_6ce372	Izbriši »{}«
+g_15bcab	Zapusti »{}«
+g_347443	Dodam »{}«?
+g_bdd482	Pripadala bo tebi in videla vse. Potrdi samo, če prav zdaj sam(a) dodajaš napravo.
+g_0d8010	Spustim noter: {}?
+g_90ec61	Povabilo od: {1}. {0} bo nato videl(a) vse fotografije »{2}«.
+g_73b6e4	Pozneje
+g_a2d285	Zavrni
+g_9fd728	Dodaj
+g_967e07	Spusti noter
+g_19766e	Prekliči
+g_a3ec52	Izbrišem »{}« s te naprave?
+g_0f78dc	Nisi več v tej družini. Kar je tu, bo za vedno izginilo. Drugi obdržijo vse.
+g_e2d0a5	Izbriši
+g_ebad8b	Izbrišem »{}«?
+g_4290bd	V tej družini si samo ti. Vsi albumi in slike bodo za vedno izginili.
+g_fb1b7f	Družina takoj izgine od tukaj. Tvoje slike ostanejo pri drugih.
+g_9d1b6c	 1 slika je za zdaj samo na tej napravi. V ozadju bo še prišla do drugih.
+g_3c1c72	 Slike samo na tej napravi: {}. V ozadju bodo še prišle do drugih.
+g_3cfda5	Zapustim »{}«?
+g_fc6e4a	Zapusti
+g_18623d	Nov glavni skrbnik
+g_708fae	Izbrišem »{}« za vse?
+g_0232a7	Družina takoj izgine od tukaj. Na napravah drugih se vsi albumi in slike izbrišejo čez 30 dni. Do takrat lahko to prekličeš.
+g_9cd26b	Tvoje ime
+g_52d0db	Ime in slika
+g_11a676	Končano
+g_19f6e7	Ime družine ali skupine
+g_cc036a	Odvzemi vlogo skrbnika
+g_0da0b3	Predam glavno vlogo: {}?
+g_62139f	Nazaj ti jo lahko da samo {}. Ostaneš skrbnik.
+g_e54e55	Predaj
+g_9f0276	Predaj glavno vlogo…
+g_f60d9e	Naredi za skrbnika
+g_9861b6	Odstranim: {}?
+g_c538ca	{} obdrži, kar je že prispelo, a ne dobi nič novega.
+g_c3812f	Odstrani
+g_708d25	Odstrani…
+g_5af3f8	Upravljaj: {}
+g_d31e23	Kopiraj kot besedilo
+g_dd69a6	Skeniraj jo z aplikacijo Leporello na drugi napravi. Povabilo je za eno osebo, ki jo nato potrdiš.
+g_af4ea0	Povabilo
+g_a4c64c	Povabilo kopirano
+g_870a17	Prejemaj nove slike družine
+g_fc70e2	Ustanovi družino
+g_248911	Povabilo ni več veljavno
+g_d5ba5f	Že je uporabljeno ali prestaro. V »{}« prosi za novo.
+g_50f2ec	Skoraj
+g_9c3452	Potrdi to napravo na svoji drugi.
+g_4f90bd	Skrbnik skupine »{}« te mora še potrditi.
+g_6d0d18	Izberi svojo sliko
+g_41ce87	Odstrani sliko
+g_7cbf9c	Te slike ni mogoče prebrati.
+g_46b4bf	Skeniraj kodo povabila, odpri njeno sliko ali jo prilepi kot besedilo.
+g_69cd7e	Odpri sliko
+g_10969f	Skeniraj s kamero
+g_8b561c	{} te vabi v »{}«.
+g_bd1b93	Na tej sliki ni kode.
+g_1227db	Skrbnik te mora še potrditi.
+g_a9b719	{} – sprememba tvojega besedila
+g_eb25bd	Uredi besedilo
+g_71988c	Besedilo
+g_40c842	Spremembe od: {}
+g_4d2c53	Obnovi moje besedilo
+g_fa6730	V redu
+g_a45446	»{0}« se čez {1} dni izbriše za vse. Shrani, kar želiš obdržati.
+g_39aa38	povabilo ni več veljavno
+g_ce5603	čaka na potrditev
+g_5f784e	brisanje
+g_7a2ddf	zapuščanje
+g_19fba0	novosti
+g_7fb8c3	Za vse izgine čez {} dni.
+g_31b0ad	Poteka v ozadju, dokler drugi ne izvedo in nimajo vseh slik. Nato se tu vse samo izbriše.
+g_964725	Poteka v ozadju, dokler drugi nimajo vseh slik. Slike, ki jih nima še nihče drug: {}. Zdaj bi se izgubile.
+g_7d9eb7	Zapri
+g_51cc46	Izbriši od tukaj zdaj
+g_4acc2d	Obdrži družino
+g_974283	Umaknem prošnjo?
+g_afc7f9	Potem se ne pridružiš »{}«.
+g_164546	Umakni
+g_05248f	{} se želi pridružiti
+g_4909e4	Dodano {} od {}
+g_37096c	1 nova slika
+g_c350df	Nove slike: {}
+g_54cadb	Zaženi ob _prijavi
+g_aee09a	_Tipkovne bližnjice
+g_7827e2	_O aplikaciji Leporello
+g_8e6e1e	_Končaj
+g_5153a5	Leporella ni mogoče zagnati
+g_5e3147	Fotografije
+g_57bca6	Albumi
+g_bd2d67	Družina
+g_65f172	Album, mesec ali oseba
+g_e5f307	_Nov album…
+g_424810	Dodaj slike
+g_d47d7c	Več
+g_35f989	Glavni meni
+g_49c266	Išči
+g_e23e04	Družine
+g_410763	Omejeni podatki: izvirniki čakajo na drugo omrežje
+g_2fa9c5	Vseeno naloži
+g_6ee8f7	Leporello zdaj prejema slike tudi po tvoji prijavi
+g_c461db	Celozaslonsko
+g_59cdaa	Tipkovne bližnjice
+g_b3eb37	Končaj

@@ -1,0 +1,158 @@
+Code of the invitation	Gonbidapenaren kodea
+The camera does not work right now. Open a picture of the code instead.	Kamera ez dabil orain. Ireki kodearen irudi bat horren ordez.
+Hold the code on the phone in front of the camera. If you only see a bright spot, dim it with the slider below it.	Jarri telefonoko kodea kameraren aurrean. Orban distiratsu bat baino ikusten ez baduzu, ilundu azpiko graduatzailearekin.
+Scan Code	Eskaneatu kodea
+Leporello is running already without a window.	Leporello martxan dago jada leihorik gabe.
+The original has not arrived completely yet.	Jatorrizkoa ez da oraindik osorik iritsi.
+This format cannot be read here.	Formatu hau ezin da hemen irakurri.
+%-d %B %Y	%Y(e)ko %B %-d
+Still Empty	Hutsik oraindik
+Drag pictures or videos here or open them with the plus.	Arrastatu irudiak edo bideoak hona, edo ireki gehi botoiarekin.
+No Results Found	Emaitzarik ez
+Search for an album, a month or a person.	Bilatu album, hilabete edo pertsona bat.
+%A, %-d %B %Y	%A, %Y(e)ko %B %-d
+Video	Bideoa
+Photo	Argazkia
+Text for the Album	Albumerako testua
+Write Text	Idatzi testua
+No Comments Yet	Iruzkinik ez oraindik
+Write a Comment	Idatzi iruzkin bat
+Send	Bidali
+Cannot Be Shown Here	Ezin da hemen erakutsi
+The original is here and can be saved.	Jatorrizkoa hemen dago eta gorde daiteke.
+Previous Picture	Aurreko irudia
+Next Picture	Hurrengo irudia
+Save Original	Gorde jatorrizkoa
+Comments	Iruzkinak
+Original saved	Jatorrizkoa gordeta
+No Albums Yet	Albumik ez oraindik
+picture	irudi
+pictures	irudi
+Add Pictures to This Album	Gehitu irudiak album honetara
+New Album	Album berria
+Create	Sortu
+Name	Izena
+Your photos, only on your devices.	Zure argazkiak, zuen gailuetan soilik.
+Delete for Everybody	Ezabatu guztientzat
+Invite	Gonbidatu
+Start	Sortu
+Join	Sartu
+Rename Family	Aldatu familiaren izena
+Want to Join	Sartu nahi dutenak
+Your new device?	Zure gailu berria?
+Invited by {}	Gonbidatzailea: {}
+Head Admin	Administratzaile nagusia
+Exchanging pictures	Irudiak trukatzen
+Has everything	Dena dauka
+1 picture to go	Irudi 1 falta da
+{} pictures to go	{} irudi falta dira
+you	zu
+Online	Linean
+Further Family or Group	Beste familia edo talde bat
+With its own people and albums	Bere jende eta albumekin
+Delete “{}” from This Device	Ezabatu “{}” gailu honetatik
+Delete “{}”	Ezabatu “{}”
+Leave “{}”	Irten “{}” familiatik
+Add “{}”?	“{}” gehitu?
+It will belong to you and see everything. Confirm only if you are adding a device yourself right now.	Zurea izango da eta dena ikusiko du. Berretsi soilik zu zeu gailu bat gehitzen ari bazara une honetan.
+Let {} In?	{} sartzen utzi?
+Invited by {1}. {0} will then see all photos of “{2}”.	Gonbidatzailea: {1}. {0} erabiltzaileak “{2}” familiaren argazki guztiak ikusiko ditu.
+Later	Geroago
+Decline	Ukatu
+Add	Gehitu
+Let In	Utzi sartzen
+Cancel	Utzi
+Delete “{}” from This Device?	“{}” gailu honetatik ezabatu?
+You are no longer in this family. What is here will be gone for good. The others keep everything.	Ez zaude jada familia honetan. Hemen dagoena betiko galduko da. Besteek dena gordeko dute.
+Delete	Ezabatu
+Delete “{}”?	“{}” ezabatu?
+You are alone in this family. All albums and pictures in it will be gone for good.	Bakarrik zaude familia honetan. Bertako album eta irudi guztiak betiko galduko dira.
+The family disappears from here at once. Your pictures stay with the others.	Familia berehala desagertuko da hemendik. Zure irudiak besteekin geratuko dira.
+ 1 picture is only on this device so far. It still goes to the others in the background.	Irudi 1 gailu honetan bakarrik dago oraingoz. Atzeko planoan bidaltzen jarraituko da besteei.
+ {} pictures are only on this device so far. They still go to the others in the background.	{} irudi gailu honetan bakarrik daude oraingoz. Atzeko planoan bidaltzen jarraituko dira besteei.
+Leave “{}”?	“{}” familiatik irten?
+Leave	Irten
+New Head Admin	Administratzaile nagusi berria
+Delete “{}” for Everybody?	“{}” guztientzat ezabatu?
+The family disappears from here at once. On the devices of the others, all albums and pictures are deleted in 30 days. You can take it back until then.	Familia berehala desagertuko da hemendik. Besteen gailuetan, album eta irudi guztiak 30 egunean ezabatuko dira. Ordura arte atzera egin dezakezu.
+Your Name	Zure izena
+Name and Picture	Izena eta irudia
+Done	Eginda
+Name of the Family or Group	Familiaren edo taldearen izena
+No Longer Admin	Ez da gehiago administratzaile
+Hand the Head Role to {}?	Kargu nagusia {} erabiltzaileari utzi?
+Only {} can give it back to you. You stay an admin.	{} erabiltzaileak soilik itzul diezazuke. Administratzaile izaten jarraituko duzu.
+Hand Over	Utzi kargua
+Hand Over Head Role…	Utzi kargu nagusia…
+Make Admin	Egin administratzaile
+Remove {}?	{} kendu?
+{} keeps what has arrived already but gets nothing new.	{} erabiltzaileak jada iritsitakoa gordeko du, baina ez du berririk jasoko.
+Remove	Kendu
+Remove…	Kendu…
+Manage {}	Kudeatu: {}
+Copy as Text	Kopiatu testu gisa
+Scan it with Leporello on the other device. The invitation is for one person, and you confirm them afterwards.	Eskaneatu Leporellorekin beste gailuan. Gonbidapena pertsona batentzat da, eta ondoren zuk berretsiko duzu.
+Invitation	Gonbidapena
+Invitation copied	Gonbidapena kopiatuta
+Receive new pictures of the family	Jaso familiaren irudi berriak
+Start a Family	Sortu familia bat
+Invitation No Longer Valid	Gonbidapenak ez du balio jada
+It was already used or is too old. Ask in “{}” for a new one.	Erabilita dago edo zaharregia da. Eskatu berri bat “{}” familian.
+Almost There	Ia prest
+Confirm this device on your other one.	Berretsi gailu hau zure bestean.
+An admin of “{}” still has to confirm you.	“{}” familiako administratzaile batek berretsi behar zaitu oraindik.
+Choose a Picture of Yourself	Aukeratu zure argazki bat
+Remove Picture	Kendu irudia
+This picture cannot be read.	Ezin da irudi hau irakurri.
+Scan the code of the invitation, open a picture of it or paste it as text.	Eskaneatu gonbidapenaren kodea, ireki haren irudi bat edo itsatsi testu gisa.
+Open Picture	Ireki irudia
+Scan with the Camera	Eskaneatu kamerarekin
+{} invites you to “{}”.	{} erabiltzaileak “{}” familiara gonbidatu zaitu.
+There is no code in this picture.	Irudi honetan ez dago koderik.
+An admin still has to confirm you.	Administratzaile batek berretsi behar zaitu oraindik.
+{} changed your text	{} erabiltzaileak zure testua aldatu du
+Edit Text	Editatu testua
+Text	Testua
+Changes by {}	Aldaketak, egilea: {}
+Restore My Text	Leheneratu nire testua
+Fine	Ados
+“{0}” will be deleted for everybody in {1} days. Save what you want to keep.	“{0}” guztientzat ezabatuko da {1} egunean. Gorde mantendu nahi duzuna.
+invitation no longer valid	gonbidapenak ez du balio jada
+waits for confirmation	berrespenaren zain
+being deleted	ezabatzen
+being left	irteten
+news	berriak
+Gone for everybody in {} days.	Guztientzat desagertuko da {} egunean.
+It goes on in the background until the others know and have all pictures. Then everything here deletes itself.	Atzeko planoan jarraituko du besteek jakin eta irudi guztiak izan arte. Gero, hemengo guztia bere kabuz ezabatuko da.
+It goes on in the background until the others have all pictures. Nobody else has {} of them yet, they would be lost now.	Atzeko planoan jarraituko du besteek irudi guztiak izan arte. Horietako {} ez ditu oraindik beste inork, orain galduko lirateke.
+Close	Itxi
+Delete from Here Now	Ezabatu hemendik orain
+Keep the Family	Geratu familian
+Withdraw the Request?	Eskaera erretiratu?
+You will then not join “{}”.	Orduan ez zara “{}” familian sartuko.
+Withdraw	Erretiratu
+{} wants to join	{} sartu nahi da
+{} of {} added	{}/{} gehituta
+1 new picture	Irudi berri 1
+{} new pictures	{} irudi berri
+Start at _Login	Abiarazi _saioa hastean
+_Keyboard Shortcuts	_Teklatuko lasterbideak
+_About Leporello	Leporellori _buruz
+_Quit	I_rten
+Leporello Cannot Start	Ezin da Leporello abiarazi
+Photos	Argazkiak
+Albums	Albumak
+Family	Familia
+Album, month or person	Albuma, hilabetea edo pertsona
+_New Album…	Album _berria…
+Add Pictures	Gehitu irudiak
+More	Gehiago
+Main Menu	Menu nagusia
+Search	Bilatu
+Families	Familiak
+Limited data: originals wait for another network	Datu mugatuak: jatorrizkoak beste sare baten zain daude
+Load Anyway	Kargatu hala ere
+From now on, Leporello also receives pictures after you log in	Hemendik aurrera, Leporellok saioa hasi ondoren ere jasoko ditu irudiak
+Fullscreen	Pantaila osoa
+Keyboard Shortcuts	Teklatuko lasterbideak
+Quit	Irten

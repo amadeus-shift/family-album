@@ -1,0 +1,158 @@
+Code of the invitation	Davet kodu
+The camera does not work right now. Open a picture of the code instead.	Kamera şu anda çalışmıyor. Bunun yerine kodun bir resmini açın.
+Hold the code on the phone in front of the camera. If you only see a bright spot, dim it with the slider below it.	Telefondaki kodu kameranın önünde tutun. Yalnızca parlak bir leke görüyorsanız altındaki kaydırıcıyla kısın.
+Scan Code	Kodu tara
+Leporello is running already without a window.	Leporello zaten penceresiz çalışıyor.
+The original has not arrived completely yet.	Orijinal henüz tamamen gelmedi.
+This format cannot be read here.	Bu biçim burada okunamıyor.
+%-d %B %Y	%-d %B %Y
+Still Empty	Henüz boş
+Drag pictures or videos here or open them with the plus.	Resim veya videoları buraya sürükleyin ya da artı düğmesiyle açın.
+No Results Found	Sonuç bulunamadı
+Search for an album, a month or a person.	Bir albüm, ay veya kişi arayın.
+%A, %-d %B %Y	%-d %B %Y %A
+Video	Video
+Photo	Fotoğraf
+Text for the Album	Albüm için metin
+Write Text	Metin yaz
+No Comments Yet	Henüz yorum yok
+Write a Comment	Yorum yaz
+Send	Gönder
+Cannot Be Shown Here	Burada gösterilemiyor
+The original is here and can be saved.	Orijinal burada ve kaydedilebilir.
+Previous Picture	Önceki resim
+Next Picture	Sonraki resim
+Save Original	Orijinali kaydet
+Comments	Yorumlar
+Original saved	Orijinal kaydedildi
+No Albums Yet	Henüz albüm yok
+picture	resim
+pictures	resim
+Add Pictures to This Album	Bu albüme resim ekle
+New Album	Yeni albüm
+Create	Oluştur
+Name	Ad
+Your photos, only on your devices.	Fotoğraflarınız yalnızca cihazlarınızda.
+Delete for Everybody	Herkes için sil
+Invite	Davet et
+Start	Kur
+Join	Katıl
+Rename Family	Aileyi yeniden adlandır
+Want to Join	Katılmak isteyenler
+Your new device?	Yeni cihazınız mı?
+Invited by {}	Davet eden: {}
+Head Admin	Baş yönetici
+Exchanging pictures	Resimler alınıp veriliyor
+Has everything	Her şey onda
+1 picture to go	1 resim kaldı
+{} pictures to go	{} resim kaldı
+you	siz
+Online	Çevrimiçi
+Further Family or Group	Başka aile veya grup
+With its own people and albums	Kendi kişileri ve albümleriyle
+Delete “{}” from This Device	“{}” bu cihazdan sil
+Delete “{}”	“{}” sil
+Leave “{}”	“{}” grubundan ayrıl
+Add “{}”?	“{}” eklensin mi?
+It will belong to you and see everything. Confirm only if you are adding a device yourself right now.	Sizin olacak ve her şeyi görecek. Yalnızca şu anda kendiniz bir cihaz ekliyorsanız onaylayın.
+Let {} In?	{} içeri alınsın mı?
+Invited by {1}. {0} will then see all photos of “{2}”.	Davet eden: {1}. {0} “{2}” grubunun tüm fotoğraflarını görecek.
+Later	Sonra
+Decline	Reddet
+Add	Ekle
+Let In	İçeri al
+Cancel	İptal
+Delete “{}” from This Device?	“{}” bu cihazdan silinsin mi?
+You are no longer in this family. What is here will be gone for good. The others keep everything.	Artık bu ailede değilsiniz. Buradakiler kalıcı olarak silinecek. Diğerleri her şeyi saklar.
+Delete	Sil
+Delete “{}”?	“{}” silinsin mi?
+You are alone in this family. All albums and pictures in it will be gone for good.	Bu ailede tek başınızasınız. İçindeki tüm albüm ve resimler kalıcı olarak silinecek.
+The family disappears from here at once. Your pictures stay with the others.	Aile buradan hemen kaybolur. Resimleriniz diğerlerinde kalır.
+ 1 picture is only on this device so far. It still goes to the others in the background.	1 resim şimdilik yalnızca bu cihazda. Yine de arka planda diğerlerine ulaşacak.
+ {} pictures are only on this device so far. They still go to the others in the background.	{} resim şimdilik yalnızca bu cihazda. Yine de arka planda diğerlerine ulaşacak.
+Leave “{}”?	“{}” grubundan ayrılınsın mı?
+Leave	Ayrıl
+New Head Admin	Yeni baş yönetici
+Delete “{}” for Everybody?	“{}” herkes için silinsin mi?
+The family disappears from here at once. On the devices of the others, all albums and pictures are deleted in 30 days. You can take it back until then.	Aile buradan hemen kaybolur. Diğerlerinin cihazlarında tüm albüm ve resimler 30 gün içinde silinir. O zamana kadar geri alabilirsiniz.
+Your Name	Adınız
+Name and Picture	Ad ve resim
+Done	Bitti
+Name of the Family or Group	Aile veya grup adı
+No Longer Admin	Yöneticiliği kaldır
+Hand the Head Role to {}?	Baş yöneticilik {} kişisine devredilsin mi?
+Only {} can give it back to you. You stay an admin.	Onu size yalnızca {} geri verebilir. Yönetici olarak kalırsınız.
+Hand Over	Devret
+Hand Over Head Role…	Baş yöneticiliği devret…
+Make Admin	Yönetici yap
+Remove {}?	{} çıkarılsın mı?
+{} keeps what has arrived already but gets nothing new.	{} gelenleri saklar ama yeni bir şey almaz.
+Remove	Çıkar
+Remove…	Çıkar…
+Manage {}	{} kişisini yönet
+Copy as Text	Metin olarak kopyala
+Scan it with Leporello on the other device. The invitation is for one person, and you confirm them afterwards.	Diğer cihazda Leporello ile tarayın. Davet tek kişiliktir, ardından onu siz onaylarsınız.
+Invitation	Davet
+Invitation copied	Davet kopyalandı
+Receive new pictures of the family	Ailenin yeni resimlerini al
+Start a Family	Aile kur
+Invitation No Longer Valid	Davet artık geçerli değil
+It was already used or is too old. Ask in “{}” for a new one.	Zaten kullanılmış veya çok eski. “{}” içinden yenisini isteyin.
+Almost There	Neredeyse hazır
+Confirm this device on your other one.	Bu cihazı diğer cihazınızdan onaylayın.
+An admin of “{}” still has to confirm you.	“{}” yöneticisinin sizi onaylaması gerekiyor.
+Choose a Picture of Yourself	Kendi resminizi seçin
+Remove Picture	Resmi kaldır
+This picture cannot be read.	Bu resim okunamıyor.
+Scan the code of the invitation, open a picture of it or paste it as text.	Davet kodunu tarayın, kodun resmini açın veya metin olarak yapıştırın.
+Open Picture	Resim aç
+Scan with the Camera	Kamerayla tara
+{} invites you to “{}”.	{} sizi “{}” grubuna davet ediyor.
+There is no code in this picture.	Bu resimde kod yok.
+An admin still has to confirm you.	Bir yöneticinin sizi onaylaması gerekiyor.
+{} changed your text	{} metninizi değiştirdi
+Edit Text	Metni düzenle
+Text	Metin
+Changes by {}	{} tarafından yapılan değişiklikler
+Restore My Text	Metnimi geri yükle
+Fine	Tamam
+“{0}” will be deleted for everybody in {1} days. Save what you want to keep.	“{0}” {1} gün içinde herkes için silinecek. Saklamak istediklerinizi kaydedin.
+invitation no longer valid	davet artık geçerli değil
+waits for confirmation	onay bekliyor
+being deleted	siliniyor
+being left	ayrılınıyor
+news	yenilik
+Gone for everybody in {} days.	{} gün sonra herkes için silinir.
+It goes on in the background until the others know and have all pictures. Then everything here deletes itself.	Diğerleri haberdar olup tüm resimleri alana kadar arka planda sürer. Sonra buradaki her şey kendiliğinden silinir.
+It goes on in the background until the others have all pictures. Nobody else has {} of them yet, they would be lost now.	Diğerleri tüm resimleri alana kadar arka planda sürer. Bunlardan {} tanesi henüz başka kimsede yok, şimdi kaybolur.
+Close	Kapat
+Delete from Here Now	Buradan şimdi sil
+Keep the Family	Aileyi koru
+Withdraw the Request?	İstek geri çekilsin mi?
+You will then not join “{}”.	O zaman “{}” grubuna katılmayacaksınız.
+Withdraw	Geri çek
+{} wants to join	{} katılmak istiyor
+{} of {} added	{} / {} eklendi
+1 new picture	1 yeni resim
+{} new pictures	{} yeni resim
+Start at _Login	_Oturum açılışında başlat
+_Keyboard Shortcuts	_Klavye kısayolları
+_About Leporello	Leporello _hakkında
+_Quit	_Çık
+Leporello Cannot Start	Leporello başlatılamıyor
+Photos	Fotoğraflar
+Albums	Albümler
+Family	Aile
+Album, month or person	Albüm, ay veya kişi
+_New Album…	_Yeni albüm…
+Add Pictures	Resim ekle
+More	Diğer
+Main Menu	Ana menü
+Search	Ara
+Families	Aileler
+Limited data: originals wait for another network	Sınırlı veri: orijinaller başka bir ağ bekliyor
+Load Anyway	Yine de yükle
+From now on, Leporello also receives pictures after you log in	Bundan sonra Leporello oturum açtığınızda da resim alacak
+Fullscreen	Tam ekran
+Keyboard Shortcuts	Klavye kısayolları
+Quit	Çık

@@ -7,18 +7,45 @@ mod people;
 mod quiet;
 mod start;
 mod texts;
+mod languages;
 mod video;
 mod window;
 
 use adw::prelude::*;
 use gtk::{gio, glib};
+use std::collections::HashMap;
 
 pub const ID: &str = "io.github.amadeus_shift.leporello";
 
-/// German or English, as the desktop is set.
+/// What the desktop is set to: German is in the code, English too, everything else comes from `lang/`.
 pub fn tr(de: &str, en: &str) -> String {
-    let german = glib::language_names().iter().find(|l| *l == "C" || l.len() >= 2).is_some_and(|l| l.starts_with("de"));
-    if german { de } else { en }.into()
+    static WORDS: std::sync::OnceLock<Option<HashMap<&str, String>>> = std::sync::OnceLock::new();
+    let words = WORDS.get_or_init(|| {
+        let code = glib::language_names().iter().map(|l| l.split(['.', '@']).next().unwrap_or_default().to_string()).find_map(|l| language(&l))?;
+        let table = languages::LANGUAGES.iter().find(|(c, _)| *c == code)?.1;
+        Some(table.lines().filter_map(|l| l.split_once('\t')).map(|(en, own)| (en, own.replace("\\n", "\n"))).collect())
+    });
+    match words {
+        Some(words) => words.get(en).cloned().unwrap_or_else(|| en.into()),
+        None if glib::language_names().iter().find(|l| language(l.split(['.', '@']).next().unwrap_or_default()).is_some()).is_some_and(|l| l.starts_with("de")) => de.into(),
+        None => en.into(),
+    }
+}
+
+/// The name of our table for a locale like `pt_BR`, if there is one. `de` and `en` need none.
+fn language(locale: &str) -> Option<&'static str> {
+    let short = locale.split('_').next().unwrap_or_default();
+    let code = match (locale, short) {
+        ("zh_TW" | "zh_HK" | "zh_MO", _) => "zh-Hant",
+        (_, "no" | "nn") => "nb",
+        (_, "iw") => "he",
+        (_, "in") => "id",
+        (_, "tl") => "fil",
+        (_, "de") => return Some("de"),
+        (_, "en" | "C" | "POSIX") => return Some("en"),
+        _ => short,
+    };
+    languages::LANGUAGES.iter().map(|(c, _)| *c).find(|c| *c == code)
 }
 
 fn main() -> glib::ExitCode {

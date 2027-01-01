@@ -1,0 +1,474 @@
+photos	Ảnh
+albums	Album
+family	Gia đình
+trip	Chuyến đi
+trip_end	Kết thúc %1$s
+open	Mở
+close	Đóng
+photo_on	Ảnh, %1$s
+video_on	Video, %1$s
+range	%1$s đến %2$s
+back	Quay lại
+info	Thông tin
+loading	Đang tải bản gốc
+taken	Ngày chụp
+added_by	Người thêm
+album	Album
+no_album	Không có
+size	Kích thước
+invite	Mời
+invitation	Lời mời
+scan	Quét bằng điện thoại kia.
+then_you	Sau đó bạn xác nhận.
+then_admin	Sau đó một quản trị viên xác nhận.
+qr	Mã QR của lời mời
+wants_in	%1$s muốn tham gia
+invited_by	%1$s đã mời
+sees_all	Sau đó %1$s sẽ thấy tất cả ảnh của gia đình.
+admin_decides	Vẫn cần một quản trị viên xác nhận %1$s.
+let_in	Xác nhận %1$s
+confirm	Xác nhận
+decline	Từ chối
+you	%1$s (bạn)
+admin	Quản trị viên
+founded	Đã lập gia đình
+complete	Đã có đầy đủ
+just_joined	Mới vào gia đình
+make_admin	Đặt làm quản trị viên
+make_admin_what	Được xác nhận và xóa cho mọi người
+no_admin	Bỏ quyền quản trị
+no_admin_what	Vẫn ở trong gia đình
+remove	Xóa khỏi gia đình
+remove_what	Không nhận được gì mới nữa
+remove_ask	Xóa %1$s?
+remove_why	%1$s vẫn giữ ảnh đã nhận nhưng không nhận được gì mới.
+remove_yes	Xóa
+cancel	Hủy
+no_lock	Điện thoại của bạn không có khóa màn hình
+no_lock_why	Không có khóa, ai cầm điện thoại của bạn cũng có thể cho người khác vào gia đình.
+set_lock	Đặt khóa
+app_line	Ảnh của bạn, chỉ trên thiết bị của bạn.
+found	Lập gia đình
+join	Tham gia
+preparing	Đang thiết lập · %1$d trên %2$d MB
+no_internet	Không có Internet
+no_internet_why	Việc thiết lập cần Internet một lần. Sau đó sẽ tự tiếp tục.
+volla_ask	Kết nối với Volla Cloud?
+volla_why	Nó đã chạy sẵn trên điện thoại này. Như vậy tiết kiệm bộ nhớ và pin.
+volla_yes	Kết nối
+volla_no	Không dùng Volla Cloud
+your_name	Tên của bạn
+your_family	Tên gia đình hoặc nhóm
+name_face	Tên và ảnh
+choose_face	Chọn ảnh của bạn
+remove_face	Xóa ảnh
+face_unreadable	Không đọc được ảnh này.
+name_hint	Người khác sẽ thấy bạn như vậy, ví dụ Mẹ hoặc Lina.
+scan_hint	Đặt mã của người kia vào trong khung.
+scan_wrong	Đó không phải lời mời của Leporello.
+camera_why	Ứng dụng cần máy ảnh để quét mã.
+camera_allow	Cho phép máy ảnh
+invitation_from	Lời mời từ %1$s
+pictures_label	Ảnh
+needs	Album cần
+free	Còn trống trên điện thoại
+soon	Sắp xong rồi
+coming	Ảnh sẽ đến dần dần, nhanh nhất khi có Wi-Fi.
+too_little	Còn thiếu %1$s. Trong khi chưa đủ chỗ, các bản gốc mới sẽ chờ.
+be_there	Tôi tham gia
+almost	Sắp xong rồi
+almost_why	Một quản trị viên của “%1$s” vẫn cần xác nhận bạn. Bạn có thể đóng ứng dụng.
+spent	Lời mời không còn hiệu lực
+spent_why	Lời mời đã được dùng hoặc đã quá cũ. Hãy xin lời mời mới trong “%1$s”.
+scan_new	Quét mã mới
+dismiss	Bỏ qua
+select	Chọn
+into_album	Cho vào album
+share	Chia sẻ
+delete	Xóa
+delete_why	Chúng sẽ biến mất với cả gia đình. Không thể hoàn tác.
+new_album	Album mới
+new_album_what	Chuyến đi hoặc dịp đặc biệt
+album_name	Tên album
+create_album	Tạo album
+fits_date	Khớp ngày
+last_used	Dùng gần nhất
+only_timeline	Chỉ dòng thời gian
+only_timeline_what	Không thuộc album nào
+no_albums	Chưa có album
+no_albums_why	Thêm ảnh rồi chọn “Album mới”.
+fetch_ask	Tải lại “%1$s”?
+fetch_why	Cần %1$s trên điện thoại này.
+fetch	Tải về
+not_here	Không có trên điện thoại này · %1$s
+empty	Còn trống
+write_text	Viết lời
+edit_text	Sửa lời
+text_changed	%1$s đã sửa lời của bạn
+look	Xem
+look_changes	Xem các thay đổi
+done	Xong
+more	Thêm
+rename	Đổi tên
+delete_album_ask	Xóa “%1$s” cho mọi người?
+export	Xuất
+export_what	Để in hoặc lưu giữ
+drop	Gỡ khỏi điện thoại này
+drop_what	Giải phóng %1$s
+drop_ask	Gỡ khỏi điện thoại này?
+drop_why	Việc này giải phóng %1$s. Gia đình vẫn giữ “%2$s” và bạn có thể tải lại.
+only_admin	Chỉ dành cho quản trị viên
+search	Tìm kiếm
+search_hint	Album, tháng hoặc người
+remove_filter	Bỏ bộ lọc
+videos	Video
+people	Người
+years	Năm
+kind	Loại
+nothing_found	Không tìm thấy gì
+p_new_comments.other	%d bình luận mới
+new_pictures	Mới ở đây
+settings	Cài đặt
+your_devices	Thiết bị của bạn
+background	Nhận trong nền
+background_what	Cả sau khi khởi động lại điện thoại
+mobile_data	Dùng dữ liệu di động
+mobile_data_what	Nếu tắt, chỉ dùng Wi-Fi khi chạy nền
+storage	Bộ nhớ
+used_free	Đã dùng %1$s · còn trống %2$s
+bin	Thùng rác
+notices	Thông báo
+in_android	Đặt trong Android
+about	Giới thiệu Leporello
+version	Phiên bản %1$s · Giấy phép
+leave_yes	Rời đi
+storage_used	album đang dùng trên điện thoại này
+storage_free	Còn trống %1$s
+by_album	Theo album
+loose	Không thuộc album %1$d
+storage_hint	Chạm để gỡ một album khỏi điện thoại. Gia đình vẫn giữ album.
+this_device	Thiết bị này
+other_device	Thiết bị khác
+since	Từ: %1$s
+add_device	Thêm thiết bị
+device_hint	Dành cho thiết bị khác của bạn. Mã có hiệu lực trong 10 phút.
+sign_out_ask	Đăng xuất thiết bị này?
+sign_out_why	Nó sẽ không nhận được gì mới. Chỉ đăng xuất khi mọi thứ đã về đây.
+sign_out	Đăng xuất
+bin_empty	Thùng rác trống.
+bin_hint	Chạm để khôi phục album.
+bin_hint_member	Quản trị viên có thể khôi phục album.
+restore_ask	Khôi phục “%1$s”?
+restore_why	Mọi người sẽ thấy lại album.
+restore	Khôi phục
+about_text	Ảnh được lưu mã hóa, chỉ trên thiết bị của gia đình bạn. Không tài khoản, không đám mây, không quảng cáo.
+built_with	Được xây dựng bằng
+changes	Thay đổi
+by	bởi %1$s
+fine	Ổn rồi
+my_text_back	Lấy lại lời của tôi
+book	Sách ảnh (PDF)
+book_what	Các trang sẵn sàng để in
+originals	Bản gốc
+originals_what	Tất cả ảnh và video trong một thư mục
+not_encrypted	Tệp đã xuất không còn được mã hóa.
+exporting	Đang xuất. Hãy để ứng dụng mở.
+exported	Đã xuất
+export_failed	Không thành công. Còn đủ bộ nhớ không?
+save_pdf	Lưu PDF
+comments_in_book	Bình luận: %1$d trên %2$d
+which_comments	Đưa bình luận nào vào sách?
+comments	Bình luận
+no_comments	Chưa có. Hãy viết bình luận đầu tiên.
+write_comment	Viết bình luận
+send	Gửi
+delete_comment	Xóa bình luận?
+today	hôm nay
+yesterday	hôm qua
+play	Phát
+pause	Tạm dừng
+other_album	Album khác
+as_cover	Đặt làm ảnh bìa
+cannot_show	Điện thoại này không hiển thị được bản gốc. Bạn có thể chia sẻ hoặc xuất nó.
+empty_title	Còn trống
+empty_why	Thêm những ảnh đầu tiên hoặc mời gia đình vào.
+add_pictures	Thêm ảnh
+removed_title	Bạn không còn ở trong “%1$s”
+removed_why	Những gì đã có vẫn còn. Không có gì mới nữa.
+added	Đã thêm
+almost_full	Bộ nhớ sắp đầy
+almost_full_why	Ảnh mới đang chờ. Gỡ bớt album khỏi điện thoại để có chỗ.
+no_net	Không có mạng
+no_net_why	Ảnh mới sẽ được gửi khi bạn kết nối lại.
+joined	Mới vào gia đình: %1$s
+new_device	%1$s có thiết bị mới
+new_device_why	Nếu thấy lạ, hãy hỏi lại.
+was_removed	%1$s đã xóa %2$s
+and	%1$s và %2$s
+make_trip	Tạo thành một chuyến đi?
+head	Quản trị viên chính
+takeover	Có yêu cầu tiếp quản
+take_over	Làm quản trị viên chính
+take_back	Rút yêu cầu
+may_take_over	Là quản trị viên, bạn có thể xin làm quản trị viên chính.
+head_away	%1$s đã vắng mặt %2$d ngày
+hand_over	Trao vai trò chính
+hand_over_what	Bạn vẫn là quản trị viên
+stay_head	Dừng lại, tôi vẫn làm
+back_again	Bạn đã trở lại
+let_take_over	Để %1$s tiếp quản
+notice_confirm	%1$s đã mời. Chạm để xác nhận.
+notice_takeover	%1$s đã yêu cầu. Chạm để xem.
+p_pictures.other	%1$d ảnh
+p_on_the_way.other	%1$d ảnh đang đến
+p_away.other	Đã %1$d ngày không thấy
+p_move.other	Chuyển %1$d ảnh
+p_add.other	Thêm %1$d ảnh
+p_delete_ask.other	Xóa %1$d ảnh cho mọi người?
+p_delete_album_why.other	%1$d ảnh sẽ biến mất với mọi người. Quản trị viên có thể khôi phục album trong 30 ngày.
+p_devices.other	%1$d thiết bị
+p_gone_in.other	Xóa vĩnh viễn sau %1$d ngày
+p_pages.other	%1$d trang · A4 · theo từng ngày
+p_adding.other	Đã thêm %1$d trên %2$d
+p_not_added.other	%1$d tệp không thành công
+p_pictures_from.other	%1$d ảnh từ %2$s
+p_takeover_why.other	%1$s sẽ làm quản trị viên chính sau %2$d ngày, trừ khi %3$s ngăn lại.
+p_back_again_why.other	%1$s đã xin làm quản trị viên chính. Nếu bạn không từ chối, việc này diễn ra sau %2$d ngày.
+p_albums.other	%1$d album
+further	Gia đình hoặc nhóm khác
+found_further	Lập gia đình hoặc nhóm
+found_new	Lập
+found_new_what	Với thành viên và album riêng
+join_what	Quét lời mời
+families	Gia đình và nhóm của bạn
+waits	Đang chờ xác nhận
+not_in	Bạn không còn ở trong đó
+shown_now	Đang hiển thị
+withdraw_ask	Rút yêu cầu?
+withdraw_why	Khi đó bạn sẽ không tham gia “%1$s”.
+withdraw	Rút lại
+let_in_now	Bạn đã vào “%1$s”
+look_there	Chạm để xem
+seen_by	Mọi người trong “%1$s” đều thấy.
+p_people.other	%d người
+auto_update	Tự động cập nhật
+auto_update_what	Phiên bản mới tải qua Wi-Fi
+new_version	Phiên bản mới %1$s
+update_now	Chạm để cập nhật
+update_allow	Android sẽ hỏi quyền một lần
+updating	Đang cập nhật
+update_failed	Cập nhật không thành công
+try_again	Chạm để thử lại
+syncs_with	Đang đồng bộ với %1$s
+sync	Đồng bộ
+pictures_of	%1$d trên %2$d ảnh
+arrived_at	Đã đến %1$d trên %2$d
+has_it	Đã có
+not_yet	Đang đến
+reply	Trả lời
+edit_comment	Sửa
+edited	đã sửa
+reply_to	Trả lời %1$s
+react	Bày tỏ cảm xúc %1$s
+to_gallery	Lưu vào thư viện ảnh
+in_gallery	Đã lưu vào thư viện ảnh
+saving	%1$d trên %2$d vào thư viện ảnh
+p_not_in_gallery.other	%d ảnh chưa về đầy đủ
+arriving	Ảnh đang đến
+leave	Rời “%1$s”
+leave_ask	Rời “%1$s”?
+leave_why	Gia đình biến mất khỏi đây ngay. Ảnh của bạn vẫn ở lại với những người khác.
+delete_all	Xóa cho mọi người
+delete_all_what	Mọi người có 30 ngày để lưu ảnh
+delete_all_ask	Xóa “%1$s” cho mọi người?
+delete_all_why	Gia đình biến mất khỏi đây ngay. Trên điện thoại của những người khác, mọi album và ảnh sẽ bị xóa sau 30 ngày. Trước đó bạn có thể rút lại.
+delete_only	Xóa “%1$s”
+delete_only_ask	Xóa “%1$s”?
+leave_alone	Chỉ còn mình bạn trong gia đình này. Mọi album và ảnh trong đó sẽ mất vĩnh viễn.
+delete_here	Xóa khỏi điện thoại này
+delete_here_ask	Xóa “%1$s” khỏi điện thoại này?
+delete_here_why	Bạn không còn ở trong gia đình này. Những gì ở đây sẽ mất vĩnh viễn. Những người khác vẫn giữ tất cả.
+delete_yes	Xóa
+heir	Ai sẽ làm quản trị viên chính?
+heir_why	Hiện giờ là bạn. Cần có người tiếp tục lo cho “%1$s”.
+leave_heir	%1$s sẽ làm quản trị viên chính.
+leaving	Đang rời đi
+leaving_why	Việc này chạy nền cho đến khi những người khác biết và có đủ ảnh. Sau đó mọi thứ ở đây tự xóa.
+ending	Đang bị xóa
+delete_now	Xóa khỏi đây ngay
+stay	Giữ gia đình
+rename_family	Đổi tên gia đình
+has_left	%1$s đã rời gia đình
+ends_title	“%1$s” đang bị xóa
+ends_soon	Hãy lưu những gì bạn muốn giữ.
+p_leave_only.other	%d ảnh hiện chỉ có trên điện thoại này. Chúng vẫn được gửi cho người khác trong nền.
+p_ends_in.other	Mất với mọi người sau %d ngày.
+p_now_loses.other	%d ảnh sẽ bị mất vì chưa ai khác có.
+support	Ủng hộ Leporello
+support_what	Một khoản quyên góp nhỏ
+support_why	Leporello miễn phí, không quảng cáo và không bán dữ liệu. Một khoản quyên góp nhỏ giúp duy trì ứng dụng.
+copy	Sao chép
+copied	Đã sao chép
+as_text	Chia sẻ dạng văn bản
+brightness	Độ sáng
+own_in	Thêm “%1$s”?
+own_in_why	Thiết bị này sẽ thuộc về bạn và thấy mọi thứ. Chỉ xác nhận nếu chính bạn đang thêm thiết bị ngay lúc này.
+almost_own	Xác nhận thiết bị này trên thiết bị kia của bạn. Bạn có thể đóng ứng dụng.
+g_f54abc	Mã của lời mời
+g_491957	Máy ảnh hiện không hoạt động. Thay vào đó hãy mở ảnh chụp mã.
+g_6b38ed	Đưa mã trên điện thoại ra trước máy ảnh. Nếu chỉ thấy một đốm sáng, hãy giảm sáng bằng thanh trượt bên dưới.
+g_308e60	Quét mã
+g_4dacae	Leporello đang chạy sẵn mà không có cửa sổ.
+g_fdf8a1	Bản gốc chưa về đầy đủ.
+g_a3eae5	Không đọc được định dạng này ở đây.
+g_71e27a	%-d %B, %Y
+g_df99e8	Còn trống
+g_fcb48f	Kéo ảnh hoặc video vào đây, hoặc mở bằng nút dấu cộng.
+g_4cadb0	Không có kết quả
+g_c4b86f	Tìm album, tháng hoặc người.
+g_3a54aa	%A, %-d %B, %Y
+g_d534be	Video
+g_d84eeb	Ảnh
+g_c550bf	Lời cho album
+g_13e71f	Viết lời
+g_ce27a4	Chưa có bình luận
+g_b9509b	Viết bình luận
+g_f6f468	Gửi
+g_ee0eaa	Không hiển thị được ở đây
+g_4b5cfc	Bản gốc đã có ở đây và có thể lưu.
+g_ad260c	Ảnh trước
+g_d885cc	Ảnh sau
+g_61a1e4	Lưu bản gốc
+g_355f79	Bình luận
+g_7fd909	Đã lưu bản gốc
+g_efb503	Chưa có album
+g_2cea27	ảnh
+g_752f50	ảnh
+g_9cb87b	Thêm ảnh vào album này
+g_243092	Album mới
+g_475949	Tạo
+g_dcd1d5	Tên
+g_94c70a	Ảnh của bạn, chỉ trên thiết bị của bạn.
+g_1c2686	Xóa cho mọi người
+g_1fd9ae	Mời
+g_e4bb9f	Lập
+g_fd30fe	Tham gia
+g_f1c553	Đổi tên gia đình
+g_b14bf1	Muốn tham gia
+g_e6b752	Thiết bị mới của bạn?
+g_340ad7	{} đã mời
+g_55cc67	Quản trị viên chính
+g_0ad460	Đang trao đổi ảnh
+g_baf223	Đã có đầy đủ
+g_d0bde7	Còn 1 ảnh
+g_1456c4	Còn {} ảnh
+g_bb0347	bạn
+g_0d21bd	Trực tuyến
+g_47cefe	Gia đình hoặc nhóm khác
+g_ce0640	Với thành viên và album riêng
+g_ce1211	Xóa “{}” khỏi thiết bị này
+g_6ce372	Xóa “{}”
+g_15bcab	Rời “{}”
+g_347443	Thêm “{}”?
+g_bdd482	Thiết bị này sẽ thuộc về bạn và thấy mọi thứ. Chỉ xác nhận nếu chính bạn đang thêm thiết bị ngay lúc này.
+g_0d8010	Cho {} vào?
+g_90ec61	{1} đã mời. Sau đó {0} sẽ thấy tất cả ảnh của “{2}”.
+g_73b6e4	Để sau
+g_a2d285	Từ chối
+g_9fd728	Thêm
+g_967e07	Cho vào
+g_19766e	Hủy
+g_a3ec52	Xóa “{}” khỏi thiết bị này?
+g_0f78dc	Bạn không còn ở trong gia đình này. Những gì ở đây sẽ mất vĩnh viễn. Những người khác vẫn giữ tất cả.
+g_e2d0a5	Xóa
+g_ebad8b	Xóa “{}”?
+g_4290bd	Chỉ còn mình bạn trong gia đình này. Mọi album và ảnh trong đó sẽ mất vĩnh viễn.
+g_fb1b7f	Gia đình biến mất khỏi đây ngay. Ảnh của bạn vẫn ở lại với những người khác.
+g_9d1b6c	 1 ảnh hiện chỉ có trên thiết bị này. Nó vẫn được gửi cho người khác trong nền.
+g_3c1c72	 {} ảnh hiện chỉ có trên thiết bị này. Chúng vẫn được gửi cho người khác trong nền.
+g_3cfda5	Rời “{}”?
+g_fc6e4a	Rời đi
+g_18623d	Quản trị viên chính mới
+g_708fae	Xóa “{}” cho mọi người?
+g_0232a7	Gia đình biến mất khỏi đây ngay. Trên thiết bị của những người khác, mọi album và ảnh sẽ bị xóa sau 30 ngày. Trước đó bạn có thể rút lại.
+g_9cd26b	Tên của bạn
+g_52d0db	Tên và ảnh
+g_11a676	Xong
+g_19f6e7	Tên gia đình hoặc nhóm
+g_cc036a	Bỏ quyền quản trị
+g_0da0b3	Trao vai trò chính cho {}?
+g_62139f	Chỉ {} mới có thể trả lại cho bạn. Bạn vẫn là quản trị viên.
+g_e54e55	Trao lại
+g_9f0276	Trao vai trò chính…
+g_f60d9e	Đặt làm quản trị viên
+g_9861b6	Xóa {}?
+g_c538ca	{} vẫn giữ những gì đã nhận nhưng không nhận được gì mới.
+g_c3812f	Xóa
+g_708d25	Xóa…
+g_5af3f8	Quản lý {}
+g_d31e23	Sao chép dạng văn bản
+g_dd69a6	Quét bằng Leporello trên thiết bị kia. Lời mời dành cho một người, sau đó bạn xác nhận họ.
+g_af4ea0	Lời mời
+g_a4c64c	Đã sao chép lời mời
+g_870a17	Nhận ảnh mới của gia đình
+g_fc70e2	Lập gia đình
+g_248911	Lời mời không còn hiệu lực
+g_d5ba5f	Lời mời đã được dùng hoặc đã quá cũ. Hãy xin lời mời mới trong “{}”.
+g_50f2ec	Sắp xong rồi
+g_9c3452	Xác nhận thiết bị này trên thiết bị kia của bạn.
+g_4f90bd	Một quản trị viên của “{}” vẫn cần xác nhận bạn.
+g_6d0d18	Chọn ảnh của bạn
+g_41ce87	Xóa ảnh
+g_7cbf9c	Không đọc được ảnh này.
+g_46b4bf	Quét mã của lời mời, mở ảnh chụp mã hoặc dán mã dạng văn bản.
+g_69cd7e	Mở ảnh
+g_10969f	Quét bằng máy ảnh
+g_8b561c	{} mời bạn vào “{}”.
+g_bd1b93	Không có mã trong ảnh này.
+g_1227db	Vẫn cần một quản trị viên xác nhận bạn.
+g_a9b719	{} đã sửa lời của bạn
+g_eb25bd	Sửa lời
+g_71988c	Lời
+g_40c842	Thay đổi bởi {}
+g_4d2c53	Khôi phục lời của tôi
+g_fa6730	Ổn
+g_a45446	“{0}” sẽ bị xóa cho mọi người sau {1} ngày. Hãy lưu những gì bạn muốn giữ.
+g_39aa38	lời mời không còn hiệu lực
+g_ce5603	chờ xác nhận
+g_5f784e	đang bị xóa
+g_7a2ddf	đang rời đi
+g_19fba0	tin mới
+g_7fb8c3	Mất với mọi người sau {} ngày.
+g_31b0ad	Việc này chạy nền cho đến khi những người khác biết và có đủ ảnh. Sau đó mọi thứ ở đây tự xóa.
+g_964725	Việc này chạy nền cho đến khi những người khác có đủ ảnh. Còn {} ảnh chưa ai khác có, chúng sẽ mất nếu xóa bây giờ.
+g_7d9eb7	Đóng
+g_51cc46	Xóa khỏi đây ngay
+g_4acc2d	Giữ gia đình
+g_974283	Rút yêu cầu?
+g_afc7f9	Khi đó bạn sẽ không tham gia “{}”.
+g_164546	Rút lại
+g_05248f	{} muốn tham gia
+g_4909e4	Đã thêm {} trên {}
+g_37096c	1 ảnh mới
+g_c350df	{} ảnh mới
+g_54cadb	Khởi động khi đăng _nhập
+g_aee09a	_Phím tắt
+g_7827e2	_Giới thiệu Leporello
+g_8e6e1e	_Thoát
+g_5153a5	Leporello không thể khởi động
+g_5e3147	Ảnh
+g_57bca6	Album
+g_bd2d67	Gia đình
+g_65f172	Album, tháng hoặc người
+g_e5f307	Album _mới…
+g_424810	Thêm ảnh
+g_d47d7c	Thêm
+g_35f989	Trình đơn chính
+g_49c266	Tìm kiếm
+g_e23e04	Gia đình
+g_410763	Dữ liệu giới hạn: bản gốc chờ mạng khác
+g_2fa9c5	Vẫn tải
+g_6ee8f7	Từ giờ Leporello cũng nhận ảnh sau khi bạn đăng nhập
+g_c461db	Toàn màn hình
+g_59cdaa	Phím tắt
+g_b3eb37	Thoát

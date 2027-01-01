@@ -1,0 +1,158 @@
+Code of the invitation	초대 코드
+The camera does not work right now. Open a picture of the code instead.	지금은 카메라가 작동하지 않아요. 대신 코드 사진을 여세요.
+Hold the code on the phone in front of the camera. If you only see a bright spot, dim it with the slider below it.	휴대전화의 코드를 카메라 앞에 두세요. 밝은 점만 보이면 아래 슬라이더로 어둡게 하세요.
+Scan Code	코드 스캔
+Leporello is running already without a window.	Leporello가 이미 창 없이 실행 중이에요.
+The original has not arrived completely yet.	원본이 아직 다 도착하지 않았어요.
+This format cannot be read here.	이 형식은 여기에서 읽을 수 없어요.
+%-d %B %Y	%Y년 %-m월 %-d일
+Still Empty	아직 비어 있어요
+Drag pictures or videos here or open them with the plus.	사진이나 동영상을 여기로 끌어오거나 더하기 버튼으로 여세요.
+No Results Found	결과 없음
+Search for an album, a month or a person.	앨범, 월 또는 사람을 검색하세요.
+%A, %-d %B %Y	%Y년 %-m월 %-d일 %A
+Video	동영상
+Photo	사진
+Text for the Album	앨범에 넣을 글
+Write Text	글쓰기
+No Comments Yet	아직 댓글이 없어요
+Write a Comment	댓글 쓰기
+Send	보내기
+Cannot Be Shown Here	여기에서는 표시할 수 없어요
+The original is here and can be saved.	원본이 여기에 있어 저장할 수 있어요.
+Previous Picture	이전 사진
+Next Picture	다음 사진
+Save Original	원본 저장
+Comments	댓글
+Original saved	원본을 저장했어요
+No Albums Yet	아직 앨범이 없어요
+picture	장의 사진
+pictures	장의 사진
+Add Pictures to This Album	이 앨범에 사진 추가
+New Album	새 앨범
+Create	만들기
+Name	이름
+Your photos, only on your devices.	내 사진은 내 기기에만.
+Delete for Everybody	모두에게서 삭제
+Invite	초대
+Start	만들기
+Join	참여
+Rename Family	가족 이름 바꾸기
+Want to Join	참여 요청
+Your new device?	내 새 기기인가요?
+Invited by {}	{}님의 초대
+Head Admin	대표 관리자
+Exchanging pictures	사진을 주고받는 중
+Has everything	모두 받았어요
+1 picture to go	남은 사진 1장
+{} pictures to go	남은 사진 {}장
+you	나
+Online	온라인
+Further Family or Group	다른 가족 또는 그룹
+With its own people and albums	별도의 구성원과 앨범
+Delete “{}” from This Device	이 기기에서 ‘{}’ 삭제
+Delete “{}”	‘{}’ 삭제
+Leave “{}”	‘{}’ 나가기
+Add “{}”?	‘{}’ 추가할까요?
+It will belong to you and see everything. Confirm only if you are adding a device yourself right now.	이 기기는 내 것이 되어 모든 것을 볼 수 있어요. 지금 직접 기기를 추가하는 중일 때만 확인하세요.
+Let {} In?	{}님을 들일까요?
+Invited by {1}. {0} will then see all photos of “{2}”.	{1}님의 초대예요. 그러면 {0}님이 ‘{2}’의 모든 사진을 볼 수 있어요.
+Later	나중에
+Decline	거절
+Add	추가
+Let In	들이기
+Cancel	취소
+Delete “{}” from This Device?	이 기기에서 ‘{}’ 삭제할까요?
+You are no longer in this family. What is here will be gone for good. The others keep everything.	더 이상 이 가족에 속해 있지 않아요. 여기 있는 것은 완전히 사라져요. 다른 사람들은 모두 그대로 가지고 있어요.
+Delete	삭제
+Delete “{}”?	‘{}’ 삭제할까요?
+You are alone in this family. All albums and pictures in it will be gone for good.	이 가족에는 나 혼자예요. 모든 앨범과 사진이 완전히 사라져요.
+The family disappears from here at once. Your pictures stay with the others.	이 가족은 여기에서 바로 사라져요. 내 사진은 다른 사람들에게 남아요.
+ 1 picture is only on this device so far. It still goes to the others in the background.	사진 1장은 아직 이 기기에만 있어요. 백그라운드에서 다른 사람들에게 계속 전송돼요.
+ {} pictures are only on this device so far. They still go to the others in the background.	사진 {}장은 아직 이 기기에만 있어요. 백그라운드에서 다른 사람들에게 계속 전송돼요.
+Leave “{}”?	‘{}’에서 나갈까요?
+Leave	나가기
+New Head Admin	새 대표 관리자
+Delete “{}” for Everybody?	모두에게서 ‘{}’ 삭제할까요?
+The family disappears from here at once. On the devices of the others, all albums and pictures are deleted in 30 days. You can take it back until then.	이 가족은 여기에서 바로 사라져요. 다른 사람들의 기기에서는 30일 후 모든 앨범과 사진이 삭제돼요. 그전까지는 취소할 수 있어요.
+Your Name	내 이름
+Name and Picture	이름과 사진
+Done	완료
+Name of the Family or Group	가족 또는 그룹 이름
+No Longer Admin	관리자 해제
+Hand the Head Role to {}?	{}님에게 대표 관리자를 넘길까요?
+Only {} can give it back to you. You stay an admin.	{}님만 다시 돌려줄 수 있어요. 나는 관리자로 남아요.
+Hand Over	넘기기
+Hand Over Head Role…	대표 관리자 넘기기…
+Make Admin	관리자로 지정
+Remove {}?	{}님을 내보낼까요?
+{} keeps what has arrived already but gets nothing new.	{}님에게 이미 도착한 것은 남지만 새 항목은 받지 않아요.
+Remove	내보내기
+Remove…	내보내기…
+Manage {}	{} 관리
+Copy as Text	텍스트로 복사
+Scan it with Leporello on the other device. The invitation is for one person, and you confirm them afterwards.	다른 기기의 Leporello로 스캔하세요. 초대는 한 사람용이며, 그 후에 내가 확인해요.
+Invitation	초대
+Invitation copied	초대를 복사했어요
+Receive new pictures of the family	가족의 새 사진 받기
+Start a Family	가족 만들기
+Invitation No Longer Valid	더 이상 유효하지 않은 초대
+It was already used or is too old. Ask in “{}” for a new one.	이미 사용했거나 너무 오래됐어요. ‘{}’에 새 초대를 요청하세요.
+Almost There	조금만 더
+Confirm this device on your other one.	다른 내 기기에서 이 기기를 확인하세요.
+An admin of “{}” still has to confirm you.	‘{}’의 관리자가 아직 나를 확인해야 해요.
+Choose a Picture of Yourself	내 사진 선택
+Remove Picture	사진 삭제
+This picture cannot be read.	이 사진은 읽을 수 없어요.
+Scan the code of the invitation, open a picture of it or paste it as text.	초대 코드를 스캔하거나, 코드 사진을 열거나, 텍스트로 붙여넣으세요.
+Open Picture	사진 열기
+Scan with the Camera	카메라로 스캔
+{} invites you to “{}”.	{}님이 ‘{}’에 초대했어요.
+There is no code in this picture.	이 사진에는 코드가 없어요.
+An admin still has to confirm you.	아직 관리자가 나를 확인해야 해요.
+{} changed your text	{}님이 내 글을 수정했어요
+Edit Text	글 수정
+Text	글
+Changes by {}	{}님의 변경 사항
+Restore My Text	내 글 되돌리기
+Fine	좋아요
+“{0}” will be deleted for everybody in {1} days. Save what you want to keep.	‘{0}’은(는) {1}일 후 모두에게서 삭제돼요. 남기고 싶은 것은 저장하세요.
+invitation no longer valid	더 이상 유효하지 않은 초대
+waits for confirmation	확인 대기 중
+being deleted	삭제 중
+being left	나가는 중
+news	새 소식
+Gone for everybody in {} days.	{}일 후 모두에게서 삭제돼요.
+It goes on in the background until the others know and have all pictures. Then everything here deletes itself.	다른 사람들이 알게 되고 모든 사진을 받을 때까지 백그라운드에서 계속돼요. 그 후 여기의 모든 것이 저절로 삭제돼요.
+It goes on in the background until the others have all pictures. Nobody else has {} of them yet, they would be lost now.	다른 사람들이 모든 사진을 받을 때까지 백그라운드에서 계속돼요. 그중 {}장은 아직 다른 누구에게도 없어서 지금 삭제하면 사라져요.
+Close	닫기
+Delete from Here Now	지금 여기에서 삭제
+Keep the Family	가족 유지
+Withdraw the Request?	요청을 취소할까요?
+You will then not join “{}”.	그러면 ‘{}’에 참여하지 않게 돼요.
+Withdraw	요청 취소
+{} wants to join	{}님이 참여하고 싶어 해요
+{} of {} added	{}/{}개 추가됨
+1 new picture	새 사진 1장
+{} new pictures	새 사진 {}장
+Start at _Login	로그인할 때 시작(_L)
+_Keyboard Shortcuts	키보드 단축키(_K)
+_About Leporello	Leporello 정보(_A)
+_Quit	끝내기(_Q)
+Leporello Cannot Start	Leporello를 시작할 수 없어요
+Photos	사진
+Albums	앨범
+Family	가족
+Album, month or person	앨범, 월 또는 사람
+_New Album…	새 앨범(_N)…
+Add Pictures	사진 추가
+More	더보기
+Main Menu	기본 메뉴
+Search	검색
+Families	가족
+Limited data: originals wait for another network	데이터 제한: 원본은 다른 네트워크를 기다려요
+Load Anyway	그래도 불러오기
+From now on, Leporello also receives pictures after you log in	이제 로그인한 뒤에도 Leporello가 사진을 받아요
+Fullscreen	전체 화면
+Keyboard Shortcuts	키보드 단축키
+Quit	끝내기

@@ -1,0 +1,158 @@
+Code of the invitation	Kutse kood
+The camera does not work right now. Open a picture of the code instead.	Kaamera praegu ei tööta. Ava selle asemel koodi pilt.
+Hold the code on the phone in front of the camera. If you only see a bright spot, dim it with the slider below it.	Hoia telefonis olevat koodi kaamera ees. Kui näed ainult eredat laiku, hämarda seda selle all oleva liuguriga.
+Scan Code	Skanni kood
+Leporello is running already without a window.	Leporello juba töötab ilma aknata.
+The original has not arrived completely yet.	Originaal pole veel täielikult kohale jõudnud.
+This format cannot be read here.	Seda vormingut siin lugeda ei saa.
+%-d %B %Y	%-d. %B %Y
+Still Empty	Veel tühi
+Drag pictures or videos here or open them with the plus.	Lohista pildid või videod siia või ava need plussnupuga.
+No Results Found	Tulemusi ei leitud
+Search for an album, a month or a person.	Otsi albumit, kuud või inimest.
+%A, %-d %B %Y	%A, %-d. %B %Y
+Video	Video
+Photo	Foto
+Text for the Album	Albumi tekst
+Write Text	Kirjuta tekst
+No Comments Yet	Kommentaare veel pole
+Write a Comment	Kirjuta kommentaar
+Send	Saada
+Cannot Be Shown Here	Siin ei saa näidata
+The original is here and can be saved.	Originaal on siin ja selle saab salvestada.
+Previous Picture	Eelmine pilt
+Next Picture	Järgmine pilt
+Save Original	Salvesta originaal
+Comments	Kommentaarid
+Original saved	Originaal salvestatud
+No Albums Yet	Albumeid veel pole
+picture	pilt
+pictures	pilti
+Add Pictures to This Album	Lisa sellesse albumisse pilte
+New Album	Uus album
+Create	Loo
+Name	Nimi
+Your photos, only on your devices.	Sinu fotod, ainult sinu seadmetes.
+Delete for Everybody	Kustuta kõigi jaoks
+Invite	Kutsu
+Start	Loo
+Join	Liitu
+Rename Family	Nimeta pere ümber
+Want to Join	Soovivad liituda
+Your new device?	Sinu uus seade?
+Invited by {}	Kutsuja: {}
+Head Admin	Peaadministraator
+Exchanging pictures	Piltide vahetamine
+Has everything	Kõik on olemas
+1 picture to go	Veel 1 pilt
+{} pictures to go	Veel {} pilti
+you	sina
+Online	Võrgus
+Further Family or Group	Teine pere või rühm
+With its own people and albums	Oma inimeste ja albumitega
+Delete “{}” from This Device	Kustuta „{}“ sellest seadmest
+Delete “{}”	Kustuta „{}“
+Leave “{}”	Lahku perest „{}“
+Add “{}”?	Kas lisada „{}“?
+It will belong to you and see everything. Confirm only if you are adding a device yourself right now.	See hakkab kuuluma sulle ja näeb kõike. Kinnita ainult siis, kui lisad praegu ise seadet.
+Let {} In?	Kas lubada sisse: {}?
+Invited by {1}. {0} will then see all photos of “{2}”.	Kutsuja: {1}. {0} näeb seejärel kõiki pere „{2}“ fotosid.
+Later	Hiljem
+Decline	Keeldu
+Add	Lisa
+Let In	Luba sisse
+Cancel	Loobu
+Delete “{}” from This Device?	Kas kustutada „{}“ sellest seadmest?
+You are no longer in this family. What is here will be gone for good. The others keep everything.	Sa pole enam selles peres. See, mis siin on, kaob jäädavalt. Teistele jääb kõik alles.
+Delete	Kustuta
+Delete “{}”?	Kas kustutada „{}“?
+You are alone in this family. All albums and pictures in it will be gone for good.	Oled selles peres üksi. Kõik selle albumid ja pildid kaovad jäädavalt.
+The family disappears from here at once. Your pictures stay with the others.	Pere kaob siit kohe. Sinu pildid jäävad teistele alles.
+ 1 picture is only on this device so far. It still goes to the others in the background.	1 pilt on seni ainult selles seadmes. See saadetakse teistele veel taustal.
+ {} pictures are only on this device so far. They still go to the others in the background.	{} pilti on seni ainult selles seadmes. Need saadetakse teistele veel taustal.
+Leave “{}”?	Kas lahkuda perest „{}“?
+Leave	Lahku
+New Head Admin	Uus peaadministraator
+Delete “{}” for Everybody?	Kas kustutada „{}“ kõigi jaoks?
+The family disappears from here at once. On the devices of the others, all albums and pictures are deleted in 30 days. You can take it back until then.	Pere kaob siit kohe. Teiste seadmetes kustutatakse kõik albumid ja pildid 30 päeva pärast. Seni saad selle tagasi võtta.
+Your Name	Sinu nimi
+Name and Picture	Nimi ja pilt
+Done	Valmis
+Name of the Family or Group	Pere või rühma nimi
+No Longer Admin	Pole enam administraator
+Hand the Head Role to {}?	Kas anda peaadministraatori roll üle: {}?
+Only {} can give it back to you. You stay an admin.	Ainult {} saab selle sulle tagasi anda. Jääd administraatoriks.
+Hand Over	Anna üle
+Hand Over Head Role…	Anna peaadministraatori roll üle…
+Make Admin	Määra administraatoriks
+Remove {}?	Kas eemaldada {}?
+{} keeps what has arrived already but gets nothing new.	{} jätab juba saabunu alles, kuid ei saa enam midagi uut.
+Remove	Eemalda
+Remove…	Eemalda…
+Manage {}	Halda: {}
+Copy as Text	Kopeeri tekstina
+Scan it with Leporello on the other device. The invitation is for one person, and you confirm them afterwards.	Skanni see teises seadmes Leporelloga. Kutse on ühele inimesele ja pärast kinnitad ta.
+Invitation	Kutse
+Invitation copied	Kutse kopeeritud
+Receive new pictures of the family	Võta vastu pere uusi pilte
+Start a Family	Loo pere
+Invitation No Longer Valid	Kutse ei kehti enam
+It was already used or is too old. Ask in “{}” for a new one.	Seda on juba kasutatud või see on liiga vana. Küsi perest „{}“ uus.
+Almost There	Peaaegu valmis
+Confirm this device on your other one.	Kinnita see seade oma teises seadmes.
+An admin of “{}” still has to confirm you.	Pere „{}“ administraator peab sind veel kinnitama.
+Choose a Picture of Yourself	Vali endast pilt
+Remove Picture	Eemalda pilt
+This picture cannot be read.	Seda pilti ei saa lugeda.
+Scan the code of the invitation, open a picture of it or paste it as text.	Skanni kutse kood, ava selle pilt või kleebi see tekstina.
+Open Picture	Ava pilt
+Scan with the Camera	Skanni kaameraga
+{} invites you to “{}”.	{} kutsub sind perre „{}“.
+There is no code in this picture.	Selles pildis pole koodi.
+An admin still has to confirm you.	Administraator peab sind veel kinnitama.
+{} changed your text	{} muutis sinu teksti
+Edit Text	Muuda teksti
+Text	Tekst
+Changes by {}	Muudatuste autor: {}
+Restore My Text	Taasta minu tekst
+Fine	Sobib
+“{0}” will be deleted for everybody in {1} days. Save what you want to keep.	„{0}“ kustutatakse kõigi jaoks {1} päeva pärast. Salvesta, mida tahad alles hoida.
+invitation no longer valid	kutse ei kehti enam
+waits for confirmation	ootab kinnitamist
+being deleted	kustutamisel
+being left	lahkumisel
+news	uudised
+Gone for everybody in {} days.	Kaob kõigi jaoks {} päeva pärast.
+It goes on in the background until the others know and have all pictures. Then everything here deletes itself.	See jätkub taustal, kuni teised on teada saanud ja neil on kõik pildid. Siis kustub siin kõik iseenesest.
+It goes on in the background until the others have all pictures. Nobody else has {} of them yet, they would be lost now.	See jätkub taustal, kuni teistel on kõik pildid. {} pilti pole veel kellelgi teisel, need läheksid praegu kaotsi.
+Close	Sulge
+Delete from Here Now	Kustuta siit kohe
+Keep the Family	Jäta pere alles
+Withdraw the Request?	Kas võtta taotlus tagasi?
+You will then not join “{}”.	Siis sa perega „{}“ ei liitu.
+Withdraw	Võta tagasi
+{} wants to join	{} soovib liituda
+{} of {} added	Lisatud {} / {}
+1 new picture	1 uus pilt
+{} new pictures	{} uut pilti
+Start at _Login	Käivita _sisselogimisel
+_Keyboard Shortcuts	_Klaviatuuri kiirklahvid
+_About Leporello	_Teave Leporello kohta
+_Quit	_Välju
+Leporello Cannot Start	Leporellot ei saa käivitada
+Photos	Fotod
+Albums	Albumid
+Family	Pere
+Album, month or person	Album, kuu või inimene
+_New Album…	_Uus album…
+Add Pictures	Lisa pilte
+More	Veel
+Main Menu	Peamenüü
+Search	Otsi
+Families	Pered
+Limited data: originals wait for another network	Piiratud andmeside: originaalid ootavad teist võrku
+Load Anyway	Laadi ikkagi
+From now on, Leporello also receives pictures after you log in	Edaspidi võtab Leporello pilte vastu ka pärast sisselogimist
+Fullscreen	Täisekraan
+Keyboard Shortcuts	Klaviatuuri kiirklahvid
+Quit	Välju

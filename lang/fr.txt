@@ -1,0 +1,158 @@
+g_f54abc	Code de l'invitation
+g_491957	La caméra ne fonctionne pas pour le moment. Ouvre plutôt une image du code.
+g_6b38ed	Place le code du téléphone devant la caméra. Si tu ne vois qu'une tache claire, baisse sa luminosité avec le curseur en dessous.
+g_308e60	Scanner le code
+g_4dacae	Leporello est déjà en marche sans fenêtre.
+g_fdf8a1	L'original n'est pas encore arrivé en entier.
+g_a3eae5	Ce format ne peut pas être lu ici.
+g_71e27a	%-d %B %Y
+g_df99e8	Encore vide
+g_fcb48f	Glisse des images ou des vidéos ici ou ouvre-les avec le plus.
+g_4cadb0	Aucun résultat
+g_c4b86f	Cherche un album, un mois ou une personne.
+g_3a54aa	%A %-d %B %Y
+g_d534be	Vidéo
+g_d84eeb	Photo
+g_c550bf	Texte pour l'album
+g_13e71f	Écrire un texte
+g_ce27a4	Pas encore de commentaires
+g_b9509b	Écrire un commentaire
+g_f6f468	Envoyer
+g_ee0eaa	Impossible à afficher ici
+g_4b5cfc	L'original est là et peut être enregistré.
+g_ad260c	Image précédente
+g_d885cc	Image suivante
+g_61a1e4	Enregistrer l'original
+g_355f79	Commentaires
+g_7fd909	Original enregistré
+g_efb503	Pas encore d'albums
+g_2cea27	image
+g_752f50	images
+g_9cb87b	Ajouter des images à cet album
+g_243092	Nouvel album
+g_475949	Créer
+g_dcd1d5	Nom
+g_94c70a	Vos photos, uniquement sur vos appareils.
+g_1c2686	Supprimer pour tous
+g_1fd9ae	Inviter
+g_e4bb9f	Créer
+g_fd30fe	Rejoindre
+g_f1c553	Renommer la famille
+g_b14bf1	Veulent venir
+g_e6b752	Ton nouvel appareil ?
+g_340ad7	Invitation de {}
+g_55cc67	Admin principal
+g_0ad460	Échange d'images
+g_baf223	Tout est là
+g_d0bde7	Encore 1 image
+g_1456c4	Encore {} images
+g_bb0347	toi
+g_0d21bd	En ligne
+g_47cefe	Autre famille ou groupe
+g_ce0640	Avec ses propres membres et albums
+g_ce1211	Supprimer « {} » de cet appareil
+g_6ce372	Supprimer « {} »
+g_15bcab	Quitter « {} »
+g_347443	Ajouter « {} » ?
+g_bdd482	L'appareil sera à toi et verra tout. Confirme seulement si tu ajoutes toi-même un appareil en ce moment.
+g_0d8010	Faire entrer {} ?
+g_90ec61	Invitation de {1}. {0} verra ensuite toutes les photos de « {2} ».
+g_73b6e4	Plus tard
+g_a2d285	Refuser
+g_9fd728	Ajouter
+g_967e07	Faire entrer
+g_19766e	Annuler
+g_a3ec52	Supprimer « {} » de cet appareil ?
+g_0f78dc	Tu n'es plus dans cette famille. Ce qui est ici sera perdu pour de bon. Les autres gardent tout.
+g_e2d0a5	Supprimer
+g_ebad8b	Supprimer « {} » ?
+g_4290bd	Il n'y a que toi dans cette famille. Tous ses albums et toutes ses images seront perdus pour de bon.
+g_fb1b7f	La famille disparaît d'ici tout de suite. Tes images restent chez les autres.
+g_9d1b6c	 1 image n'est pour l'instant que sur cet appareil. Elle part quand même chez les autres en arrière-plan.
+g_3c1c72	 {} images ne sont pour l'instant que sur cet appareil. Elles partent quand même chez les autres en arrière-plan.
+g_3cfda5	Quitter « {} » ?
+g_fc6e4a	Quitter
+g_18623d	Nouvel Admin principal
+g_708fae	Supprimer « {} » pour tous ?
+g_0232a7	La famille disparaît d'ici tout de suite. Sur les appareils des autres, tous les albums et toutes les images sont supprimés dans 30 jours. D'ici là, tu peux revenir en arrière.
+g_9cd26b	Ton nom
+g_52d0db	Nom et photo
+g_11a676	Terminé
+g_19f6e7	Nom de la famille ou du groupe
+g_cc036a	Retirer le rôle Admin
+g_0da0b3	Transmettre le rôle principal à {} ?
+g_62139f	Seul {} pourra te le rendre. Tu restes Admin.
+g_e54e55	Transmettre
+g_9f0276	Transmettre le rôle principal…
+g_f60d9e	Nommer Admin
+g_9861b6	Retirer {} ?
+g_c538ca	{} garde ce qui est déjà arrivé, mais ne reçoit plus rien de nouveau.
+g_c3812f	Retirer
+g_708d25	Retirer…
+g_5af3f8	Gérer {}
+g_d31e23	Copier comme texte
+g_dd69a6	Scanne-le avec Leporello sur l'autre appareil. L'invitation vaut pour une personne, et tu la confirmes ensuite.
+g_af4ea0	Invitation
+g_a4c64c	Invitation copiée
+g_870a17	Recevoir les nouvelles images de la famille
+g_fc70e2	Créer une famille
+g_248911	Invitation plus valable
+g_d5ba5f	Elle a déjà servi ou a expiré. Demande-en une nouvelle dans « {} ».
+g_50f2ec	Presque là
+g_9c3452	Confirme cet appareil sur ton autre appareil.
+g_4f90bd	Un admin de « {} » doit encore te confirmer.
+g_6d0d18	Choisir une photo de toi
+g_41ce87	Retirer la photo
+g_7cbf9c	Cette image est illisible.
+g_46b4bf	Scanne le code de l'invitation, ouvres-en une image ou colle-la comme texte.
+g_69cd7e	Ouvrir une image
+g_10969f	Scanner avec la caméra
+g_8b561c	{} t'invite dans « {} ».
+g_bd1b93	Il n'y a pas de code dans cette image.
+g_1227db	Un Admin doit encore te confirmer.
+g_a9b719	{} a retouché ton texte
+g_eb25bd	Modifier le texte
+g_71988c	Texte
+g_40c842	Modifications de {}
+g_4d2c53	Reprendre mon texte
+g_fa6730	C'est bon
+g_a45446	« {0} » sera supprimée pour tous dans {1} jours. Sauve ce que tu veux garder.
+g_39aa38	invitation plus valable
+g_ce5603	en attente de confirmation
+g_5f784e	suppression en cours
+g_7a2ddf	départ en cours
+g_19fba0	nouveautés
+g_7fb8c3	Supprimée pour tous dans {} jours.
+g_31b0ad	Cela continue en arrière-plan jusqu'à ce que les autres le sachent et aient toutes les images. Ensuite, tout s'efface ici tout seul.
+g_964725	Cela continue en arrière-plan jusqu'à ce que les autres aient toutes les images. Personne d'autre n'en a encore {}, elles seraient perdues maintenant.
+g_7d9eb7	Fermer
+g_51cc46	Supprimer d'ici maintenant
+g_4acc2d	Garder la famille
+g_974283	Retirer la demande ?
+g_afc7f9	Tu ne rejoindras alors pas « {} ».
+g_164546	Retirer
+g_05248f	{} veut venir
+g_4909e4	{} sur {} ajoutées
+g_37096c	1 nouvelle image
+g_c350df	{} nouvelles images
+g_54cadb	Démarrer à la _connexion
+g_aee09a	_Raccourcis clavier
+g_7827e2	À _propos de Leporello
+g_8e6e1e	_Quitter
+g_5153a5	Leporello ne peut pas démarrer
+g_5e3147	Photos
+g_57bca6	Albums
+g_bd2d67	Famille
+g_65f172	Album, mois ou personne
+g_e5f307	_Nouvel album…
+g_424810	Ajouter des images
+g_d47d7c	Plus
+g_35f989	Menu principal
+g_49c266	Rechercher
+g_e23e04	Familles
+g_410763	Données limitées : les originaux attendent un autre réseau
+g_2fa9c5	Charger quand même
+g_6ee8f7	Désormais, Leporello reçoit aussi les images après ta connexion
+g_c461db	Plein écran
+g_59cdaa	Raccourcis clavier
+g_b3eb37	Quitter

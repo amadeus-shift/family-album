@@ -61,6 +61,10 @@
     <string name="volla_no">Without Volla Cloud</string>
     <string name="your_name">Your name</string>
     <string name="your_family">Name of the family or group</string>
+    <string name="name_face">Name and picture</string>
+    <string name="choose_face">Choose a picture of yourself</string>
+    <string name="remove_face">Remove picture</string>
+    <string name="face_unreadable">This picture cannot be read.</string>
     <string name="name_hint">That is how the others see you, for example Mum or Lina.</string>
     <string name="scan_hint">Hold the other person\'s code in the frame.</string>
     <string name="scan_wrong">That is not an invitation of Leporello.</string>
@@ -152,7 +156,7 @@
     <string name="other_device">Another device</string>
     <string name="since">Since: %1$s</string>
     <string name="add_device">Add device</string>
-    <string name="device_hint">Install Leporello on your other device, tap “Join” and scan this code. Only for your own devices. The code is good for 10 minutes, then you confirm the device here.</string>
+    <string name="device_hint">For your other device. The code is valid for 10 minutes.</string>
     <string name="sign_out_ask">Sign this device out?</string>
     <string name="sign_out_why">It gets nothing new any more. Only sign it out once everything has arrived here.</string>
     <string name="sign_out">Sign out</string>

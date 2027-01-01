@@ -1,6 +1,6 @@
 //! Real devices with real Holochain, talking through a bootstrap server on this computer.
 use family_album_core::album::Fact as Say;
-use family_album_core::family::Fact;
+use family_album_core::family::{Fact, Rekey};
 use family_album_core::ticket::Ticket;
 use family_album_node::engine::{Engine, New};
 use family_album_node::net::{Conductor, Servers};
@@ -270,4 +270,78 @@ async fn leaving_loses_nothing() {
     })
     .await;
     assert!(papa.engine.leave(None).await.unwrap(), "nobody else is left to wait for");
+}
+
+/// Without the current key a device cannot say anything. It may not stay like that.
+#[tokio::test(flavor = "multi_thread")]
+async fn a_missing_key_is_replaced() {
+    let srv = tokio::task::spawn_blocking(|| BootstrapSrv::new(Config::testing()).unwrap()).await.unwrap();
+    let url = format!("http://{}", srv.listen_addrs()[0]);
+    let servers = Servers { bootstrap: url.clone(), relay: url };
+    let (phone, tablet) = (device(&servers).await, device(&servers).await);
+    phone.engine.found("Mama", "Muster").await.unwrap();
+    let ticket = Ticket::read(&phone.engine.invite(true).await.unwrap()).unwrap();
+    tablet.engine.join(&ticket, "Tablet").await.unwrap();
+    let both = [&phone, &tablet];
+    until("the tablet asks", &both, || phone.engine.see(|s| s.asking().count() == 1)).await;
+    phone.engine.confirm(&phone.engine.see(|s| s.asking().next().unwrap().request)).await.unwrap();
+    until("the tablet is in", &both, || tablet.engine.see(|s| s.me().is_some())).await;
+
+    let gone = tablet.engine.see(|s| s.device()).unwrap();
+    let nobody_has_it = Rekey { key: [9; 8], wrapped: vec![] };
+    phone.engine.say(Fact::RemoveDevice { device: gone, keys: nobody_has_it }).await.unwrap();
+    until("the key is missing", &[&phone], || phone.engine.see(|s| s.family.key == [9; 8])).await;
+    assert!(phone.engine.invite(true).await.is_err());
+    until("there is a new one", &[&phone], || phone.engine.see(|s| s.family.key != [9; 8])).await;
+    phone.engine.invite(true).await.unwrap();
+}
+
+/// Taking the family off the computer must not take it off the phone.
+#[tokio::test(flavor = "multi_thread")]
+async fn leaving_on_one_device_keeps_the_other() {
+    let srv = tokio::task::spawn_blocking(|| BootstrapSrv::new(Config::testing()).unwrap()).await.unwrap();
+    let url = format!("http://{}", srv.listen_addrs()[0]);
+    let servers = Servers { bootstrap: url.clone(), relay: url };
+    let (phone, pc, papa) = (device(&servers).await, device(&servers).await, device(&servers).await);
+    let all = [&phone, &pc, &papa];
+    phone.engine.found("Mama", "Muster").await.unwrap();
+    for (d, name, own) in [(&papa, "Papa", false), (&pc, "PC", true)] {
+        let ticket = Ticket::read(&phone.engine.invite(own).await.unwrap()).unwrap();
+        d.engine.join(&ticket, name).await.unwrap();
+        until("somebody asks", &all, || phone.engine.see(|s| s.asking().count() == 1)).await;
+        phone.engine.confirm(&phone.engine.see(|s| s.asking().next().unwrap().request)).await.unwrap();
+        until("they are in", &all, || d.engine.see(|s| s.inside())).await;
+    }
+    let mama = phone.engine.see(|s| s.me()).unwrap();
+    until("the PC knows the phone", &all, || pc.engine.see(|s| s.more_devices())).await;
+    assert!(!pc.engine.leave(None).await.unwrap(), "the phone has to hear of it");
+    let gone = std::cell::Cell::new(false);
+    for _ in 0..120 {
+        futures::future::join_all(all.iter().map(|d| d.engine.tick())).await.into_iter().for_each(|r| { r.unwrap(); });
+        if pc.engine.part().await.unwrap() {
+            gone.set(true);
+            break;
+        }
+        tokio::time::sleep(Duration::from_millis(300)).await;
+    }
+    assert!(gone.get(), "the PC never got out");
+    until("the phone makes a key the PC does not know", &[&phone, &papa], || phone.engine.see(|s| !s.more_devices() && !s.family.needs_new_key())).await;
+    assert!(phone.engine.see(|s| s.inside() && s.family.active(&mama) && s.family.head() == Some(mama)), "still there, and still the head");
+    assert!(!pc.engine.see(|s| s.inside()));
+    assert!(pc.engine.invite(true).await.is_err(), "whoever is out cannot invite");
+    phone.engine.invite(true).await.unwrap();
+
+    // The same without anybody else in the family.
+    papa.engine.leave(None).await.unwrap();
+    until("Papa is gone", &[&phone, &papa], || phone.engine.see(|s| s.family.people.values().filter(|p| p.removed.is_none()).count() == 1) || { futures::executor::block_on(papa.engine.part()).unwrap(); false }).await;
+    let tablet = device(&servers).await;
+    let ticket = Ticket::read(&phone.engine.invite(true).await.unwrap()).unwrap();
+    tablet.engine.join(&ticket, "Tablet").await.unwrap();
+    let both = [&phone, &tablet];
+    until("the tablet asks", &both, || phone.engine.see(|s| s.asking().count() == 1)).await;
+    phone.engine.confirm(&phone.engine.see(|s| s.asking().next().unwrap().request)).await.unwrap();
+    until("the tablet is in", &both, || tablet.engine.see(|s| s.inside() && s.more_devices())).await;
+    assert!(!tablet.engine.leave(None).await.unwrap());
+    until("the tablet is out", &both, || futures::executor::block_on(tablet.engine.part()).unwrap()).await;
+    until("only the phone is left", &[&phone], || phone.engine.see(|s| s.inside() && !s.more_devices())).await;
 }

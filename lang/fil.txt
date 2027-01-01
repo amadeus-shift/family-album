@@ -1,0 +1,496 @@
+photos	Mga larawan
+albums	Mga album
+family	Pamilya
+trip	Biyahe
+trip_end	Katapusan ng %1$s
+open	Buksan
+close	Isara
+photo_on	Larawan, %1$s
+video_on	Video, %1$s
+range	%1$s hanggang %2$s
+back	Bumalik
+info	Impormasyon
+loading	Nilo-load ang orihinal
+taken	Kinunan
+added_by	Idinagdag ni
+album	Album
+no_album	Wala
+size	Laki
+invite	Mag-imbita
+invitation	Imbitasyon
+scan	I-scan gamit ang isa pang telepono.
+then_you	Saka ka magkukumpirma.
+then_admin	Saka magkukumpirma ang isang admin.
+qr	QR code ng imbitasyon
+wants_in	Gustong sumali ni %1$s
+invited_by	Inimbitahan ni %1$s
+sees_all	Makikita na ni %1$s ang lahat ng larawan ng pamilya.
+admin_decides	Kailangan pang kumpirmahin ng isang admin si %1$s.
+let_in	Kumpirmahin si %1$s
+confirm	Kumpirmahin
+decline	Tanggihan
+you	%1$s (ikaw)
+admin	Admin
+founded	Nagtatag ng pamilya
+complete	Kumpleto na ang lahat
+just_joined	Bago sa pamilya
+make_admin	Gawing admin
+make_admin_what	Puwedeng magkumpirma at mag-delete para sa lahat
+no_admin	Hindi na admin
+no_admin_what	Mananatili sa pamilya
+remove	Alisin sa pamilya
+remove_what	Wala nang matatanggap na bago
+remove_ask	Alisin si %1$s?
+remove_why	Mananatili kay %1$s ang mga natanggap nang larawan pero wala nang bago.
+remove_yes	Alisin
+cancel	Kanselahin
+no_lock	Walang screen lock ang telepono mo
+no_lock_why	Kung wala nito, sinumang may hawak ng telepono mo ay makakapagpapasok ng tao sa pamilya.
+set_lock	Mag-set ng lock
+app_line	Mga larawan mo, sa mga device mo lang.
+found	Magsimula ng pamilya
+join	Sumali
+preparing	Inihahanda · %1$d sa %2$d MB
+no_internet	Walang internet
+no_internet_why	Kailangan ng internet nang isang beses para sa pag-setup. Pagkatapos, magpapatuloy ito nang kusa.
+volla_ask	Kumonekta sa Volla Cloud?
+volla_why	Tumatakbo na ito sa teleponong ito. Nakakatipid ito ng storage at baterya.
+volla_yes	Kumonekta
+volla_no	Walang Volla Cloud
+your_name	Pangalan mo
+your_family	Pangalan ng pamilya o grupo
+name_face	Pangalan at larawan
+choose_face	Pumili ng larawan mo
+remove_face	Alisin ang larawan
+face_unreadable	Hindi mabasa ang larawang ito.
+name_hint	Ganyan ka makikita ng iba, halimbawa Nanay o Lina.
+scan_hint	Itapat sa frame ang code ng kasama mo.
+scan_wrong	Hindi iyan imbitasyon ng Leporello.
+camera_why	Para ma-scan ang code, kailangan ng app ang camera.
+camera_allow	Payagan ang camera
+invitation_from	Imbitasyon mula kay %1$s
+pictures_label	Mga larawan
+needs	Kailangan ng album
+free	Bakante sa teleponong ito
+soon	Malapit na
+coming	Unti-unting dumarating ang mga larawan, pinakamabilis sa Wi-Fi.
+too_little	Kulang ng %1$s. Hangga't walang espasyo, maghihintay ang mga bagong orihinal.
+be_there	Kasali ako
+almost	Malapit na
+almost_why	Kailangan ka pang kumpirmahin ng isang admin ng “%1$s”. Puwede mo nang isara ang app.
+spent	Hindi na balido ang imbitasyon
+spent_why	Nagamit na ito o masyado nang luma. Humingi ng bago sa “%1$s”.
+scan_new	Mag-scan ng bago
+dismiss	Isantabi
+select	Pumili
+into_album	Sa album
+share	Ibahagi
+delete	I-delete
+delete_why	Mawawala ang mga ito para sa lahat sa pamilya. Hindi na ito maibabalik.
+new_album	Bagong album
+new_album_what	Biyahe o okasyon
+album_name	Pangalan ng album
+create_album	Gumawa ng album
+fits_date	Tugma sa petsa
+last_used	Huling ginamit
+only_timeline	Timeline lang
+only_timeline_what	Wala sa anumang album
+no_albums	Wala pang album
+no_albums_why	Magdagdag ng mga larawan at piliin ang “Bagong album”.
+fetch_ask	Kunin ulit ang “%1$s”?
+fetch_why	Kailangan nito ng %1$s sa teleponong ito.
+fetch	Kunin
+not_here	Wala sa teleponong ito · %1$s
+empty	Wala pang laman
+write_text	Sumulat ng teksto
+edit_text	I-edit ang teksto
+text_changed	Binago ni %1$s ang teksto mo
+look	Tingnan
+look_changes	Tingnan ang mga pagbabago
+done	Tapos na
+more	Higit pa
+rename	Palitan ang pangalan
+delete_album_ask	I-delete ang “%1$s” para sa lahat?
+export	I-export
+export_what	Para i-print o itabi
+drop	Alisin sa teleponong ito
+drop_what	Magbabakante ng %1$s
+drop_ask	Alisin sa teleponong ito?
+drop_why	Magbabakante ito ng %1$s. Nasa pamilya pa rin ang “%2$s”, at puwede mo itong kunin ulit.
+only_admin	Admin lang
+search	Maghanap
+search_hint	Album, buwan o tao
+remove_filter	Alisin ang filter
+videos	Mga video
+people	Mga tao
+years	Mga taon
+kind	Uri
+nothing_found	Walang nakita
+p_new_comments.one	Bagong komento
+p_new_comments.other	%d bagong komento
+new_pictures	Bago rito
+settings	Mga setting
+your_devices	Mga device mo
+background	Tumanggap sa background
+background_what	Kahit pagkatapos buksan ang telepono
+mobile_data	Gumamit ng mobile data
+mobile_data_what	Kung hindi, Wi-Fi lang sa background
+storage	Storage
+used_free	%1$s gamit · %2$s bakante
+bin	Basurahan
+notices	Mga notification
+in_android	I-set sa Android
+about	Tungkol sa Leporello
+version	Bersyon %1$s · Mga lisensya
+leave_yes	Umalis
+storage_used	gamit ng album sa teleponong ito
+storage_free	%1$s bakante
+by_album	Ayon sa album
+loose	Walang album %1$d
+storage_hint	I-tap para alisin ang album sa teleponong ito. Nasa pamilya pa rin ito.
+this_device	Ang device na ito
+other_device	Ibang device
+since	Mula: %1$s
+add_device	Magdagdag ng device
+device_hint	Para sa isa mo pang device. Balido ang code nang 10 minuto.
+sign_out_ask	I-sign out ang device na ito?
+sign_out_why	Wala na itong matatanggap na bago. I-sign out lang kapag dumating na rito ang lahat.
+sign_out	I-sign out
+bin_empty	Walang laman ang basurahan.
+bin_hint	I-tap para ibalik ang album.
+bin_hint_member	Makakapagbalik ng album ang isang admin.
+restore_ask	Ibalik ang “%1$s”?
+restore_why	Makikita ulit ito ng lahat.
+restore	Ibalik
+about_text	Naka-encrypt ang mga larawan at nasa mga device lang ng pamilya mo. Walang account, walang cloud, walang ad.
+built_with	Binuo gamit ang
+changes	Mga pagbabago
+by	ni %1$s
+fine	Ayos na
+my_text_back	Ibalik ang teksto ko
+book	Photo book (PDF)
+book_what	Mga pahinang handa nang i-print
+originals	Mga orihinal
+originals_what	Lahat ng larawan at video sa isang folder
+not_encrypted	Hindi na naka-encrypt ang mga na-export na file.
+exporting	Nag-e-export. Huwag isara ang app.
+exported	Na-export na
+export_failed	Hindi gumana. Sapat ba ang espasyo?
+save_pdf	I-save ang PDF
+comments_in_book	Mga komento: %1$d sa %2$d
+which_comments	Aling mga komento ang ilalagay sa aklat?
+comments	Mga komento
+no_comments	Wala pa. Isulat ang una.
+write_comment	Sumulat ng komento
+send	Ipadala
+delete_comment	I-delete ang komento?
+today	ngayon
+yesterday	kahapon
+play	I-play
+pause	I-pause
+other_album	Ibang album
+as_cover	Gawing pabalat
+cannot_show	Hindi maipakita ng teleponong ito ang orihinal. Puwede mo itong ibahagi o i-export.
+empty_title	Wala pang laman
+empty_why	Idagdag ang mga unang larawan o isali ang pamilya.
+add_pictures	Magdagdag ng larawan
+removed_title	Wala ka na sa “%1$s”
+removed_why	Mananatili ang nandito. Wala nang darating na bago.
+added	Naidagdag
+almost_full	Halos puno na ang storage
+almost_full_why	Naghihintay ang mga bagong larawan. Mag-alis ng mga album sa telepono para magkaespasyo.
+no_net	Walang network
+no_net_why	Ipapadala ang mga bagong larawan pagkakonekta mo ulit.
+joined	Bago sa pamilya: %1$s
+new_device	May bagong device si %1$s
+new_device_why	Kung parang mali, magtanong.
+was_removed	Inalis ni %1$s si %2$s
+and	%1$s at %2$s
+make_trip	Gawing biyahe?
+head	Punong admin
+takeover	May humihiling na pumalit
+take_over	Maging punong admin
+take_back	Bawiin ang hiling
+may_take_over	Bilang admin, puwede mong hilingin ang tungkulin ng punong admin.
+head_away	%2$d araw nang wala si %1$s
+hand_over	Ipasa ang pagiging punong admin
+hand_over_what	Mananatili kang admin
+stay_head	Pigilan, mananatili ako
+back_again	Nakabalik ka na
+let_take_over	Hayaang pumalit si %1$s
+notice_confirm	Inimbitahan ni %1$s. I-tap para kumpirmahin.
+notice_takeover	Hiniling ito ni %1$s. I-tap para tingnan.
+p_pictures.one	%1$d larawan
+p_pictures.other	%1$d larawan
+p_on_the_way.one	%1$d larawan ang paparating
+p_on_the_way.other	%1$d larawan ang paparating
+p_away.one	%1$d araw nang hindi nakita
+p_away.other	%1$d araw nang hindi nakita
+p_move.one	Ilipat ang %1$d larawan
+p_move.other	Ilipat ang %1$d larawan
+p_add.one	Idagdag ang %1$d larawan
+p_add.other	Idagdag ang %1$d larawan
+p_delete_ask.one	I-delete ang %1$d larawan para sa lahat?
+p_delete_ask.other	I-delete ang %1$d larawan para sa lahat?
+p_delete_album_why.one	%1$d larawan ang mawawala para sa lahat. Maibabalik ng mga admin ang album sa loob ng 30 araw.
+p_delete_album_why.other	%1$d larawan ang mawawala para sa lahat. Maibabalik ng mga admin ang album sa loob ng 30 araw.
+p_devices.one	%1$d device
+p_devices.other	%1$d device
+p_gone_in.one	Tuluyang mawawala sa loob ng %1$d araw
+p_gone_in.other	Tuluyang mawawala sa loob ng %1$d araw
+p_pages.one	%1$d pahina · A4 · araw-araw
+p_pages.other	%1$d pahina · A4 · araw-araw
+p_adding.one	Idinadagdag
+p_adding.other	Naidagdag ang %1$d sa %2$d
+p_not_added.one	%1$d file ang hindi gumana
+p_not_added.other	%1$d file ang hindi gumana
+p_pictures_from.one	%1$d larawan mula kay %2$s
+p_pictures_from.other	%1$d larawan mula kay %2$s
+p_takeover_why.one	Magiging punong admin si %1$s sa loob ng %2$d araw maliban kung pigilan ni %3$s.
+p_takeover_why.other	Magiging punong admin si %1$s sa loob ng %2$d araw maliban kung pigilan ni %3$s.
+p_back_again_why.one	Hiniling ni %1$s na maging punong admin. Kung hindi ka tatanggi, mangyayari ito sa loob ng %2$d araw.
+p_back_again_why.other	Hiniling ni %1$s na maging punong admin. Kung hindi ka tatanggi, mangyayari ito sa loob ng %2$d araw.
+p_albums.one	%1$d album
+p_albums.other	%1$d album
+further	Isa pang pamilya o grupo
+found_further	Magsimula ng pamilya o grupo
+found_new	Magsimula
+found_new_what	May sariling mga tao at album
+join_what	Mag-scan ng imbitasyon
+families	Mga pamilya at grupo mo
+waits	Naghihintay ng kumpirmasyon
+not_in	Wala ka na rito
+shown_now	Ipinapakita ngayon
+withdraw_ask	Bawiin ang hiling?
+withdraw_why	Hindi ka na sasali sa “%1$s”.
+withdraw	Bawiin
+let_in_now	Nasa “%1$s” ka na
+look_there	I-tap para tingnan
+seen_by	Makikita ito ng lahat sa “%1$s”.
+p_people.one	%d tao
+p_people.other	%d tao
+auto_update	Awtomatikong mag-update
+auto_update_what	Dumarating ang mga bagong bersyon sa Wi-Fi
+new_version	Bagong bersyon %1$s
+update_now	I-tap para mag-update
+update_allow	Isang beses hihingi ng pahintulot ang Android
+updating	Nag-a-update
+update_failed	Hindi gumana ang update
+try_again	I-tap para subukan ulit
+syncs_with	Nagsi-sync kay %1$s
+sync	I-sync
+pictures_of	%1$d sa %2$d larawan
+arrived_at	Dumating na sa %1$d sa %2$d
+has_it	Mayroon na
+not_yet	Paparating pa
+reply	Sumagot
+edit_comment	I-edit
+edited	na-edit
+reply_to	Sumagot kay %1$s
+react	Mag-react ng %1$s
+to_gallery	I-save sa gallery
+in_gallery	Na-save sa gallery
+saving	%1$d sa %2$d papunta sa gallery
+p_not_in_gallery.one	May isang larawang hindi pa kumpleto rito
+p_not_in_gallery.other	%d larawan ang hindi pa kumpleto rito
+arriving	Dumarating ang mga larawan
+leave	Umalis sa “%1$s”
+leave_ask	Umalis sa “%1$s”?
+leave_why	Agad na mawawala rito ang pamilya. Mananatili sa iba ang mga larawan mo.
+delete_all	I-delete para sa lahat
+delete_all_what	May 30 araw ang lahat para mag-save ng larawan
+delete_all_ask	I-delete ang “%1$s” para sa lahat?
+delete_all_why	Agad na mawawala rito ang pamilya. Sa mga telepono ng iba, made-delete ang lahat ng album at larawan sa loob ng 30 araw. Puwede mo pa itong bawiin hanggang noon.
+delete_only	I-delete ang “%1$s”
+delete_only_ask	I-delete ang “%1$s”?
+leave_alone	Mag-isa ka sa pamilyang ito. Tuluyang mawawala ang lahat ng album at larawan dito.
+delete_here	I-delete sa teleponong ito
+delete_here_ask	I-delete ang “%1$s” sa teleponong ito?
+delete_here_why	Wala ka na sa pamilyang ito. Tuluyang mawawala ang nandito. Nasa iba pa rin ang lahat.
+delete_yes	I-delete
+heir	Sino ang magiging punong admin?
+heir_why	Sa ngayon, ikaw. May kailangang magpatuloy sa “%1$s”.
+leave_heir	Magiging punong admin si %1$s.
+leaving	Umaalis
+leaving_why	Magpapatuloy ito sa background hanggang malaman ng iba at makuha nila ang lahat ng larawan. Saka buburahin nang kusa ang lahat dito.
+ending	Dine-delete
+delete_now	I-delete na rito
+stay	Manatili sa pamilya
+rename_family	Palitan ang pangalan ng pamilya
+has_left	Umalis na sa pamilya si %1$s
+ends_title	Dine-delete ang “%1$s”
+ends_soon	I-save ang gusto mong itabi.
+p_leave_only.one	%d larawan ang nasa teleponong ito pa lang. Ipapadala pa rin ito sa iba sa background.
+p_leave_only.other	%d larawan ang nasa teleponong ito pa lang. Ipapadala pa rin ang mga ito sa iba sa background.
+p_ends_in.one	Mawawala para sa lahat sa loob ng %d araw.
+p_ends_in.other	Mawawala para sa lahat sa loob ng %d araw.
+p_now_loses.one	%d larawan ang mawawala, dahil wala pang ibang mayroon nito.
+p_now_loses.other	%d larawan ang mawawala, dahil wala pang ibang mayroon ng mga ito.
+support	Suportahan ang Leporello
+support_what	Munting donasyon
+support_why	Libre ang Leporello, walang ad at hindi nagbebenta ng data. Ang munting donasyon ay tumutulong para magpatuloy ito.
+copy	Kopyahin
+copied	Nakopya
+as_text	Ibahagi bilang teksto
+brightness	Liwanag
+own_in	Idagdag ang “%1$s”?
+own_in_why	Magiging iyo ito at makikita ang lahat. Kumpirmahin lang kung ikaw mismo ang nagdaragdag ng device ngayon.
+almost_own	Kumpirmahin ang device na ito sa isa mo pa. Puwede mo nang isara ang app.
+g_f54abc	Code ng imbitasyon
+g_491957	Hindi gumagana ang camera ngayon. Magbukas na lang ng larawan ng code.
+g_6b38ed	Itapat sa camera ang code sa telepono. Kung maliwanag na tuldok lang ang makita mo, padilimin ito gamit ang slider sa ibaba nito.
+g_308e60	I-scan ang code
+g_4dacae	Tumatakbo na ang Leporello nang walang window.
+g_fdf8a1	Hindi pa kumpletong dumarating ang orihinal.
+g_a3eae5	Hindi mabasa rito ang format na ito.
+g_71e27a	%B %-d, %Y
+g_df99e8	Wala pang laman
+g_fcb48f	Mag-drag ng mga larawan o video rito o buksan gamit ang plus.
+g_4cadb0	Walang nakitang resulta
+g_c4b86f	Maghanap ng album, buwan o tao.
+g_3a54aa	%A, %B %-d, %Y
+g_d534be	Video
+g_d84eeb	Larawan
+g_c550bf	Teksto para sa album
+g_13e71f	Sumulat ng teksto
+g_ce27a4	Wala pang komento
+g_b9509b	Sumulat ng komento
+g_f6f468	Ipadala
+g_ee0eaa	Hindi maipakita rito
+g_4b5cfc	Nandito ang orihinal at puwedeng i-save.
+g_ad260c	Nakaraang larawan
+g_d885cc	Susunod na larawan
+g_61a1e4	I-save ang orihinal
+g_355f79	Mga komento
+g_7fd909	Na-save ang orihinal
+g_efb503	Wala pang album
+g_2cea27	larawan
+g_752f50	mga larawan
+g_9cb87b	Magdagdag ng larawan sa album na ito
+g_243092	Bagong album
+g_475949	Gumawa
+g_dcd1d5	Pangalan
+g_94c70a	Mga larawan mo, sa mga device mo lang.
+g_1c2686	I-delete para sa lahat
+g_1fd9ae	Mag-imbita
+g_e4bb9f	Magsimula
+g_fd30fe	Sumali
+g_f1c553	Palitan ang pangalan ng pamilya
+g_b14bf1	Gustong sumali
+g_e6b752	Bago mong device?
+g_340ad7	Inimbitahan ni {}
+g_55cc67	Punong admin
+g_0ad460	Nagpapalitan ng mga larawan
+g_baf223	Kumpleto na ang lahat
+g_d0bde7	1 larawan na lang
+g_1456c4	{} larawan na lang
+g_bb0347	ikaw
+g_0d21bd	Online
+g_47cefe	Isa pang pamilya o grupo
+g_ce0640	May sariling mga tao at album
+g_ce1211	I-delete ang “{}” sa device na ito
+g_6ce372	I-delete ang “{}”
+g_15bcab	Umalis sa “{}”
+g_347443	Idagdag ang “{}”?
+g_bdd482	Magiging iyo ito at makikita ang lahat. Kumpirmahin lang kung ikaw mismo ang nagdaragdag ng device ngayon.
+g_0d8010	Papasukin si {}?
+g_90ec61	Inimbitahan ni {1}. Makikita na ni {0} ang lahat ng larawan ng “{2}”.
+g_73b6e4	Mamaya na
+g_a2d285	Tanggihan
+g_9fd728	Idagdag
+g_967e07	Papasukin
+g_19766e	Kanselahin
+g_a3ec52	I-delete ang “{}” sa device na ito?
+g_0f78dc	Wala ka na sa pamilyang ito. Tuluyang mawawala ang nandito. Nasa iba pa rin ang lahat.
+g_e2d0a5	I-delete
+g_ebad8b	I-delete ang “{}”?
+g_4290bd	Mag-isa ka sa pamilyang ito. Tuluyang mawawala ang lahat ng album at larawan dito.
+g_fb1b7f	Agad na mawawala rito ang pamilya. Mananatili sa iba ang mga larawan mo.
+g_9d1b6c	 1 larawan ang nasa device na ito pa lang. Ipapadala pa rin ito sa iba sa background.
+g_3c1c72	 {} larawan ang nasa device na ito pa lang. Ipapadala pa rin ang mga ito sa iba sa background.
+g_3cfda5	Umalis sa “{}”?
+g_fc6e4a	Umalis
+g_18623d	Bagong punong admin
+g_708fae	I-delete ang “{}” para sa lahat?
+g_0232a7	Agad na mawawala rito ang pamilya. Sa mga device ng iba, made-delete ang lahat ng album at larawan sa loob ng 30 araw. Puwede mo pa itong bawiin hanggang noon.
+g_9cd26b	Pangalan mo
+g_52d0db	Pangalan at larawan
+g_11a676	Tapos na
+g_19f6e7	Pangalan ng pamilya o grupo
+g_cc036a	Hindi na admin
+g_0da0b3	Ipasa kay {} ang pagiging punong admin?
+g_62139f	Si {} lang ang makakapagbalik nito sa iyo. Mananatili kang admin.
+g_e54e55	Ipasa
+g_9f0276	Ipasa ang pagiging punong admin…
+g_f60d9e	Gawing admin
+g_9861b6	Alisin si {}?
+g_c538ca	Mananatili kay {} ang mga dumating na pero wala nang bago.
+g_c3812f	Alisin
+g_708d25	Alisin…
+g_5af3f8	Pamahalaan si {}
+g_d31e23	Kopyahin bilang teksto
+g_dd69a6	I-scan ito gamit ang Leporello sa isa pang device. Para sa isang tao lang ang imbitasyon, at kukumpirmahin mo siya pagkatapos.
+g_af4ea0	Imbitasyon
+g_a4c64c	Nakopya ang imbitasyon
+g_870a17	Tumanggap ng mga bagong larawan ng pamilya
+g_fc70e2	Magsimula ng pamilya
+g_248911	Hindi na balido ang imbitasyon
+g_d5ba5f	Nagamit na ito o masyado nang luma. Humingi ng bago sa “{}”.
+g_50f2ec	Malapit na
+g_9c3452	Kumpirmahin ang device na ito sa isa mo pa.
+g_4f90bd	Kailangan ka pang kumpirmahin ng isang admin ng “{}”.
+g_6d0d18	Pumili ng larawan mo
+g_41ce87	Alisin ang larawan
+g_7cbf9c	Hindi mabasa ang larawang ito.
+g_46b4bf	I-scan ang code ng imbitasyon, magbukas ng larawan nito o i-paste bilang teksto.
+g_69cd7e	Magbukas ng larawan
+g_10969f	I-scan gamit ang camera
+g_8b561c	Iniimbitahan ka ni {} sa “{}”.
+g_bd1b93	Walang code sa larawang ito.
+g_1227db	Kailangan ka pang kumpirmahin ng isang admin.
+g_a9b719	Binago ni {} ang teksto mo
+g_eb25bd	I-edit ang teksto
+g_71988c	Teksto
+g_40c842	Mga pagbabago ni {}
+g_4d2c53	Ibalik ang teksto ko
+g_fa6730	Ayos lang
+g_a45446	Made-delete ang “{0}” para sa lahat sa loob ng {1} araw. I-save ang gusto mong itabi.
+g_39aa38	hindi na balido ang imbitasyon
+g_ce5603	naghihintay ng kumpirmasyon
+g_5f784e	dine-delete
+g_7a2ddf	umaalis
+g_19fba0	balita
+g_7fb8c3	Mawawala para sa lahat sa loob ng {} araw.
+g_31b0ad	Magpapatuloy ito sa background hanggang malaman ng iba at makuha nila ang lahat ng larawan. Saka buburahin nang kusa ang lahat dito.
+g_964725	Magpapatuloy ito sa background hanggang makuha ng iba ang lahat ng larawan. Wala pang ibang mayroon ng {} sa mga ito, mawawala ang mga iyon ngayon.
+g_7d9eb7	Isara
+g_51cc46	I-delete na rito
+g_4acc2d	Manatili sa pamilya
+g_974283	Bawiin ang hiling?
+g_afc7f9	Hindi ka na sasali sa “{}”.
+g_164546	Bawiin
+g_05248f	Gustong sumali ni {}
+g_4909e4	Naidagdag ang {} sa {}
+g_37096c	1 bagong larawan
+g_c350df	{} bagong larawan
+g_54cadb	Magsimula sa pag-_login
+g_aee09a	Mga _shortcut sa keyboard
+g_7827e2	_Tungkol sa Leporello
+g_8e6e1e	_Umalis
+g_5153a5	Hindi makapagsimula ang Leporello
+g_5e3147	Mga larawan
+g_57bca6	Mga album
+g_bd2d67	Pamilya
+g_65f172	Album, buwan o tao
+g_e5f307	_Bagong album…
+g_424810	Magdagdag ng larawan
+g_d47d7c	Higit pa
+g_35f989	Pangunahing menu
+g_49c266	Maghanap
+g_e23e04	Mga pamilya
+g_410763	Limitadong data: naghihintay ng ibang network ang mga orihinal
+g_2fa9c5	I-load pa rin
+g_6ee8f7	Mula ngayon, tatanggap din ang Leporello ng mga larawan pagka-log in mo
+g_c461db	Buong screen
+g_59cdaa	Mga shortcut sa keyboard
+g_b3eb37	Umalis

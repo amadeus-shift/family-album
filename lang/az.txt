@@ -1,0 +1,496 @@
+photos	Fotolar
+albums	Albomlar
+family	Ailə
+trip	Səyahət
+trip_end	Sonu: %1$s
+open	Aç
+close	Bağla
+photo_on	Foto, %1$s
+video_on	Video, %1$s
+range	%1$s – %2$s
+back	Geri
+info	Məlumat
+loading	Orijinal yüklənir
+taken	Çəkilib
+added_by	Əlavə edib
+album	Albom
+no_album	Yoxdur
+size	Ölçü
+invite	Dəvət et
+invitation	Dəvət
+scan	O biri telefonla skan edin.
+then_you	Sonra siz təsdiqləyəcəksiniz.
+then_admin	Sonra admin təsdiqləyəcək.
+qr	Dəvətin QR kodu
+wants_in	%1$s qoşulmaq istəyir
+invited_by	%1$s dəvət edib
+sees_all	Bundan sonra %1$s ailənin bütün fotolarını görəcək.
+admin_decides	Admin hələ %1$s istifadəçisini təsdiqləməlidir.
+let_in	%1$s — təsdiqlə
+confirm	Təsdiqlə
+decline	Rədd et
+you	%1$s (siz)
+admin	Admin
+founded	Ailəni yaradıb
+complete	Hər şey onda var
+just_joined	Ailəyə yeni qoşulub
+make_admin	Admin et
+make_admin_what	Hamı üçün təsdiqləyə və silə bilər
+no_admin	Artıq admin deyil
+no_admin_what	Ailədə qalır
+remove	Ailədən çıxar
+remove_what	Artıq yeni heç nə almayacaq
+remove_ask	%1$s çıxarılsın?
+remove_why	%1$s artıq aldığı fotoları saxlayır, amma yeni heç nə almır.
+remove_yes	Çıxar
+cancel	Ləğv et
+no_lock	Telefonunuzda ekran kilidi yoxdur
+no_lock_why	Onsuz telefonunuzu əlinə alan hər kəs adamları ailəyə qəbul edə bilər.
+set_lock	Kilid qur
+app_line	Fotolarınız yalnız öz cihazlarınızda.
+found	Ailə yarat
+join	Qoşul
+preparing	Hazırlanır · %1$d / %2$d MB
+no_internet	İnternet yoxdur
+no_internet_why	Qurmaq üçün bir dəfə internet lazımdır. Sonra hər şey özü davam edəcək.
+volla_ask	Volla Cloud-a qoşulsun?
+volla_why	O artıq bu telefonda işləyir. Bu, yaddaşa və batareyaya qənaət edir.
+volla_yes	Qoşul
+volla_no	Volla Cloud olmadan
+your_name	Adınız
+your_family	Ailənin və ya qrupun adı
+name_face	Ad və şəkil
+choose_face	Öz şəklinizi seçin
+remove_face	Şəkli sil
+face_unreadable	Bu şəkil oxunmur.
+name_hint	Başqaları sizi belə görəcək, məsələn, Ana və ya Lalə.
+scan_hint	O biri adamın kodunu çərçivədə saxlayın.
+scan_wrong	Bu, Leporello dəvəti deyil.
+camera_why	Kodu skan etmək üçün tətbiqə kamera lazımdır.
+camera_allow	Kameraya icazə ver
+invitation_from	%1$s dəvət edir
+pictures_label	Şəkillər
+needs	Albom üçün lazımdır
+free	Bu telefonda boş yer
+soon	Az qaldı
+coming	Şəkillər yavaş-yavaş gəlir, ən sürətlisi Wi-Fi ilə.
+too_little	%1$s çatmır. Yer olana qədər yeni orijinallar gözləyəcək.
+be_there	Mən də varam
+almost	Az qaldı
+almost_why	“%1$s” ailəsinin admini sizi hələ təsdiqləməlidir. Tətbiqi bağlaya bilərsiniz.
+spent	Dəvət artıq etibarlı deyil
+spent_why	Artıq istifadə olunub və ya köhnəlib. “%1$s” ailəsindən yenisini istəyin.
+scan_new	Yenisini skan et
+dismiss	Gizlət
+select	Seç
+into_album	Alboma
+share	Paylaş
+delete	Sil
+delete_why	Onlar ailədəki hər kəs üçün yox olacaq. Bunu geri qaytarmaq olmaz.
+new_album	Yeni albom
+new_album_what	Səyahət və ya tədbir
+album_name	Albomun adı
+create_album	Albom yarat
+fits_date	Tarixə uyğundur
+last_used	Son istifadə edilən
+only_timeline	Yalnız zaman xətti
+only_timeline_what	Heç bir albomda deyil
+no_albums	Hələ albom yoxdur
+no_albums_why	Şəkil əlavə edib “Yeni albom” seçin.
+fetch_ask	“%1$s” geri gətirilsin?
+fetch_why	Bunun üçün telefonda %1$s lazımdır.
+fetch	Endir
+not_here	Bu telefonda deyil · %1$s
+empty	Hələ boşdur
+write_text	Mətn yaz
+edit_text	Mətni redaktə et
+text_changed	%1$s mətninizi dəyişib
+look	Bax
+look_changes	Dəyişikliklərə baxın
+done	Hazırdır
+more	Daha çox
+rename	Adını dəyiş
+delete_album_ask	“%1$s” hamı üçün silinsin?
+export	İxrac et
+export_what	Çap etmək və ya saxlamaq üçün
+drop	Bu telefondan çıxar
+drop_what	%1$s yer açır
+drop_ask	Bu telefondan çıxarılsın?
+drop_why	Bu, %1$s yer açır. “%2$s” ailədə qalır və geri gətirə bilərsiniz.
+only_admin	Yalnız admin üçün
+search	Axtar
+search_hint	Albom, ay və ya adam
+remove_filter	Filtri sil
+videos	Videolar
+people	Adamlar
+years	İllər
+kind	Növ
+nothing_found	Heç nə tapılmadı
+p_new_comments.one	Yeni şərh
+p_new_comments.other	%d yeni şərh
+new_pictures	Yeniliklər
+settings	Ayarlar
+your_devices	Cihazlarınız
+background	Arxa fonda qəbul et
+background_what	Telefon yandırıldıqdan sonra da
+mobile_data	Mobil internetdən istifadə et
+mobile_data_what	Əks halda arxa fonda yalnız Wi-Fi ilə
+storage	Yaddaş
+used_free	%1$s istifadə olunub · %2$s boş
+bin	Zibil qutusu
+notices	Bildirişlər
+in_android	Android-də ayarla
+about	Leporello haqqında
+version	Versiya %1$s · Lisenziyalar
+leave_yes	Çıx
+storage_used	albomun bu telefonda tutduğu yer
+storage_free	%1$s boş
+by_album	Albomlar üzrə
+loose	Albomsuz %1$d
+storage_hint	Albomu telefondan çıxarmaq üçün toxunun. Ailədə qalacaq.
+this_device	Bu cihaz
+other_device	Başqa cihaz
+since	Tarixdən: %1$s
+add_device	Cihaz əlavə et
+device_hint	O biri cihazınız üçün. Kod 10 dəqiqə etibarlıdır.
+sign_out_ask	Bu cihaz ayrılsın?
+sign_out_why	O, artıq yeni heç nə almayacaq. Yalnız hər şey bura gəlib çatandan sonra ayırın.
+sign_out	Ayır
+bin_empty	Zibil qutusu boşdur.
+bin_hint	Albomu geri gətirmək üçün toxunun.
+bin_hint_member	Albomu admin geri gətirə bilər.
+restore_ask	“%1$s” bərpa edilsin?
+restore_why	Hər kəs onu yenidən görəcək.
+restore	Bərpa et
+about_text	Şəkillər şifrələnmiş halda, yalnız ailənizin cihazlarında saxlanılır. Hesab yoxdur, bulud yoxdur, reklam yoxdur.
+built_with	Nə ilə hazırlanıb
+changes	Dəyişikliklər
+by	müəllif: %1$s
+fine	Yaxşıdır
+my_text_back	Mətnimi qaytar
+book	Foto kitab (PDF)
+book_what	Çapa hazır səhifələr
+originals	Orijinallar
+originals_what	Bütün foto və videolar bir qovluqda
+not_encrypted	İxrac edilmiş fayllar artıq şifrəli deyil.
+exporting	İxrac edilir. Tətbiqi bağlamayın.
+exported	İxrac edildi
+export_failed	Alınmadı. Kifayət qədər yer var?
+save_pdf	PDF-i saxla
+comments_in_book	Şərhlər: %1$d / %2$d
+which_comments	Hansı şərhlər kitaba düşsün?
+comments	Şərhlər
+no_comments	Hələ yoxdur. İlk şərhi siz yazın.
+write_comment	Şərh yaz
+send	Göndər
+delete_comment	Şərh silinsin?
+today	bu gün
+yesterday	dünən
+play	Oxut
+pause	Fasilə
+other_album	Başqa albom
+as_cover	Üz qabığı et
+cannot_show	Bu telefon orijinalı göstərə bilmir. Onu paylaşa və ya ixrac edə bilərsiniz.
+empty_title	Hələ boşdur
+empty_why	İlk şəkilləri əlavə edin və ya ailəni dəvət edin.
+add_pictures	Şəkil əlavə et
+removed_title	Siz artıq “%1$s” ailəsində deyilsiniz
+removed_why	Burada olanlar qalır. Yeni heç nə gəlməyəcək.
+added	Əlavə edildi
+almost_full	Yaddaş demək olar doludur
+almost_full_why	Yeni şəkillər gözləyir. Yer açmaq üçün albomları telefondan çıxarın.
+no_net	Şəbəkə yoxdur
+no_net_why	Bağlantı bərpa olunan kimi yeni şəkillər göndəriləcək.
+joined	Ailəyə yeni qoşulan: %1$s
+new_device	%1$s yeni cihaz əlavə edib
+new_device_why	Qəribə görünürsə, soruşun.
+was_removed	%1$s %2$s istifadəçisini çıxarıb
+and	%1$s və %2$s
+make_trip	Bundan səyahət düzəldək?
+head	Baş admin
+takeover	Təhvil alma istənilib
+take_over	Baş admin ol
+take_back	İstəyi geri götür
+may_take_over	Admin kimi baş admin rolunu istəyə bilərsiniz.
+head_away	%1$s %2$d gündür görünmür
+hand_over	Baş admin rolunu ötür
+hand_over_what	Siz admin qalacaqsınız
+stay_head	Dayandır, mən qalıram
+back_again	Qayıtdınız
+let_take_over	%1$s təhvil alsın
+notice_confirm	%1$s dəvət edib. Təsdiqləmək üçün toxunun.
+notice_takeover	%1$s bunu istəyib. Baxmaq üçün toxunun.
+p_pictures.one	%1$d şəkil
+p_pictures.other	%1$d şəkil
+p_on_the_way.one	%1$d şəkil yoldadır
+p_on_the_way.other	%1$d şəkil yoldadır
+p_away.one	%1$d gündür görünmür
+p_away.other	%1$d gündür görünmür
+p_move.one	%1$d şəkli köçür
+p_move.other	%1$d şəkli köçür
+p_add.one	%1$d şəkil əlavə et
+p_add.other	%1$d şəkil əlavə et
+p_delete_ask.one	%1$d şəkil hamı üçün silinsin?
+p_delete_ask.other	%1$d şəkil hamı üçün silinsin?
+p_delete_album_why.one	%1$d şəkil hamı üçün yox olacaq. Adminlər albomu 30 gün ərzində geri gətirə bilər.
+p_delete_album_why.other	%1$d şəkil hamı üçün yox olacaq. Adminlər albomu 30 gün ərzində geri gətirə bilər.
+p_devices.one	%1$d cihaz
+p_devices.other	%1$d cihaz
+p_gone_in.one	%1$d gün sonra həmişəlik silinəcək
+p_gone_in.other	%1$d gün sonra həmişəlik silinəcək
+p_pages.one	%1$d səhifə · A4 · günbəgün
+p_pages.other	%1$d səhifə · A4 · günbəgün
+p_adding.one	Əlavə edilir
+p_adding.other	%2$d fayldan %1$d əlavə edildi
+p_not_added.one	%1$d fayl alınmadı
+p_not_added.other	%1$d fayl alınmadı
+p_pictures_from.one	%2$s tərəfindən %1$d şəkil
+p_pictures_from.other	%2$s tərəfindən %1$d şəkil
+p_takeover_why.one	%3$s dayandırmasa, %1$s %2$d gün sonra baş admin olacaq.
+p_takeover_why.other	%3$s dayandırmasa, %1$s %2$d gün sonra baş admin olacaq.
+p_back_again_why.one	%1$s baş admin olmaq istəyib. Rədd etməsəniz, bu %2$d gün sonra baş verəcək.
+p_back_again_why.other	%1$s baş admin olmaq istəyib. Rədd etməsəniz, bu %2$d gün sonra baş verəcək.
+p_albums.one	%1$d albom
+p_albums.other	%1$d albom
+further	Başqa ailə və ya qrup
+found_further	Ailə və ya qrup yarat
+found_new	Yarat
+found_new_what	Öz adamları və albomları ilə
+join_what	Dəvəti skan et
+families	Ailələriniz və qruplarınız
+waits	Təsdiq gözləyir
+not_in	Artıq orada deyilsiniz
+shown_now	Hazırda göstərilir
+withdraw_ask	İstək geri götürülsün?
+withdraw_why	Onda “%1$s” ailəsinə qoşulmayacaqsınız.
+withdraw	Geri götür
+let_in_now	Artıq “%1$s” ailəsindəsiniz
+look_there	Baxmaq üçün toxunun
+seen_by	Bunu “%1$s” ailəsində hər kəs görə bilər.
+p_people.one	%d nəfər
+p_people.other	%d nəfər
+auto_update	Avtomatik yenilə
+auto_update_what	Yeni versiyalar Wi-Fi ilə gəlir
+new_version	Yeni versiya %1$s
+update_now	Yeniləmək üçün toxunun
+update_allow	Android bir dəfə icazə istəyir
+updating	Yenilənir
+update_failed	Yeniləmə alınmadı
+try_again	Yenidən cəhd etmək üçün toxunun
+syncs_with	%1$s ilə sinxronlaşdırılır
+sync	Sinxronlaşdır
+pictures_of	%2$d şəkildən %1$d
+arrived_at	Çatdı: %1$d / %2$d
+has_it	Onda var
+not_yet	Yoldadır
+reply	Cavabla
+edit_comment	Redaktə et
+edited	redaktə edilib
+reply_to	%1$s üçün cavab
+react	%1$s ilə reaksiya ver
+to_gallery	Qalereyada saxla
+in_gallery	Qalereyada saxlanıldı
+saving	Qalereyaya: %1$d / %2$d
+p_not_in_gallery.one	Bir şəkil hələ tam gəlməyib
+p_not_in_gallery.other	%d şəkil hələ tam gəlməyib
+arriving	Şəkillər gəlir
+leave	“%1$s” ailəsindən çıx
+leave_ask	“%1$s” ailəsindən çıxılsın?
+leave_why	Ailə buradan dərhal yox olacaq. Şəkilləriniz başqalarında qalacaq.
+delete_all	Hamı üçün sil
+delete_all_what	Şəkilləri saxlamaq üçün hamının 30 günü var
+delete_all_ask	“%1$s” hamı üçün silinsin?
+delete_all_why	Ailə buradan dərhal yox olacaq. Başqalarının telefonlarında bütün albom və şəkillər 30 gün sonra silinəcək. O vaxta qədər ləğv edə bilərsiniz.
+delete_only	“%1$s” sil
+delete_only_ask	“%1$s” silinsin?
+leave_alone	Bu ailədə tək siz varsınız. Onun bütün albom və şəkilləri həmişəlik silinəcək.
+delete_here	Bu telefondan sil
+delete_here_ask	“%1$s” bu telefondan silinsin?
+delete_here_why	Siz artıq bu ailədə deyilsiniz. Burada olanlar həmişəlik silinəcək. Başqalarında hər şey qalır.
+delete_yes	Sil
+heir	Kim baş admin olsun?
+heir_why	Hələlik sizsiniz. Kimsə “%1$s” ailəsini davam etdirməlidir.
+leave_heir	%1$s baş admin olacaq.
+leaving	Çıxılır
+leaving_why	Başqaları xəbər tutub bütün şəkilləri alana qədər bu, arxa fonda davam edir. Sonra buradakı hər şey özü silinəcək.
+ending	Silinir
+delete_now	Buradan indi sil
+stay	Ailəni saxla
+rename_family	Ailənin adını dəyiş
+has_left	%1$s ailədən çıxdı
+ends_title	“%1$s” silinir
+ends_soon	Saxlamaq istədiklərinizi yadda saxlayın.
+p_leave_only.one	%d şəkil hələlik yalnız bu telefondadır. O, arxa fonda yenə başqalarına göndəriləcək.
+p_leave_only.other	%d şəkil hələlik yalnız bu telefondadır. Onlar arxa fonda yenə başqalarına göndəriləcək.
+p_ends_in.one	%d gün sonra hamı üçün yox olacaq.
+p_ends_in.other	%d gün sonra hamı üçün yox olacaq.
+p_now_loses.one	%d şəkil itərdi, çünki hələ heç kimdə yoxdur.
+p_now_loses.other	%d şəkil itərdi, çünki hələ heç kimdə yoxdur.
+support	Leporello-ya dəstək ol
+support_what	Kiçik ianə
+support_why	Leporello pulsuzdur, reklamsızdır və məlumat satmır. Kiçik ianə onun davam etməsinə kömək edir.
+copy	Kopyala
+copied	Kopyalandı
+as_text	Mətn kimi paylaş
+brightness	Parlaqlıq
+own_in	“%1$s” əlavə edilsin?
+own_in_why	O, sizə məxsus olacaq və hər şeyi görəcək. Yalnız indi özünüz cihaz əlavə edirsinizsə təsdiqləyin.
+almost_own	Bu cihazı o biri cihazınızda təsdiqləyin. Tətbiqi bağlaya bilərsiniz.
+g_f54abc	Dəvətin kodu
+g_491957	Kamera hazırda işləmir. Əvəzinə kodun şəklini açın.
+g_6b38ed	Telefondakı kodu kameranın qarşısında tutun. Yalnız parlaq ləkə görürsünüzsə, aşağıdakı sürgü ilə tündləşdirin.
+g_308e60	Kodu skan et
+g_4dacae	Leporello artıq pəncərəsiz işləyir.
+g_fdf8a1	Orijinal hələ tam gəlməyib.
+g_a3eae5	Bu format burada oxunmur.
+g_71e27a	%-d %B %Y
+g_df99e8	Hələ boşdur
+g_fcb48f	Şəkil və ya videoları bura dartın, yaxud artı ilə açın.
+g_4cadb0	Nəticə tapılmadı
+g_c4b86f	Albom, ay və ya adam axtarın.
+g_3a54aa	%-d %B %Y, %A
+g_d534be	Video
+g_d84eeb	Foto
+g_c550bf	Albom üçün mətn
+g_13e71f	Mətn yaz
+g_ce27a4	Hələ şərh yoxdur
+g_b9509b	Şərh yaz
+g_f6f468	Göndər
+g_ee0eaa	Burada göstərmək olmur
+g_4b5cfc	Orijinal buradadır və saxlanıla bilər.
+g_ad260c	Əvvəlki şəkil
+g_d885cc	Növbəti şəkil
+g_61a1e4	Orijinalı saxla
+g_355f79	Şərhlər
+g_7fd909	Orijinal saxlanıldı
+g_efb503	Hələ albom yoxdur
+g_2cea27	şəkil
+g_752f50	şəkil
+g_9cb87b	Bu alboma şəkil əlavə et
+g_243092	Yeni albom
+g_475949	Yarat
+g_dcd1d5	Ad
+g_94c70a	Fotolarınız yalnız öz cihazlarınızda.
+g_1c2686	Hamı üçün sil
+g_1fd9ae	Dəvət et
+g_e4bb9f	Yarat
+g_fd30fe	Qoşul
+g_f1c553	Ailənin adını dəyiş
+g_b14bf1	Qoşulmaq istəyənlər
+g_e6b752	Yeni cihazınızdır?
+g_340ad7	{} dəvət edib
+g_55cc67	Baş admin
+g_0ad460	Şəkil mübadiləsi
+g_baf223	Hər şey onda var
+g_d0bde7	1 şəkil qalıb
+g_1456c4	{} şəkil qalıb
+g_bb0347	siz
+g_0d21bd	Onlayn
+g_47cefe	Başqa ailə və ya qrup
+g_ce0640	Öz adamları və albomları ilə
+g_ce1211	“{}” bu cihazdan sil
+g_6ce372	“{}” sil
+g_15bcab	“{}” ailəsindən çıx
+g_347443	“{}” əlavə edilsin?
+g_bdd482	O, sizə məxsus olacaq və hər şeyi görəcək. Yalnız indi özünüz cihaz əlavə edirsinizsə təsdiqləyin.
+g_0d8010	{} qəbul edilsin?
+g_90ec61	{1} dəvət edib. Bundan sonra {0} “{2}” ailəsinin bütün fotolarını görəcək.
+g_73b6e4	Sonra
+g_a2d285	Rədd et
+g_9fd728	Əlavə et
+g_967e07	Qəbul et
+g_19766e	Ləğv et
+g_a3ec52	“{}” bu cihazdan silinsin?
+g_0f78dc	Siz artıq bu ailədə deyilsiniz. Burada olanlar həmişəlik silinəcək. Başqalarında hər şey qalır.
+g_e2d0a5	Sil
+g_ebad8b	“{}” silinsin?
+g_4290bd	Bu ailədə tək siz varsınız. Onun bütün albom və şəkilləri həmişəlik silinəcək.
+g_fb1b7f	Ailə buradan dərhal yox olacaq. Şəkilləriniz başqalarında qalacaq.
+g_9d1b6c	 1 şəkil hələlik yalnız bu cihazdadır. O, arxa fonda yenə başqalarına göndəriləcək.
+g_3c1c72	 {} şəkil hələlik yalnız bu cihazdadır. Onlar arxa fonda yenə başqalarına göndəriləcək.
+g_3cfda5	“{}” ailəsindən çıxılsın?
+g_fc6e4a	Çıx
+g_18623d	Yeni baş admin
+g_708fae	“{}” hamı üçün silinsin?
+g_0232a7	Ailə buradan dərhal yox olacaq. Başqalarının cihazlarında bütün albom və şəkillər 30 gün sonra silinəcək. O vaxta qədər ləğv edə bilərsiniz.
+g_9cd26b	Adınız
+g_52d0db	Ad və şəkil
+g_11a676	Hazırdır
+g_19f6e7	Ailənin və ya qrupun adı
+g_cc036a	Artıq admin deyil
+g_0da0b3	Baş admin rolu {} istifadəçisinə ötürülsün?
+g_62139f	Onu sizə yalnız {} qaytara bilər. Siz admin qalacaqsınız.
+g_e54e55	Ötür
+g_9f0276	Baş admin rolunu ötür…
+g_f60d9e	Admin et
+g_9861b6	{} çıxarılsın?
+g_c538ca	{} artıq gələnləri saxlayır, amma yeni heç nə almır.
+g_c3812f	Çıxar
+g_708d25	Çıxar…
+g_5af3f8	İdarə et: {}
+g_d31e23	Mətn kimi kopyala
+g_dd69a6	Onu o biri cihazda Leporello ilə skan edin. Dəvət bir nəfər üçündür, sonra onu siz təsdiqləyəcəksiniz.
+g_af4ea0	Dəvət
+g_a4c64c	Dəvət kopyalandı
+g_870a17	Ailənin yeni şəkillərini qəbul et
+g_fc70e2	Ailə yarat
+g_248911	Dəvət artıq etibarlı deyil
+g_d5ba5f	Artıq istifadə olunub və ya köhnəlib. “{}” ailəsindən yenisini istəyin.
+g_50f2ec	Az qaldı
+g_9c3452	Bu cihazı o biri cihazınızda təsdiqləyin.
+g_4f90bd	“{}” ailəsinin admini sizi hələ təsdiqləməlidir.
+g_6d0d18	Öz şəklinizi seçin
+g_41ce87	Şəkli sil
+g_7cbf9c	Bu şəkil oxunmur.
+g_46b4bf	Dəvətin kodunu skan edin, şəklini açın və ya mətn kimi yapışdırın.
+g_69cd7e	Şəkil aç
+g_10969f	Kamera ilə skan et
+g_8b561c	{} sizi “{}” ailəsinə dəvət edir.
+g_bd1b93	Bu şəkildə kod yoxdur.
+g_1227db	Admin sizi hələ təsdiqləməlidir.
+g_a9b719	{} mətninizi dəyişib
+g_eb25bd	Mətni redaktə et
+g_71988c	Mətn
+g_40c842	Dəyişikliklər: {}
+g_4d2c53	Mətnimi bərpa et
+g_fa6730	Yaxşı
+g_a45446	“{0}” {1} gün sonra hamı üçün silinəcək. Saxlamaq istədiklərinizi yadda saxlayın.
+g_39aa38	dəvət artıq etibarlı deyil
+g_ce5603	təsdiq gözləyir
+g_5f784e	silinir
+g_7a2ddf	çıxılır
+g_19fba0	yenilik
+g_7fb8c3	{} gün sonra hamı üçün yox olacaq.
+g_31b0ad	Başqaları xəbər tutub bütün şəkilləri alana qədər bu, arxa fonda davam edir. Sonra buradakı hər şey özü silinəcək.
+g_964725	Başqaları bütün şəkilləri alana qədər bu, arxa fonda davam edir. {} şəkil hələ heç kimdə yoxdur, indi onlar itərdi.
+g_7d9eb7	Bağla
+g_51cc46	Buradan indi sil
+g_4acc2d	Ailəni saxla
+g_974283	İstək geri götürülsün?
+g_afc7f9	Onda “{}” ailəsinə qoşulmayacaqsınız.
+g_164546	Geri götür
+g_05248f	{} qoşulmaq istəyir
+g_4909e4	{} / {} əlavə edildi
+g_37096c	1 yeni şəkil
+g_c350df	{} yeni şəkil
+g_54cadb	_Girişdə başlat
+g_aee09a	_Klaviatura qısayolları
+g_7827e2	Leporello _haqqında
+g_8e6e1e	Çı_x
+g_5153a5	Leporello başlaya bilmir
+g_5e3147	Fotolar
+g_57bca6	Albomlar
+g_bd2d67	Ailə
+g_65f172	Albom, ay və ya adam
+g_e5f307	_Yeni albom…
+g_424810	Şəkil əlavə et
+g_d47d7c	Daha çox
+g_35f989	Əsas menyu
+g_49c266	Axtar
+g_e23e04	Ailələr
+g_410763	Limitli internet: orijinallar başqa şəbəkəni gözləyir
+g_2fa9c5	Yenə də yüklə
+g_6ee8f7	Bundan sonra Leporello sistemə daxil olduqdan sonra da şəkil qəbul edir
+g_c461db	Tam ekran
+g_59cdaa	Klaviatura qısayolları
+g_b3eb37	Çıx

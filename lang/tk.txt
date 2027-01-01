@@ -1,0 +1,496 @@
+photos	Suratlar
+albums	Albomlar
+family	Maşgala
+trip	Syýahat
+trip_end	%1$s – ahyry
+open	Aç
+close	Ýap
+photo_on	Surat, %1$s
+video_on	Wideo, %1$s
+range	%1$s – %2$s
+back	Yza
+info	Maglumat
+loading	Asyl nusga ýüklenýär
+taken	Düşürilen
+added_by	Goşan
+album	Albom
+no_album	Ýok
+size	Ölçegi
+invite	Çagyr
+invitation	Çakylyk
+scan	Beýleki telefon bilen skanirle.
+then_you	Soň sen tassyklaýarsyň.
+then_admin	Soň dolandyryjy tassyklaýar.
+qr	Çakylygyň QR kody
+wants_in	%1$s goşulmak isleýär
+invited_by	Çagyran: %1$s
+sees_all	Soň %1$s maşgalanyň ähli suratlaryny görer.
+admin_decides	Dolandyryjy %1$s barada entek tassyklamaly.
+let_in	Tassykla: %1$s
+confirm	Tassykla
+decline	Ret et
+you	%1$s (sen)
+admin	Dolandyryjy
+founded	Maşgalany döreden
+complete	Hemmesi bar
+just_joined	Maşgalada täze
+make_admin	Dolandyryjy et
+make_admin_what	Hemmeler üçin tassyklap we pozup biler
+no_admin	Indi dolandyryjy däl
+no_admin_what	Maşgalada galýar
+remove	Maşgaladan aýyr
+remove_what	Indi täze zat almaýar
+remove_ask	%1$s aýrylsynmy?
+remove_why	%1$s eýýäm alan suratlaryny saklaýar, ýöne täze zat almaýar.
+remove_yes	Aýyr
+cancel	Ýatyr
+no_lock	Telefonyňda ekran gulpy ýok
+no_lock_why	Gulp bolmasa, telefonyňy eline alan islendik adam maşgala adam goşup biler.
+set_lock	Gulp goý
+app_line	Suratlaryň diňe seniň enjamlaryňda.
+found	Maşgala döret
+join	Goşul
+preparing	Taýýarlanýar · %1$d / %2$d MB
+no_internet	Internet ýok
+no_internet_why	Taýýarlamak üçin bir gezek internet gerek. Soň özi dowam eder.
+volla_ask	Volla Cloud bilen birikdirilsinmi?
+volla_why	Ol bu telefonda eýýäm işleýär. Bu ýady we batareýany tygşytlaýar.
+volla_yes	Birikdir
+volla_no	Volla Cloud-syz
+your_name	Adyň
+your_family	Maşgalanyň ýa-da toparyň ady
+name_face	At we surat
+choose_face	Öz suratyňy saýla
+remove_face	Suraty aýyr
+face_unreadable	Bu suraty okap bolmaýar.
+name_hint	Beýlekiler seni şeýle görýär, meselem Eje ýa-da Lina.
+scan_hint	Beýleki adamyň koduny çarçuwanyň içinde sakla.
+scan_wrong	Bu Leporello çakylygy däl.
+camera_why	Kody skanirlemek üçin programma kamera gerek.
+camera_allow	Kamera rugsat ber
+invitation_from	%1$s çakylyk iberdi
+pictures_label	Suratlar
+needs	Albom üçin gerek
+free	Bu telefonda boş
+soon	Az galdy
+coming	Suratlar kem-kemden gelýär, Wi-Fi arkaly has çalt.
+too_little	%1$s ýetmeýär. Ýer açylýança täze asyl nusgalar garaşýar.
+be_there	Men hem bar
+almost	Az galdy
+almost_why	“%1$s” toparynyň dolandyryjysy seni entek tassyklamaly. Programmany ýapyp bilersiň.
+spent	Çakylyk indi güýjünde däl
+spent_why	Ol eýýäm ulanylan ýa-da gaty köne. “%1$s” toparyndan täzesini sora.
+scan_new	Täzesini skanirle
+dismiss	Ýap
+select	Saýla
+into_album	Alboma
+share	Paýlaş
+delete	Poz
+delete_why	Olar maşgaladaky hemmeler üçin ýitýär. Muny yzyna gaýtaryp bolmaýar.
+new_album	Täze albom
+new_album_what	Syýahat ýa-da waka
+album_name	Albomyň ady
+create_album	Albom döret
+fits_date	Senä gabat gelýär
+last_used	Soňky ulanylan
+only_timeline	Diňe wagt zolagynda
+only_timeline_what	Hiç bir albomda däl
+no_albums	Entek albom ýok
+no_albums_why	Surat goş we “Täze albom” saýla.
+fetch_ask	“%1$s” yzyna alynsynmy?
+fetch_why	Oňa bu telefonda %1$s gerek.
+fetch	Yzyna al
+not_here	Bu telefonda däl · %1$s
+empty	Entek boş
+write_text	Ýazgy ýaz
+edit_text	Ýazgyny üýtget
+text_changed	%1$s seniň ýazgyňy üýtgetdi
+look	Gör
+look_changes	Üýtgeşmeleri gör
+done	Taýýar
+more	Ýene
+rename	Adyny üýtget
+delete_album_ask	“%1$s” hemmeler üçin pozulsynmy?
+export	Eksport
+export_what	Çap etmek ýa-da saklamak üçin
+drop	Bu telefondan aýyr
+drop_what	%1$s ýer açýar
+drop_ask	Bu telefondan aýrylsynmy?
+drop_why	Bu %1$s ýer açýar. Maşgala “%2$s” albomyny saklaýar, sen ony yzyna alyp bilersiň.
+only_admin	Diňe dolandyryjy bolup
+search	Gözle
+search_hint	Albom, aý ýa-da adam
+remove_filter	Süzgüji aýyr
+videos	Wideolar
+people	Adamlar
+years	Ýyllar
+kind	Görnüşi
+nothing_found	Hiç zat tapylmady
+p_new_comments.one	%d täze teswir
+p_new_comments.other	%d täze teswir
+new_pictures	Bu ýerde täze
+settings	Sazlamalar
+your_devices	Enjamlaryň
+background	Fonda kabul et
+background_what	Telefon açylandan soň hem
+mobile_data	Ykjam interneti ulan
+mobile_data_what	Bolmasa fonda diňe Wi-Fi arkaly
+storage	Ýat
+used_free	%1$s ulanylýar · %2$s boş
+bin	Sebet
+notices	Bildirişler
+in_android	Android-de sazlanýar
+about	Leporello barada
+version	Wersiýa %1$s · Ygtyýarnamalar
+leave_yes	Çyk
+storage_used	bu telefonda albom eýeleýär
+storage_free	%1$s boş
+by_album	Albomlar boýunça
+loose	Albomsyz %1$d
+storage_hint	Albomy bu telefondan aýyrmak üçin bas. Maşgala ony saklaýar.
+this_device	Bu enjam
+other_device	Başga enjam
+since	Haçandan: %1$s
+add_device	Enjam goş
+device_hint	Seniň beýleki enjamyň üçin. Kod 10 minut güýjünde.
+sign_out_ask	Bu enjam çykarylsynmy?
+sign_out_why	Ol indi täze zat almaýar. Diňe hemme zat bu ýere gelenden soň çykar.
+sign_out	Çykar
+bin_empty	Sebet boş.
+bin_hint	Albomy yzyna gaýtarmak üçin bas.
+bin_hint_member	Dolandyryjy albomy yzyna gaýtaryp biler.
+restore_ask	“%1$s” yzyna gaýtarylsynmy?
+restore_why	Hemmeler ony ýene görer.
+restore	Yzyna gaýtar
+about_text	Suratlar şifrlenen görnüşde, diňe maşgalaňyň enjamlarynda saklanýar. Hasap ýok, bulut ýok, mahabat ýok.
+built_with	Nämeler bilen ýasaldy
+changes	Üýtgeşmeler
+by	%1$s tarapyndan
+fine	Gowy
+my_text_back	Meniň ýazgymy yzyna getir
+book	Surat kitaby (PDF)
+book_what	Çapa taýýar sahypalar
+originals	Asyl nusgalar
+originals_what	Ähli suratlar we wideolar bir bukjada
+not_encrypted	Eksport edilen faýllar indi şifrlenen däl.
+exporting	Eksport edilýär. Programmany ýapma.
+exported	Eksport edildi
+export_failed	Başartmady. Ýer ýeterlikmi?
+save_pdf	PDF sakla
+comments_in_book	Teswirler: %1$d / %2$d
+which_comments	Haýsy teswirler kitaba girsin?
+comments	Teswirler
+no_comments	Entek ýok. Ilkinjisini ýaz.
+write_comment	Teswir ýaz
+send	Iber
+delete_comment	Teswir pozulsynmy?
+today	şu gün
+yesterday	düýn
+play	Oýnat
+pause	Sakla
+other_album	Başga albom
+as_cover	Daşlyk hökmünde ulan
+cannot_show	Bu telefon asyl nusgany görkezip bilmeýär. Ony paýlaşyp ýa-da eksport edip bilersiň.
+empty_title	Entek boş
+empty_why	Ilkinji suratlary goş ýa-da maşgalany çagyr.
+add_pictures	Surat goş
+removed_title	Sen indi “%1$s” toparynda däl
+removed_why	Bu ýerdäki zatlar galýar. Täze zat gelmeýär.
+added	Goşuldy
+almost_full	Ýat dolup barýar
+almost_full_why	Täze suratlar garaşýar. Ýer açmak üçin albomlary telefondan aýyr.
+no_net	Tor ýok
+no_net_why	Täze suratlar ýene birikeniňde iberiler.
+joined	Maşgalada täze: %1$s
+new_device	%1$s täze enjam goşdy
+new_device_why	Nädogry ýaly görünse, sora.
+was_removed	%1$s %2$s atly agzany aýyrdy
+and	%1$s we %2$s
+make_trip	Muny syýahat edeliňmi?
+head	Baş dolandyryjy
+takeover	Wezipäni almak soraldy
+take_over	Baş dolandyryjy bol
+take_back	Haýyşy yzyna al
+may_take_over	Dolandyryjy hökmünde baş wezipäni sorap bilersiň.
+head_away	%1$s %2$d gün bäri ýok
+hand_over	Baş wezipäni tabşyr
+hand_over_what	Sen dolandyryjy bolup galýarsyň
+stay_head	Saklat, men galýaryn
+back_again	Sen yzyna geldiň
+let_take_over	Goý, %1$s alsyn
+notice_confirm	%1$s çagyrdy. Tassyklamak üçin bas.
+notice_takeover	%1$s muny sorady. Görmek üçin bas.
+p_pictures.one	%1$d surat
+p_pictures.other	%1$d surat
+p_on_the_way.one	%1$d surat ýolda
+p_on_the_way.other	%1$d surat ýolda
+p_away.one	%1$d gün bäri görünmedi
+p_away.other	%1$d gün bäri görünmedi
+p_move.one	%1$d suraty geçir
+p_move.other	%1$d suraty geçir
+p_add.one	%1$d surat goş
+p_add.other	%1$d surat goş
+p_delete_ask.one	%1$d surat hemmeler üçin pozulsynmy?
+p_delete_ask.other	%1$d surat hemmeler üçin pozulsynmy?
+p_delete_album_why.one	%1$d surat hemmeler üçin ýitýär. Dolandyryjylar albomy 30 günüň dowamynda yzyna gaýtaryp biler.
+p_delete_album_why.other	%1$d surat hemmeler üçin ýitýär. Dolandyryjylar albomy 30 günüň dowamynda yzyna gaýtaryp biler.
+p_devices.one	%1$d enjam
+p_devices.other	%1$d enjam
+p_gone_in.one	%1$d günden hemişelik ýitýär
+p_gone_in.other	%1$d günden hemişelik ýitýär
+p_pages.one	%1$d sahypa · A4 · günme-gün
+p_pages.other	%1$d sahypa · A4 · günme-gün
+p_adding.one	Goşulýar
+p_adding.other	%1$d / %2$d goşuldy
+p_not_added.one	%1$d faýl başartmady
+p_not_added.other	%1$d faýl başartmady
+p_pictures_from.one	%2$s tarapyndan %1$d surat
+p_pictures_from.other	%2$s tarapyndan %1$d surat
+p_takeover_why.one	%3$s saklatmasa, %1$s %2$d günden baş dolandyryjy bolar.
+p_takeover_why.other	%3$s saklatmasa, %1$s %2$d günden baş dolandyryjy bolar.
+p_back_again_why.one	%1$s baş dolandyryjy bolmagy sorady. Sen “ýok” diýmeseň, bu %2$d günden bolar.
+p_back_again_why.other	%1$s baş dolandyryjy bolmagy sorady. Sen “ýok” diýmeseň, bu %2$d günden bolar.
+p_albums.one	%1$d albom
+p_albums.other	%1$d albom
+further	Başga maşgala ýa-da topar
+found_further	Maşgala ýa-da topar döret
+found_new	Döret
+found_new_what	Öz adamlary we albomlary bilen
+join_what	Çakylygy skanirle
+families	Maşgalalaryň we toparlaryň
+waits	Tassyklamaga garaşýar
+not_in	Sen indi onda däl
+shown_now	Häzir görkezilýär
+withdraw_ask	Haýyş yzyna alynsynmy?
+withdraw_why	Onda sen “%1$s” toparyna goşulmarsyň.
+withdraw	Yzyna al
+let_in_now	Sen indi “%1$s” toparynda
+look_there	Görmek üçin bas
+seen_by	“%1$s” toparyndaky hemmeler muny görüp biler.
+p_people.one	%d adam
+p_people.other	%d adam
+auto_update	Awtomatik täzelemek
+auto_update_what	Täze wersiýalar Wi-Fi arkaly gelýär
+new_version	Täze wersiýa %1$s
+update_now	Täzelemek üçin bas
+update_allow	Android bir gezek rugsat soraýar
+updating	Täzelenýär
+update_failed	Täzelemek başartmady
+try_again	Gaýtadan synanyşmak üçin bas
+syncs_with	%1$s bilen sinhronlanýar
+sync	Sinhronla
+pictures_of	%1$d / %2$d surat
+arrived_at	Gelip ýetdi: %1$d / %2$d
+has_it	Onda bar
+not_yet	Ýolda
+reply	Jogap ber
+edit_comment	Üýtget
+edited	üýtgedildi
+reply_to	%1$s üçin jogap
+react	%1$s bilen seslen
+to_gallery	Galereýa sakla
+in_gallery	Galereýa saklandy
+saving	Galereýa: %1$d / %2$d
+p_not_in_gallery.one	%d surat entek doly gelmedi
+p_not_in_gallery.other	%d surat entek doly gelmedi
+arriving	Suratlar gelýär
+leave	“%1$s” toparyndan çyk
+leave_ask	“%1$s” toparyndan çykjakmy?
+leave_why	Maşgala bu ýerden derrew ýitýär. Suratlaryň beýlekilerde galýar.
+delete_all	Hemmeler üçin poz
+delete_all_what	Suratlary saklamak üçin hemmelere 30 gün berilýär
+delete_all_ask	“%1$s” hemmeler üçin pozulsynmy?
+delete_all_why	Maşgala bu ýerden derrew ýitýär. Beýlekileriň telefonlarynda ähli albomlar we suratlar 30 günden pozulýar. Şoňa çenli yzyna alyp bilersiň.
+delete_only	“%1$s” poz
+delete_only_ask	“%1$s” pozulsynmy?
+leave_alone	Bu maşgalada sen ýeke. Ondaky ähli albomlar we suratlar hemişelik ýiter.
+delete_here	Bu telefondan poz
+delete_here_ask	“%1$s” bu telefondan pozulsynmy?
+delete_here_why	Sen indi bu maşgalada däl. Bu ýerdäki zatlar hemişelik ýiter. Beýlekiler hemmesini saklaýar.
+delete_yes	Poz
+heir	Kim baş dolandyryjy bolar?
+heir_why	Häzirlikçe ol sen. Kimdir biri “%1$s” toparyny dowam etdirmeli.
+leave_heir	%1$s baş dolandyryjy bolýar.
+leaving	Çykylýar
+leaving_why	Beýlekiler habarly bolup, ähli suratlary alýança fonda dowam edýär. Soň bu ýerdäki hemme zat özi pozulýar.
+ending	Pozulýar
+delete_now	Häzir bu ýerden poz
+stay	Maşgalany sakla
+rename_family	Maşgalanyň adyny üýtget
+has_left	%1$s maşgaladan çykdy
+ends_title	“%1$s” pozulýar
+ends_soon	Saklamak isleýän zatlaryňy sakla.
+p_leave_only.one	%d surat häzirlikçe diňe bu telefonda. Ol fonda beýlekilere barar.
+p_leave_only.other	%d surat häzirlikçe diňe bu telefonda. Olar fonda beýlekilere barar.
+p_ends_in.one	%d günden hemmeler üçin ýitýär.
+p_ends_in.other	%d günden hemmeler üçin ýitýär.
+p_now_loses.one	%d surat ýiterdi, sebäbi ol entek başga hiç kimde ýok.
+p_now_loses.other	%d surat ýiterdi, sebäbi olar entek başga hiç kimde ýok.
+support	Leporello-ny golda
+support_what	Kiçijik sowgat puly
+support_why	Leporello mugt, mahabatsyz we maglumat satmaýar. Kiçijik sowgat onuň dowam etmegine kömek edýär.
+copy	Göçür
+copied	Göçürildi
+as_text	Ýazgy hökmünde paýlaş
+brightness	Ýagtylyk
+own_in	“%1$s” goşulsynmy?
+own_in_why	Ol saňa degişli bolar we hemme zady görer. Diňe häzir özüň enjam goşýan bolsaň tassykla.
+almost_own	Bu enjamy beýleki enjamyňda tassykla. Programmany ýapyp bilersiň.
+g_f54abc	Çakylygyň kody
+g_491957	Kamera häzir işlemeýär. Ýerine kodyň suratyny aç.
+g_6b38ed	Telefondaky kody kameranyň öňünde tut. Diňe ýagty tegmil görseň, aşakdaky süýşüriji bilen ýagtylygy peselt.
+g_308e60	Kody skanirle
+g_4dacae	Leporello eýýäm penjiresiz işleýär.
+g_fdf8a1	Asyl nusga entek doly gelmedi.
+g_a3eae5	Bu formaty bu ýerde okap bolmaýar.
+g_71e27a	%-d %B %Y
+g_df99e8	Entek boş
+g_fcb48f	Suratlary ýa-da wideolary bu ýere süýräp getir ýa-da goşmak belgisi bilen aç.
+g_4cadb0	Netije tapylmady
+g_c4b86f	Albom, aý ýa-da adam gözle.
+g_3a54aa	%A, %-d %B %Y
+g_d534be	Wideo
+g_d84eeb	Surat
+g_c550bf	Albom üçin ýazgy
+g_13e71f	Ýazgy ýaz
+g_ce27a4	Entek teswir ýok
+g_b9509b	Teswir ýaz
+g_f6f468	Iber
+g_ee0eaa	Bu ýerde görkezip bolmaýar
+g_4b5cfc	Asyl nusga bu ýerde, ony saklap bolýar.
+g_ad260c	Öňki surat
+g_d885cc	Indiki surat
+g_61a1e4	Asyl nusgany sakla
+g_355f79	Teswirler
+g_7fd909	Asyl nusga saklandy
+g_efb503	Entek albom ýok
+g_2cea27	surat
+g_752f50	surat
+g_9cb87b	Bu alboma surat goş
+g_243092	Täze albom
+g_475949	Döret
+g_dcd1d5	Ady
+g_94c70a	Suratlaryň diňe seniň enjamlaryňda.
+g_1c2686	Hemmeler üçin poz
+g_1fd9ae	Çagyr
+g_e4bb9f	Döret
+g_fd30fe	Goşul
+g_f1c553	Maşgalanyň adyny üýtget
+g_b14bf1	Goşulmak isleýärler
+g_e6b752	Seniň täze enjamyňmy?
+g_340ad7	Çagyran: {}
+g_55cc67	Baş dolandyryjy
+g_0ad460	Suratlar alşylýar
+g_baf223	Hemmesi bar
+g_d0bde7	Ýene 1 surat galdy
+g_1456c4	Ýene {} surat galdy
+g_bb0347	sen
+g_0d21bd	Onlaýn
+g_47cefe	Başga maşgala ýa-da topar
+g_ce0640	Öz adamlary we albomlary bilen
+g_ce1211	“{}” bu enjamdan poz
+g_6ce372	“{}” poz
+g_15bcab	“{}” toparyndan çyk
+g_347443	“{}” goşulsynmy?
+g_bdd482	Ol saňa degişli bolar we hemme zady görer. Diňe häzir özüň enjam goşýan bolsaň tassykla.
+g_0d8010	{} kabul edilsinmi?
+g_90ec61	Çagyran: {1}. Soň {0} “{2}” toparynyň ähli suratlaryny görer.
+g_73b6e4	Soňra
+g_a2d285	Ret et
+g_9fd728	Goş
+g_967e07	Kabul et
+g_19766e	Ýatyr
+g_a3ec52	“{}” bu enjamdan pozulsynmy?
+g_0f78dc	Sen indi bu maşgalada däl. Bu ýerdäki zatlar hemişelik ýiter. Beýlekiler hemmesini saklaýar.
+g_e2d0a5	Poz
+g_ebad8b	“{}” pozulsynmy?
+g_4290bd	Bu maşgalada sen ýeke. Ondaky ähli albomlar we suratlar hemişelik ýiter.
+g_fb1b7f	Maşgala bu ýerden derrew ýitýär. Suratlaryň beýlekilerde galýar.
+g_9d1b6c	 1 surat häzirlikçe diňe bu enjamda. Ol fonda beýlekilere barar.
+g_3c1c72	 {} surat häzirlikçe diňe bu enjamda. Olar fonda beýlekilere barar.
+g_3cfda5	“{}” toparyndan çykjakmy?
+g_fc6e4a	Çyk
+g_18623d	Täze baş dolandyryjy
+g_708fae	“{}” hemmeler üçin pozulsynmy?
+g_0232a7	Maşgala bu ýerden derrew ýitýär. Beýlekileriň enjamlarynda ähli albomlar we suratlar 30 günden pozulýar. Şoňa çenli yzyna alyp bilersiň.
+g_9cd26b	Adyň
+g_52d0db	At we surat
+g_11a676	Taýýar
+g_19f6e7	Maşgalanyň ýa-da toparyň ady
+g_cc036a	Indi dolandyryjy däl
+g_0da0b3	Baş wezipe {} atly agza tabşyrylsynmy?
+g_62139f	Ony saňa diňe {} yzyna berip biler. Sen dolandyryjy bolup galýarsyň.
+g_e54e55	Tabşyr
+g_9f0276	Baş wezipäni tabşyr…
+g_f60d9e	Dolandyryjy et
+g_9861b6	{} aýrylsynmy?
+g_c538ca	{} eýýäm gelen zatlary saklaýar, ýöne täze zat almaýar.
+g_c3812f	Aýyr
+g_708d25	Aýyr…
+g_5af3f8	{} dolandyr
+g_d31e23	Ýazgy hökmünde göçür
+g_dd69a6	Beýleki enjamda Leporello bilen skanirle. Çakylyk bir adam üçin, soň sen ony tassyklaýarsyň.
+g_af4ea0	Çakylyk
+g_a4c64c	Çakylyk göçürildi
+g_870a17	Maşgalanyň täze suratlaryny al
+g_fc70e2	Maşgala döret
+g_248911	Çakylyk indi güýjünde däl
+g_d5ba5f	Ol eýýäm ulanylan ýa-da gaty köne. “{}” toparyndan täzesini sora.
+g_50f2ec	Az galdy
+g_9c3452	Bu enjamy beýleki enjamyňda tassykla.
+g_4f90bd	“{}” toparynyň dolandyryjysy seni entek tassyklamaly.
+g_6d0d18	Öz suratyňy saýla
+g_41ce87	Suraty aýyr
+g_7cbf9c	Bu suraty okap bolmaýar.
+g_46b4bf	Çakylygyň koduny skanirle, onuň suratyny aç ýa-da ony ýazgy hökmünde goý.
+g_69cd7e	Suraty aç
+g_10969f	Kamera bilen skanirle
+g_8b561c	{} seni “{}” toparyna çagyrýar.
+g_bd1b93	Bu suratda kod ýok.
+g_1227db	Dolandyryjy seni entek tassyklamaly.
+g_a9b719	{} seniň ýazgyňy üýtgetdi
+g_eb25bd	Ýazgyny üýtget
+g_71988c	Ýazgy
+g_40c842	{} tarapyndan üýtgeşmeler
+g_4d2c53	Meniň ýazgymy dikelt
+g_fa6730	Bolýar
+g_a45446	“{0}” {1} günden hemmeler üçin pozular. Saklamak isleýän zatlaryňy sakla.
+g_39aa38	çakylyk indi güýjünde däl
+g_ce5603	tassyklanmaga garaşýar
+g_5f784e	pozulýar
+g_7a2ddf	çykylýar
+g_19fba0	täzelik
+g_7fb8c3	{} günden hemmeler üçin ýitýär.
+g_31b0ad	Beýlekiler habarly bolup, ähli suratlary alýança fonda dowam edýär. Soň bu ýerdäki hemme zat özi pozulýar.
+g_964725	Beýlekiler ähli suratlary alýança fonda dowam edýär. Olaryň {} sanysy entek başga hiç kimde ýok, häzir ýiterdi.
+g_7d9eb7	Ýap
+g_51cc46	Häzir bu ýerden poz
+g_4acc2d	Maşgalany sakla
+g_974283	Haýyş yzyna alynsynmy?
+g_afc7f9	Onda sen “{}” toparyna goşulmarsyň.
+g_164546	Yzyna al
+g_05248f	{} goşulmak isleýär
+g_4909e4	{} / {} goşuldy
+g_37096c	1 täze surat
+g_c350df	{} täze surat
+g_54cadb	_Girişde başlat
+g_aee09a	_Klawiatura gysga ýollary
+g_7827e2	Leporello _barada
+g_8e6e1e	Ç_yk
+g_5153a5	Leporello işe başlap bilmeýär
+g_5e3147	Suratlar
+g_57bca6	Albomlar
+g_bd2d67	Maşgala
+g_65f172	Albom, aý ýa-da adam
+g_e5f307	_Täze albom…
+g_424810	Surat goş
+g_d47d7c	Ýene
+g_35f989	Esasy menýu
+g_49c266	Gözle
+g_e23e04	Maşgalalar
+g_410763	Çäkli internet: asyl nusgalar başga tora garaşýar
+g_2fa9c5	Şonda-da ýükle
+g_6ee8f7	Mundan beýläk Leporello sen ulgama gireniňden soň hem surat alýar
+g_c461db	Doly ekran
+g_59cdaa	Klawiatura gysga ýollary
+g_b3eb37	Çyk

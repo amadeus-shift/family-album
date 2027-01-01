@@ -1,0 +1,158 @@
+Code of the invitation	Κωδικός της πρόσκλησης
+The camera does not work right now. Open a picture of the code instead.	Η κάμερα δεν λειτουργεί τώρα. Ανοίξτε αντ’ αυτού μια εικόνα του κωδικού.
+Hold the code on the phone in front of the camera. If you only see a bright spot, dim it with the slider below it.	Κρατήστε τον κωδικό του τηλεφώνου μπροστά στην κάμερα. Αν βλέπετε μόνο μια φωτεινή κηλίδα, χαμηλώστε τον με το ρυθμιστικό από κάτω.
+Scan Code	Σάρωση κωδικού
+Leporello is running already without a window.	Το Leporello εκτελείται ήδη χωρίς παράθυρο.
+The original has not arrived completely yet.	Το πρωτότυπο δεν έχει φτάσει ακόμη ολόκληρο.
+This format cannot be read here.	Αυτή η μορφή δεν διαβάζεται εδώ.
+%-d %B %Y	%-d %B %Y
+Still Empty	Ακόμη κενό
+Drag pictures or videos here or open them with the plus.	Σύρετε εδώ εικόνες ή βίντεο ή ανοίξτε τα με το συν.
+No Results Found	Κανένα αποτέλεσμα
+Search for an album, a month or a person.	Αναζητήστε άλμπουμ, μήνα ή άτομο.
+%A, %-d %B %Y	%A, %-d %B %Y
+Video	Βίντεο
+Photo	Φωτογραφία
+Text for the Album	Κείμενο για το άλμπουμ
+Write Text	Σύνταξη κειμένου
+No Comments Yet	Δεν υπάρχουν σχόλια ακόμη
+Write a Comment	Γράψτε σχόλιο
+Send	Αποστολή
+Cannot Be Shown Here	Δεν εμφανίζεται εδώ
+The original is here and can be saved.	Το πρωτότυπο είναι εδώ και μπορεί να αποθηκευτεί.
+Previous Picture	Προηγούμενη εικόνα
+Next Picture	Επόμενη εικόνα
+Save Original	Αποθήκευση πρωτοτύπου
+Comments	Σχόλια
+Original saved	Το πρωτότυπο αποθηκεύτηκε
+No Albums Yet	Δεν υπάρχουν άλμπουμ ακόμη
+picture	εικόνα
+pictures	εικόνες
+Add Pictures to This Album	Προσθήκη εικόνων στο άλμπουμ
+New Album	Νέο άλμπουμ
+Create	Δημιουργία
+Name	Όνομα
+Your photos, only on your devices.	Οι φωτογραφίες σας, μόνο στις συσκευές σας.
+Delete for Everybody	Διαγραφή για όλους
+Invite	Πρόσκληση
+Start	Δημιουργία
+Join	Συμμετοχή
+Rename Family	Μετονομασία οικογένειας
+Want to Join	Αιτήματα συμμετοχής
+Your new device?	Η νέα σας συσκευή;
+Invited by {}	Πρόσκληση από: {}
+Head Admin	Κύριος διαχειριστής
+Exchanging pictures	Ανταλλαγή εικόνων
+Has everything	Έχει τα πάντα
+1 picture to go	Απομένει 1 εικόνα
+{} pictures to go	Απομένουν {} εικόνες
+you	εσείς
+Online	Σε σύνδεση
+Further Family or Group	Άλλη οικογένεια ή ομάδα
+With its own people and albums	Με δικά της άτομα και άλμπουμ
+Delete “{}” from This Device	Διαγραφή «{}» από αυτή τη συσκευή
+Delete “{}”	Διαγραφή «{}»
+Leave “{}”	Αποχώρηση από «{}»
+Add “{}”?	Προσθήκη «{}»;
+It will belong to you and see everything. Confirm only if you are adding a device yourself right now.	Θα ανήκει σε εσάς και θα βλέπει τα πάντα. Επιβεβαιώστε μόνο αν προσθέτετε εσείς τώρα μια συσκευή.
+Let {} In?	Είσοδος: {};
+Invited by {1}. {0} will then see all photos of “{2}”.	Πρόσκληση από: {1}. {0} θα βλέπει όλες τις φωτογραφίες της «{2}».
+Later	Αργότερα
+Decline	Απόρριψη
+Add	Προσθήκη
+Let In	Αποδοχή
+Cancel	Ακύρωση
+Delete “{}” from This Device?	Διαγραφή «{}» από αυτή τη συσκευή;
+You are no longer in this family. What is here will be gone for good. The others keep everything.	Δεν είστε πια σε αυτή την οικογένεια. Ό,τι είναι εδώ θα χαθεί οριστικά. Οι άλλοι τα κρατούν όλα.
+Delete	Διαγραφή
+Delete “{}”?	Διαγραφή «{}»;
+You are alone in this family. All albums and pictures in it will be gone for good.	Είστε το μόνο μέλος αυτής της οικογένειας. Όλα τα άλμπουμ και οι εικόνες της θα χαθούν οριστικά.
+The family disappears from here at once. Your pictures stay with the others.	Η οικογένεια εξαφανίζεται αμέσως από εδώ. Οι εικόνες σας μένουν στους άλλους.
+ 1 picture is only on this device so far. It still goes to the others in the background.	1 εικόνα υπάρχει προς το παρόν μόνο σε αυτή τη συσκευή. Θα φτάσει στους άλλους στο παρασκήνιο.
+ {} pictures are only on this device so far. They still go to the others in the background.	{} εικόνες υπάρχουν προς το παρόν μόνο σε αυτή τη συσκευή. Θα φτάσουν στους άλλους στο παρασκήνιο.
+Leave “{}”?	Αποχώρηση από «{}»;
+Leave	Αποχώρηση
+New Head Admin	Νέος κύριος διαχειριστής
+Delete “{}” for Everybody?	Διαγραφή «{}» για όλους;
+The family disappears from here at once. On the devices of the others, all albums and pictures are deleted in 30 days. You can take it back until then.	Η οικογένεια εξαφανίζεται αμέσως από εδώ. Στις συσκευές των άλλων, όλα τα άλμπουμ και οι εικόνες διαγράφονται σε 30 ημέρες. Ως τότε μπορείτε να το αναιρέσετε.
+Your Name	Το όνομά σας
+Name and Picture	Όνομα και εικόνα
+Done	Τέλος
+Name of the Family or Group	Όνομα οικογένειας ή ομάδας
+No Longer Admin	Αφαίρεση ρόλου διαχειριστή
+Hand the Head Role to {}?	Παράδοση του κύριου ρόλου σε: {};
+Only {} can give it back to you. You stay an admin.	Μόνο {} μπορεί να σας τον επιστρέψει. Παραμένετε διαχειριστής.
+Hand Over	Παράδοση
+Hand Over Head Role…	Παράδοση κύριου ρόλου…
+Make Admin	Ορισμός διαχειριστή
+Remove {}?	Αφαίρεση: {};
+{} keeps what has arrived already but gets nothing new.	{} κρατά ό,τι έχει ήδη φτάσει, αλλά δεν λαμβάνει τίποτα νέο.
+Remove	Αφαίρεση
+Remove…	Αφαίρεση…
+Manage {}	Διαχείριση: {}
+Copy as Text	Αντιγραφή ως κείμενο
+Scan it with Leporello on the other device. The invitation is for one person, and you confirm them afterwards.	Σαρώστε το με το Leporello στην άλλη συσκευή. Η πρόσκληση είναι για ένα άτομο, το οποίο επιβεβαιώνετε μετά.
+Invitation	Πρόσκληση
+Invitation copied	Η πρόσκληση αντιγράφηκε
+Receive new pictures of the family	Λήψη νέων εικόνων της οικογένειας
+Start a Family	Νέα οικογένεια
+Invitation No Longer Valid	Η πρόσκληση δεν ισχύει πια
+It was already used or is too old. Ask in “{}” for a new one.	Έχει ήδη χρησιμοποιηθεί ή είναι πολύ παλιά. Ζητήστε νέα στην «{}».
+Almost There	Σχεδόν έτοιμο
+Confirm this device on your other one.	Επιβεβαιώστε αυτή τη συσκευή στην άλλη σας.
+An admin of “{}” still has to confirm you.	Ένας διαχειριστής της «{}» πρέπει ακόμη να σας επιβεβαιώσει.
+Choose a Picture of Yourself	Επιλέξτε μια φωτογραφία σας
+Remove Picture	Αφαίρεση εικόνας
+This picture cannot be read.	Δεν είναι δυνατή η ανάγνωση αυτής της εικόνας.
+Scan the code of the invitation, open a picture of it or paste it as text.	Σαρώστε τον κωδικό της πρόσκλησης, ανοίξτε μια εικόνα του ή επικολλήστε τον ως κείμενο.
+Open Picture	Άνοιγμα εικόνας
+Scan with the Camera	Σάρωση με την κάμερα
+{} invites you to “{}”.	{}: πρόσκληση στην «{}».
+There is no code in this picture.	Δεν υπάρχει κωδικός σε αυτή την εικόνα.
+An admin still has to confirm you.	Ένας διαχειριστής πρέπει ακόμη να σας επιβεβαιώσει.
+{} changed your text	{}: αλλαγές στο κείμενό σας
+Edit Text	Επεξεργασία κειμένου
+Text	Κείμενο
+Changes by {}	Αλλαγές από: {}
+Restore My Text	Επαναφορά του κειμένου μου
+Fine	Εντάξει
+“{0}” will be deleted for everybody in {1} days. Save what you want to keep.	Το «{0}» θα διαγραφεί για όλους σε {1} ημέρες. Αποθηκεύστε ό,τι θέλετε να κρατήσετε.
+invitation no longer valid	η πρόσκληση δεν ισχύει πια
+waits for confirmation	αναμονή επιβεβαίωσης
+being deleted	διαγράφεται
+being left	γίνεται αποχώρηση
+news	νέα
+Gone for everybody in {} days.	Χάνεται για όλους σε {} ημέρες.
+It goes on in the background until the others know and have all pictures. Then everything here deletes itself.	Συνεχίζει στο παρασκήνιο μέχρι να το μάθουν οι άλλοι και να έχουν όλες τις εικόνες. Μετά όλα εδώ διαγράφονται μόνα τους.
+It goes on in the background until the others have all pictures. Nobody else has {} of them yet, they would be lost now.	Συνεχίζει στο παρασκήνιο μέχρι να έχουν οι άλλοι όλες τις εικόνες. {} από αυτές δεν τις έχει ακόμη κανείς άλλος – τώρα θα χάνονταν.
+Close	Κλείσιμο
+Delete from Here Now	Διαγραφή από εδώ τώρα
+Keep the Family	Διατήρηση της οικογένειας
+Withdraw the Request?	Απόσυρση αιτήματος;
+You will then not join “{}”.	Τότε δεν θα μπείτε στην «{}».
+Withdraw	Απόσυρση
+{} wants to join	{}: αίτημα συμμετοχής
+{} of {} added	Προστέθηκαν {} από {}
+1 new picture	1 νέα εικόνα
+{} new pictures	{} νέες εικόνες
+Start at _Login	Εκκίνηση κατά τη _σύνδεση
+_Keyboard Shortcuts	_Συντομεύσεις πληκτρολογίου
+_About Leporello	Σ_χετικά με το Leporello
+_Quit	_Τερματισμός
+Leporello Cannot Start	Το Leporello δεν μπορεί να ξεκινήσει
+Photos	Φωτογραφίες
+Albums	Άλμπουμ
+Family	Οικογένεια
+Album, month or person	Άλμπουμ, μήνας ή άτομο
+_New Album…	_Νέο άλμπουμ…
+Add Pictures	Προσθήκη εικόνων
+More	Περισσότερα
+Main Menu	Κύριο μενού
+Search	Αναζήτηση
+Families	Οικογένειες
+Limited data: originals wait for another network	Περιορισμένα δεδομένα: τα πρωτότυπα περιμένουν άλλο δίκτυο
+Load Anyway	Φόρτωση παρ’ όλα αυτά
+From now on, Leporello also receives pictures after you log in	Από τώρα το Leporello λαμβάνει εικόνες και μετά τη σύνδεσή σας
+Fullscreen	Πλήρης οθόνη
+Keyboard Shortcuts	Συντομεύσεις πληκτρολογίου
+Quit	Τερματισμός

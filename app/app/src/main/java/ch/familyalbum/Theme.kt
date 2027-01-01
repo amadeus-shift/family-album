@@ -1,5 +1,6 @@
 package ch.familyalbum
 
+import android.icu.util.ULocale
 import android.os.Build
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -16,9 +17,11 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.colorspace.ColorSpaces
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -42,9 +45,12 @@ private val dark = darkColorScheme(
     surfaceContainer = Color(0xFF201E19), surfaceContainerHigh = Color(0xFF24221C), surfaceContainerHighest = Color(0xFF322F27),
 )
 
-/** Headings are heavy and tight, everything else stays quiet. */
-private val type = Typography().run {
-    fun TextStyle.heavy() = copy(fontWeight = FontWeight.ExtraBold, letterSpacing = (-.02).em)
+private val latin = type(tight = true)
+private val joined = type(tight = false)
+
+/** Headings are heavy and tight, everything else stays quiet. Arabic and Indian letters hang together, so they keep their width. */
+private fun type(tight: Boolean) = Typography().run {
+    fun TextStyle.heavy() = copy(fontWeight = FontWeight.ExtraBold, letterSpacing = if (tight) (-.02).em else 0.em)
     copy(
         displaySmall = displaySmall.heavy(), titleLarge = titleLarge.heavy(),
         displayMediumEmphasized = displayMediumEmphasized.heavy(), headlineLargeEmphasized = headlineLargeEmphasized.heavy(),
@@ -62,7 +68,9 @@ fun AppTheme(content: @Composable () -> Unit) {
         isDark -> dynamicDarkColorScheme(LocalContext.current)
         else -> dynamicLightColorScheme(LocalContext.current)
     }
-    MaterialExpressiveTheme(scheme, MotionScheme.expressive(), typography = type) {
+    val locale = LocalConfiguration.current.locales[0]
+    val script = remember(locale) { ULocale.addLikelySubtags(ULocale.forLocale(locale)).script }
+    MaterialExpressiveTheme(scheme, MotionScheme.expressive(), typography = if (script in setOf("Latn", "Cyrl", "Grek")) latin else joined) {
         CompositionLocalProvider(LocalContentColor provides scheme.onBackground, content = content)
     }
 }

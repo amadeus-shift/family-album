@@ -61,6 +61,10 @@
     <string name="volla_no">Senza Volla Cloud</string>
     <string name="your_name">Il tuo nome</string>
     <string name="your_family">Nome della famiglia o del gruppo</string>
+    <string name="name_face">Nome e foto</string>
+    <string name="choose_face">Scegli una tua foto</string>
+    <string name="remove_face">Rimuovi la foto</string>
+    <string name="face_unreadable">Questa immagine non si può leggere.</string>
     <string name="name_hint">Così ti vedono gli altri, per esempio Mamma o Lina.</string>
     <string name="scan_hint">Inquadra il codice dell\'altra persona.</string>
     <string name="scan_wrong">Questo non è un invito di Leporello.</string>
@@ -153,7 +157,7 @@
     <string name="other_device">Altro dispositivo</string>
     <string name="since">Presente dal: %1$s</string>
     <string name="add_device">Aggiungi dispositivo</string>
-    <string name="device_hint">Installa Leporello sull\'altro tuo dispositivo, tocca «Partecipa» e scansiona questo codice. Solo per i tuoi dispositivi. Il codice vale 10 minuti, poi confermi il dispositivo qui.</string>
+    <string name="device_hint">Per il tuo altro dispositivo. Il codice vale 10 minuti.</string>
     <string name="sign_out_ask">Scollegare il dispositivo?</string>
     <string name="sign_out_why">Non riceverà più nulla di nuovo. Scollegalo solo quando qui c\'è tutto.</string>
     <string name="sign_out">Scollega</string>

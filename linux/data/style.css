@@ -19,3 +19,10 @@ button.tile { padding: 0; border-radius: 12px; }
 }
 
 .code { border-radius: 24px; }
+
+/* On top of one's own picture, so they need a ground of their own. */
+button.portrait {
+  background-color: color-mix(in srgb, currentColor 12%, var(--dialog-bg-color));
+  box-shadow: 0 0 0 3px var(--dialog-bg-color);
+}
+button.portrait:hover { background-color: color-mix(in srgb, currentColor 18%, var(--dialog-bg-color)); }

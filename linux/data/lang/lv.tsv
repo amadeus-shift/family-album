@@ -1,0 +1,158 @@
+Code of the invitation	Uzaicinājuma kods
+The camera does not work right now. Open a picture of the code instead.	Kamera pašlaik nedarbojas. Tā vietā atver koda attēlu.
+Hold the code on the phone in front of the camera. If you only see a bright spot, dim it with the slider below it.	Turi tālrunī redzamo kodu kameras priekšā. Ja redzi tikai spilgtu plankumu, aptumšo to ar slīdni zem tā.
+Scan Code	Skenēt kodu
+Leporello is running already without a window.	Leporello jau darbojas bez loga.
+The original has not arrived completely yet.	Oriģināls vēl nav pilnībā saņemts.
+This format cannot be read here.	Šo formātu šeit nevar nolasīt.
+%-d %B %Y	%Y. gada %-d. %B
+Still Empty	Vēl tukšs
+Drag pictures or videos here or open them with the plus.	Ievelc šeit attēlus vai video, vai atver tos ar plusa pogu.
+No Results Found	Nekas nav atrasts
+Search for an album, a month or a person.	Meklē albumu, mēnesi vai cilvēku.
+%A, %-d %B %Y	%A, %Y. gada %-d. %B
+Video	Video
+Photo	Fotoattēls
+Text for the Album	Albuma teksts
+Write Text	Rakstīt tekstu
+No Comments Yet	Komentāru vēl nav
+Write a Comment	Rakstīt komentāru
+Send	Sūtīt
+Cannot Be Shown Here	Šeit nevar parādīt
+The original is here and can be saved.	Oriģināls ir šeit, un to var saglabāt.
+Previous Picture	Iepriekšējais attēls
+Next Picture	Nākamais attēls
+Save Original	Saglabāt oriģinālu
+Comments	Komentāri
+Original saved	Oriģināls saglabāts
+No Albums Yet	Albumu vēl nav
+picture	attēls
+pictures	attēli
+Add Pictures to This Album	Pievienot attēlus šim albumam
+New Album	Jauns albums
+Create	Izveidot
+Name	Nosaukums
+Your photos, only on your devices.	Tavi fotoattēli – tikai tavās ierīcēs.
+Delete for Everybody	Dzēst visiem
+Invite	Uzaicināt
+Start	Izveidot
+Join	Pievienoties
+Rename Family	Pārdēvēt ģimeni
+Want to Join	Vēlas pievienoties
+Your new device?	Tava jaunā ierīce?
+Invited by {}	Uzaicināja: {}
+Head Admin	Galvenais administrators
+Exchanging pictures	Apmainās ar attēliem
+Has everything	Ir viss
+1 picture to go	Atlicis 1 attēls
+{} pictures to go	Atlikušie attēli: {}
+you	tu
+Online	Tiešsaistē
+Further Family or Group	Cita ģimene vai grupa
+With its own people and albums	Ar saviem cilvēkiem un albumiem
+Delete “{}” from This Device	Dzēst “{}” no šīs ierīces
+Delete “{}”	Dzēst “{}”
+Leave “{}”	Pamest “{}”
+Add “{}”?	Pievienot “{}”?
+It will belong to you and see everything. Confirm only if you are adding a device yourself right now.	Šī ierīce piederēs tev un redzēs visu. Apstiprini tikai tad, ja pats šobrīd pievieno ierīci.
+Let {} In?	Ielaist: {}?
+Invited by {1}. {0} will then see all photos of “{2}”.	Uzaicināja: {1}. {0} redzēs visus ģimenes “{2}” fotoattēlus.
+Later	Vēlāk
+Decline	Noraidīt
+Add	Pievienot
+Let In	Ielaist
+Cancel	Atcelt
+Delete “{}” from This Device?	Dzēst “{}” no šīs ierīces?
+You are no longer in this family. What is here will be gone for good. The others keep everything.	Tu vairs neesi šajā ģimenē. Kas ir šeit, pazudīs neatgriezeniski. Pārējie paturēs visu.
+Delete	Dzēst
+Delete “{}”?	Dzēst “{}”?
+You are alone in this family. All albums and pictures in it will be gone for good.	Šajā ģimenē esi tikai tu. Visi tās albumi un attēli pazudīs neatgriezeniski.
+The family disappears from here at once. Your pictures stay with the others.	Ģimene uzreiz pazudīs no šejienes. Tavi attēli paliks pie pārējiem.
+ 1 picture is only on this device so far. It still goes to the others in the background.	1 attēls pagaidām ir tikai šajā ierīcē. Tas vēl tiks nosūtīts pārējiem fonā.
+ {} pictures are only on this device so far. They still go to the others in the background.	Attēli, kas pagaidām ir tikai šajā ierīcē: {}. Tie vēl tiks nosūtīti pārējiem fonā.
+Leave “{}”?	Pamest “{}”?
+Leave	Pamest
+New Head Admin	Jauns galvenais administrators
+Delete “{}” for Everybody?	Dzēst “{}” visiem?
+The family disappears from here at once. On the devices of the others, all albums and pictures are deleted in 30 days. You can take it back until then.	Ģimene uzreiz pazudīs no šejienes. Pārējo ierīcēs visi albumi un attēli tiks dzēsti pēc 30 dienām. Līdz tam vari to atsaukt.
+Your Name	Tavs vārds
+Name and Picture	Vārds un attēls
+Done	Gatavs
+Name of the Family or Group	Ģimenes vai grupas nosaukums
+No Longer Admin	Vairs nav administrators
+Hand the Head Role to {}?	Nodot galveno lomu: {}?
+Only {} can give it back to you. You stay an admin.	Atdot to tev varēs tikai {}. Tu paliec administrators.
+Hand Over	Nodot
+Hand Over Head Role…	Nodot galveno lomu…
+Make Admin	Iecelt par administratoru
+Remove {}?	Izņemt: {}?
+{} keeps what has arrived already but gets nothing new.	{} paturēs jau saņemto, bet nesaņems neko jaunu.
+Remove	Izņemt
+Remove…	Izņemt…
+Manage {}	Pārvaldīt: {}
+Copy as Text	Kopēt kā tekstu
+Scan it with Leporello on the other device. The invitation is for one person, and you confirm them afterwards.	Noskenē ar Leporello otrā ierīcē. Uzaicinājums ir vienam cilvēkam, un pēc tam tu viņu apstiprini.
+Invitation	Uzaicinājums
+Invitation copied	Uzaicinājums nokopēts
+Receive new pictures of the family	Saņemt jaunos ģimenes attēlus
+Start a Family	Izveidot ģimeni
+Invitation No Longer Valid	Uzaicinājums vairs nav derīgs
+It was already used or is too old. Ask in “{}” for a new one.	Tas jau ir izmantots vai ir par vecu. Palūdz jaunu ģimenē “{}”.
+Almost There	Gandrīz gatavs
+Confirm this device on your other one.	Apstiprini šo ierīci savā otrā ierīcē.
+An admin of “{}” still has to confirm you.	Ģimenes “{}” administratoram vēl jāapstiprina tevi.
+Choose a Picture of Yourself	Izvēlies savu attēlu
+Remove Picture	Noņemt attēlu
+This picture cannot be read.	Šo attēlu nevar nolasīt.
+Scan the code of the invitation, open a picture of it or paste it as text.	Noskenē uzaicinājuma kodu, atver tā attēlu vai ielīmē to kā tekstu.
+Open Picture	Atvērt attēlu
+Scan with the Camera	Skenēt ar kameru
+{} invites you to “{}”.	{} aicina tevi ģimenē “{}”.
+There is no code in this picture.	Šajā attēlā nav koda.
+An admin still has to confirm you.	Administratoram vēl jāapstiprina tevi.
+{} changed your text	{} mainīja tavu tekstu
+Edit Text	Rediģēt tekstu
+Text	Teksts
+Changes by {}	Izmaiņu autors: {}
+Restore My Text	Atjaunot manu tekstu
+Fine	Labi
+“{0}” will be deleted for everybody in {1} days. Save what you want to keep.	“{0}” tiks dzēsta visiem pēc {1} dienām. Saglabā, ko vēlies paturēt.
+invitation no longer valid	uzaicinājums vairs nav derīgs
+waits for confirmation	gaida apstiprinājumu
+being deleted	tiek dzēsta
+being left	tiek pamesta
+news	jaunumi
+Gone for everybody in {} days.	Visiem pazudīs pēc {} dienām.
+It goes on in the background until the others know and have all pictures. Then everything here deletes itself.	Tas turpinās fonā, līdz pārējie to uzzina un viņiem ir visi attēli. Tad viss šeit izdzēsīsies pats.
+It goes on in the background until the others have all pictures. Nobody else has {} of them yet, they would be lost now.	Tas turpinās fonā, līdz pārējiem ir visi attēli. Attēli, kuru nevienam citam vēl nav: {}. Dzēšot tagad, tie pazustu.
+Close	Aizvērt
+Delete from Here Now	Dzēst no šejienes tagad
+Keep the Family	Paturēt ģimeni
+Withdraw the Request?	Atsaukt pieprasījumu?
+You will then not join “{}”.	Tad tu nepievienosies ģimenei “{}”.
+Withdraw	Atsaukt
+{} wants to join	{} vēlas pievienoties
+{} of {} added	Pievienoti {} no {}
+1 new picture	1 jauns attēls
+{} new pictures	Jauni attēli: {}
+Start at _Login	Palaist, _piesakoties
+_Keyboard Shortcuts	_Tastatūras saīsnes
+_About Leporello	_Par Leporello
+_Quit	_Iziet
+Leporello Cannot Start	Leporello nevar palaist
+Photos	Fotoattēli
+Albums	Albumi
+Family	Ģimene
+Album, month or person	Albums, mēnesis vai cilvēks
+_New Album…	_Jauns albums…
+Add Pictures	Pievienot attēlus
+More	Vairāk
+Main Menu	Galvenā izvēlne
+Search	Meklēt
+Families	Ģimenes
+Limited data: originals wait for another network	Ierobežoti dati: oriģināli gaida citu tīklu
+Load Anyway	Tomēr ielādēt
+From now on, Leporello also receives pictures after you log in	Turpmāk Leporello saņems attēlus arī pēc tam, kad piesakies
+Fullscreen	Pilnekrāns
+Keyboard Shortcuts	Tastatūras saīsnes
+Quit	Iziet

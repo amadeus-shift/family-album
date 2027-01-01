@@ -1,0 +1,158 @@
+Code of the invitation	Коди даъватнома
+The camera does not work right now. Open a picture of the code instead.	Камера ҳоло кор намекунад. Ба ҷойи он расми кодро кушоед.
+Hold the code on the phone in front of the camera. If you only see a bright spot, dim it with the slider below it.	Коди телефонро дар пеши камера нигоҳ доред. Агар танҳо доғи равшан бинед, онро бо лағжонаки поён хира кунед.
+Scan Code	Скан кардани код
+Leporello is running already without a window.	Leporello аллакай бе тиреза кор мекунад.
+The original has not arrived completely yet.	Нусхаи аслӣ ҳанӯз пурра нарасидааст.
+This format cannot be read here.	Ин форматро дар ин ҷо хондан намешавад.
+%-d %B %Y	%-d %B %Y
+Still Empty	Ҳанӯз холӣ аст
+Drag pictures or videos here or open them with the plus.	Расмҳо ё видеоҳоро ба ин ҷо кашед ё тавассути аломати ҷамъ кушоед.
+No Results Found	Натиҷа ёфт нашуд
+Search for an album, a month or a person.	Албом, моҳ ё шахсро ҷӯед.
+%A, %-d %B %Y	%A, %-d %B %Y
+Video	Видео
+Photo	Сурат
+Text for the Album	Матн барои албом
+Write Text	Навиштани матн
+No Comments Yet	Ҳанӯз шарҳ нест
+Write a Comment	Навиштани шарҳ
+Send	Фиристодан
+Cannot Be Shown Here	Дар ин ҷо нишон дода намешавад
+The original is here and can be saved.	Нусхаи аслӣ дар ин ҷост ва онро нигоҳ доштан мумкин аст.
+Previous Picture	Расми пешина
+Next Picture	Расми навбатӣ
+Save Original	Нигоҳ доштани нусхаи аслӣ
+Comments	Шарҳҳо
+Original saved	Нусхаи аслӣ нигоҳ дошта шуд
+No Albums Yet	Ҳанӯз албом нест
+picture	расм
+pictures	расм
+Add Pictures to This Album	Ба ин албом расм илова кардан
+New Album	Албоми нав
+Create	Сохтан
+Name	Ном
+Your photos, only on your devices.	Суратҳои шумо танҳо дар дастгоҳҳои худатон.
+Delete for Everybody	Барои ҳама нест кардан
+Invite	Даъват кардан
+Start	Таъсис додан
+Join	Ҳамроҳ шудан
+Rename Family	Ивази номи оила
+Want to Join	Ҳамроҳ шудан мехоҳанд
+Your new device?	Дастгоҳи нави шумост?
+Invited by {}	{} даъват кард
+Head Admin	Сармаъмур
+Exchanging pictures	Мубодилаи расмҳо
+Has everything	Ҳама чиз дорад
+1 picture to go	1 расм мондааст
+{} pictures to go	{} расм мондааст
+you	шумо
+Online	Онлайн
+Further Family or Group	Оила ё гурӯҳи дигар
+With its own people and albums	Бо одамон ва албомҳои худ
+Delete “{}” from This Device	Нест кардани «{}» аз ин дастгоҳ
+Delete “{}”	Нест кардани «{}»
+Leave “{}”	Баромадан аз «{}»
+Add “{}”?	«{}» илова карда шавад?
+It will belong to you and see everything. Confirm only if you are adding a device yourself right now.	Он ба шумо тааллуқ хоҳад дошт ва ҳама чизро мебинад. Танҳо агар ҳозир худатон дастгоҳ илова карда истода бошед, тасдиқ кунед.
+Let {} In?	{} роҳ дода шавад?
+Invited by {1}. {0} will then see all photos of “{2}”.	{1} даъват кард. Он гоҳ {0} ҳамаи суратҳои «{2}»-ро мебинад.
+Later	Дертар
+Decline	Рад кардан
+Add	Илова кардан
+Let In	Роҳ додан
+Cancel	Бекор кардан
+Delete “{}” from This Device?	«{}» аз ин дастгоҳ нест карда шавад?
+You are no longer in this family. What is here will be gone for good. The others keep everything.	Шумо дигар дар ин оила нестед. Он чи дар ин ҷост, комилан нест мешавад. Назди дигарон ҳама чиз мемонад.
+Delete	Нест кардан
+Delete “{}”?	«{}» нест карда шавад?
+You are alone in this family. All albums and pictures in it will be gone for good.	Шумо дар ин оила танҳоед. Ҳамаи албомҳо ва расмҳои он комилан нест мешаванд.
+The family disappears from here at once. Your pictures stay with the others.	Оила аз ин ҷо фавран нест мешавад. Расмҳои шумо назди дигарон мемонанд.
+ 1 picture is only on this device so far. It still goes to the others in the background.	1 расм ҳоло танҳо дар ин дастгоҳ аст. Он ҳанӯз дар замина ба дигарон фиристода мешавад.
+ {} pictures are only on this device so far. They still go to the others in the background.	{} расм ҳоло танҳо дар ин дастгоҳ аст. Онҳо ҳанӯз дар замина ба дигарон фиристода мешаванд.
+Leave “{}”?	Аз «{}» мебароед?
+Leave	Баромадан
+New Head Admin	Сармаъмури нав
+Delete “{}” for Everybody?	«{}» барои ҳама нест карда шавад?
+The family disappears from here at once. On the devices of the others, all albums and pictures are deleted in 30 days. You can take it back until then.	Оила аз ин ҷо фавран нест мешавад. Дар дастгоҳҳои дигарон ҳамаи албомҳо ва расмҳо пас аз 30 рӯз нест мешаванд. То он вақт бекор карда метавонед.
+Your Name	Номи шумо
+Name and Picture	Ном ва расм
+Done	Тайёр
+Name of the Family or Group	Номи оила ё гурӯҳ
+No Longer Admin	Дигар маъмур нест
+Hand the Head Role to {}?	Нақши сармаъмур ба {} супорида шавад?
+Only {} can give it back to you. You stay an admin.	Онро танҳо {} ба шумо баргардонда метавонад. Шумо маъмур мемонед.
+Hand Over	Супоридан
+Hand Over Head Role…	Супоридани нақши сармаъмур…
+Make Admin	Маъмур таъин кардан
+Remove {}?	{} хориҷ карда шавад?
+{} keeps what has arrived already but gets nothing new.	{} он чиро, ки аллакай расидааст, нигоҳ медорад, аммо чизи нав намегирад.
+Remove	Хориҷ кардан
+Remove…	Хориҷ кардан…
+Manage {}	Идоракунӣ: {}
+Copy as Text	Нусха ҳамчун матн
+Scan it with Leporello on the other device. The invitation is for one person, and you confirm them afterwards.	Онро бо Leporello дар дастгоҳи дигар скан кунед. Даъватнома барои як нафар аст, сипас шумо ӯро тасдиқ мекунед.
+Invitation	Даъватнома
+Invitation copied	Даъватнома нусхабардорӣ шуд
+Receive new pictures of the family	Қабули расмҳои нави оила
+Start a Family	Таъсиси оила
+Invitation No Longer Valid	Даъватнома дигар эътибор надорад
+It was already used or is too old. Ask in “{}” for a new one.	Он аллакай истифода шудааст ё хеле кӯҳна аст. Аз «{}» навашро пурсед.
+Almost There	Кам мондааст
+Confirm this device on your other one.	Ин дастгоҳро дар дастгоҳи дигари худ тасдиқ кунед.
+An admin of “{}” still has to confirm you.	Маъмури «{}» бояд шуморо ҳанӯз тасдиқ кунад.
+Choose a Picture of Yourself	Расми худро интихоб кунед
+Remove Picture	Тоза кардани расм
+This picture cannot be read.	Ин расмро хондан намешавад.
+Scan the code of the invitation, open a picture of it or paste it as text.	Коди даъватномаро скан кунед, расми онро кушоед ё ҳамчун матн часпонед.
+Open Picture	Кушодани расм
+Scan with the Camera	Бо камера скан кардан
+{} invites you to “{}”.	{} шуморо ба «{}» даъват мекунад.
+There is no code in this picture.	Дар ин расм код нест.
+An admin still has to confirm you.	Маъмур бояд шуморо ҳанӯз тасдиқ кунад.
+{} changed your text	{} матни шуморо тағйир дод
+Edit Text	Таҳрири матн
+Text	Матн
+Changes by {}	Тағйирот аз {}
+Restore My Text	Барқарор кардани матни ман
+Fine	Хуб
+“{0}” will be deleted for everybody in {1} days. Save what you want to keep.	«{0}» пас аз {1} рӯз барои ҳама нест мешавад. Он чиро, ки нигоҳ доштан мехоҳед, захира кунед.
+invitation no longer valid	даъватнома дигар эътибор надорад
+waits for confirmation	интизори тасдиқ
+being deleted	нест мешавад
+being left	баромадан идома дорад
+news	навигарӣ
+Gone for everybody in {} days.	Пас аз {} рӯз барои ҳама нест мешавад.
+It goes on in the background until the others know and have all pictures. Then everything here deletes itself.	Ин дар замина идома меёбад, то дигарон хабардор шаванд ва ҳамаи расмҳоро гиранд. Сипас ҳама чиз дар ин ҷо худ аз худ нест мешавад.
+It goes on in the background until the others have all pictures. Nobody else has {} of them yet, they would be lost now.	Ин дар замина идома меёбад, то дигарон ҳамаи расмҳоро гиранд. {} расмро ҳанӯз ҳеҷ кас надорад, ҳоло онҳо гум мешуданд.
+Close	Пӯшидан
+Delete from Here Now	Ҳозир аз ин ҷо нест кардан
+Keep the Family	Нигоҳ доштани оила
+Withdraw the Request?	Дархост бозпас гирифта шавад?
+You will then not join “{}”.	Он гоҳ шумо ба «{}» ҳамроҳ намешавед.
+Withdraw	Бозпас гирифтан
+{} wants to join	{} ҳамроҳ шудан мехоҳад
+{} of {} added	{} аз {} илова шуд
+1 new picture	1 расми нав
+{} new pictures	{} расми нав
+Start at _Login	Оғоз ҳангоми _воридшавӣ
+_Keyboard Shortcuts	_Тугмаҳои тезкор
+_About Leporello	_Дар бораи Leporello
+_Quit	_Баромадан
+Leporello Cannot Start	Leporello оғоз шуда наметавонад
+Photos	Суратҳо
+Albums	Албомҳо
+Family	Оила
+Album, month or person	Албом, моҳ ё шахс
+_New Album…	Албоми _нав…
+Add Pictures	Илова кардани расмҳо
+More	Боз
+Main Menu	Менюи асосӣ
+Search	Ҷустуҷӯ
+Families	Оилаҳо
+Limited data: originals wait for another network	Интернети маҳдуд: нусхаҳои аслӣ шабакаи дигарро интизоранд
+Load Anyway	Ба ҳар ҳол бор кардан
+From now on, Leporello also receives pictures after you log in	Аз ин пас Leporello расмҳоро пас аз ворид шуданатон низ қабул мекунад
+Fullscreen	Экрани пурра
+Keyboard Shortcuts	Тугмаҳои тезкор
+Quit	Баромадан

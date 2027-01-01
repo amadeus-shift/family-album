@@ -17,6 +17,9 @@ use std::time::{Duration, Instant};
 const HAPP: &[u8] = include_bytes!("../../happ/family_album.happ");
 const ROLE: &str = "album";
 
+/// Seconds to go on trying when Holochain says that it may work in a moment.
+const RETRIES: u32 = 10;
+
 /// Where devices of a family find each other.
 #[derive(Clone, Debug)]
 pub struct Servers {
@@ -314,20 +317,31 @@ impl Net {
     }
 
     async fn call<I: Serialize + std::fmt::Debug, O: DeserializeOwned + std::fmt::Debug>(&self, function: &str, input: I) -> Result<O> {
-        let (nonce, expires_at) = holochain_nonce::fresh_nonce(Timestamp::now()).map_err(fail)?;
-        let params = ZomeCallParams {
-            provenance: self.cell.agent_pubkey().clone(),
-            cell_id: self.cell.clone(),
-            zome_name: "album".into(),
-            fn_name: function.into(),
-            cap_secret: None,
-            payload: ExternIO::encode(input).map_err(fail)?,
-            nonce,
-            expires_at,
-        };
-        match self.conductor.call_zome(params).await.map_err(fail)?.map_err(fail)? {
-            ZomeCallResponse::Ok(out) => out.decode().map_err(fail),
-            other => Err(fail(format!("{function}: {other:?}"))),
+        let payload = ExternIO::encode(input).map_err(fail)?;
+        let mut tries = 0;
+        loop {
+            let (nonce, expires_at) = holochain_nonce::fresh_nonce(Timestamp::now()).map_err(fail)?;
+            let params = ZomeCallParams {
+                provenance: self.cell.agent_pubkey().clone(),
+                cell_id: self.cell.clone(),
+                zome_name: "album".into(),
+                fn_name: function.into(),
+                cap_secret: None,
+                payload: payload.clone(),
+                nonce,
+                expires_at,
+            };
+            return match self.conductor.call_zome(params).await.map_err(fail).and_then(|r| r.map_err(fail)) {
+                Ok(ZomeCallResponse::Ok(out)) => out.decode().map_err(fail),
+                Ok(other) => Err(fail(format!("{function}: {other:?}"))),
+                // Nothing was written: something it rests on, such as a confirmation, is still on its way.
+                Err(e) if tries < RETRIES && e.to_string().contains("may be retried") => {
+                    tries += 1;
+                    tokio::time::sleep(Duration::from_secs(1)).await;
+                    continue;
+                }
+                Err(e) => Err(e),
+            };
         }
     }
 

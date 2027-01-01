@@ -1,0 +1,158 @@
+Code of the invitation	Код запрошення
+The camera does not work right now. Open a picture of the code instead.	Камера зараз не працює. Натомість відкрийте зображення коду.
+Hold the code on the phone in front of the camera. If you only see a bright spot, dim it with the slider below it.	Піднесіть код на телефоні до камери. Якщо видно лише яскраву пляму, пригасіть його повзунком під ним.
+Scan Code	Сканувати код
+Leporello is running already without a window.	Leporello вже працює без вікна.
+The original has not arrived completely yet.	Оригінал ще не надійшов повністю.
+This format cannot be read here.	Цей формат тут не читається.
+%-d %B %Y	%-d %B %Y
+Still Empty	Ще порожньо
+Drag pictures or videos here or open them with the plus.	Перетягніть сюди фото чи відео або відкрийте їх кнопкою «плюс».
+No Results Found	Нічого не знайдено
+Search for an album, a month or a person.	Шукайте альбом, місяць чи людину.
+%A, %-d %B %Y	%A, %-d %B %Y
+Video	Відео
+Photo	Фото
+Text for the Album	Текст для альбому
+Write Text	Написати текст
+No Comments Yet	Коментарів ще немає
+Write a Comment	Написати коментар
+Send	Надіслати
+Cannot Be Shown Here	Тут не можна показати
+The original is here and can be saved.	Оригінал тут, його можна зберегти.
+Previous Picture	Попередній знімок
+Next Picture	Наступний знімок
+Save Original	Зберегти оригінал
+Comments	Коментарі
+Original saved	Оригінал збережено
+No Albums Yet	Альбомів ще немає
+picture	знімок
+pictures	знімків
+Add Pictures to This Album	Додати знімки в цей альбом
+New Album	Новий альбом
+Create	Створити
+Name	Назва
+Your photos, only on your devices.	Ваші фото лише на ваших пристроях.
+Delete for Everybody	Видалити для всіх
+Invite	Запросити
+Start	Створити
+Join	Приєднатися
+Rename Family	Перейменувати сім’ю
+Want to Join	Хоче приєднатися
+Your new device?	Ваш новий пристрій?
+Invited by {}	Запрошення від: {}
+Head Admin	Головний адмін
+Exchanging pictures	Обмін знімками
+Has everything	Має все
+1 picture to go	Лишився 1 знімок
+{} pictures to go	Лишилося знімків: {}
+you	ви
+Online	У мережі
+Further Family or Group	Інша сім’я чи група
+With its own people and albums	Зі своїми людьми та альбомами
+Delete “{}” from This Device	Видалити «{}» з цього пристрою
+Delete “{}”	Видалити «{}»
+Leave “{}”	Вийти з «{}»
+Add “{}”?	Додати «{}»?
+It will belong to you and see everything. Confirm only if you are adding a device yourself right now.	Цей пристрій буде вашим і бачитиме все. Підтверджуйте, лише якщо самі зараз додаєте пристрій.
+Let {} In?	Впустити {}?
+Invited by {1}. {0} will then see all photos of “{2}”.	Запрошення від: {1}. {0} тоді бачитиме всі фото сім’ї «{2}».
+Later	Пізніше
+Decline	Відхилити
+Add	Додати
+Let In	Впустити
+Cancel	Скасувати
+Delete “{}” from This Device?	Видалити «{}» з цього пристрою?
+You are no longer in this family. What is here will be gone for good. The others keep everything.	Ви вже не в цій сім’ї. Те, що тут є, зникне назавжди. В інших усе залишиться.
+Delete	Видалити
+Delete “{}”?	Видалити «{}»?
+You are alone in this family. All albums and pictures in it will be gone for good.	У цій сім’ї лише ви. Усі її альбоми та знімки зникнуть назавжди.
+The family disappears from here at once. Your pictures stay with the others.	Сім’я одразу зникне звідси. Ваші знімки залишаться в інших.
+ 1 picture is only on this device so far. It still goes to the others in the background.	1 знімок поки що лише на цьому пристрої. Його ще буде надіслано іншим у фоні.
+ {} pictures are only on this device so far. They still go to the others in the background.	Знімків поки що лише на цьому пристрої: {}. Їх ще буде надіслано іншим у фоні.
+Leave “{}”?	Вийти з «{}»?
+Leave	Вийти
+New Head Admin	Новий головний адмін
+Delete “{}” for Everybody?	Видалити «{}» для всіх?
+The family disappears from here at once. On the devices of the others, all albums and pictures are deleted in 30 days. You can take it back until then.	Сім’я одразу зникне звідси. На пристроях інших усі альбоми та знімки буде видалено через 30 днів. До того часу це можна скасувати.
+Your Name	Ваше ім’я
+Name and Picture	Ім’я та фото
+Done	Готово
+Name of the Family or Group	Назва сім’ї чи групи
+No Longer Admin	Забрати роль адміна
+Hand the Head Role to {}?	Передати роль головного: {}?
+Only {} can give it back to you. You stay an admin.	Повернути її вам зможе лише {}. Ви залишитеся адміном.
+Hand Over	Передати
+Hand Over Head Role…	Передати роль головного…
+Make Admin	Зробити адміном
+Remove {}?	Вилучити {}?
+{} keeps what has arrived already but gets nothing new.	{} збереже вже отримане, але нового не отримає.
+Remove	Вилучити
+Remove…	Вилучити…
+Manage {}	Керування: {}
+Copy as Text	Копіювати як текст
+Scan it with Leporello on the other device. The invitation is for one person, and you confirm them afterwards.	Відскануйте це Leporello на іншому пристрої. Запрошення для однієї людини, потім ви її підтверджуєте.
+Invitation	Запрошення
+Invitation copied	Запрошення скопійовано
+Receive new pictures of the family	Отримувати нові знімки сім’ї
+Start a Family	Створити сім’ю
+Invitation No Longer Valid	Запрошення вже недійсне
+It was already used or is too old. Ask in “{}” for a new one.	Його вже використано або воно застаріле. Попросіть нове в «{}».
+Almost There	Майже готово
+Confirm this device on your other one.	Підтвердьте цей пристрій на іншому.
+An admin of “{}” still has to confirm you.	Адмін сім’ї «{}» ще має вас підтвердити.
+Choose a Picture of Yourself	Виберіть своє фото
+Remove Picture	Прибрати фото
+This picture cannot be read.	Це зображення не читається.
+Scan the code of the invitation, open a picture of it or paste it as text.	Відскануйте код запрошення, відкрийте його зображення або вставте як текст.
+Open Picture	Відкрити зображення
+Scan with the Camera	Сканувати камерою
+{} invites you to “{}”.	{} запрошує вас у «{}».
+There is no code in this picture.	На цьому зображенні немає коду.
+An admin still has to confirm you.	Адмін ще має вас підтвердити.
+{} changed your text	{}: зміни у вашому тексті
+Edit Text	Змінити текст
+Text	Текст
+Changes by {}	Зміни від: {}
+Restore My Text	Повернути мій текст
+Fine	Гаразд
+“{0}” will be deleted for everybody in {1} days. Save what you want to keep.	«{0}» буде видалено для всіх через {1} дн. Збережіть те, що хочете залишити.
+invitation no longer valid	запрошення вже недійсне
+waits for confirmation	чекає на підтвердження
+being deleted	видаляється
+being left	вихід триває
+news	новини
+Gone for everybody in {} days.	Зникне для всіх через {} дн.
+It goes on in the background until the others know and have all pictures. Then everything here deletes itself.	Це триває у фоні, доки інші не дізнаються й не отримають усі знімки. Потім усе тут видалиться саме.
+It goes on in the background until the others have all pictures. Nobody else has {} of them yet, they would be lost now.	Це триває у фоні, доки інші не отримають усі знімки. Знімків, яких ще ні в кого немає: {}. Зараз вони були б втрачені.
+Close	Закрити
+Delete from Here Now	Видалити звідси зараз
+Keep the Family	Залишити сім’ю
+Withdraw the Request?	Відкликати запит?
+You will then not join “{}”.	Тоді ви не приєднаєтеся до «{}».
+Withdraw	Відкликати
+{} wants to join	{} хоче приєднатися
+{} of {} added	Додано {} з {}
+1 new picture	1 новий знімок
+{} new pictures	Нових знімків: {}
+Start at _Login	Запускати під час _входу
+_Keyboard Shortcuts	_Комбінації клавіш
+_About Leporello	_Про Leporello
+_Quit	Ви_йти
+Leporello Cannot Start	Не вдається запустити Leporello
+Photos	Фото
+Albums	Альбоми
+Family	Сім’я
+Album, month or person	Альбом, місяць чи людина
+_New Album…	_Новий альбом…
+Add Pictures	Додати знімки
+More	Більше
+Main Menu	Головне меню
+Search	Пошук
+Families	Сім’ї
+Limited data: originals wait for another network	Обмежений трафік: оригінали чекають на іншу мережу
+Load Anyway	Усе одно завантажити
+From now on, Leporello also receives pictures after you log in	Відтепер Leporello отримуватиме знімки й після входу в систему
+Fullscreen	На весь екран
+Keyboard Shortcuts	Комбінації клавіш
+Quit	Вийти

@@ -1,0 +1,540 @@
+photos	Fotky
+albums	Albumy
+family	Rodina
+trip	Výlet
+trip_end	Koniec: %1$s
+open	Otvoriť
+close	Zavrieť
+photo_on	Fotka, %1$s
+video_on	Video, %1$s
+range	%1$s – %2$s
+back	Späť
+info	Informácie
+loading	Načítava sa originál
+taken	Odfotené
+added_by	Pridané od
+album	Album
+no_album	Žiadny
+size	Veľkosť
+invite	Pozvať
+invitation	Pozvánka
+scan	Naskenuj druhým telefónom.
+then_you	Potom potvrdíš.
+then_admin	Potom potvrdí správca.
+qr	QR kód pozvánky
+wants_in	%1$s sa chce pridať
+invited_by	Pozvanie od: %1$s
+sees_all	%1$s potom uvidí všetky fotky rodiny.
+admin_decides	Správca ešte musí potvrdiť: %1$s.
+let_in	Potvrdiť: %1$s
+confirm	Potvrdiť
+decline	Odmietnuť
+you	%1$s (ty)
+admin	Správca
+founded	Založenie rodiny
+complete	Má všetko
+just_joined	Nové v rodine
+make_admin	Nastaviť ako správcu
+make_admin_what	Smie potvrdzovať a mazať pre všetkých
+no_admin	Odobrať rolu správcu
+no_admin_what	Zostáva v rodine
+remove	Odstrániť z rodiny
+remove_what	Nedostane už nič nové
+remove_ask	Odstrániť: %1$s?
+remove_why	%1$s si nechá už prijaté fotky, ale nedostane nič nové.
+remove_yes	Odstrániť
+cancel	Zrušiť
+no_lock	Tvoj telefón nemá zámku obrazovky
+no_lock_why	Bez nej môže ktokoľvek s tvojím telefónom pustiť ľudí do rodiny.
+set_lock	Nastaviť zámku
+app_line	Tvoje fotky len na tvojich zariadeniach.
+found	Založiť rodinu
+join	Pridať sa
+preparing	Príprava · %1$d z %2$d MB
+no_internet	Bez internetu
+no_internet_why	Príprava potrebuje raz internet. Potom bude sama pokračovať.
+volla_ask	Pripojiť k Volla Cloud?
+volla_why	Už beží v tomto telefóne. Šetrí to miesto aj batériu.
+volla_yes	Pripojiť
+volla_no	Bez Volla Cloud
+your_name	Tvoje meno
+your_family	Názov rodiny alebo skupiny
+name_face	Meno a fotka
+choose_face	Vyber svoju fotku
+remove_face	Odstrániť fotku
+face_unreadable	Túto fotku nemožno načítať.
+name_hint	Tak ťa uvidia ostatní, napríklad Mama alebo Lina.
+scan_hint	Umiestni kód druhej osoby do rámčeka.
+scan_wrong	Toto nie je pozvánka do Leporello.
+camera_why	Na naskenovanie kódu potrebuje aplikácia fotoaparát.
+camera_allow	Povoliť fotoaparát
+invitation_from	Pozvánka od: %1$s
+pictures_label	Fotky
+needs	Album potrebuje
+free	Voľné v telefóne
+soon	Už to bude
+coming	Fotky prichádzajú postupne, najrýchlejšie cez Wi-Fi.
+too_little	Chýba %1$s. Kým nebude miesto, nové originály počkajú.
+be_there	Idem do toho
+almost	Už to bude
+almost_why	Správca skupiny „%1$s“ ťa ešte musí potvrdiť. Aplikáciu môžeš zavrieť.
+spent	Pozvánka už neplatí
+spent_why	Už bola použitá alebo je príliš stará. Popros v „%1$s“ o novú.
+scan_new	Naskenovať novú
+dismiss	Zavrieť
+select	Vybrať
+into_album	Do albumu
+share	Zdieľať
+delete	Odstrániť
+delete_why	Zmiznú všetkým v rodine. Nedá sa to vrátiť späť.
+new_album	Nový album
+new_album_what	Výlet alebo udalosť
+album_name	Názov albumu
+create_album	Vytvoriť album
+fits_date	Zodpovedá dátumu
+last_used	Naposledy použitý
+only_timeline	Len časová os
+only_timeline_what	Bez albumu
+no_albums	Zatiaľ žiadne albumy
+no_albums_why	Pridaj fotky a vyber „Nový album“.
+fetch_ask	Získať „%1$s“ späť?
+fetch_why	V telefóne to zaberie %1$s.
+fetch	Získať
+not_here	Nie je v tomto telefóne · %1$s
+empty	Zatiaľ prázdne
+write_text	Napísať text
+edit_text	Upraviť text
+text_changed	%1$s – zmena v tvojom texte
+look	Pozrieť
+look_changes	Pozri si zmeny
+done	Hotovo
+more	Viac
+rename	Premenovať
+delete_album_ask	Odstrániť „%1$s“ všetkým?
+export	Exportovať
+export_what	Na tlač alebo na pamiatku
+drop	Odstrániť z tohto telefónu
+drop_what	Uvoľní %1$s
+drop_ask	Odstrániť z tohto telefónu?
+drop_why	Uvoľní sa %1$s. Rodina si „%2$s“ nechá a môžeš ho získať späť.
+only_admin	Len ako správca
+search	Hľadať
+search_hint	Album, mesiac alebo osoba
+remove_filter	Zrušiť filter
+videos	Videá
+people	Ľudia
+years	Roky
+kind	Druh
+nothing_found	Nič sa nenašlo
+p_new_comments.one	Nový komentár
+p_new_comments.few	%d nové komentáre
+p_new_comments.many	%d nového komentára
+p_new_comments.other	%d nových komentárov
+new_pictures	Novinky
+settings	Nastavenia
+your_devices	Tvoje zariadenia
+background	Prijímať na pozadí
+background_what	Aj po zapnutí telefónu
+mobile_data	Používať mobilné dáta
+mobile_data_what	Inak na pozadí len cez Wi-Fi
+storage	Úložisko
+used_free	%1$s využité · %2$s voľné
+bin	Kôš
+notices	Upozornenia
+in_android	Nastaviť v Androide
+about	O aplikácii Leporello
+version	Verzia %1$s · Licencie
+leave_yes	Odísť
+storage_used	zaberá album v tomto telefóne
+storage_free	%1$s voľné
+by_album	Podľa albumov
+loose	Bez albumu %1$d
+storage_hint	Ťuknutím odstrániš album z tohto telefónu. Rodina si ho nechá.
+this_device	Toto zariadenie
+other_device	Iné zariadenie
+since	Od: %1$s
+add_device	Pridať zariadenie
+device_hint	Pre tvoje ďalšie zariadenie. Kód platí 10 minút.
+sign_out_ask	Odhlásiť toto zariadenie?
+sign_out_why	Nedostane už nič nové. Odhlás ho, až keď sem všetko dorazí.
+sign_out	Odhlásiť
+bin_empty	Kôš je prázdny.
+bin_hint	Ťuknutím obnovíš album.
+bin_hint_member	Album môže obnoviť správca.
+restore_ask	Obnoviť „%1$s“?
+restore_why	Všetci ho zase uvidia.
+restore	Obnoviť
+about_text	Fotky sú uložené zašifrované a len na zariadeniach tvojej rodiny. Bez účtu, cloudu a reklám.
+built_with	Vytvorené pomocou
+changes	Zmeny
+by	autor: %1$s
+fine	Vyzerá dobre
+my_text_back	Vrátiť môj text
+book	Fotokniha (PDF)
+book_what	Strany pripravené na tlač
+originals	Originály
+originals_what	Všetky fotky a videá v priečinku
+not_encrypted	Exportované súbory už nie sú zašifrované.
+exporting	Exportuje sa. Nechaj aplikáciu otvorenú.
+exported	Exportované
+export_failed	Nepodarilo sa. Je tu dosť miesta?
+save_pdf	Uložiť PDF
+comments_in_book	Komentáre: %1$d z %2$d
+which_comments	Ktoré komentáre majú byť v knihe?
+comments	Komentáre
+no_comments	Zatiaľ žiadne. Napíš prvý.
+write_comment	Napísať komentár
+send	Odoslať
+delete_comment	Odstrániť komentár?
+today	dnes
+yesterday	včera
+play	Prehrať
+pause	Pozastaviť
+other_album	Iný album
+as_cover	Použiť ako obálku
+cannot_show	Tento telefón nedokáže originál zobraziť. Môžeš ho zdieľať alebo exportovať.
+empty_title	Zatiaľ prázdne
+empty_why	Pridaj prvé fotky alebo pozvi rodinu.
+add_pictures	Pridať fotky
+removed_title	V „%1$s“ už nie si
+removed_why	Čo tu je, zostáva. Nič nové nepríde.
+added	Pridané
+almost_full	Úložisko je takmer plné
+almost_full_why	Nové fotky čakajú. Odstráň albumy z telefónu, nech je miesto.
+no_net	Bez siete
+no_net_why	Nové fotky sa odošlú, keď budeš zase online.
+joined	Nové v rodine: %1$s
+new_device	%1$s má nové zariadenie
+new_device_why	Ak sa ti to nezdá, opýtaj sa.
+was_removed	%1$s odstraňuje: %2$s
+and	%1$s a %2$s
+make_trip	Urobiť z toho výlet?
+head	Hlavný správca
+takeover	Žiadosť o prevzatie
+take_over	Stať sa hlavným správcom
+take_back	Stiahnuť žiadosť
+may_take_over	Ako správca môžeš požiadať o hlavnú rolu.
+head_away	%1$s – neprítomnosť %2$d dní
+hand_over	Odovzdať hlavnú rolu
+hand_over_what	Zostaneš správcom
+stay_head	Zastaviť, zostávam
+back_again	Si späť
+let_take_over	Nechať prevziať: %1$s
+notice_confirm	Pozvanie od: %1$s. Ťuknutím potvrď.
+notice_takeover	Žiadosť od: %1$s. Ťuknutím zobrazíš.
+p_pictures.one	%1$d fotka
+p_pictures.few	%1$d fotky
+p_pictures.many	%1$d fotky
+p_pictures.other	%1$d fotiek
+p_on_the_way.one	%1$d fotka na ceste
+p_on_the_way.few	%1$d fotky na ceste
+p_on_the_way.many	%1$d fotky na ceste
+p_on_the_way.other	%1$d fotiek na ceste
+p_away.one	Nevidené %1$d deň
+p_away.few	Nevidené %1$d dni
+p_away.many	Nevidené %1$d dňa
+p_away.other	Nevidené %1$d dní
+p_move.one	Presunúť %1$d fotku
+p_move.few	Presunúť %1$d fotky
+p_move.many	Presunúť %1$d fotky
+p_move.other	Presunúť %1$d fotiek
+p_add.one	Pridať %1$d fotku
+p_add.few	Pridať %1$d fotky
+p_add.many	Pridať %1$d fotky
+p_add.other	Pridať %1$d fotiek
+p_delete_ask.one	Odstrániť %1$d fotku všetkým?
+p_delete_ask.few	Odstrániť %1$d fotky všetkým?
+p_delete_ask.many	Odstrániť %1$d fotky všetkým?
+p_delete_ask.other	Odstrániť %1$d fotiek všetkým?
+p_delete_album_why.one	%1$d fotka zmizne všetkým. Správcovia môžu album 30 dní obnoviť.
+p_delete_album_why.few	%1$d fotky zmiznú všetkým. Správcovia môžu album 30 dní obnoviť.
+p_delete_album_why.many	%1$d fotky zmizne všetkým. Správcovia môžu album 30 dní obnoviť.
+p_delete_album_why.other	%1$d fotiek zmizne všetkým. Správcovia môžu album 30 dní obnoviť.
+p_devices.one	%1$d zariadenie
+p_devices.few	%1$d zariadenia
+p_devices.many	%1$d zariadenia
+p_devices.other	%1$d zariadení
+p_gone_in.one	Navždy zmizne o %1$d deň
+p_gone_in.few	Navždy zmizne o %1$d dni
+p_gone_in.many	Navždy zmizne o %1$d dňa
+p_gone_in.other	Navždy zmizne o %1$d dní
+p_pages.one	%1$d strana · A4 · deň po dni
+p_pages.few	%1$d strany · A4 · deň po dni
+p_pages.many	%1$d strany · A4 · deň po dni
+p_pages.other	%1$d strán · A4 · deň po dni
+p_adding.one	Pridáva sa
+p_adding.few	Pridané %1$d z %2$d
+p_adding.many	Pridané %1$d z %2$d
+p_adding.other	Pridané %1$d z %2$d
+p_not_added.one	%1$d súbor sa nepodaril
+p_not_added.few	%1$d súbory sa nepodarili
+p_not_added.many	%1$d súboru sa nepodarilo
+p_not_added.other	%1$d súborov sa nepodarilo
+p_pictures_from.one	%1$d fotka od: %2$s
+p_pictures_from.few	%1$d fotky od: %2$s
+p_pictures_from.many	%1$d fotky od: %2$s
+p_pictures_from.other	%1$d fotiek od: %2$s
+p_takeover_why.one	%1$s bude o %2$d deň hlavným správcom, ak to %3$s nezastaví.
+p_takeover_why.few	%1$s bude o %2$d dni hlavným správcom, ak to %3$s nezastaví.
+p_takeover_why.many	%1$s bude o %2$d dňa hlavným správcom, ak to %3$s nezastaví.
+p_takeover_why.other	%1$s bude o %2$d dní hlavným správcom, ak to %3$s nezastaví.
+p_back_again_why.one	%1$s žiada o rolu hlavného správcu. Bez tvojho nesúhlasu sa to stane o %2$d deň.
+p_back_again_why.few	%1$s žiada o rolu hlavného správcu. Bez tvojho nesúhlasu sa to stane o %2$d dni.
+p_back_again_why.many	%1$s žiada o rolu hlavného správcu. Bez tvojho nesúhlasu sa to stane o %2$d dňa.
+p_back_again_why.other	%1$s žiada o rolu hlavného správcu. Bez tvojho nesúhlasu sa to stane o %2$d dní.
+p_albums.one	%1$d album
+p_albums.few	%1$d albumy
+p_albums.many	%1$d albumu
+p_albums.other	%1$d albumov
+further	Ďalšia rodina alebo skupina
+found_further	Založiť rodinu alebo skupinu
+found_new	Založiť
+found_new_what	S vlastnými ľuďmi a albumami
+join_what	Naskenovať pozvánku
+families	Tvoje rodiny a skupiny
+waits	Čaká na potvrdenie
+not_in	Už v nej nie si
+shown_now	Práve zobrazené
+withdraw_ask	Stiahnuť žiadosť?
+withdraw_why	Potom sa do „%1$s“ nepridáš.
+withdraw	Stiahnuť
+let_in_now	Už si v „%1$s“
+look_there	Ťuknutím sa pozrieš
+seen_by	Vidia to všetci v „%1$s“.
+p_people.one	%d osoba
+p_people.few	%d osoby
+p_people.many	%d osoby
+p_people.other	%d osôb
+auto_update	Aktualizovať automaticky
+auto_update_what	Nové verzie prichádzajú cez Wi-Fi
+new_version	Nová verzia %1$s
+update_now	Ťuknutím aktualizuj
+update_allow	Android raz požiada o povolenie
+updating	Aktualizuje sa
+update_failed	Aktualizácia sa nepodarila
+try_again	Ťuknutím to skús znova
+syncs_with	Synchronizuje sa s: %1$s
+sync	Synchronizovať
+pictures_of	%1$d z %2$d fotiek
+arrived_at	Dorazilo: %1$d z %2$d
+has_it	Už má
+not_yet	Na ceste
+reply	Odpovedať
+edit_comment	Upraviť
+edited	upravené
+reply_to	Odpovedať: %1$s
+react	Reagovať: %1$s
+to_gallery	Uložiť do galérie
+in_gallery	Uložené do galérie
+saving	%1$d z %2$d do galérie
+p_not_in_gallery.one	Jedna fotka tu ešte nie je celá
+p_not_in_gallery.few	%d fotky tu ešte nie sú celé
+p_not_in_gallery.many	%d fotky tu ešte nie je celé
+p_not_in_gallery.other	%d fotiek tu ešte nie je celých
+arriving	Prichádzajú fotky
+leave	Opustiť „%1$s“
+leave_ask	Opustiť „%1$s“?
+leave_why	Rodina odtiaľto hneď zmizne. Tvoje fotky ostatným zostanú.
+delete_all	Odstrániť pre všetkých
+delete_all_what	Všetci majú 30 dní na uloženie fotiek
+delete_all_ask	Odstrániť „%1$s“ pre všetkých?
+delete_all_why	Rodina odtiaľto hneď zmizne. V telefónoch ostatných sa všetky albumy a fotky odstránia o 30 dní. Dovtedy to môžeš vziať späť.
+delete_only	Odstrániť „%1$s“
+delete_only_ask	Odstrániť „%1$s“?
+leave_alone	V tejto rodine si len ty. Všetky albumy a fotky navždy zmiznú.
+delete_here	Odstrániť z tohto telefónu
+delete_here_ask	Odstrániť „%1$s“ z tohto telefónu?
+delete_here_why	V tejto rodine už nie si. Čo tu je, navždy zmizne. Ostatní si nechajú všetko.
+delete_yes	Odstrániť
+heir	Kto bude hlavným správcom?
+heir_why	Zatiaľ si to ty. Niekto musí „%1$s“ viesť ďalej.
+leave_heir	%1$s bude hlavným správcom.
+leaving	Prebieha odchod
+leaving_why	Beží to na pozadí, kým sa to ostatní nedozvedia a nebudú mať všetky fotky. Potom sa tu všetko samo odstráni.
+ending	Prebieha odstraňovanie
+delete_now	Odstrániť odtiaľto hneď
+stay	Ponechať rodinu
+rename_family	Premenovať rodinu
+has_left	%1$s už nie je v rodine
+ends_title	„%1$s“ sa odstraňuje
+ends_soon	Ulož si, čo si chceš nechať.
+p_leave_only.one	%d fotka je zatiaľ len v tomto telefóne. K ostatným sa ešte dostane na pozadí.
+p_leave_only.few	%d fotky sú zatiaľ len v tomto telefóne. K ostatným sa ešte dostanú na pozadí.
+p_leave_only.many	%d fotky je zatiaľ len v tomto telefóne. K ostatným sa ešte dostanú na pozadí.
+p_leave_only.other	%d fotiek je zatiaľ len v tomto telefóne. K ostatným sa ešte dostanú na pozadí.
+p_ends_in.one	Všetkým zmizne o %d deň.
+p_ends_in.few	Všetkým zmizne o %d dni.
+p_ends_in.many	Všetkým zmizne o %d dňa.
+p_ends_in.other	Všetkým zmizne o %d dní.
+p_now_loses.one	%d fotka by sa stratila, lebo ju ešte nikto iný nemá.
+p_now_loses.few	%d fotky by sa stratili, lebo ich ešte nikto iný nemá.
+p_now_loses.many	%d fotky by sa stratilo, lebo ich ešte nikto iný nemá.
+p_now_loses.other	%d fotiek by sa stratilo, lebo ich ešte nikto iný nemá.
+support	Podporiť Leporello
+support_what	Malý dar
+support_why	Leporello je zadarmo, bez reklám a bez predaja údajov. Malý dar mu pomôže fungovať ďalej.
+copy	Kopírovať
+copied	Skopírované
+as_text	Zdieľať ako text
+brightness	Jas
+own_in	Pridať „%1$s“?
+own_in_why	Bude patriť tebe a uvidí všetko. Potvrď, len ak práve sám/sama pridávaš zariadenie.
+almost_own	Potvrď toto zariadenie na svojom druhom. Aplikáciu môžeš zavrieť.
+g_f54abc	Kód pozvánky
+g_491957	Fotoaparát teraz nefunguje. Namiesto toho otvor obrázok kódu.
+g_6b38ed	Podrž kód na telefóne pred kamerou. Ak vidíš len svetlú škvrnu, stlm ho posúvačom pod obrazom.
+g_308e60	Naskenovať kód
+g_4dacae	Leporello už beží bez okna.
+g_fdf8a1	Originál ešte nedorazil celý.
+g_a3eae5	Tento formát tu nemožno prečítať.
+g_71e27a	%-d. %B %Y
+g_df99e8	Zatiaľ prázdne
+g_fcb48f	Pretiahni sem fotky alebo videá, alebo ich otvor tlačidlom plus.
+g_4cadb0	Žiadne výsledky
+g_c4b86f	Hľadaj album, mesiac alebo osobu.
+g_3a54aa	%A %-d. %B %Y
+g_d534be	Video
+g_d84eeb	Fotka
+g_c550bf	Text k albumu
+g_13e71f	Napísať text
+g_ce27a4	Zatiaľ žiadne komentáre
+g_b9509b	Napísať komentár
+g_f6f468	Odoslať
+g_ee0eaa	Tu sa nedá zobraziť
+g_4b5cfc	Originál je tu a dá sa uložiť.
+g_ad260c	Predchádzajúca fotka
+g_d885cc	Nasledujúca fotka
+g_61a1e4	Uložiť originál
+g_355f79	Komentáre
+g_7fd909	Originál uložený
+g_efb503	Zatiaľ žiadne albumy
+g_2cea27	fotka
+g_752f50	fotky
+g_9cb87b	Pridať fotky do tohto albumu
+g_243092	Nový album
+g_475949	Vytvoriť
+g_dcd1d5	Názov
+g_94c70a	Tvoje fotky len na tvojich zariadeniach.
+g_1c2686	Odstrániť pre všetkých
+g_1fd9ae	Pozvať
+g_e4bb9f	Založiť
+g_fd30fe	Pridať sa
+g_f1c553	Premenovať rodinu
+g_b14bf1	Chcú sa pridať
+g_e6b752	Tvoje nové zariadenie?
+g_340ad7	Pozvanie od: {}
+g_55cc67	Hlavný správca
+g_0ad460	Výmena fotiek
+g_baf223	Má všetko
+g_d0bde7	Zostáva 1 fotka
+g_1456c4	Zostávajúce fotky: {}
+g_bb0347	ty
+g_0d21bd	Online
+g_47cefe	Ďalšia rodina alebo skupina
+g_ce0640	S vlastnými ľuďmi a albumami
+g_ce1211	Odstrániť „{}“ z tohto zariadenia
+g_6ce372	Odstrániť „{}“
+g_15bcab	Opustiť „{}“
+g_347443	Pridať „{}“?
+g_bdd482	Bude patriť tebe a uvidí všetko. Potvrď, len ak práve sám/sama pridávaš zariadenie.
+g_0d8010	Pustiť dnu: {}?
+g_90ec61	Pozvanie od: {1}. {0} potom uvidí všetky fotky „{2}“.
+g_73b6e4	Neskôr
+g_a2d285	Odmietnuť
+g_9fd728	Pridať
+g_967e07	Pustiť dnu
+g_19766e	Zrušiť
+g_a3ec52	Odstrániť „{}“ z tohto zariadenia?
+g_0f78dc	V tejto rodine už nie si. Čo tu je, navždy zmizne. Ostatní si nechajú všetko.
+g_e2d0a5	Odstrániť
+g_ebad8b	Odstrániť „{}“?
+g_4290bd	V tejto rodine si len ty. Všetky albumy a fotky navždy zmiznú.
+g_fb1b7f	Rodina odtiaľto hneď zmizne. Tvoje fotky ostatným zostanú.
+g_9d1b6c	 1 fotka je zatiaľ len v tomto zariadení. K ostatným sa ešte dostane na pozadí.
+g_3c1c72	 Fotky len v tomto zariadení: {}. K ostatným sa ešte dostanú na pozadí.
+g_3cfda5	Opustiť „{}“?
+g_fc6e4a	Opustiť
+g_18623d	Nový hlavný správca
+g_708fae	Odstrániť „{}“ pre všetkých?
+g_0232a7	Rodina odtiaľto hneď zmizne. V zariadeniach ostatných sa všetky albumy a fotky odstránia o 30 dní. Dovtedy to môžeš vziať späť.
+g_9cd26b	Tvoje meno
+g_52d0db	Meno a fotka
+g_11a676	Hotovo
+g_19f6e7	Názov rodiny alebo skupiny
+g_cc036a	Odobrať rolu správcu
+g_0da0b3	Odovzdať hlavnú rolu: {}?
+g_62139f	Vrátiť ti ju môže len {}. Zostaneš správcom.
+g_e54e55	Odovzdať
+g_9f0276	Odovzdať hlavnú rolu…
+g_f60d9e	Nastaviť ako správcu
+g_9861b6	Odstrániť: {}?
+g_c538ca	{} si nechá, čo už dorazilo, ale nedostane nič nové.
+g_c3812f	Odstrániť
+g_708d25	Odstrániť…
+g_5af3f8	Spravovať: {}
+g_d31e23	Kopírovať ako text
+g_dd69a6	Naskenuj ho aplikáciou Leporello na druhom zariadení. Pozvánka je pre jednu osobu, ktorú potom potvrdíš.
+g_af4ea0	Pozvánka
+g_a4c64c	Pozvánka skopírovaná
+g_870a17	Prijímať nové fotky rodiny
+g_fc70e2	Založiť rodinu
+g_248911	Pozvánka už neplatí
+g_d5ba5f	Už bola použitá alebo je príliš stará. Popros v „{}“ o novú.
+g_50f2ec	Už to bude
+g_9c3452	Potvrď toto zariadenie na svojom druhom.
+g_4f90bd	Správca skupiny „{}“ ťa ešte musí potvrdiť.
+g_6d0d18	Vyber svoju fotku
+g_41ce87	Odstrániť fotku
+g_7cbf9c	Túto fotku nemožno načítať.
+g_46b4bf	Naskenuj kód pozvánky, otvor jeho obrázok alebo ho vlož ako text.
+g_69cd7e	Otvoriť obrázok
+g_10969f	Skenovať fotoaparátom
+g_8b561c	{} ťa pozýva do „{}“.
+g_bd1b93	Na tomto obrázku nie je žiadny kód.
+g_1227db	Správca ťa ešte musí potvrdiť.
+g_a9b719	{} – zmena v tvojom texte
+g_eb25bd	Upraviť text
+g_71988c	Text
+g_40c842	Zmeny od: {}
+g_4d2c53	Obnoviť môj text
+g_fa6730	V poriadku
+g_a45446	„{0}“ sa o {1} dní odstráni pre všetkých. Ulož si, čo si chceš nechať.
+g_39aa38	pozvánka už neplatí
+g_ce5603	čaká na potvrdenie
+g_5f784e	odstraňuje sa
+g_7a2ddf	prebieha odchod
+g_19fba0	novinky
+g_7fb8c3	Všetkým zmizne o {} dní.
+g_31b0ad	Beží to na pozadí, kým sa to ostatní nedozvedia a nebudú mať všetky fotky. Potom sa tu všetko samo odstráni.
+g_964725	Beží to na pozadí, kým ostatní nebudú mať všetky fotky. Fotky, ktoré ešte nikto iný nemá: {}. Teraz by sa stratili.
+g_7d9eb7	Zavrieť
+g_51cc46	Odstrániť odtiaľto hneď
+g_4acc2d	Ponechať rodinu
+g_974283	Stiahnuť žiadosť?
+g_afc7f9	Potom sa do „{}“ nepridáš.
+g_164546	Stiahnuť
+g_05248f	{} sa chce pridať
+g_4909e4	Pridané {} z {}
+g_37096c	1 nová fotka
+g_c350df	Nové fotky: {}
+g_54cadb	Spúšťať po _prihlásení
+g_aee09a	_Klávesové skratky
+g_7827e2	_O aplikácii Leporello
+g_8e6e1e	U_končiť
+g_5153a5	Leporello sa nedá spustiť
+g_5e3147	Fotky
+g_57bca6	Albumy
+g_bd2d67	Rodina
+g_65f172	Album, mesiac alebo osoba
+g_e5f307	_Nový album…
+g_424810	Pridať fotky
+g_d47d7c	Viac
+g_35f989	Hlavná ponuka
+g_49c266	Hľadať
+g_e23e04	Rodiny
+g_410763	Obmedzené dáta: originály čakajú na inú sieť
+g_2fa9c5	Aj tak načítať
+g_6ee8f7	Leporello teraz prijíma fotky aj po tvojom prihlásení
+g_c461db	Celá obrazovka
+g_59cdaa	Klávesové skratky
+g_b3eb37	Ukončiť

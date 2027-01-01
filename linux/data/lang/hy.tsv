@@ -1,0 +1,158 @@
+Code of the invitation	Հրավերի կոդը
+The camera does not work right now. Open a picture of the code instead.	Տեսախցիկը հիմա չի աշխատում։ Փոխարենը բացիր կոդի նկարը։
+Hold the code on the phone in front of the camera. If you only see a bright spot, dim it with the slider below it.	Պահիր հեռախոսի կոդը տեսախցիկի դիմաց։ Եթե միայն վառ բիծ ես տեսնում, մգացրու այն ներքևի սահիչով։
+Scan Code	Սկանավորել կոդը
+Leporello is running already without a window.	Leporello-ն արդեն աշխատում է առանց պատուհանի։
+The original has not arrived completely yet.	Բնօրինակը դեռ ամբողջությամբ չի հասել։
+This format cannot be read here.	Այս ձևաչափը այստեղ հնարավոր չէ կարդալ։
+%-d %B %Y	%-d %B, %Y թ.
+Still Empty	Դեռ դատարկ է
+Drag pictures or videos here or open them with the plus.	Քաշիր նկարներ կամ տեսանյութեր այստեղ կամ բացիր դրանք գումարած նշանով։
+No Results Found	Արդյունքներ չեն գտնվել
+Search for an album, a month or a person.	Որոնիր ալբոմ, ամիս կամ մարդ։
+%A, %-d %B %Y	%A, %-d %B, %Y թ.
+Video	Տեսանյութ
+Photo	Լուսանկար
+Text for the Album	Ալբոմի տեքստը
+Write Text	Գրել տեքստ
+No Comments Yet	Դեռ մեկնաբանություններ չկան
+Write a Comment	Գրել մեկնաբանություն
+Send	Ուղարկել
+Cannot Be Shown Here	Այստեղ հնարավոր չէ ցուցադրել
+The original is here and can be saved.	Բնօրինակն այստեղ է և կարելի է պահել։
+Previous Picture	Նախորդ նկարը
+Next Picture	Հաջորդ նկարը
+Save Original	Պահել բնօրինակը
+Comments	Մեկնաբանություններ
+Original saved	Բնօրինակը պահվեց
+No Albums Yet	Դեռ ալբոմներ չկան
+picture	նկար
+pictures	նկար
+Add Pictures to This Album	Ավելացնել նկարներ այս ալբոմում
+New Album	Նոր ալբոմ
+Create	Ստեղծել
+Name	Անուն
+Your photos, only on your devices.	Քո լուսանկարները՝ միայն ձեր սարքերում։
+Delete for Everybody	Ջնջել բոլորի համար
+Invite	Հրավիրել
+Start	Ստեղծել
+Join	Միանալ
+Rename Family	Վերանվանել ընտանիքը
+Want to Join	Ուզում են միանալ
+Your new device?	Քո նոր սա՞րքն է։
+Invited by {}	Հրավիրել է {}
+Head Admin	Գլխավոր ադմին
+Exchanging pictures	Նկարների փոխանակում
+Has everything	Ամեն ինչ ունի
+1 picture to go	Մնաց 1 նկար
+{} pictures to go	Մնաց {} նկար
+you	դու
+Online	Առցանց
+Further Family or Group	Այլ ընտանիք կամ խումբ
+With its own people and albums	Իր մարդկանցով և ալբոմներով
+Delete “{}” from This Device	Ջնջել «{}»-ը այս սարքից
+Delete “{}”	Ջնջել «{}»-ը
+Leave “{}”	Դուրս գալ «{}»-ից
+Add “{}”?	Ավելացնե՞լ «{}»-ը։
+It will belong to you and see everything. Confirm only if you are adding a device yourself right now.	Այն կպատկանի քեզ և կտեսնի ամեն ինչ։ Հաստատիր միայն, եթե հիմա ինքդ ես սարք ավելացնում։
+Let {} In?	Ընդունե՞լ {} օգտատիրոջը։
+Invited by {1}. {0} will then see all photos of “{2}”.	Հրավիրել է {1}։ {0} այդ ժամանակ կտեսնի «{2}»-ի բոլոր լուսանկարները։
+Later	Ավելի ուշ
+Decline	Մերժել
+Add	Ավելացնել
+Let In	Ընդունել
+Cancel	Չեղարկել
+Delete “{}” from This Device?	Ջնջե՞լ «{}»-ը այս սարքից։
+You are no longer in this family. What is here will be gone for good. The others keep everything.	Դու այլևս այս ընտանիքում չես։ Այստեղ եղածը կանհետանա ընդմիշտ։ Մյուսների մոտ ամեն ինչ կմնա։
+Delete	Ջնջել
+Delete “{}”?	Ջնջե՞լ «{}»-ը։
+You are alone in this family. All albums and pictures in it will be gone for good.	Դու մենակ ես այս ընտանիքում։ Նրա բոլոր ալբոմներն ու նկարները կանհետանան ընդմիշտ։
+The family disappears from here at once. Your pictures stay with the others.	Ընտանիքն անմիջապես կվերանա այստեղից։ Քո նկարները կմնան մյուսների մոտ։
+ 1 picture is only on this device so far. It still goes to the others in the background.	1 նկար առայժմ միայն այս սարքում է։ Այն դեռ կուղարկվի մյուսներին ֆոնում։
+ {} pictures are only on this device so far. They still go to the others in the background.	{} նկար առայժմ միայն այս սարքում է։ Դրանք դեռ կուղարկվեն մյուսներին ֆոնում։
+Leave “{}”?	Դուրս գա՞լ «{}»-ից։
+Leave	Դուրս գալ
+New Head Admin	Նոր գլխավոր ադմին
+Delete “{}” for Everybody?	Ջնջե՞լ «{}»-ը բոլորի համար։
+The family disappears from here at once. On the devices of the others, all albums and pictures are deleted in 30 days. You can take it back until then.	Ընտանիքն անմիջապես կվերանա այստեղից։ Մյուսների սարքերում բոլոր ալբոմներն ու նկարները կջնջվեն 30 օրից։ Մինչ այդ կարող ես հետ վերցնել։
+Your Name	Քո անունը
+Name and Picture	Անուն և նկար
+Done	Պատրաստ է
+Name of the Family or Group	Ընտանիքի կամ խմբի անվանումը
+No Longer Admin	Այլևս ադմին չէ
+Hand the Head Role to {}?	Փոխանցե՞լ գլխավորի դերը {} օգտատիրոջը։
+Only {} can give it back to you. You stay an admin.	Միայն {} կարող է այն քեզ վերադարձնել։ Դու կմնաս ադմին։
+Hand Over	Փոխանցել
+Hand Over Head Role…	Փոխանցել գլխավորի դերը…
+Make Admin	Դարձնել ադմին
+Remove {}?	Հեռացնե՞լ {} օգտատիրոջը։
+{} keeps what has arrived already but gets nothing new.	{} կպահի արդեն ստացածը, բայց նոր բան չի ստանա։
+Remove	Հեռացնել
+Remove…	Հեռացնել…
+Manage {}	Կառավարել՝ {}
+Copy as Text	Պատճենել որպես տեքստ
+Scan it with Leporello on the other device. The invitation is for one person, and you confirm them afterwards.	Սկանավորիր այն Leporello-ով մյուս սարքում։ Հրավերը մեկ մարդու համար է, հետո դու կհաստատես նրան։
+Invitation	Հրավեր
+Invitation copied	Հրավերը պատճենվեց
+Receive new pictures of the family	Ստանալ ընտանիքի նոր նկարները
+Start a Family	Ստեղծել ընտանիք
+Invitation No Longer Valid	Հրավերն այլևս վավեր չէ
+It was already used or is too old. Ask in “{}” for a new one.	Այն արդեն օգտագործվել է կամ շատ հին է։ Խնդրիր նորը «{}»-ում։
+Almost There	Գրեթե պատրաստ է
+Confirm this device on your other one.	Հաստատիր այս սարքը քո մյուս սարքով։
+An admin of “{}” still has to confirm you.	«{}»-ի ադմինը դեռ պետք է քեզ հաստատի։
+Choose a Picture of Yourself	Ընտրիր քո նկարը
+Remove Picture	Հեռացնել նկարը
+This picture cannot be read.	Այս նկարը հնարավոր չէ կարդալ։
+Scan the code of the invitation, open a picture of it or paste it as text.	Սկանավորիր հրավերի կոդը, բացիր դրա նկարը կամ տեղադրիր այն որպես տեքստ։
+Open Picture	Բացել նկարը
+Scan with the Camera	Սկանավորել տեսախցիկով
+{} invites you to “{}”.	{} հրավիրում է քեզ «{}»։
+There is no code in this picture.	Այս նկարում կոդ չկա։
+An admin still has to confirm you.	Ադմինը դեռ պետք է քեզ հաստատի։
+{} changed your text	{} փոխել է քո տեքստը
+Edit Text	Խմբագրել տեքստը
+Text	Տեքստ
+Changes by {}	Փոփոխություններ՝ {}
+Restore My Text	Վերականգնել իմ տեքստը
+Fine	Լավ
+“{0}” will be deleted for everybody in {1} days. Save what you want to keep.	«{0}»-ը {1} օրից կջնջվի բոլորի համար։ Պահիր այն, ինչ ուզում ես թողնել։
+invitation no longer valid	հրավերն այլևս վավեր չէ
+waits for confirmation	սպասում է հաստատման
+being deleted	ջնջվում է
+being left	դուրս ես գալիս
+news	նորություն
+Gone for everybody in {} days.	Բոլորի մոտ կանհետանա {} օրից։
+It goes on in the background until the others know and have all pictures. Then everything here deletes itself.	Սա շարունակվում է ֆոնում, մինչև մյուսներն իմանան և ստանան բոլոր նկարները։ Հետո այստեղ ամեն ինչ ինքն իրեն կջնջվի։
+It goes on in the background until the others have all pictures. Nobody else has {} of them yet, they would be lost now.	Սա շարունակվում է ֆոնում, մինչև մյուսները ստանան բոլոր նկարները։ {} նկար դեռ ոչ ոք չունի, հիմա դրանք կկորչեին։
+Close	Փակել
+Delete from Here Now	Ջնջել այստեղից հիմա
+Keep the Family	Պահել ընտանիքը
+Withdraw the Request?	Հետ վերցնե՞լ հարցումը։
+You will then not join “{}”.	Այդ դեպքում չես միանա «{}»-ին։
+Withdraw	Հետ վերցնել
+{} wants to join	{} ուզում է միանալ
+{} of {} added	Ավելացվել է {} / {}
+1 new picture	1 նոր նկար
+{} new pictures	{} նոր նկար
+Start at _Login	Գործարկել _մուտքի ժամանակ
+_Keyboard Shortcuts	_Ստեղնաշարի դյուրանցումներ
+_About Leporello	_Leporello-ի մասին
+_Quit	_Դուրս գալ
+Leporello Cannot Start	Leporello-ն չի կարող գործարկվել
+Photos	Լուսանկարներ
+Albums	Ալբոմներ
+Family	Ընտանիք
+Album, month or person	Ալբոմ, ամիս կամ մարդ
+_New Album…	_Նոր ալբոմ…
+Add Pictures	Ավելացնել նկարներ
+More	Ավելին
+Main Menu	Գլխավոր ընտրացանկ
+Search	Որոնել
+Families	Ընտանիքներ
+Limited data: originals wait for another network	Սահմանափակ տրաֆիկ. բնօրինակները սպասում են այլ ցանցի
+Load Anyway	Այնուամենայնիվ բեռնել
+From now on, Leporello also receives pictures after you log in	Այսուհետ Leporello-ն նկարներ է ստանում նաև քո մուտք գործելուց հետո
+Fullscreen	Ամբողջ էկրանով
+Keyboard Shortcuts	Ստեղնաշարի դյուրանցումներ
+Quit	Դուրս գալ

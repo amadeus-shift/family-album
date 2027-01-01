@@ -65,6 +65,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel
 import com.google.zxing.qrcode.encoder.ByteMatrix
 import com.google.zxing.qrcode.encoder.Encoder
@@ -75,9 +76,16 @@ import kotlinx.coroutines.delay
 @Composable
 fun Invite(family: Family, node: Node, own: Boolean, back: () -> Unit) {
     var code by rememberSaveable { mutableStateOf<String?>(null) }
+    val setup by node.setup.collectAsStateWithLifecycle()
+    LaunchedEffect(setup) { if (setup is Setup.Removed) back() }
     val before = rememberSaveable { family.requests.map { it.id }.toLongArray() }
-    LaunchedEffect(Unit) { if (code == null) code = node.invite(own) }
-    // A code for a device of one's own is good for ten minutes, and showing another takes the screen lock again.
+    LaunchedEffect(Unit) {
+        while (code == null) {
+            code = node.invite(own)
+            if (code == null) delay(2_000)
+        }
+    }
+    // A code for a device of one's own is good for ten minutes. It opens nothing by itself: the device still has to be confirmed.
     val made = rememberSaveable { System.currentTimeMillis() }
     if (own) LaunchedEffect(Unit) {
         delay(made + 10 * 60_000 - System.currentTimeMillis())

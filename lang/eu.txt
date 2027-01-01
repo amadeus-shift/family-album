@@ -1,0 +1,496 @@
+photos	Argazkiak
+albums	Albumak
+family	Familia
+trip	Bidaia
+trip_end	Amaiera: %1$s
+open	Ireki
+close	Itxi
+photo_on	Argazkia, %1$s
+video_on	Bideoa, %1$s
+range	%1$s – %2$s
+back	Atzera
+info	Informazioa
+loading	Jatorrizkoa kargatzen
+taken	Noiz aterata
+added_by	Nork gehitua
+album	Albuma
+no_album	Bat ere ez
+size	Tamaina
+invite	Gonbidatu
+invitation	Gonbidapena
+scan	Eskaneatu beste telefonoarekin.
+then_you	Ondoren zuk berretsiko duzu.
+then_admin	Ondoren administratzaile batek berretsiko du.
+qr	Gonbidapenaren QR kodea
+wants_in	%1$s sartu nahi da
+invited_by	Gonbidatzailea: %1$s
+sees_all	%1$s erabiltzaileak familiaren argazki guztiak ikusiko ditu.
+admin_decides	Administratzaile batek %1$s berretsi behar du oraindik.
+let_in	Berretsi: %1$s
+confirm	Berretsi
+decline	Ukatu
+you	%1$s (zu)
+admin	Administratzailea
+founded	Familia sortu zuen
+complete	Dena dauka
+just_joined	Berria familian
+make_admin	Egin administratzaile
+make_admin_what	Guztientzat berretsi eta ezaba dezake
+no_admin	Ez da gehiago administratzaile
+no_admin_what	Familian jarraituko du
+remove	Kendu familiatik
+remove_what	Ez du ezer berririk jasoko
+remove_ask	%1$s kendu?
+remove_why	%1$s erabiltzaileak jada jasotako argazkiak gordeko ditu, baina ez du berririk jasoko.
+remove_yes	Kendu
+cancel	Utzi
+no_lock	Zure telefonoak ez du pantaila-blokeorik
+no_lock_why	Hori gabe, zure telefonoa eskuan duen edonork sar dezake jendea familian.
+set_lock	Ezarri blokeo bat
+app_line	Zure argazkiak, zuen gailuetan soilik.
+found	Sortu familia bat
+join	Sartu
+preparing	Prestatzen · %1$d/%2$d MB
+no_internet	Internetik ez
+no_internet_why	Prestatzeko behin behar da internet. Gero bere kabuz jarraituko du.
+volla_ask	Volla Cloud-era konektatu?
+volla_why	Telefono honetan dabil jada. Horrela biltegia eta bateria aurrezten dira.
+volla_yes	Konektatu
+volla_no	Volla Cloud gabe
+your_name	Zure izena
+your_family	Familiaren edo taldearen izena
+name_face	Izena eta irudia
+choose_face	Aukeratu zure argazki bat
+remove_face	Kendu irudia
+face_unreadable	Ezin da irudi hau irakurri.
+name_hint	Horrela ikusiko zaituzte besteek, adibidez Ama edo Lina.
+scan_hint	Jarri beste pertsonaren kodea markoaren barruan.
+scan_wrong	Hori ez da Leporelloren gonbidapen bat.
+camera_why	Kodea eskaneatzeko, aplikazioak kamera behar du.
+camera_allow	Baimendu kamera
+invitation_from	%1$s erabiltzailearen gonbidapena
+pictures_label	Irudiak
+needs	Albumak behar du
+free	Libre telefono honetan
+soon	Ia prest
+coming	Irudiak pixkanaka iristen dira, azkarren Wi-Fi bidez.
+too_little	%1$s falta dira. Lekurik egon arte, jatorrizko berriak zain egongo dira.
+be_there	Banator
+almost	Ia prest
+almost_why	“%1$s” familiako administratzaile batek berretsi behar zaitu oraindik. Aplikazioa itxi dezakezu.
+spent	Gonbidapenak ez du balio jada
+spent_why	Erabilita dago edo zaharregia da. Eskatu berri bat “%1$s” familian.
+scan_new	Eskaneatu berri bat
+dismiss	Baztertu
+select	Hautatu
+into_album	Albumera
+share	Partekatu
+delete	Ezabatu
+delete_why	Familiako guztientzat desagertuko dira. Ezin da desegin.
+new_album	Album berria
+new_album_what	Bidaia edo ospakizuna
+album_name	Albumaren izena
+create_album	Sortu albuma
+fits_date	Datarekin bat dator
+last_used	Azken erabilia
+only_timeline	Denbora-lerroan soilik
+only_timeline_what	Albumik gabe
+no_albums	Albumik ez oraindik
+no_albums_why	Gehitu irudiak eta aukeratu “Album berria”.
+fetch_ask	“%1$s” berreskuratu?
+fetch_why	%1$s behar ditu telefono honetan.
+fetch	Berreskuratu
+not_here	Ez dago telefono honetan · %1$s
+empty	Hutsik oraindik
+write_text	Idatzi testu bat
+edit_text	Editatu testua
+text_changed	%1$s erabiltzaileak zure testua aldatu du
+look	Ikusi
+look_changes	Begiratu aldaketak
+done	Eginda
+more	Gehiago
+rename	Aldatu izena
+delete_album_ask	“%1$s” guztientzat ezabatu?
+export	Esportatu
+export_what	Inprimatzeko edo gordetzeko
+drop	Kendu telefono honetatik
+drop_what	%1$s askatzen ditu
+drop_ask	Telefono honetatik kendu?
+drop_why	Horrek %1$s askatuko ditu. Familiak “%2$s” gordeko du, eta berreskuratu ahal izango duzu.
+only_admin	Administratzaile gisa soilik
+search	Bilatu
+search_hint	Albuma, hilabetea edo pertsona
+remove_filter	Kendu iragazkia
+videos	Bideoak
+people	Pertsonak
+years	Urteak
+kind	Mota
+nothing_found	Ez da ezer aurkitu
+p_new_comments.one	Iruzkin berria
+p_new_comments.other	%d iruzkin berri
+new_pictures	Berria hemen
+settings	Ezarpenak
+your_devices	Zure gailuak
+background	Jaso atzeko planoan
+background_what	Baita telefonoa piztu ondoren ere
+mobile_data	Erabili datu mugikorrak
+mobile_data_what	Bestela, Wi-Fi bidez soilik atzeko planoan
+storage	Biltegia
+used_free	%1$s erabilita · %2$s libre
+bin	Zakarrontzia
+notices	Jakinarazpenak
+in_android	Ezarri Android-en
+about	Leporellori buruz
+version	%1$s bertsioa · Lizentziak
+leave_yes	Irten
+storage_used	albumak erabilia telefono honetan
+storage_free	%1$s libre
+by_album	Albumka
+loose	Albumik gabe %1$d
+storage_hint	Sakatu album bat telefono honetatik kentzeko. Familiak gordetzen du.
+this_device	Gailu hau
+other_device	Beste gailu bat
+since	Noiztik: %1$s
+add_device	Gehitu gailua
+device_hint	Zure beste gailurako. Kodeak 10 minutuz balio du.
+sign_out_ask	Gailu honen saioa itxi?
+sign_out_why	Ez du ezer berririk jasoko. Itxi saioa dena hona iritsi denean soilik.
+sign_out	Itxi saioa
+bin_empty	Zakarrontzia hutsik dago.
+bin_hint	Sakatu album bat berreskuratzeko.
+bin_hint_member	Administratzaile batek album bat berreskura dezake.
+restore_ask	“%1$s” berreskuratu?
+restore_why	Denek ikusiko dute berriro.
+restore	Leheneratu
+about_text	Irudiak zifratuta gordetzen dira, zure familiaren gailuetan soilik. Konturik ez, hodeirik ez, iragarkirik ez.
+built_with	Honekin eraikia:
+changes	Aldaketak
+by	egilea: %1$s
+fine	Ondo dago
+my_text_back	Ekarri berriro nire testua
+book	Argazki-liburua (PDF)
+book_what	Inprimatzeko prest dauden orriak
+originals	Jatorrizkoak
+originals_what	Argazki eta bideo guztiak karpeta batean
+not_encrypted	Esportatutako fitxategiak ez daude zifratuta.
+exporting	Esportatzen. Utzi aplikazioa irekita.
+exported	Esportatuta
+export_failed	Ez du funtzionatu. Nahikoa leku dago?
+save_pdf	Gorde PDFa
+comments_in_book	Iruzkinak: %1$d/%2$d
+which_comments	Zein iruzkin sartuko dira liburuan?
+comments	Iruzkinak
+no_comments	Bat ere ez oraindik. Idatzi lehenengoa.
+write_comment	Idatzi iruzkin bat
+send	Bidali
+delete_comment	Iruzkina ezabatu?
+today	gaur
+yesterday	atzo
+play	Erreproduzitu
+pause	Pausatu
+other_album	Beste album bat
+as_cover	Erabili azal gisa
+cannot_show	Telefono honek ezin du jatorrizkoa erakutsi. Partekatu edo esportatu dezakezu.
+empty_title	Hutsik oraindik
+empty_why	Gehitu lehen irudiak edo ekarri familia.
+add_pictures	Gehitu irudiak
+removed_title	Ez zaude jada “%1$s” familian
+removed_why	Hemen dagoena geratzen da. Ez da ezer berririk iritsiko.
+added	Gehituta
+almost_full	Biltegia ia beteta
+almost_full_why	Irudi berriak zain daude. Kendu albumak telefonotik lekua egiteko.
+no_net	Sarerik ez
+no_net_why	Irudi berriak berriro konektatu bezain laster bidaliko dira.
+joined	Berria familian: %1$s
+new_device	%1$s erabiltzaileak gailu berri bat du
+new_device_why	Arraroa iruditzen bazaizu, galdetu.
+was_removed	%1$s erabiltzaileak %2$s kendu du
+and	%1$s eta %2$s
+make_trip	Bidaia bihurtu?
+head	Administratzaile nagusia
+takeover	Kargu-hartzea eskatuta
+take_over	Izan administratzaile nagusi
+take_back	Erretiratu eskaera
+may_take_over	Administratzaile gisa, kargu nagusia eska dezakezu.
+head_away	%1$s %2$d egunez kanpoan egon da
+hand_over	Utzi kargu nagusia
+hand_over_what	Administratzaile izaten jarraituko duzu
+stay_head	Gelditu, ni geratzen naiz
+back_again	Itzuli zara
+let_take_over	Utzi %1$s erabiltzaileari kargua hartzen
+notice_confirm	Gonbidatzailea: %1$s. Sakatu berresteko.
+notice_takeover	%1$s erabiltzaileak eskatu du. Sakatu ikusteko.
+p_pictures.one	Irudi %1$d
+p_pictures.other	%1$d irudi
+p_on_the_way.one	Irudi %1$d bidean
+p_on_the_way.other	%1$d irudi bidean
+p_away.one	%1$d egunez ikusi gabe
+p_away.other	%1$d egunez ikusi gabe
+p_move.one	Mugitu irudi %1$d
+p_move.other	Mugitu %1$d irudi
+p_add.one	Gehitu irudi %1$d
+p_add.other	Gehitu %1$d irudi
+p_delete_ask.one	Irudi %1$d guztientzat ezabatu?
+p_delete_ask.other	%1$d irudi guztientzat ezabatu?
+p_delete_album_why.one	Irudi %1$d desagertuko da guztientzat. Administratzaileek 30 egunez berreskura dezakete albuma.
+p_delete_album_why.other	%1$d irudi desagertuko dira guztientzat. Administratzaileek 30 egunez berreskura dezakete albuma.
+p_devices.one	Gailu %1$d
+p_devices.other	%1$d gailu
+p_gone_in.one	Betiko desagertuko da %1$d egunean
+p_gone_in.other	Betiko desagertuko da %1$d egunean
+p_pages.one	Orri %1$d · A4 · egunez egun
+p_pages.other	%1$d orri · A4 · egunez egun
+p_adding.one	Gehitzen
+p_adding.other	%1$d/%2$d gehituta
+p_not_added.one	Fitxategi %1$d ez da ibili
+p_not_added.other	%1$d fitxategi ez dira ibili
+p_pictures_from.one	Irudi %1$d, nork: %2$s
+p_pictures_from.other	%1$d irudi, nork: %2$s
+p_takeover_why.one	%1$s administratzaile nagusi izango da %2$d egunean, %3$s erabiltzaileak eragozten ez badu.
+p_takeover_why.other	%1$s administratzaile nagusi izango da %2$d egunean, %3$s erabiltzaileak eragozten ez badu.
+p_back_again_why.one	%1$s erabiltzaileak administratzaile nagusi izatea eskatu du. Ezezkorik eman ezean, %2$d egunean gertatuko da.
+p_back_again_why.other	%1$s erabiltzaileak administratzaile nagusi izatea eskatu du. Ezezkorik eman ezean, %2$d egunean gertatuko da.
+p_albums.one	Album %1$d
+p_albums.other	%1$d album
+further	Beste familia edo talde bat
+found_further	Sortu familia edo talde bat
+found_new	Sortu
+found_new_what	Bere jende eta albumekin
+join_what	Eskaneatu gonbidapen bat
+families	Zure familiak eta taldeak
+waits	Berrespenaren zain
+not_in	Ez zaude jada bertan
+shown_now	Orain ikusgai
+withdraw_ask	Eskaera erretiratu?
+withdraw_why	Orduan ez zara “%1$s” familian sartuko.
+withdraw	Erretiratu
+let_in_now	“%1$s” familian zaude orain
+look_there	Sakatu begiratzeko
+seen_by	“%1$s” familiako denek ikus dezakete hau.
+p_people.one	Pertsona %d
+p_people.other	%d pertsona
+auto_update	Eguneratu automatikoki
+auto_update_what	Bertsio berriak Wi-Fi bidez iristen dira
+new_version	%1$s bertsio berria
+update_now	Sakatu eguneratzeko
+update_allow	Android-ek behin eskatzen du baimena
+updating	Eguneratzen
+update_failed	Eguneratzeak huts egin du
+try_again	Sakatu berriro saiatzeko
+syncs_with	%1$s erabiltzailearekin sinkronizatzen
+sync	Sinkronizatu
+pictures_of	%1$d/%2$d irudi
+arrived_at	Iritsita: %1$d/%2$d
+has_it	Badauka
+not_yet	Bidean
+reply	Erantzun
+edit_comment	Editatu
+edited	editatuta
+reply_to	Erantzun: %1$s
+react	Erreakzionatu: %1$s
+to_gallery	Gorde galerian
+in_gallery	Galerian gordeta
+saving	%1$d/%2$d galeriara
+p_not_in_gallery.one	Irudi bat ez da oraindik osorik iritsi
+p_not_in_gallery.other	%d irudi ez dira oraindik osorik iritsi
+arriving	Irudiak iristen ari dira
+leave	Irten “%1$s” familiatik
+leave_ask	“%1$s” familiatik irten?
+leave_why	Familia berehala desagertuko da hemendik. Zure irudiak besteekin geratuko dira.
+delete_all	Ezabatu guztientzat
+delete_all_what	Denek 30 egun dituzte irudiak gordetzeko
+delete_all_ask	“%1$s” guztientzat ezabatu?
+delete_all_why	Familia berehala desagertuko da hemendik. Besteen telefonoetan, album eta irudi guztiak 30 egunean ezabatuko dira. Ordura arte atzera egin dezakezu.
+delete_only	Ezabatu “%1$s”
+delete_only_ask	“%1$s” ezabatu?
+leave_alone	Bakarrik zaude familia honetan. Bertako album eta irudi guztiak betiko galduko dira.
+delete_here	Ezabatu telefono honetatik
+delete_here_ask	“%1$s” telefono honetatik ezabatu?
+delete_here_why	Ez zaude jada familia honetan. Hemen dagoena betiko galduko da. Besteek dena gordeko dute.
+delete_yes	Ezabatu
+heir	Nor izango da administratzaile nagusi?
+heir_why	Orain arte zu zara. Norbaitek “%1$s” aurrera eraman behar du.
+leave_heir	%1$s izango da administratzaile nagusi.
+leaving	Irteten
+leaving_why	Atzeko planoan jarraituko du besteek jakin eta irudi guztiak izan arte. Gero, hemengo guztia bere kabuz ezabatuko da.
+ending	Ezabatzen
+delete_now	Ezabatu hemendik orain
+stay	Geratu familian
+rename_family	Aldatu familiaren izena
+has_left	%1$s familiatik irten da
+ends_title	“%1$s” ezabatzen ari da
+ends_soon	Gorde mantendu nahi duzuna.
+p_leave_only.one	Irudi %d telefono honetan bakarrik dago oraingoz. Atzeko planoan bidaltzen jarraituko da besteei.
+p_leave_only.other	%d irudi telefono honetan bakarrik daude oraingoz. Atzeko planoan bidaltzen jarraituko dira besteei.
+p_ends_in.one	Guztientzat desagertuko da %d egunean.
+p_ends_in.other	Guztientzat desagertuko da %d egunean.
+p_now_loses.one	Irudi %d galduko litzateke, oraindik ez baitu beste inork.
+p_now_loses.other	%d irudi galduko lirateke, oraindik ez baititu beste inork.
+support	Babestu Leporello
+support_what	Dohaintza txiki bat
+support_why	Leporello doakoa da, iragarkirik gabea eta ez du daturik saltzen. Dohaintza txiki batek aurrera jarraitzen laguntzen dio.
+copy	Kopiatu
+copied	Kopiatuta
+as_text	Partekatu testu gisa
+brightness	Distira
+own_in	“%1$s” gehitu?
+own_in_why	Zurea izango da eta dena ikusiko du. Berretsi soilik zu zeu gailu bat gehitzen ari bazara une honetan.
+almost_own	Berretsi gailu hau zure bestean. Aplikazioa itxi dezakezu.
+g_f54abc	Gonbidapenaren kodea
+g_491957	Kamera ez dabil orain. Ireki kodearen irudi bat horren ordez.
+g_6b38ed	Jarri telefonoko kodea kameraren aurrean. Orban distiratsu bat baino ikusten ez baduzu, ilundu azpiko graduatzailearekin.
+g_308e60	Eskaneatu kodea
+g_4dacae	Leporello martxan dago jada leihorik gabe.
+g_fdf8a1	Jatorrizkoa ez da oraindik osorik iritsi.
+g_a3eae5	Formatu hau ezin da hemen irakurri.
+g_71e27a	%Y(e)ko %B %-d
+g_df99e8	Hutsik oraindik
+g_fcb48f	Arrastatu irudiak edo bideoak hona, edo ireki gehi botoiarekin.
+g_4cadb0	Emaitzarik ez
+g_c4b86f	Bilatu album, hilabete edo pertsona bat.
+g_3a54aa	%A, %Y(e)ko %B %-d
+g_d534be	Bideoa
+g_d84eeb	Argazkia
+g_c550bf	Albumerako testua
+g_13e71f	Idatzi testua
+g_ce27a4	Iruzkinik ez oraindik
+g_b9509b	Idatzi iruzkin bat
+g_f6f468	Bidali
+g_ee0eaa	Ezin da hemen erakutsi
+g_4b5cfc	Jatorrizkoa hemen dago eta gorde daiteke.
+g_ad260c	Aurreko irudia
+g_d885cc	Hurrengo irudia
+g_61a1e4	Gorde jatorrizkoa
+g_355f79	Iruzkinak
+g_7fd909	Jatorrizkoa gordeta
+g_efb503	Albumik ez oraindik
+g_2cea27	irudi
+g_752f50	irudi
+g_9cb87b	Gehitu irudiak album honetara
+g_243092	Album berria
+g_475949	Sortu
+g_dcd1d5	Izena
+g_94c70a	Zure argazkiak, zuen gailuetan soilik.
+g_1c2686	Ezabatu guztientzat
+g_1fd9ae	Gonbidatu
+g_e4bb9f	Sortu
+g_fd30fe	Sartu
+g_f1c553	Aldatu familiaren izena
+g_b14bf1	Sartu nahi dutenak
+g_e6b752	Zure gailu berria?
+g_340ad7	Gonbidatzailea: {}
+g_55cc67	Administratzaile nagusia
+g_0ad460	Irudiak trukatzen
+g_baf223	Dena dauka
+g_d0bde7	Irudi 1 falta da
+g_1456c4	{} irudi falta dira
+g_bb0347	zu
+g_0d21bd	Linean
+g_47cefe	Beste familia edo talde bat
+g_ce0640	Bere jende eta albumekin
+g_ce1211	Ezabatu “{}” gailu honetatik
+g_6ce372	Ezabatu “{}”
+g_15bcab	Irten “{}” familiatik
+g_347443	“{}” gehitu?
+g_bdd482	Zurea izango da eta dena ikusiko du. Berretsi soilik zu zeu gailu bat gehitzen ari bazara une honetan.
+g_0d8010	{} sartzen utzi?
+g_90ec61	Gonbidatzailea: {1}. {0} erabiltzaileak “{2}” familiaren argazki guztiak ikusiko ditu.
+g_73b6e4	Geroago
+g_a2d285	Ukatu
+g_9fd728	Gehitu
+g_967e07	Utzi sartzen
+g_19766e	Utzi
+g_a3ec52	“{}” gailu honetatik ezabatu?
+g_0f78dc	Ez zaude jada familia honetan. Hemen dagoena betiko galduko da. Besteek dena gordeko dute.
+g_e2d0a5	Ezabatu
+g_ebad8b	“{}” ezabatu?
+g_4290bd	Bakarrik zaude familia honetan. Bertako album eta irudi guztiak betiko galduko dira.
+g_fb1b7f	Familia berehala desagertuko da hemendik. Zure irudiak besteekin geratuko dira.
+g_9d1b6c	 Irudi 1 gailu honetan bakarrik dago oraingoz. Atzeko planoan bidaltzen jarraituko da besteei.
+g_3c1c72	 {} irudi gailu honetan bakarrik daude oraingoz. Atzeko planoan bidaltzen jarraituko dira besteei.
+g_3cfda5	“{}” familiatik irten?
+g_fc6e4a	Irten
+g_18623d	Administratzaile nagusi berria
+g_708fae	“{}” guztientzat ezabatu?
+g_0232a7	Familia berehala desagertuko da hemendik. Besteen gailuetan, album eta irudi guztiak 30 egunean ezabatuko dira. Ordura arte atzera egin dezakezu.
+g_9cd26b	Zure izena
+g_52d0db	Izena eta irudia
+g_11a676	Eginda
+g_19f6e7	Familiaren edo taldearen izena
+g_cc036a	Ez da gehiago administratzaile
+g_0da0b3	Kargu nagusia {} erabiltzaileari utzi?
+g_62139f	{} erabiltzaileak soilik itzul diezazuke. Administratzaile izaten jarraituko duzu.
+g_e54e55	Utzi kargua
+g_9f0276	Utzi kargu nagusia…
+g_f60d9e	Egin administratzaile
+g_9861b6	{} kendu?
+g_c538ca	{} erabiltzaileak jada iritsitakoa gordeko du, baina ez du berririk jasoko.
+g_c3812f	Kendu
+g_708d25	Kendu…
+g_5af3f8	Kudeatu: {}
+g_d31e23	Kopiatu testu gisa
+g_dd69a6	Eskaneatu Leporellorekin beste gailuan. Gonbidapena pertsona batentzat da, eta ondoren zuk berretsiko duzu.
+g_af4ea0	Gonbidapena
+g_a4c64c	Gonbidapena kopiatuta
+g_870a17	Jaso familiaren irudi berriak
+g_fc70e2	Sortu familia bat
+g_248911	Gonbidapenak ez du balio jada
+g_d5ba5f	Erabilita dago edo zaharregia da. Eskatu berri bat “{}” familian.
+g_50f2ec	Ia prest
+g_9c3452	Berretsi gailu hau zure bestean.
+g_4f90bd	“{}” familiako administratzaile batek berretsi behar zaitu oraindik.
+g_6d0d18	Aukeratu zure argazki bat
+g_41ce87	Kendu irudia
+g_7cbf9c	Ezin da irudi hau irakurri.
+g_46b4bf	Eskaneatu gonbidapenaren kodea, ireki haren irudi bat edo itsatsi testu gisa.
+g_69cd7e	Ireki irudia
+g_10969f	Eskaneatu kamerarekin
+g_8b561c	{} erabiltzaileak “{}” familiara gonbidatu zaitu.
+g_bd1b93	Irudi honetan ez dago koderik.
+g_1227db	Administratzaile batek berretsi behar zaitu oraindik.
+g_a9b719	{} erabiltzaileak zure testua aldatu du
+g_eb25bd	Editatu testua
+g_71988c	Testua
+g_40c842	Aldaketak, egilea: {}
+g_4d2c53	Leheneratu nire testua
+g_fa6730	Ados
+g_a45446	“{0}” guztientzat ezabatuko da {1} egunean. Gorde mantendu nahi duzuna.
+g_39aa38	gonbidapenak ez du balio jada
+g_ce5603	berrespenaren zain
+g_5f784e	ezabatzen
+g_7a2ddf	irteten
+g_19fba0	berriak
+g_7fb8c3	Guztientzat desagertuko da {} egunean.
+g_31b0ad	Atzeko planoan jarraituko du besteek jakin eta irudi guztiak izan arte. Gero, hemengo guztia bere kabuz ezabatuko da.
+g_964725	Atzeko planoan jarraituko du besteek irudi guztiak izan arte. Horietako {} ez ditu oraindik beste inork, orain galduko lirateke.
+g_7d9eb7	Itxi
+g_51cc46	Ezabatu hemendik orain
+g_4acc2d	Geratu familian
+g_974283	Eskaera erretiratu?
+g_afc7f9	Orduan ez zara “{}” familian sartuko.
+g_164546	Erretiratu
+g_05248f	{} sartu nahi da
+g_4909e4	{}/{} gehituta
+g_37096c	Irudi berri 1
+g_c350df	{} irudi berri
+g_54cadb	Abiarazi _saioa hastean
+g_aee09a	_Teklatuko lasterbideak
+g_7827e2	Leporellori _buruz
+g_8e6e1e	I_rten
+g_5153a5	Ezin da Leporello abiarazi
+g_5e3147	Argazkiak
+g_57bca6	Albumak
+g_bd2d67	Familia
+g_65f172	Albuma, hilabetea edo pertsona
+g_e5f307	Album _berria…
+g_424810	Gehitu irudiak
+g_d47d7c	Gehiago
+g_35f989	Menu nagusia
+g_49c266	Bilatu
+g_e23e04	Familiak
+g_410763	Datu mugatuak: jatorrizkoak beste sare baten zain daude
+g_2fa9c5	Kargatu hala ere
+g_6ee8f7	Hemendik aurrera, Leporellok saioa hasi ondoren ere jasoko ditu irudiak
+g_c461db	Pantaila osoa
+g_59cdaa	Teklatuko lasterbideak
+g_b3eb37	Irten

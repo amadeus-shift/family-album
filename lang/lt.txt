@@ -1,0 +1,540 @@
+photos	Nuotraukos
+albums	Albumai
+family	Šeima
+trip	Kelionė
+trip_end	Pabaiga: %1$s
+open	Atverti
+close	Užverti
+photo_on	Nuotrauka, %1$s
+video_on	Vaizdo įrašas, %1$s
+range	%1$s – %2$s
+back	Atgal
+info	Informacija
+loading	Įkeliamas originalas
+taken	Nufotografuota
+added_by	Pridėjo
+album	Albumas
+no_album	Nėra
+size	Dydis
+invite	Pakviesti
+invitation	Kvietimas
+scan	Nuskaityk kitu telefonu.
+then_you	Tada patvirtinsi.
+then_admin	Tada patvirtins administratorius.
+qr	Kvietimo QR kodas
+wants_in	%1$s nori prisijungti
+invited_by	Pakvietė: %1$s
+sees_all	%1$s matys visas šeimos nuotraukas.
+admin_decides	Dar turi patvirtinti administratorius: %1$s.
+let_in	Patvirtinti: %1$s
+confirm	Patvirtinti
+decline	Atmesti
+you	%1$s (tu)
+admin	Administratorius
+founded	Šeimos įkūrėjas
+complete	Turi viską
+just_joined	Naujas šeimoje
+make_admin	Skirti administratoriumi
+make_admin_what	Galės tvirtinti ir trinti visiems
+no_admin	Nebe administratorius
+no_admin_what	Lieka šeimoje
+remove	Pašalinti iš šeimos
+remove_what	Nebegaus nieko naujo
+remove_ask	Pašalinti: %1$s?
+remove_why	%1$s pasiliks jau gautas nuotraukas, bet nebegaus nieko naujo.
+remove_yes	Pašalinti
+cancel	Atšaukti
+no_lock	Telefone nėra ekrano užrakto
+no_lock_why	Be jo bet kas, paėmęs tavo telefoną, galėtų įleisti žmonių į šeimą.
+set_lock	Nustatyti užraktą
+app_line	Tavo nuotraukos – tik tavo įrenginiuose.
+found	Sukurti šeimą
+join	Prisijungti
+preparing	Ruošiama · %1$d iš %2$d MB
+no_internet	Nėra interneto
+no_internet_why	Paruošimui internetas reikalingas vieną kartą. Paskui viskas tęsis savaime.
+volla_ask	Prisijungti prie Volla Cloud?
+volla_why	Ji jau veikia šiame telefone. Taip taupoma vieta ir baterija.
+volla_yes	Prisijungti
+volla_no	Be Volla Cloud
+your_name	Tavo vardas
+your_family	Šeimos ar grupės pavadinimas
+name_face	Vardas ir nuotrauka
+choose_face	Pasirink savo nuotrauką
+remove_face	Pašalinti nuotrauką
+face_unreadable	Šios nuotraukos nepavyksta nuskaityti.
+name_hint	Taip tave matys kiti, pavyzdžiui, Mama ar Lina.
+scan_hint	Laikyk kito žmogaus kodą rėmelyje.
+scan_wrong	Tai ne Leporello kvietimas.
+camera_why	Kodui nuskaityti programai reikia kameros.
+camera_allow	Leisti naudoti kamerą
+invitation_from	Kvietimas nuo: %1$s
+pictures_label	Nuotraukos
+needs	Albumui reikia
+free	Laisva šiame telefone
+soon	Beveik baigta
+coming	Nuotraukos ateina po truputį, greičiausiai per Wi-Fi.
+too_little	Trūksta %1$s. Kol neatsiras vietos, nauji originalai lauks.
+be_there	Aš su jumis
+almost	Beveik baigta
+almost_why	„%1$s“ administratorius dar turi tave patvirtinti. Programą gali užverti.
+spent	Kvietimas nebegalioja
+spent_why	Jis jau panaudotas arba per senas. Paprašyk naujo šeimoje „%1$s“.
+scan_new	Nuskaityti naują
+dismiss	Nepaisyti
+select	Pasirinkti
+into_album	Į albumą
+share	Dalytis
+delete	Ištrinti
+delete_why	Jos dings visiems šeimos nariams. To atšaukti negalima.
+new_album	Naujas albumas
+new_album_what	Kelionė ar proga
+album_name	Albumo pavadinimas
+create_album	Sukurti albumą
+fits_date	Tinka pagal datą
+last_used	Naudotas paskiausiai
+only_timeline	Tik laiko juostoje
+only_timeline_what	Jokiame albume
+no_albums	Albumų dar nėra
+no_albums_why	Pridėk nuotraukų ir pasirink „Naujas albumas“.
+fetch_ask	Susigrąžinti „%1$s“?
+fetch_why	Šiame telefone reikės %1$s.
+fetch	Parsisiųsti
+not_here	Nėra šiame telefone · %1$s
+empty	Dar tuščia
+write_text	Parašyti tekstą
+edit_text	Taisyti tekstą
+text_changed	%1$s pakeitė tavo tekstą
+look	Žiūrėti
+look_changes	Peržiūrėk pakeitimus
+done	Atlikta
+more	Daugiau
+rename	Pervadinti
+delete_album_ask	Ištrinti „%1$s“ visiems?
+export	Eksportuoti
+export_what	Spausdinti ar pasilikti
+drop	Pašalinti iš šio telefono
+drop_what	Atlaisvins %1$s
+drop_ask	Pašalinti iš šio telefono?
+drop_why	Taip atsilaisvins %1$s. Šeima išsaugos „%2$s“, ir galėsi jį susigrąžinti.
+only_admin	Tik administratoriui
+search	Ieškoti
+search_hint	Albumas, mėnuo ar žmogus
+remove_filter	Šalinti filtrą
+videos	Vaizdo įrašai
+people	Žmonės
+years	Metai
+kind	Rūšis
+nothing_found	Nieko nerasta
+p_new_comments.one	%d naujas komentaras
+p_new_comments.few	%d nauji komentarai
+p_new_comments.many	%d naujo komentaro
+p_new_comments.other	%d naujų komentarų
+new_pictures	Naujienos
+settings	Nustatymai
+your_devices	Tavo įrenginiai
+background	Gauti fone
+background_what	Ir įjungus telefoną iš naujo
+mobile_data	Naudoti mobiliuosius duomenis
+mobile_data_what	Kitaip fone – tik per Wi-Fi
+storage	Saugykla
+used_free	Užimta %1$s · laisva %2$s
+bin	Šiukšlinė
+notices	Pranešimai
+in_android	Nustatoma Android sistemoje
+about	Apie Leporello
+version	Versija %1$s · Licencijos
+leave_yes	Išeiti
+storage_used	užima albumas šiame telefone
+storage_free	Laisva %1$s
+by_album	Pagal albumus
+loose	Be albumo %1$d
+storage_hint	Paliesk, kad pašalintum albumą iš šio telefono. Šeima jį išsaugos.
+this_device	Šis įrenginys
+other_device	Kitas įrenginys
+since	Nuo: %1$s
+add_device	Pridėti įrenginį
+device_hint	Kitam tavo įrenginiui. Kodas galioja 10 minučių.
+sign_out_ask	Atjungti šį įrenginį?
+sign_out_why	Jis nebegaus nieko naujo. Atjunk tik tada, kai viskas bus atkeliavę čia.
+sign_out	Atjungti
+bin_empty	Šiukšlinė tuščia.
+bin_hint	Paliesk, kad susigrąžintum albumą.
+bin_hint_member	Albumą gali susigrąžinti administratorius.
+restore_ask	Atkurti „%1$s“?
+restore_why	Visi jį vėl matys.
+restore	Atkurti
+about_text	Nuotraukos saugomos užšifruotos ir tik tavo šeimos įrenginiuose. Jokios paskyros, jokio debesies, jokių reklamų.
+built_with	Sukurta naudojant
+changes	Pakeitimai
+by	autorius: %1$s
+fine	Gerai atrodo
+my_text_back	Grąžinti mano tekstą
+book	Nuotraukų knyga (PDF)
+book_what	Puslapiai, paruošti spausdinti
+originals	Originalai
+originals_what	Visos nuotraukos ir vaizdo įrašai viename aplanke
+not_encrypted	Eksportuoti failai nebėra šifruoti.
+exporting	Eksportuojama. Neužverk programos.
+exported	Eksportuota
+export_failed	Nepavyko. Ar pakanka vietos?
+save_pdf	Įrašyti PDF
+comments_in_book	Komentarai: %1$d iš %2$d
+which_comments	Kuriuos komentarus dėti į knygą?
+comments	Komentarai
+no_comments	Kol kas nėra. Parašyk pirmą.
+write_comment	Rašyti komentarą
+send	Siųsti
+delete_comment	Ištrinti komentarą?
+today	šiandien
+yesterday	vakar
+play	Leisti
+pause	Pristabdyti
+other_album	Kitas albumas
+as_cover	Naudoti kaip viršelį
+cannot_show	Šis telefonas negali parodyti originalo. Gali juo pasidalyti ar jį eksportuoti.
+empty_title	Dar tuščia
+empty_why	Pridėk pirmąsias nuotraukas arba pakviesk šeimą.
+add_pictures	Pridėti nuotraukų
+removed_title	Tavęs nebėra šeimoje „%1$s“
+removed_why	Kas čia yra, lieka. Nieko naujo nebeateis.
+added	Pridėta
+almost_full	Vieta beveik baigėsi
+almost_full_why	Naujos nuotraukos laukia. Pašalink albumų iš telefono, kad atsirastų vietos.
+no_net	Nėra tinklo
+no_net_why	Naujos nuotraukos bus išsiųstos, kai vėl prisijungsi.
+joined	Naujas šeimoje: %1$s
+new_device	%1$s turi naują įrenginį
+new_device_why	Jei kas atrodo įtartina, paklausk.
+was_removed	%1$s pašalino: %2$s
+and	%1$s ir %2$s
+make_trip	Padaryti iš to kelionę?
+head	Vyriausiasis administratorius
+takeover	Prašoma perimti pareigas
+take_over	Tapti vyriausiuoju administratoriumi
+take_back	Atsiimti prašymą
+may_take_over	Kaip administratorius gali prašyti vyriausiojo pareigų.
+head_away	%1$s nepasirodo jau %2$d d.
+hand_over	Perduoti vyriausiojo pareigas
+hand_over_what	Liksi administratoriumi
+stay_head	Sustabdyti, aš lieku
+back_again	Tu sugrįžai
+let_take_over	Leisti perimti: %1$s
+notice_confirm	Pakvietė: %1$s. Paliesk, kad patvirtintum.
+notice_takeover	Prašo: %1$s. Paliesk, kad pamatytum.
+p_pictures.one	%1$d nuotrauka
+p_pictures.few	%1$d nuotraukos
+p_pictures.many	%1$d nuotraukos
+p_pictures.other	%1$d nuotraukų
+p_on_the_way.one	%1$d nuotrauka pakeliui
+p_on_the_way.few	%1$d nuotraukos pakeliui
+p_on_the_way.many	%1$d nuotraukos pakeliui
+p_on_the_way.other	%1$d nuotraukų pakeliui
+p_away.one	Nematyta %1$d dieną
+p_away.few	Nematyta %1$d dienas
+p_away.many	Nematyta %1$d dienos
+p_away.other	Nematyta %1$d dienų
+p_move.one	Perkelti %1$d nuotrauką
+p_move.few	Perkelti %1$d nuotraukas
+p_move.many	Perkelti %1$d nuotraukos
+p_move.other	Perkelti %1$d nuotraukų
+p_add.one	Pridėti %1$d nuotrauką
+p_add.few	Pridėti %1$d nuotraukas
+p_add.many	Pridėti %1$d nuotraukos
+p_add.other	Pridėti %1$d nuotraukų
+p_delete_ask.one	Ištrinti %1$d nuotrauką visiems?
+p_delete_ask.few	Ištrinti %1$d nuotraukas visiems?
+p_delete_ask.many	Ištrinti %1$d nuotraukos visiems?
+p_delete_ask.other	Ištrinti %1$d nuotraukų visiems?
+p_delete_album_why.one	%1$d nuotrauka dings visiems. Administratoriai gali atkurti albumą 30 dienų.
+p_delete_album_why.few	%1$d nuotraukos dings visiems. Administratoriai gali atkurti albumą 30 dienų.
+p_delete_album_why.many	%1$d nuotraukos dings visiems. Administratoriai gali atkurti albumą 30 dienų.
+p_delete_album_why.other	%1$d nuotraukų dings visiems. Administratoriai gali atkurti albumą 30 dienų.
+p_devices.one	%1$d įrenginys
+p_devices.few	%1$d įrenginiai
+p_devices.many	%1$d įrenginio
+p_devices.other	%1$d įrenginių
+p_gone_in.one	Dings visam laikui po %1$d dienos
+p_gone_in.few	Dings visam laikui po %1$d dienų
+p_gone_in.many	Dings visam laikui po %1$d dienos
+p_gone_in.other	Dings visam laikui po %1$d dienų
+p_pages.one	%1$d puslapis · A4 · diena po dienos
+p_pages.few	%1$d puslapiai · A4 · diena po dienos
+p_pages.many	%1$d puslapio · A4 · diena po dienos
+p_pages.other	%1$d puslapių · A4 · diena po dienos
+p_adding.one	Pridėta %1$d iš %2$d
+p_adding.few	Pridėta %1$d iš %2$d
+p_adding.many	Pridėta %1$d iš %2$d
+p_adding.other	Pridėta %1$d iš %2$d
+p_not_added.one	%1$d failo pridėti nepavyko
+p_not_added.few	%1$d failų pridėti nepavyko
+p_not_added.many	%1$d failo pridėti nepavyko
+p_not_added.other	%1$d failų pridėti nepavyko
+p_pictures_from.one	%1$d nuotrauka, šaltinis: %2$s
+p_pictures_from.few	%1$d nuotraukos, šaltinis: %2$s
+p_pictures_from.many	%1$d nuotraukos, šaltinis: %2$s
+p_pictures_from.other	%1$d nuotraukų, šaltinis: %2$s
+p_takeover_why.one	%1$s taps vyriausiuoju administratoriumi po %2$d dienos, nebent sustabdys %3$s.
+p_takeover_why.few	%1$s taps vyriausiuoju administratoriumi po %2$d dienų, nebent sustabdys %3$s.
+p_takeover_why.many	%1$s taps vyriausiuoju administratoriumi po %2$d dienos, nebent sustabdys %3$s.
+p_takeover_why.other	%1$s taps vyriausiuoju administratoriumi po %2$d dienų, nebent sustabdys %3$s.
+p_back_again_why.one	%1$s prašo tapti vyriausiuoju administratoriumi. Jei neprieštarausi, tai įvyks po %2$d dienos.
+p_back_again_why.few	%1$s prašo tapti vyriausiuoju administratoriumi. Jei neprieštarausi, tai įvyks po %2$d dienų.
+p_back_again_why.many	%1$s prašo tapti vyriausiuoju administratoriumi. Jei neprieštarausi, tai įvyks po %2$d dienos.
+p_back_again_why.other	%1$s prašo tapti vyriausiuoju administratoriumi. Jei neprieštarausi, tai įvyks po %2$d dienų.
+p_albums.one	%1$d albumas
+p_albums.few	%1$d albumai
+p_albums.many	%1$d albumo
+p_albums.other	%1$d albumų
+further	Kita šeima ar grupė
+found_further	Sukurti šeimą ar grupę
+found_new	Sukurti
+found_new_what	Su savais žmonėmis ir albumais
+join_what	Nuskaityti kvietimą
+families	Tavo šeimos ir grupės
+waits	Laukiama patvirtinimo
+not_in	Tavęs ten nebėra
+shown_now	Dabar rodoma
+withdraw_ask	Atsiimti prašymą?
+withdraw_why	Tada neprisijungsi prie „%1$s“.
+withdraw	Atsiimti
+let_in_now	Dabar esi šeimoje „%1$s“
+look_there	Paliesk, kad pamatytum
+seen_by	Tai mato visi šeimoje „%1$s“.
+p_people.one	%d žmogus
+p_people.few	%d žmonės
+p_people.many	%d žmogaus
+p_people.other	%d žmonių
+auto_update	Atnaujinti automatiškai
+auto_update_what	Naujos versijos gaunamos per Wi-Fi
+new_version	Nauja versija %1$s
+update_now	Paliesk, kad atnaujintum
+update_allow	Android leidimo paprašys vieną kartą
+updating	Atnaujinama
+update_failed	Atnaujinti nepavyko
+try_again	Paliesk, kad bandytum dar kartą
+syncs_with	Sinchronizuojama su: %1$s
+sync	Sinchronizuoti
+pictures_of	%1$d iš %2$d nuotr.
+arrived_at	Pasiekė %1$d iš %2$d
+has_it	Jau turi
+not_yet	Pakeliui
+reply	Atsakyti
+edit_comment	Taisyti
+edited	pataisyta
+reply_to	Atsakymas: %1$s
+react	Reaguoti: %1$s
+to_gallery	Įrašyti į galeriją
+in_gallery	Įrašyta į galeriją
+saving	%1$d iš %2$d į galeriją
+p_not_in_gallery.one	%d nuotrauka dar ne visa atkeliavo
+p_not_in_gallery.few	%d nuotraukos dar ne visos atkeliavo
+p_not_in_gallery.many	%d nuotraukos dar ne visos atkeliavo
+p_not_in_gallery.other	%d nuotraukų dar ne visos atkeliavo
+arriving	Ateina nuotraukos
+leave	Išeiti iš „%1$s“
+leave_ask	Išeiti iš „%1$s“?
+leave_why	Šeima iškart dings iš čia. Tavo nuotraukos liks pas kitus.
+delete_all	Ištrinti visiems
+delete_all_what	Visi turės 30 dienų nuotraukoms išsaugoti
+delete_all_ask	Ištrinti „%1$s“ visiems?
+delete_all_why	Šeima iškart dings iš čia. Kitų telefonuose visi albumai ir nuotraukos bus ištrinti po 30 dienų. Iki tol gali tai atšaukti.
+delete_only	Ištrinti „%1$s“
+delete_only_ask	Ištrinti „%1$s“?
+leave_alone	Šioje šeimoje esi tik tu. Visi joje esantys albumai ir nuotraukos dings visam laikui.
+delete_here	Ištrinti iš šio telefono
+delete_here_ask	Ištrinti „%1$s“ iš šio telefono?
+delete_here_why	Tavęs šioje šeimoje nebėra. Kas čia yra, dings visam laikui. Kiti viską išsaugos.
+delete_yes	Ištrinti
+heir	Kas taps vyriausiuoju administratoriumi?
+heir_why	Kol kas juo esi tu. Kažkas turi toliau rūpintis šeima „%1$s“.
+leave_heir	%1$s taps vyriausiuoju administratoriumi.
+leaving	Išeinama
+leaving_why	Tai vyksta fone, kol kiti sužinos ir turės visas nuotraukas. Tada viskas čia išsitrins savaime.
+ending	Trinama
+delete_now	Ištrinti iš čia dabar
+stay	Palikti šeimą
+rename_family	Pervadinti šeimą
+has_left	%1$s paliko šeimą
+ends_title	„%1$s“ trinama
+ends_soon	Išsaugok, ką nori pasilikti.
+p_leave_only.one	%d nuotrauka kol kas yra tik šiame telefone. Ji dar bus išsiųsta kitiems fone.
+p_leave_only.few	%d nuotraukos kol kas yra tik šiame telefone. Jos dar bus išsiųstos kitiems fone.
+p_leave_only.many	%d nuotraukos kol kas yra tik šiame telefone. Jos dar bus išsiųstos kitiems fone.
+p_leave_only.other	%d nuotraukų kol kas yra tik šiame telefone. Jos dar bus išsiųstos kitiems fone.
+p_ends_in.one	Visiems dings po %d dienos.
+p_ends_in.few	Visiems dings po %d dienų.
+p_ends_in.many	Visiems dings po %d dienos.
+p_ends_in.other	Visiems dings po %d dienų.
+p_now_loses.one	%d nuotrauka dingtų, nes jos dar niekas kitas neturi.
+p_now_loses.few	%d nuotraukos dingtų, nes jų dar niekas kitas neturi.
+p_now_loses.many	%d nuotraukos dingtų, nes jų dar niekas kitas neturi.
+p_now_loses.other	%d nuotraukų dingtų, nes jų dar niekas kitas neturi.
+support	Paremti Leporello
+support_what	Maža auka
+support_why	Leporello nemokama, be reklamų ir neparduoda duomenų. Maža auka padeda jai gyvuoti toliau.
+copy	Kopijuoti
+copied	Nukopijuota
+as_text	Dalytis kaip tekstu
+brightness	Ryškumas
+own_in	Pridėti „%1$s“?
+own_in_why	Šis įrenginys priklausys tau ir matys viską. Patvirtink tik jei pats dabar pridedi įrenginį.
+almost_own	Patvirtink šį įrenginį kitame savo įrenginyje. Programą gali užverti.
+g_f54abc	Kvietimo kodas
+g_491957	Kamera dabar neveikia. Verčiau atverk kodo paveikslą.
+g_6b38ed	Laikyk telefone rodomą kodą prieš kamerą. Jei matai tik šviesią dėmę, pritemdyk ją slankikliu apačioje.
+g_308e60	Nuskaityti kodą
+g_4dacae	Leporello jau veikia be lango.
+g_fdf8a1	Originalas dar ne visas atkeliavo.
+g_a3eae5	Šio formato čia nuskaityti negalima.
+g_71e27a	%Y m. %B %-d d.
+g_df99e8	Dar tuščia
+g_fcb48f	Nutempk čia nuotraukas ar vaizdo įrašus arba atverk juos pliuso mygtuku.
+g_4cadb0	Nieko nerasta
+g_c4b86f	Ieškok albumo, mėnesio ar žmogaus.
+g_3a54aa	%Y m. %B %-d d., %A
+g_d534be	Vaizdo įrašas
+g_d84eeb	Nuotrauka
+g_c550bf	Albumo tekstas
+g_13e71f	Rašyti tekstą
+g_ce27a4	Komentarų dar nėra
+g_b9509b	Rašyti komentarą
+g_f6f468	Siųsti
+g_ee0eaa	Čia parodyti negalima
+g_4b5cfc	Originalas yra čia, jį galima įrašyti.
+g_ad260c	Ankstesnė nuotrauka
+g_d885cc	Kita nuotrauka
+g_61a1e4	Įrašyti originalą
+g_355f79	Komentarai
+g_7fd909	Originalas įrašytas
+g_efb503	Albumų dar nėra
+g_2cea27	nuotrauka
+g_752f50	nuotraukos
+g_9cb87b	Pridėti nuotraukų į šį albumą
+g_243092	Naujas albumas
+g_475949	Sukurti
+g_dcd1d5	Pavadinimas
+g_94c70a	Tavo nuotraukos – tik tavo įrenginiuose.
+g_1c2686	Ištrinti visiems
+g_1fd9ae	Pakviesti
+g_e4bb9f	Sukurti
+g_fd30fe	Prisijungti
+g_f1c553	Pervadinti šeimą
+g_b14bf1	Nori prisijungti
+g_e6b752	Tavo naujas įrenginys?
+g_340ad7	Pakvietė: {}
+g_55cc67	Vyriausiasis administratorius
+g_0ad460	Keičiamasi nuotraukomis
+g_baf223	Turi viską
+g_d0bde7	Liko 1 nuotrauka
+g_1456c4	Liko nuotraukų: {}
+g_bb0347	tu
+g_0d21bd	Prisijungęs
+g_47cefe	Kita šeima ar grupė
+g_ce0640	Su savais žmonėmis ir albumais
+g_ce1211	Ištrinti „{}“ iš šio įrenginio
+g_6ce372	Ištrinti „{}“
+g_15bcab	Išeiti iš „{}“
+g_347443	Pridėti „{}“?
+g_bdd482	Šis įrenginys priklausys tau ir matys viską. Patvirtink tik jei pats dabar pridedi įrenginį.
+g_0d8010	Įleisti: {}?
+g_90ec61	Pakvietė: {1}. {0} matys visas „{2}“ nuotraukas.
+g_73b6e4	Vėliau
+g_a2d285	Atmesti
+g_9fd728	Pridėti
+g_967e07	Įleisti
+g_19766e	Atšaukti
+g_a3ec52	Ištrinti „{}“ iš šio įrenginio?
+g_0f78dc	Tavęs šioje šeimoje nebėra. Kas čia yra, dings visam laikui. Kiti viską išsaugos.
+g_e2d0a5	Ištrinti
+g_ebad8b	Ištrinti „{}“?
+g_4290bd	Šioje šeimoje esi tik tu. Visi joje esantys albumai ir nuotraukos dings visam laikui.
+g_fb1b7f	Šeima iškart dings iš čia. Tavo nuotraukos liks pas kitus.
+g_9d1b6c	 1 nuotrauka kol kas yra tik šiame įrenginyje. Ji dar bus išsiųsta kitiems fone.
+g_3c1c72	 Nuotraukos, kurios kol kas yra tik šiame įrenginyje: {}. Jos dar bus išsiųstos kitiems fone.
+g_3cfda5	Išeiti iš „{}“?
+g_fc6e4a	Išeiti
+g_18623d	Naujas vyriausiasis administratorius
+g_708fae	Ištrinti „{}“ visiems?
+g_0232a7	Šeima iškart dings iš čia. Kitų įrenginiuose visi albumai ir nuotraukos bus ištrinti po 30 dienų. Iki tol gali tai atšaukti.
+g_9cd26b	Tavo vardas
+g_52d0db	Vardas ir nuotrauka
+g_11a676	Atlikta
+g_19f6e7	Šeimos ar grupės pavadinimas
+g_cc036a	Nebe administratorius
+g_0da0b3	Perduoti vyriausiojo pareigas: {}?
+g_62139f	Grąžinti jas tau galės tik {}. Liksi administratoriumi.
+g_e54e55	Perduoti
+g_9f0276	Perduoti vyriausiojo pareigas…
+g_f60d9e	Skirti administratoriumi
+g_9861b6	Pašalinti: {}?
+g_c538ca	{} pasiliks tai, kas jau atkeliavo, bet nebegaus nieko naujo.
+g_c3812f	Pašalinti
+g_708d25	Pašalinti…
+g_5af3f8	Tvarkyti: {}
+g_d31e23	Kopijuoti kaip tekstą
+g_dd69a6	Nuskaityk su Leporello kitame įrenginyje. Kvietimas skirtas vienam žmogui, o paskui jį patvirtinsi.
+g_af4ea0	Kvietimas
+g_a4c64c	Kvietimas nukopijuotas
+g_870a17	Gauti naujas šeimos nuotraukas
+g_fc70e2	Sukurti šeimą
+g_248911	Kvietimas nebegalioja
+g_d5ba5f	Jis jau panaudotas arba per senas. Paprašyk naujo šeimoje „{}“.
+g_50f2ec	Beveik baigta
+g_9c3452	Patvirtink šį įrenginį kitame savo įrenginyje.
+g_4f90bd	„{}“ administratorius dar turi tave patvirtinti.
+g_6d0d18	Pasirink savo nuotrauką
+g_41ce87	Pašalinti nuotrauką
+g_7cbf9c	Šios nuotraukos nepavyksta nuskaityti.
+g_46b4bf	Nuskaityk kvietimo kodą, atverk jo paveikslą arba įklijuok jį kaip tekstą.
+g_69cd7e	Atverti paveikslą
+g_10969f	Nuskaityti kamera
+g_8b561c	{} kviečia tave į „{}“.
+g_bd1b93	Šiame paveiksle kodo nėra.
+g_1227db	Dar turi tave patvirtinti administratorius.
+g_a9b719	{} pakeitė tavo tekstą
+g_eb25bd	Taisyti tekstą
+g_71988c	Tekstas
+g_40c842	Pakeitimų autorius: {}
+g_4d2c53	Atkurti mano tekstą
+g_fa6730	Gerai
+g_a45446	„{0}“ bus ištrinta visiems po {1} d. Išsaugok, ką nori pasilikti.
+g_39aa38	kvietimas nebegalioja
+g_ce5603	laukia patvirtinimo
+g_5f784e	trinama
+g_7a2ddf	išeinama
+g_19fba0	naujienos
+g_7fb8c3	Visiems dings po {} d.
+g_31b0ad	Tai vyksta fone, kol kiti sužinos ir turės visas nuotraukas. Tada viskas čia išsitrins savaime.
+g_964725	Tai vyksta fone, kol kiti turės visas nuotraukas. Nuotraukos, kurių dar niekas kitas neturi: {}. Dabar ištrynus jos dingtų.
+g_7d9eb7	Užverti
+g_51cc46	Ištrinti iš čia dabar
+g_4acc2d	Palikti šeimą
+g_974283	Atsiimti prašymą?
+g_afc7f9	Tada neprisijungsi prie „{}“.
+g_164546	Atsiimti
+g_05248f	{} nori prisijungti
+g_4909e4	Pridėta {} iš {}
+g_37096c	1 nauja nuotrauka
+g_c350df	Naujų nuotraukų: {}
+g_54cadb	Paleisti _prisijungus
+g_aee09a	_Spartieji klavišai
+g_7827e2	_Apie Leporello
+g_8e6e1e	_Baigti
+g_5153a5	Nepavyksta paleisti Leporello
+g_5e3147	Nuotraukos
+g_57bca6	Albumai
+g_bd2d67	Šeima
+g_65f172	Albumas, mėnuo ar žmogus
+g_e5f307	_Naujas albumas…
+g_424810	Pridėti nuotraukų
+g_d47d7c	Daugiau
+g_35f989	Pagrindinis meniu
+g_49c266	Ieškoti
+g_e23e04	Šeimos
+g_410763	Riboti duomenys: originalai laukia kito tinklo
+g_2fa9c5	Vis tiek įkelti
+g_6ee8f7	Nuo šiol Leporello gaus nuotraukas ir tau prisijungus
+g_c461db	Visas ekranas
+g_59cdaa	Spartieji klavišai
+g_b3eb37	Baigti
