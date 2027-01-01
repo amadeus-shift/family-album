@@ -390,4 +390,9 @@
         <item quantity="many">%d images seraient perdues, car personne d\'autre ne les a encore.</item>
         <item quantity="other">%d images seraient perdues, car personne d\'autre ne les a encore.</item>
     </plurals>
+    <string name="support">Soutenir Leporello</string>
+    <string name="support_what">Avec un petit don</string>
+    <string name="support_why">Leporello est gratuit, sans publicité et sans vente de données. Un petit don l\'aide à continuer.</string>
+    <string name="copy">Copier</string>
+    <string name="copied">Copié</string>
 </resources>

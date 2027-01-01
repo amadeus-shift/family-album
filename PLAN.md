@@ -155,7 +155,7 @@ Gibt Speicher frei, die Familie behält alles.
 
 ### Einstellungen (Zahnrad unter Familie)
 
-Nur das Nötige: Dein Name · Deine Geräte · Über mobile Daten (aus) · Speicher · Mitteilungen (führt zu Android) · Automatisch aktualisieren (an) · Über Leporello. «Verlassen» steht seit dem 01.01.2027 nicht mehr hier, sondern auf der Seite der Familie, die es betrifft. Sprache und Hell/Dunkel folgen dem Handy.
+Nur das Nötige: Dein Name · Deine Geräte · Über mobile Daten (aus) · Speicher · Mitteilungen (führt zu Android) · Automatisch aktualisieren (an) · Leporello unterstützen (Spenden, gewünscht am 01.01.2027, gleiche Wege wie in Voilà; nie als Aufforderung zwischendurch) · Über Leporello. «Verlassen» steht seit dem 01.01.2027 nicht mehr hier, sondern auf der Seite der Familie, die es betrifft. Sprache und Hell/Dunkel folgen dem Handy.
 
 **Verlassen und löschen** (gewünscht am 01.01.2027), zuunterst auf der Seite «Familie», immer mit dem Namen der Familie:
 - **«Muster» verlassen:** Die Familie verschwindet sofort von der Oberfläche. Im Hintergrund läuft es weiter, bis die anderen es wissen und alle Bilder haben, höchstens 30 Tage. Bis dahin steht sie unter den Familien als «Wird verlassen» und lässt sich behalten oder sofort löschen.

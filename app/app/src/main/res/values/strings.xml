@@ -368,4 +368,9 @@
         <item quantity="one">%d picture would be lost, because nobody else has it yet.</item>
         <item quantity="other">%d pictures would be lost, because nobody else has them yet.</item>
     </plurals>
+    <string name="support">Support Leporello</string>
+    <string name="support_what">A small donation</string>
+    <string name="support_why">Leporello is free, without ads and without selling data. A small donation helps it go on.</string>
+    <string name="copy">Copy</string>
+    <string name="copied">Copied</string>
 </resources>

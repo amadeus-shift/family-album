@@ -88,6 +88,7 @@ sealed interface Screen {
     data object Devices : Screen
     data object Bin : Screen
     data object About : Screen
+    data object Support : Screen
     data object Search : Screen
     data object New : Screen
     data object Found : Screen
@@ -99,7 +100,7 @@ sealed interface Screen {
 
 const val NONE = -1L
 
-private val plain = listOf(Screen.Home, Screen.Settings, Screen.Storage, Screen.Devices, Screen.Bin, Screen.About, Screen.Search, Screen.New, Screen.Found, Screen.Join)
+private val plain = listOf(Screen.Home, Screen.Settings, Screen.Storage, Screen.Devices, Screen.Bin, Screen.About, Screen.Support, Screen.Search, Screen.New, Screen.Found, Screen.Join)
 
 private val stackSaver = listSaver<SnapshotStateList<Screen>, Long>(
     save = { stack ->
@@ -247,6 +248,7 @@ fun App(node: Node, id: Long, incoming: Incoming) {
                         Screen.Devices -> DevicesPage(family, node, { open(Screen.Invite(true)) }, ::back)
                         Screen.Bin -> BinPage(albums, isAdmin, node, previews, ::back)
                         Screen.About -> AboutPage(::back)
+                        Screen.Support -> SupportPage(::back)
                         Screen.Found -> FoundFurther(family.self.name, node, ::back)
                         Screen.Join -> JoinFurther(family.self.name, node, ::back)
                         Screen.Search -> Search(remember(blocks) { blocks.photos() }, albums, family, previews, seen, { open(Screen.Album(it)) }, { photo, list -> picked = list.map { it.id }.toLongArray(); show(photo, LIST) }, ::back)

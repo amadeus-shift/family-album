@@ -368,4 +368,9 @@
         <item quantity="one">%d maletg giess a perder, perquai che nagin auter n\'ha el anc.</item>
         <item quantity="other">%d maletgs giessan a perder, perquai che nagin auter n\'ha els anc.</item>
     </plurals>
+    <string name="support">Sustegnair Leporello</string>
+    <string name="support_what">Cun ina pitschna donaziun</string>
+    <string name="support_why">Leporello è gratuit, senza reclama e senza vender datas. Ina pitschna donaziun gida a cuntinuar.</string>
+    <string name="copy">Copiar</string>
+    <string name="copied">Copià</string>
 </resources>

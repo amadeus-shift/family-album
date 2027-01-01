@@ -367,4 +367,9 @@
         <item quantity="one">%d Bild ginge verloren, weil es sonst noch niemand hat.</item>
         <item quantity="other">%d Bilder gingen verloren, weil sie sonst noch niemand hat.</item>
     </plurals>
+    <string name="support">Leporello unterstützen</string>
+    <string name="support_what">Mit einer kleinen Spende</string>
+    <string name="support_why">Leporello ist gratis, ohne Werbung und ohne Verkauf von Daten. Eine kleine Spende hilft, dass es weitergeht.</string>
+    <string name="copy">Kopieren</string>
+    <string name="copied">Kopiert</string>
 </resources>

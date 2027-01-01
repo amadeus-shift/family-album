@@ -39,6 +39,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.TileMode
 import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -91,7 +93,11 @@ private fun Modifier.flowing(busy: Boolean): Modifier {
     val strength by animateFloatAsState(if (busy) 1f else 0f, MaterialTheme.motionScheme.slowEffectsSpec())
     if (!busy && strength == 0f) return this
     val colours = MaterialTheme.colorScheme
-    val ink = listOf(colours.primaryContainer, colours.tertiaryContainer, colours.inversePrimary, colours.tertiaryContainer, colours.primaryContainer)
+    // Some phones have a light tertiary container in the dark, on which the words would vanish.
+    fun bright(colour: Color) = colour.luminance() > .3f
+    val second = colours.tertiaryContainer.takeIf { bright(it) == bright(colours.primaryContainer) } ?: lerp(colours.primaryContainer, colours.tertiary, .35f)
+    val veil = if (bright(colours.primaryContainer)) .22f else .12f
+    val ink = listOf(colours.primaryContainer, second, colours.inversePrimary, second, colours.primaryContainer)
     val time = rememberInfiniteTransition()
     val flow by time.animateFloat(0f, 1f, infiniteRepeatable(tween(4_800, easing = LinearEasing)))
     val swell by time.animateFloat(0f, 1f, infiniteRepeatable(tween(2_600, easing = LinearEasing)))
@@ -110,7 +116,7 @@ private fun Modifier.flowing(busy: Boolean): Modifier {
             path.close()
             drawPath(path, colour, strength)
         }
-        wave(colours.tertiary.copy(alpha = .22f), .62f, .16f, 1, -swell)
-        wave(colours.primary.copy(alpha = .22f), .74f, .13f, 2, swell)
+        wave(colours.tertiary.copy(alpha = veil), .62f, .16f, 1, -swell)
+        wave(colours.primary.copy(alpha = veil), .74f, .13f, 2, swell)
     }
 }
