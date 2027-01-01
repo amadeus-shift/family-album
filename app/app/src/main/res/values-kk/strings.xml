@@ -89,7 +89,7 @@
     <string name="into_album">Альбомға</string>
     <string name="share">Бөлісу</string>
     <string name="delete">Жою</string>
-    <string name="delete_why">Олар отбасындағы барлық адамнан жоғалады. Мұны қайтару мүмкін емес.</string>
+    <string name="delete_why">Олар отбасындағы барлық адамнан жоғалады.</string>
     <string name="new_album">Жаңа альбом</string>
     <string name="new_album_what">Саяхат немесе оқиға</string>
     <string name="album_name">Альбом атауы</string>

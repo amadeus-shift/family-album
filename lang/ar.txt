@@ -86,7 +86,7 @@ select	تحديد
 into_album	إلى ألبوم
 share	مشاركة
 delete	حذف
-delete_why	ستختفي لدى كل أفراد العائلة. لا يمكن التراجع.
+delete_why	ستختفي لدى كل أفراد العائلة.
 new_album	ألبوم جديد
 new_album_what	رحلة أو مناسبة
 album_name	اسم الألبوم

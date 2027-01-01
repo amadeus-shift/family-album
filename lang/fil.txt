@@ -86,7 +86,7 @@ select	Pumili
 into_album	Sa album
 share	Ibahagi
 delete	I-delete
-delete_why	Mawawala ang mga ito para sa lahat sa pamilya. Hindi na ito maibabalik.
+delete_why	Mawawala ang mga ito para sa lahat sa pamilya.
 new_album	Bagong album
 new_album_what	Biyahe o okasyon
 album_name	Pangalan ng album

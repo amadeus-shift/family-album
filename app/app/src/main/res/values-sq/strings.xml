@@ -89,7 +89,7 @@
     <string name="into_album">Në album</string>
     <string name="share">Ndaj</string>
     <string name="delete">Fshi</string>
-    <string name="delete_why">Zhduken për të gjithë në familje. Kjo nuk mund të zhbëhet.</string>
+    <string name="delete_why">Zhduken për të gjithë në familje.</string>
     <string name="new_album">Album i ri</string>
     <string name="new_album_what">Udhëtim ose rast</string>
     <string name="album_name">Emri i albumit</string>

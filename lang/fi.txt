@@ -86,7 +86,7 @@ select	Valitse
 into_album	Albumiin
 share	Jaa
 delete	Poista
-delete_why	Ne häviävät kaikilta perheessä. Tätä ei voi kumota.
+delete_why	Ne häviävät kaikilta perheessä.
 new_album	Uusi albumi
 new_album_what	Matka tai tilaisuus
 album_name	Albumin nimi

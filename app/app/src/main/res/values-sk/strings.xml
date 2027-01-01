@@ -89,7 +89,7 @@
     <string name="into_album">Do albumu</string>
     <string name="share">Zdieľať</string>
     <string name="delete">Odstrániť</string>
-    <string name="delete_why">Zmiznú všetkým v rodine. Nedá sa to vrátiť späť.</string>
+    <string name="delete_why">Zmiznú všetkým v rodine.</string>
     <string name="new_album">Nový album</string>
     <string name="new_album_what">Výlet alebo udalosť</string>
     <string name="album_name">Názov albumu</string>

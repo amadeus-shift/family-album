@@ -89,7 +89,7 @@
     <string name="into_album">ใส่อัลบั้ม</string>
     <string name="share">แชร์</string>
     <string name="delete">ลบ</string>
-    <string name="delete_why">รูปจะหายไปสำหรับทุกคนในครอบครัว และเลิกทำไม่ได้</string>
+    <string name="delete_why">รูปจะหายไปสำหรับทุกคนในครอบครัว</string>
     <string name="new_album">อัลบั้มใหม่</string>
     <string name="new_album_what">ทริปหรือโอกาสพิเศษ</string>
     <string name="album_name">ชื่ออัลบั้ม</string>

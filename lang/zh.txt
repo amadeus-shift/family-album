@@ -86,7 +86,7 @@ select	选择
 into_album	放入相册
 share	分享
 delete	删除
-delete_why	全家人那里都会消失，且无法撤销。
+delete_why	全家人那里都会消失。
 new_album	新建相册
 new_album_what	旅行或活动
 album_name	相册名称

@@ -89,7 +89,7 @@
     <string name="into_album">ໃສ່ອະລະບໍ້າ</string>
     <string name="share">ແບ່ງປັນ</string>
     <string name="delete">ລຶບ</string>
-    <string name="delete_why">ມັນຈະຫາຍໄປຈາກທຸກຄົນໃນຄອບຄົວ. ກູ້ຄືນບໍ່ໄດ້.</string>
+    <string name="delete_why">ມັນຈະຫາຍໄປຈາກທຸກຄົນໃນຄອບຄົວ.</string>
     <string name="new_album">ອະລະບໍ້າໃໝ່</string>
     <string name="new_album_what">ການທ່ຽວ ຫຼື ງານ</string>
     <string name="album_name">ຊື່ອະລະບໍ້າ</string>

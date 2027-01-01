@@ -27,7 +27,13 @@ pub enum Fact {
     /// The first fact of a family, by its founder.
     Founded { family: String, name: String, keys: DevicePublic },
     Name { name: String },
-    Invite { id: [u8; 16], own: bool },
+    /// A quiet one was made by the app itself, for a device that was confirmed in another family.
+    Invite {
+        id: [u8; 16],
+        own: bool,
+        #[serde(default)]
+        quiet: bool,
+    },
     Decline { request: Hash },
     /// With the new family key for everyone who stays. One's own person means leaving.
     ///
@@ -83,6 +89,8 @@ pub enum Fact {
     },
     /// "This device had said that, too, before it was removed."
     Knew { device: Agent, items: ByteBuf },
+    /// What the devices of one person tell each other, see [`crate::own`].
+    Own { to: Vec<(Agent, ByteBuf)> },
 }
 
 impl Fact {
@@ -91,7 +99,7 @@ impl Fact {
     fn weighs(&self) -> bool {
         !matches!(
             self,
-            Self::Founded { .. } | Self::Invite { .. } | Self::Opened | Self::Album { .. } | Self::Seat { .. } | Self::Has { .. } | Self::MayDrop { .. } | Self::Keep { .. }
+            Self::Founded { .. } | Self::Invite { .. } | Self::Opened | Self::Album { .. } | Self::Seat { .. } | Self::Has { .. } | Self::MayDrop { .. } | Self::Keep { .. } | Self::Own { .. }
         )
     }
 }
@@ -138,6 +146,9 @@ pub struct Rekey {
 pub struct Request {
     pub name: String,
     pub keys: DevicePublic,
+    /// Answers a quiet invitation, see [`crate::own::proof`].
+    #[serde(default)]
+    pub proof: ByteBuf,
 }
 
 /// Goes with a confirmation, readable by all: the keys inside are wrapped for the new device.
@@ -232,6 +243,10 @@ pub struct Asking {
     pub invited_by: PersonId,
     /// A further device of the inviting person, who alone may let it in.
     pub own: bool,
+    pub invite: [u8; 16],
+    /// Nobody is asked about it: the app answers by itself if the proof is right.
+    pub quiet: bool,
+    pub proof: ByteBuf,
     /// Too late from then on.
     pub until: Option<i64>,
 }
@@ -280,8 +295,9 @@ pub struct Family {
     /// Since when the family is about to end.
     pub dissolved: Option<i64>,
     pub news: Vec<(i64, News)>,
-    /// By whom, whether for a device of their own, and when.
-    invites: BTreeMap<[u8; 16], (PersonId, bool, i64)>,
+    /// By device: what it last told the others of the same person.
+    pub own: BTreeMap<Agent, Vec<(Agent, ByteBuf)>>,
+    invites: BTreeMap<[u8; 16], Invited>,
     used: BTreeSet<[u8; 16]>,
     requests: BTreeMap<Hash, (Agent, [u8; 16], Request)>,
     declined: BTreeSet<Hash>,
@@ -302,6 +318,14 @@ pub struct Family {
     /// By which removal a device went.
     gone_by: BTreeMap<Agent, (Hash, Agent)>,
     vouched: Vec<(Agent, Short)>,
+}
+
+#[derive(Clone, Copy, Debug)]
+struct Invited {
+    by: PersonId,
+    own: bool,
+    quiet: bool,
+    since: i64,
 }
 
 /// A clock may be this much ahead. What is dated later can wait until then.
@@ -390,7 +414,7 @@ impl Family {
                 !self.declined.contains(*hash) && !self.used.contains(invite) && !self.devices.contains_key(device)
             })
             .filter_map(|(hash, (device, invite, request))| {
-                let (invited_by, own, since) = *self.invites.get(invite)?;
+                let Invited { by: invited_by, own, quiet, since } = *self.invites.get(invite)?;
                 self.active(&invited_by).then(|| Asking {
                     request: *hash,
                     device: *device,
@@ -398,7 +422,10 @@ impl Family {
                     keys: request.keys.clone(),
                     invited_by,
                     own,
-                    until: own.then_some(since + OWN_CODE),
+                    invite: *invite,
+                    quiet,
+                    proof: request.proof.clone(),
+                    until: (own && !quiet).then_some(since + OWN_CODE),
                 })
             })
             .collect()
@@ -635,7 +662,7 @@ impl Family {
             return None;
         }
         let (device, invite, request) = self.requests.get(&admission.request)?.clone();
-        let (invited_by, for_own, _) = *self.invites.get(&invite)?;
+        let Invited { by: invited_by, own: for_own, .. } = *self.invites.get(&invite)?;
         let allowed = if own { for_own && invited_by == me } else { !for_own && self.admin(&me) };
         if !allowed || device != member || self.devices.contains_key(&member) || !self.used.insert(invite) {
             return None;
@@ -668,18 +695,21 @@ impl Family {
         let head = self.head() == Some(me);
         match fact {
             Fact::Founded { .. } => {}
+            Fact::Own { to } => {
+                self.own.insert(device, to.clone());
+            }
             Fact::Name { name } => self.people.get_mut(&me).expect("active").name = name.clone(),
             Fact::Face { picture } => {
                 if picture.len() <= MAX_FACE {
                     self.people.get_mut(&me).expect("active").face = (!picture.is_empty()).then(|| (time, picture.clone()));
                 }
             }
-            Fact::Invite { id, own } => {
-                self.invites.entry(*id).or_insert((me, *own, time));
+            Fact::Invite { id, own, quiet } => {
+                self.invites.entry(*id).or_insert(Invited { by: me, own: *own, quiet: *quiet, since: time });
             }
             Fact::Decline { request } => {
                 let invite = self.requests.get(request).and_then(|(_, invite, _)| self.invites.get(invite));
-                if invite.is_some_and(|(by, own, _)| if *own { *by == me } else { admin }) {
+                if invite.is_some_and(|i| if i.own { i.by == me } else { admin }) {
                     self.declined.insert(*request);
                 }
             }

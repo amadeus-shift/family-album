@@ -86,7 +86,7 @@ select	Kijelölés
 into_album	Albumba
 share	Megosztás
 delete	Törlés
-delete_why	Eltűnnek mindenkinél a családban. Ezt nem lehet visszavonni.
+delete_why	Eltűnnek mindenkinél a családban.
 new_album	Új album
 new_album_what	Utazás vagy alkalom
 album_name	Az album neve

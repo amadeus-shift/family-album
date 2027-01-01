@@ -1,6 +1,6 @@
 //! Works out what is in one album from what was said in its network.
 
-use crate::family::Family;
+use crate::family::{Family, BIN};
 use crate::keys::KeyId;
 use crate::original::Header;
 use crate::signed::{comment_words, picture_words, reaction_words, Signed};
@@ -58,6 +58,8 @@ pub enum Fact {
     Cover { picture: Hash },
     /// The originals of these are completely on this device.
     Got { pictures: Vec<Hash> },
+    /// Takes a deleted picture out of the bin, as long as it is there.
+    Restore { picture: Hash },
 }
 
 impl Fact {
@@ -123,6 +125,13 @@ pub struct Text {
     pub time: i64,
 }
 
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Binned {
+    pub shown: Shown,
+    pub by: PersonId,
+    pub time: i64,
+}
+
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Contents {
     pub pictures: BTreeMap<Hash, Shown>,
@@ -132,6 +141,8 @@ pub struct Contents {
     /// All versions, oldest first; the last one counts. `None` is the text of the album.
     pub texts: BTreeMap<Option<i32>, Vec<Text>>,
     pub cover: Option<Hash>,
+    /// Deleted pictures, by whom and when. They can come back for [`BIN`].
+    pub bin: BTreeMap<Hash, Binned>,
     /// Who has the original, or had it before taking the album off their phone.
     pub got: BTreeMap<Hash, BTreeSet<PersonId>>,
     /// Pictures that wait for their arrival in another album.
@@ -173,7 +184,7 @@ impl Contents {
     pub fn replay(family: &Family, mut items: Vec<Item>) -> Self {
         items.sort_by_key(|i| (i.time, i.hash));
         let mut all = Self::default();
-        let mut deleted: Vec<(Hash, PersonId)> = Vec::new();
+        let mut deleted: Vec<(Hash, PersonId, i64, bool)> = Vec::new();
         let mut uncommented: Vec<(Hash, PersonId)> = Vec::new();
         let mut edits: Vec<(Hash, PersonId, String, Option<Signed>)> = Vec::new();
         for item in items {
@@ -193,7 +204,8 @@ impl Contents {
                     all.got.entry(item.hash).or_default().insert(me);
                     all.pictures.insert(item.hash, Shown { picture: *picture, by, since });
                 }
-                Fact::Delete { picture } => deleted.push((picture, me)),
+                Fact::Delete { picture } => deleted.push((picture, me, item.time, true)),
+                Fact::Restore { picture } => deleted.push((picture, me, item.time, false)),
                 Fact::Moved { picture, to, checksum } => all.moved.push((picture, to, checksum)),
                 Fact::Comment { picture, text, origin, answers, signed } => {
                     let (by, time) = origin.filter(|_| vouched).unwrap_or((me, item.time));
@@ -221,9 +233,14 @@ impl Contents {
             }
         }
         // Judged at the end, since a picture may arrive later than its deletion by a wrong clock.
-        for (picture, me) in deleted {
-            if all.pictures.get(&picture).is_some_and(|p| p.by == me || family.admin(&me)) {
-                all.pictures.remove(&picture);
+        for (picture, by, time, gone) in deleted {
+            let may = |p: &Shown| p.by == by || family.admin(&by);
+            if gone && all.pictures.get(&picture).is_some_and(may) {
+                let shown = all.pictures.remove(&picture).expect("just seen");
+                all.bin.insert(picture, Binned { shown, by, time });
+            } else if !gone && all.bin.get(&picture).is_some_and(|b| may(&b.shown) && time < b.time + BIN) {
+                let binned = all.bin.remove(&picture).expect("just seen");
+                all.pictures.insert(picture, binned.shown);
             }
         }
         all.comments.retain(|c| !uncommented.iter().any(|(hash, me)| *hash == c.hash && (c.by == *me || family.admin(me))));

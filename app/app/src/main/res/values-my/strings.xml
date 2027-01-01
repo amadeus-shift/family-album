@@ -89,7 +89,7 @@
     <string name="into_album">အယ်လ်ဘမ်ထဲသို့</string>
     <string name="share">မျှဝေရန်</string>
     <string name="delete">ဖျက်ရန်</string>
-    <string name="delete_why">မိသားစုဝင်အားလုံးထံမှ ပျောက်သွားပါမည်။ ပြန်ပြင်၍ မရပါ။</string>
+    <string name="delete_why">မိသားစုဝင်အားလုံးထံမှ ပျောက်သွားပါမည်။</string>
     <string name="new_album">အယ်လ်ဘမ်အသစ်</string>
     <string name="new_album_what">ခရီး သို့မဟုတ် ပွဲ</string>
     <string name="album_name">အယ်လ်ဘမ်အမည်</string>

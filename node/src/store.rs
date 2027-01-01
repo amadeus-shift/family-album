@@ -4,6 +4,7 @@ use crate::net::Item;
 use crate::{fail, Result};
 use family_album_core::family::{decode, encode};
 use family_album_core::keys::InviteSecret;
+use family_album_core::own::Seen;
 use family_album_core::{Agent, AlbumId, Hash};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
@@ -37,6 +38,8 @@ pub struct Saved {
     pub face: Option<serde_bytes::ByteBuf>,
     /// Which of the colours tells this family from the others on this device.
     pub shade: Option<u32>,
+    /// What was looked at here, for the other devices of this person.
+    pub looked: Seen,
 }
 
 #[derive(Clone, Serialize, Deserialize)]
@@ -59,6 +62,17 @@ pub struct Waiting {
     pub own: bool,
     #[serde(default)]
     pub since: i64,
+    /// Comes from another device of the same person, see `family_album_core::own`. Nobody is bothered with it.
+    #[serde(default)]
+    pub token: Option<InviteSecret>,
+}
+
+/// This device among those of the same person.
+#[derive(Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct Mine {
+    pub id: [u8; 16],
+    /// All families that are or were here.
+    pub had: BTreeSet<[u8; 32]>,
 }
 
 #[derive(Clone, Default, Serialize, Deserialize)]
@@ -96,6 +110,8 @@ pub struct Arrived {
 pub struct Store {
     dir: PathBuf,
     key: InviteSecret,
+    /// The app and the work in the background both save, never at the same moment.
+    writing: std::sync::Mutex<()>,
 }
 
 const CONTEXT: &Agent = b"family-album/v1/state-on-disk/ok";
@@ -104,24 +120,34 @@ impl Store {
     /// `key` is known to Android's keystore only.
     pub fn new(dir: &Path, key: [u8; 32]) -> Result<Self> {
         std::fs::create_dir_all(dir).map_err(fail)?;
-        Ok(Self { dir: dir.into(), key: InviteSecret(key) })
+        Ok(Self { dir: dir.into(), key: InviteSecret(key), writing: Default::default() })
     }
 
     pub fn load(&self) -> Result<Saved> {
-        match std::fs::read(self.dir.join("state")) {
+        self.read("state")
+    }
+
+    /// `now` is only looked at when it is this one's turn, so that the last one to write has the latest.
+    pub fn save(&self, now: impl FnOnce() -> Saved) -> Result<()> {
+        let _writing = self.writing.lock().unwrap_or_else(|e| e.into_inner());
+        self.write("state", &now())
+    }
+
+    pub fn read<T: Default + for<'a> Deserialize<'a>>(&self, name: &str) -> Result<T> {
+        match std::fs::read(self.dir.join(name)) {
             Ok(bytes) => decode(&self.key.open(CONTEXT, &bytes).map_err(fail)?).map_err(fail),
-            Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(Saved::default()),
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(T::default()),
             Err(e) => Err(fail(e)),
         }
     }
 
     /// Either the old or the new state is on disk, never half of one.
-    pub fn save(&self, saved: &Saved) -> Result<()> {
-        let bytes = self.key.seal(CONTEXT, &encode(saved)).map_err(fail)?;
-        let new = self.dir.join("state.new");
+    pub fn write<T: Serialize>(&self, name: &str, value: &T) -> Result<()> {
+        let bytes = self.key.seal(CONTEXT, &encode(value)).map_err(fail)?;
+        let new = self.dir.join(format!("{name}.new"));
         let mut file = std::fs::File::create(&new).map_err(fail)?;
         file.write_all(&bytes).and_then(|()| file.sync_all()).map_err(fail)?;
-        std::fs::rename(new, self.dir.join("state")).map_err(fail)
+        std::fs::rename(new, self.dir.join(name)).map_err(fail)
     }
 
     fn items_file(&self, app: &str) -> PathBuf {
@@ -160,5 +186,28 @@ impl Store {
 
     pub fn forget_items(&self, app: &str) {
         let _ = std::fs::remove_file(self.items_file(app));
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn many_save_at_once() {
+        let dir = tempfile::tempdir().unwrap();
+        let store = Store::new(dir.path(), [1; 32]).unwrap();
+        let last = std::sync::atomic::AtomicI64::new(0);
+        std::thread::scope(|all| {
+            for _ in 0..8 {
+                all.spawn(|| {
+                    for _ in 0..40 {
+                        last.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+                        store.save(|| Saved { seen: last.load(std::sync::atomic::Ordering::SeqCst), ..Saved::default() }).unwrap();
+                    }
+                });
+            }
+        });
+        assert_eq!(store.load().unwrap().seen, 320, "the latest one stays");
     }
 }

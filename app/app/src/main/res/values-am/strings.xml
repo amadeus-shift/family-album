@@ -89,7 +89,7 @@
     <string name="into_album">ወደ አልበም</string>
     <string name="share">አጋራ</string>
     <string name="delete">ሰርዝ</string>
-    <string name="delete_why">በቤተሰቡ ውስጥ ላሉ ሁሉ ይጠፋሉ። ይህ ሊቀለበስ አይችልም።</string>
+    <string name="delete_why">በቤተሰቡ ውስጥ ላሉ ሁሉ ይጠፋሉ።</string>
     <string name="new_album">አዲስ አልበም</string>
     <string name="new_album_what">ጉዞ ወይም ዝግጅት</string>
     <string name="album_name">የአልበሙ ስም</string>

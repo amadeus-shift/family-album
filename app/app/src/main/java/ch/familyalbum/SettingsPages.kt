@@ -9,6 +9,8 @@ import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -58,10 +60,11 @@ fun SettingsPage(family: Family, albums: List<Album>, node: Node, open: (Screen)
     var renaming by rememberSaveable { mutableStateOf(false) }
     val used = albums.filter { it.away == null }.sumOf { it.bytes }
     val bin = albums.filter { it.deleted != null }
+    val pictures = node.bin.collectAsStateWithLifecycle().value.sumOf { it.photos.size }
     Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
         val updates = remember { Update.own(context) }
         var automatic by remember { mutableStateOf(Update.automatic(context)) }
-        val count = 8 + (if (node.throughVolla) 0 else 1) + (if (bin.isEmpty()) 0 else 1) + if (updates) 1 else 0
+        val count = 8 + (if (node.throughVolla) 0 else 1) + (if (bin.isEmpty() && pictures == 0) 0 else 1) + if (updates) 1 else 0
         var i = 0
         Choice(family.self.name, stringResource(R.string.name_face), group(i++, count), start = { Face(family.self.id, family.self.name, 48.dp) }) { renaming = true }
         Choice(stringResource(R.string.your_devices), pluralStringResource(R.plurals.devices, family.devices.size, family.devices.size), group(i++, count)) { open(Screen.Devices) }
@@ -88,7 +91,13 @@ fun SettingsPage(family: Family, albums: List<Album>, node: Node, open: (Screen)
         }
         Choice(stringResource(R.string.mobile_data), stringResource(R.string.mobile_data_what), group(i++, count), end = { Switch(mobile, null) }) { switch() }
         Choice(stringResource(R.string.storage), stringResource(R.string.used_free, size(used), size(free(context))), group(i++, count)) { open(Screen.Storage) }
-        if (bin.isNotEmpty()) Choice(stringResource(R.string.bin), pluralStringResource(R.plurals.albums, bin.size, bin.size), group(i++, count)) { open(Screen.Bin) }
+        if (bin.isNotEmpty() || pictures > 0) {
+            val inside = listOfNotNull(
+                if (bin.isEmpty()) null else pluralStringResource(R.plurals.albums, bin.size, bin.size),
+                if (pictures == 0) null else pluralStringResource(R.plurals.pictures, pictures, pictures),
+            )
+            Choice(stringResource(R.string.bin), inside.joinToString(" · "), group(i++, count)) { open(Screen.Bin) }
+        }
         Choice(stringResource(R.string.notices), stringResource(R.string.in_android), group(i++, count)) {
             context.startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName))
         }
@@ -178,16 +187,31 @@ fun DevicesPage(family: Family, node: Node, onAdd: () -> Unit, back: () -> Unit)
 }
 
 @Composable
-fun BinPage(albums: List<Album>, isAdmin: Boolean, node: Node, previews: Previews, back: () -> Unit) = Page(stringResource(R.string.bin), back) {
+fun BinPage(albums: List<Album>, isAdmin: Boolean, node: Node, previews: Previews, close: () -> Unit) = Page(stringResource(R.string.bin), close) {
     val bin = albums.filter { it.deleted != null }
+    val pictures by node.bin.collectAsStateWithLifecycle()
     var restoring by remember { mutableStateOf<Album?>(null) }
+    var back by remember { mutableStateOf<Pair<String, List<Long>>?>(null) }
+    val count = bin.size + pictures.size
+    fun left(deleted: Instant) = (30 - Duration.between(deleted, Instant.now()).toDays()).coerceAtLeast(0).toInt()
     Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+        pictures.forEachIndexed { i, (photos, deleted) ->
+            val title = photos.singleOrNull()?.let { stringResource(R.string.photo_on, date(it.taken, "d. MMMM y")) } ?: pluralStringResource(R.plurals.pictures, photos.size, photos.size)
+            val left = left(deleted)
+            Choice(title, pluralStringResource(R.plurals.gone_in, left, left), group(i, count), start = { Box(Modifier.size(52.dp)) { Preview(photos[0].id, previews, null, RoundedCornerShape(14.dp)) } }) { back = title to photos.map { it.id } }
+        }
         bin.forEachIndexed { i, album ->
-            val left = (30 - Duration.between(album.deleted, Instant.now()).toDays()).coerceAtLeast(0).toInt()
-            Choice(album.title, pluralStringResource(R.plurals.gone_in, left, left), group(i, bin.size), start = { AlbumFace(album, previews) }, onClick = if (isAdmin) ({ restoring = album }) else null)
+            val left = left(album.deleted!!)
+            Choice(album.title, pluralStringResource(R.plurals.gone_in, left, left), group(pictures.size + i, count), start = { AlbumFace(album, previews) }, onClick = if (isAdmin) ({ restoring = album }) else null)
         }
     }
-    Text(stringResource(if (bin.isEmpty()) R.string.bin_empty else if (isAdmin) R.string.bin_hint else R.string.bin_hint_member), Modifier.padding(8.dp, 16.dp), MaterialTheme.colorScheme.onSurfaceVariant)
+    if (bin.isNotEmpty() || pictures.isEmpty()) Text(stringResource(if (bin.isEmpty()) R.string.bin_empty else if (isAdmin) R.string.bin_hint else R.string.bin_hint_member), Modifier.padding(8.dp, 16.dp), MaterialTheme.colorScheme.onSurfaceVariant)
+    back?.let { (title, photos) ->
+        Ask(stringResource(R.string.restore_ask, title), stringResource(R.string.restore_why), stringResource(R.string.restore), danger = false, onNo = { back = null }) {
+            node.restore(photos)
+            back = null
+        }
+    }
     restoring?.let { album ->
         Ask(stringResource(R.string.restore_ask, album.title), stringResource(R.string.restore_why), stringResource(R.string.restore), danger = false, onNo = { restoring = null }) {
             node.restore(album.id)

@@ -86,7 +86,7 @@ select	තෝරන්න
 into_album	ඇල්බමයට
 share	බෙදාගන්න
 delete	මකන්න
-delete_why	ඒවා පවුලේ සැමටම නැති වී යයි. මෙය ආපසු හැරවිය නොහැක.
+delete_why	ඒවා පවුලේ සැමටම නැති වී යයි.
 new_album	නව ඇල්බමය
 new_album_what	චාරිකාවක් හෝ අවස්ථාවක්
 album_name	ඇල්බමයේ නම

@@ -89,7 +89,7 @@
     <string name="into_album">البم میں</string>
     <string name="share">اشتراک کریں</string>
     <string name="delete">حذف کریں</string>
-    <string name="delete_why">یہ خاندان میں سب کے لیے غائب ہو جائیں گی۔ اسے واپس نہیں کیا جا سکتا۔</string>
+    <string name="delete_why">یہ خاندان میں سب کے لیے غائب ہو جائیں گی۔</string>
     <string name="new_album">نیا البم</string>
     <string name="new_album_what">سفر یا تقریب</string>
     <string name="album_name">البم کا نام</string>

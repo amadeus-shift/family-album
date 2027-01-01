@@ -86,7 +86,7 @@ select	Вибрати
 into_album	В альбом
 share	Поділитися
 delete	Видалити
-delete_why	Вони зникнуть у всіх у сім’ї. Це не можна скасувати.
+delete_why	Вони зникнуть у всіх у сім’ї.
 new_album	Новий альбом
 new_album_what	Поїздка чи подія
 album_name	Назва альбому

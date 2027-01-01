@@ -89,7 +89,7 @@
     <string name="into_album">V album</string>
     <string name="share">Deli</string>
     <string name="delete">Izbriši</string>
-    <string name="delete_why">Izginejo vsem v družini. Tega ni mogoče razveljaviti.</string>
+    <string name="delete_why">Izginejo vsem v družini.</string>
     <string name="new_album">Nov album</string>
     <string name="new_album_what">Izlet ali priložnost</string>
     <string name="album_name">Ime albuma</string>

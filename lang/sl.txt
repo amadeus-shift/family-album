@@ -86,7 +86,7 @@ select	Izberi
 into_album	V album
 share	Deli
 delete	Izbriši
-delete_why	Izginejo vsem v družini. Tega ni mogoče razveljaviti.
+delete_why	Izginejo vsem v družini.
 new_album	Nov album
 new_album_what	Izlet ali priložnost
 album_name	Ime albuma

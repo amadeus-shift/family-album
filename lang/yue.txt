@@ -86,7 +86,7 @@ select	選取
 into_album	放入相簿
 share	分享
 delete	刪除
-delete_why	屋企所有人嗰度都會消失。做咗就冇得還原。
+delete_why	屋企所有人嗰度都會消失。
 new_album	新相簿
 new_album_what	旅行或者場合
 album_name	相簿名

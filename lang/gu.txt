@@ -86,7 +86,7 @@ select	પસંદ કરો
 into_album	આલ્બમમાં
 share	શેર કરો
 delete	ડિલીટ કરો
-delete_why	તે પરિવારમાં બધા માટે ગાયબ થઈ જશે. આ પાછું નહીં લઈ શકાય.
+delete_why	તે પરિવારમાં બધા માટે ગાયબ થઈ જશે.
 new_album	નવું આલ્બમ
 new_album_what	પ્રવાસ કે પ્રસંગ
 album_name	આલ્બમનું નામ

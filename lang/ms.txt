@@ -86,7 +86,7 @@ select	Pilih
 into_album	Ke dalam album
 share	Kongsi
 delete	Padam
-delete_why	Ia akan hilang untuk semua orang dalam keluarga. Ini tidak boleh dibuat asal.
+delete_why	Ia akan hilang untuk semua orang dalam keluarga.
 new_album	Album baharu
 new_album_what	Perjalanan atau majlis
 album_name	Nama album

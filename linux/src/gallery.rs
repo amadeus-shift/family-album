@@ -765,3 +765,53 @@ pub fn new_album(shown: &Rc<Shown>) {
     dialog.set_focus(Some(&title));
     dialog.present(Some(&shown.window));
 }
+
+/// Deleted pictures. What went together comes back together.
+pub fn bin(shown: &Rc<Shown>) {
+    let Some(view) = shown.view.borrow().clone() else { return };
+    let group = adw::PreferencesGroup::new();
+    let page = adw::PreferencesPage::new();
+    page.add(&group);
+    let empty = adw::StatusPage::builder().icon_name("user-trash-symbolic").title(tr("Der Papierkorb ist leer.", "The bin is empty.")).build();
+    let faces = gtk::Stack::new();
+    faces.add_child(&page);
+    faces.add_child(&empty);
+    let left = Rc::new(Cell::new(view.bin.len()));
+    for binned in &view.bin {
+        let title = match binned.pictures.as_slice() {
+            [one] => day(one.taken),
+            all => format!("{} {}", all.len(), tr("Bilder", "pictures")),
+        };
+        let days = 30 - (glib::real_time() / 1000 - binned.deleted).max(0) / 86_400_000;
+        let row = adw::ActionRow::builder().title(title).subtitle(tr("Endgültig weg in {} Tagen", "Gone for good in {} days").replace("{}", &days.max(0).to_string())).build();
+        let face = gtk::Picture::builder().content_fit(gtk::ContentFit::Cover).width_request(48).height_request(48).margin_top(6).margin_bottom(6).overflow(gtk::Overflow::Hidden).css_classes(["card"]).build();
+        row.add_prefix(&face);
+        let (core, first) = (shown.core.clone(), binned.pictures[0].id);
+        glib::spawn_future_local(async move { face.set_paintable(core.preview(first).await.as_ref()) });
+        let back = gtk::Button::builder().label(tr("Zurückholen", "Bring Back")).valign(gtk::Align::Center).build();
+        row.add_suffix(&back);
+        let all: Vec<i64> = binned.pictures.iter().map(|p| p.id).collect();
+        back.connect_clicked(glib::clone!(#[strong] shown, #[strong] left, #[weak] row, #[weak] group, #[weak] faces, #[weak] empty, move |back| {
+            back.set_sensitive(false);
+            let (back, all) = (back.clone(), all.clone());
+            glib::spawn_future_local(glib::clone!(#[strong] shown, #[strong] left, async move {
+                if shown.tell(shown.core.run(move |a| all.into_iter().try_for_each(|p| a.restore(p))).await).is_none() {
+                    return back.set_sensitive(true);
+                }
+                group.remove(&row);
+                left.set(left.get() - 1);
+                if left.get() == 0 {
+                    faces.set_visible_child(&empty);
+                }
+                shown.refresh().await;
+            }));
+        }));
+        group.add(&row);
+    }
+    if view.bin.is_empty() {
+        faces.set_visible_child(&empty);
+    }
+    let body = adw::ToolbarView::builder().content(&faces).build();
+    body.add_top_bar(&adw::HeaderBar::new());
+    adw::Dialog::builder().title(tr("Papierkorb", "Bin")).content_width(460).content_height(480).child(&body).build().present(Some(&shown.window));
+}

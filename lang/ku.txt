@@ -86,7 +86,7 @@ select	Hilbijêre
 into_album	Bike albûmê
 share	Parve bike
 delete	Jê bibe
-delete_why	Ji bo her kesî di malbatê de winda dibin. Ev nayê vegerandin.
+delete_why	Ji bo her kesî di malbatê de winda dibin.
 new_album	Albûma nû
 new_album_what	Rêwîtî an bûyer
 album_name	Navê albûmê

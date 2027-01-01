@@ -89,7 +89,7 @@
     <string name="into_album">放入相簿</string>
     <string name="share">分享</string>
     <string name="delete">刪除</string>
-    <string name="delete_why">全家人那裡都會消失，而且無法復原。</string>
+    <string name="delete_why">全家人那裡都會消失。</string>
     <string name="new_album">新增相簿</string>
     <string name="new_album_what">旅行或活動</string>
     <string name="album_name">相簿名稱</string>

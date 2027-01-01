@@ -89,7 +89,7 @@
     <string name="into_album">Ալբոմ</string>
     <string name="share">Կիսվել</string>
     <string name="delete">Ջնջել</string>
-    <string name="delete_why">Դրանք կանհետանան ընտանիքի բոլոր անդամների մոտ։ Սա հնարավոր չէ հետարկել։</string>
+    <string name="delete_why">Դրանք կանհետանան ընտանիքի բոլոր անդամների մոտ։</string>
     <string name="new_album">Նոր ալբոմ</string>
     <string name="new_album_what">Ճամփորդություն կամ առիթ</string>
     <string name="album_name">Ալբոմի անունը</string>

@@ -50,6 +50,7 @@ class HolochainNode(private val context: Context, private val servers: Servers) 
     override val setup = MutableStateFlow<Setup>(Setup.Preparing(0, 0))
     override val timeline = MutableStateFlow<List<Block>>(emptyList())
     override val albums = MutableStateFlow<List<Album>>(emptyList())
+    override val bin = MutableStateFlow<List<Binned>>(emptyList())
     override val family = MutableStateFlow(Family("", 0, emptyList()))
     override val families = MutableStateFlow<List<Circle>>(emptyList())
     override val news = MutableStateFlow<List<News>>(emptyList())
@@ -139,6 +140,7 @@ class HolochainNode(private val context: Context, private val servers: Servers) 
             val album = block.album?.let(byId::get)
             if (album == null) Block.Single(pictures) else Block.Trip(album.id, album.title, album.cover ?: pictures[pictures.size / 3].id, pictures)
         }
+        bin.value = view.bin.map { Binned(it.pictures.map { p -> p.photo() }, Instant.ofEpochMilli(it.deleted)) }
         family.value = Family(
             view.family, view.me,
             view.people.map {
@@ -255,6 +257,8 @@ class HolochainNode(private val context: Context, private val servers: Servers) 
     override fun delete(album: Long) = act { it.deleteAlbum(album) }
 
     override fun restore(album: Long) = act { it.restoreAlbum(album) }
+
+    override fun restore(photos: List<Long>) = act { core -> photos.forEach(core::restore) }
 
     override fun drop(album: Long) = act { it.dropAlbum(album) }
 

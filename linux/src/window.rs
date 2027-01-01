@@ -107,6 +107,9 @@ impl Shown {
         if let Some(days) = ends {
             self.ending.set_title(&tr("«{0}» wird in {1} Tagen für alle gelöscht. Sichere, was du behalten willst.", "“{0}” will be deleted for everybody in {1} days. Save what you want to keep.").replace("{0}", &glib::markup_escape_text(&view.family)).replace("{1}", &days.to_string()));
         }
+        if let Some(action) = self.window.lookup_action("bin").and_downcast::<gio::SimpleAction>() {
+            action.set_enabled(!view.bin.is_empty());
+        }
         let menu = gio::Menu::new();
         let mut news = false;
         for family in &view.families {
@@ -213,6 +216,7 @@ impl Shown {
 
 fn menu() -> gio::Menu {
     let menu = gio::Menu::new();
+    menu.append(Some(&tr("Papierkorb", "Bin")), Some("win.bin"));
     menu.append(Some(&tr("Beim An_melden starten", "Start at _Login")), Some("win.at-login"));
     menu.append(Some(&tr("_Tastenkürzel", "_Keyboard Shortcuts")), Some("win.shortcuts"));
     menu.append(Some(&tr("_Info zu Leporello", "_About Leporello")), Some("app.about"));
@@ -302,6 +306,7 @@ async fn fill(window: adw::ApplicationWindow, core: Core, rings: async_channel::
             shown.add(files.iter::<gio::File>().flatten().filter_map(|f| f.path()).collect()).await;
         }));
     })).build();
+    let bin = gio::ActionEntry::builder("bin").activate(glib::clone!(#[strong] shown, move |_: &adw::ApplicationWindow, _, _| gallery::bin(&shown))).build();
     let keys = gio::ActionEntry::builder("shortcuts").activate(|window: &adw::ApplicationWindow, _, _| shortcuts().present(Some(window))).build();
     let album = gio::ActionEntry::builder("album").activate(glib::clone!(#[strong] shown, move |_: &adw::ApplicationWindow, _, _| gallery::new_album(&shown))).build();
     let family = gio::ActionEntry::builder("family").parameter_type(Some(glib::VariantTy::INT64)).state(0i64.to_variant()).activate(glib::clone!(#[strong] shown, move |_: &adw::ApplicationWindow, _, id| {
@@ -320,7 +325,7 @@ async fn fill(window: adw::ApplicationWindow, core: Core, rings: async_channel::
         }
     })).build();
     let searching = gio::ActionEntry::builder("search").activate(glib::clone!(#[weak] search, move |_: &adw::ApplicationWindow, _, _| search.set_search_mode(!search.is_search_mode()))).build();
-    window.add_action_entries([choose, keys, album, family, withdraw, back, searching]);
+    window.add_action_entries([choose, bin, keys, album, family, withdraw, back, searching]);
     // Whatever page is open: the results are among the photos.
     search.connect_search_mode_enabled_notify(glib::clone!(#[strong] shown, move |s| {
         if s.is_search_mode() {

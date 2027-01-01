@@ -89,7 +89,7 @@
     <string name="into_album">Į albumą</string>
     <string name="share">Dalytis</string>
     <string name="delete">Ištrinti</string>
-    <string name="delete_why">Jos dings visiems šeimos nariams. To atšaukti negalima.</string>
+    <string name="delete_why">Jos dings visiems šeimos nariams.</string>
     <string name="new_album">Naujas albumas</string>
     <string name="new_album_what">Kelionė ar proga</string>
     <string name="album_name">Albumo pavadinimas</string>

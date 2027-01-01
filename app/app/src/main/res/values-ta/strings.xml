@@ -89,7 +89,7 @@
     <string name="into_album">ஆல்பத்தில் சேர்</string>
     <string name="share">பகிர்</string>
     <string name="delete">நீக்கு</string>
-    <string name="delete_why">இவை குடும்பத்தில் எல்லோருக்கும் மறைந்துவிடும். இதைத் திரும்பப் பெற முடியாது.</string>
+    <string name="delete_why">இவை குடும்பத்தில் எல்லோருக்கும் மறைந்துவிடும்.</string>
     <string name="new_album">புதிய ஆல்பம்</string>
     <string name="new_album_what">பயணம் அல்லது விசேஷம்</string>
     <string name="album_name">ஆல்பத்தின் பெயர்</string>

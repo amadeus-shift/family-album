@@ -89,7 +89,7 @@
     <string name="into_album">לאלבום</string>
     <string name="share">שיתוף</string>
     <string name="delete">מחיקה</string>
-    <string name="delete_why">הן ייעלמו אצל כל המשפחה. אי אפשר לבטל את זה.</string>
+    <string name="delete_why">הן ייעלמו אצל כל המשפחה.</string>
     <string name="new_album">אלבום חדש</string>
     <string name="new_album_what">טיול או אירוע</string>
     <string name="album_name">שם האלבום</string>

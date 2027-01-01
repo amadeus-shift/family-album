@@ -86,7 +86,7 @@ select	Velja
 into_album	Í albúm
 share	Deila
 delete	Eyða
-delete_why	Þær hverfa hjá öllum í fjölskyldunni. Ekki er hægt að afturkalla þetta.
+delete_why	Þær hverfa hjá öllum í fjölskyldunni.
 new_album	Nýtt albúm
 new_album_what	Ferð eða tilefni
 album_name	Heiti albúmsins

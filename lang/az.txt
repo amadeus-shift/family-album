@@ -86,7 +86,7 @@ select	Seç
 into_album	Alboma
 share	Paylaş
 delete	Sil
-delete_why	Onlar ailədəki hər kəs üçün yox olacaq. Bunu geri qaytarmaq olmaz.
+delete_why	Onlar ailədəki hər kəs üçün yox olacaq.
 new_album	Yeni albom
 new_album_what	Səyahət və ya tədbir
 album_name	Albomun adı

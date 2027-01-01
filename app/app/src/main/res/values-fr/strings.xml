@@ -88,7 +88,7 @@
     <string name="into_album">Dans l\'album</string>
     <string name="share">Partager</string>
     <string name="delete">Supprimer</string>
-    <string name="delete_why">Elles disparaissent chez toute la famille. C\'est irréversible.</string>
+    <string name="delete_why">Elles disparaissent chez toute la famille.</string>
     <string name="new_album">Nouvel album</string>
     <string name="new_album_what">Voyage ou événement</string>
     <string name="album_name">Nom de l\'album</string>

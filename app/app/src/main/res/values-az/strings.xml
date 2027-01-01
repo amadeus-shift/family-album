@@ -89,7 +89,7 @@
     <string name="into_album">Alboma</string>
     <string name="share">Paylaş</string>
     <string name="delete">Sil</string>
-    <string name="delete_why">Onlar ailədəki hər kəs üçün yox olacaq. Bunu geri qaytarmaq olmaz.</string>
+    <string name="delete_why">Onlar ailədəki hər kəs üçün yox olacaq.</string>
     <string name="new_album">Yeni albom</string>
     <string name="new_album_what">Səyahət və ya tədbir</string>
     <string name="album_name">Albomun adı</string>

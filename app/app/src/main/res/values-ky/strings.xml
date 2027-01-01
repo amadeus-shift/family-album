@@ -89,7 +89,7 @@
     <string name="into_album">Альбомго</string>
     <string name="share">Бөлүшүү</string>
     <string name="delete">Өчүрүү</string>
-    <string name="delete_why">Алар үй-бүлөдөгү баарынан жоголот. Муну кайтарууга болбойт.</string>
+    <string name="delete_why">Алар үй-бүлөдөгү баарынан жоголот.</string>
     <string name="new_album">Жаңы альбом</string>
     <string name="new_album_what">Саякат же окуя</string>
     <string name="album_name">Альбомдун аталышы</string>

@@ -89,7 +89,7 @@
     <string name="into_album">放入相簿</string>
     <string name="share">分享</string>
     <string name="delete">刪除</string>
-    <string name="delete_why">屋企所有人嗰度都會消失。做咗就冇得還原。</string>
+    <string name="delete_why">屋企所有人嗰度都會消失。</string>
     <string name="new_album">新相簿</string>
     <string name="new_album_what">旅行或者場合</string>
     <string name="album_name">相簿名</string>

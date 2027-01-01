@@ -89,7 +89,7 @@
     <string name="into_album">Albumiin</string>
     <string name="share">Jaa</string>
     <string name="delete">Poista</string>
-    <string name="delete_why">Ne häviävät kaikilta perheessä. Tätä ei voi kumota.</string>
+    <string name="delete_why">Ne häviävät kaikilta perheessä.</string>
     <string name="new_album">Uusi albumi</string>
     <string name="new_album_what">Matka tai tilaisuus</string>
     <string name="album_name">Albumin nimi</string>

@@ -89,7 +89,7 @@
     <string name="into_album">В альбом</string>
     <string name="share">Поделиться</string>
     <string name="delete">Удалить</string>
-    <string name="delete_why">Они исчезнут у всех в семье. Это нельзя отменить.</string>
+    <string name="delete_why">Они исчезнут у всех в семье.</string>
     <string name="new_album">Новый альбом</string>
     <string name="new_album_what">Поездка или событие</string>
     <string name="album_name">Название альбома</string>

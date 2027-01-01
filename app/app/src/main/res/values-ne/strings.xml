@@ -89,7 +89,7 @@
     <string name="into_album">एल्बममा राख्नुहोस्</string>
     <string name="share">सेयर गर्नुहोस्</string>
     <string name="delete">मेटाउनुहोस्</string>
-    <string name="delete_why">यी परिवारका सबैका लागि हराउनेछन्। यसलाई फर्काउन सकिँदैन।</string>
+    <string name="delete_why">यी परिवारका सबैका लागि हराउनेछन्।</string>
     <string name="new_album">नयाँ एल्बम</string>
     <string name="new_album_what">यात्रा वा अवसर</string>
     <string name="album_name">एल्बमको नाम</string>

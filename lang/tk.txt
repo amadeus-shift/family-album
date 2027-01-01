@@ -86,7 +86,7 @@ select	Saýla
 into_album	Alboma
 share	Paýlaş
 delete	Poz
-delete_why	Olar maşgaladaky hemmeler üçin ýitýär. Muny yzyna gaýtaryp bolmaýar.
+delete_why	Olar maşgaladaky hemmeler üçin ýitýär.
 new_album	Täze albom
 new_album_what	Syýahat ýa-da waka
 album_name	Albomyň ady

@@ -324,6 +324,7 @@ Entschieden am 30.12.2026:
 - **Haupt-Admin** ist, wer die Familie gegründet hat. Er kann weitere Admins festlegen (siehe «Admins»).
 - Die Regeln im Netz prüfen das, nicht nur die Oberfläche.
 - Ein einzelnes Bild wird überall ausgeblendet, sein Platz bleibt belegt. Frei wird er erst, wenn das ganze Album gelöscht wird. Auch neue Mitglieder laden die ausgeblendeten Bilder verschlüsselt mit.
+- **Papierkorb für Bilder** (gewünscht am 02.01.2027): Gelöschte Bilder lassen sich 30 Tage lang zurückholen, mit allen Kommentaren, von denen, die sie löschen dürfen: wer sie hineingelegt hat und die Admins. Zusammen Gelöschtes kommt zusammen zurück.
 - **Ordnen dürfen alle Mitglieder** (entschieden am 30.12.2026), auch Bilder von anderen. Verschieben ist kein Löschen: Im alten Album verschwindet ein Bild erst, wenn es im neuen wirklich da ist. Das prüft jedes Gerät selbst.
 - **Offen (Technik):** Beim Verschieben wird ein Bild neu abgelegt. Wer es ursprünglich hineingelegt und wer kommentiert hat, muss dabei nachweisbar erhalten bleiben.
 - Nach einer Neuinstallation ohne anderes eigenes Gerät gilt man als neue Person; die alten Bilder kann dann nur noch ein Admin löschen.
@@ -339,6 +340,14 @@ Gewünscht am 30.12.2026. **Eine Person kann mehrere Geräte haben.** Name, Roll
 3. Auf den vorhandenen Geräten der Person springt die Frage auf: «Dein neues Gerät?» Erst nach dem Ja, mit Fingerabdruck oder Gerätesperre, kommt es hinein. Kein anderer kann das beantworten, auch kein Admin.
 4. Das vorhandene Gerät verpackt die Familienschlüssel für das neue. Im QR-Code steht kein Familienschlüssel.
 5. Die Familie sieht eine Karte: «Mama hat ein neues Gerät.»
+
+**Was einer Person gehört, ist auf allen ihren Geräten** (gewünscht am 02.01.2027):
+
+- **Familien und Gruppen** kommen von selbst auf jedes eigene Gerät, auch spätere. Gefragt wird nur beim ersten Mal. Mindestens eines der anderen Geräte muss dafür einmal gleichzeitig laufen.
+- **Gesehen ist gesehen:** neue Bilder, Kommentare, Karten und Mitteilungen.
+- **Gerät abmelden** gilt in allen Familien, die beide Geräte teilen. Wer es neu bestätigt, bekommt alles wieder.
+- **Nur auf diesem Gerät** bleiben Verlassen, «Vom Handy nehmen», Farben und Einstellungen. Was man hier wegnimmt, kommt hier nicht von selbst zurück.
+- Die Geräte reden darüber im Familien-Netz, verschlüsselt nur füreinander. Die Länge verrät nicht, wie viele Gruppen jemand hat. Die Einladung ist an das eine Gerät gebunden; andere Mitglieder können sie nicht benutzen.
 
 **Umzug:** derselbe Weg. Hat das neue Handy alles, fragt die App: «Altes Handy abmelden?» Vorher geht es nicht, damit kein Bild verloren geht. Abmelden löscht das Album auf dem alten Handy.
 

@@ -89,7 +89,7 @@
     <string name="into_album">Во албум</string>
     <string name="share">Сподели</string>
     <string name="delete">Избриши</string>
-    <string name="delete_why">Исчезнуваат за сите во семејството. Ова не може да се врати.</string>
+    <string name="delete_why">Исчезнуваат за сите во семејството.</string>
     <string name="new_album">Нов албум</string>
     <string name="new_album_what">Патување или пригода</string>
     <string name="album_name">Име на албумот</string>

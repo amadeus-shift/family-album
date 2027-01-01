@@ -86,7 +86,7 @@ select	Atlasīt
 into_album	Albumā
 share	Kopīgot
 delete	Dzēst
-delete_why	Tie pazudīs visiem ģimenē. To nevar atsaukt.
+delete_why	Tie pazudīs visiem ģimenē.
 new_album	Jauns albums
 new_album_what	Ceļojums vai notikums
 album_name	Albuma nosaukums

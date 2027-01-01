@@ -11,10 +11,11 @@ pub mod store;
 use engine::{now, Engine, State};
 use family_album_core::album::{self, Shown};
 use family_album_core::family::{self, Asking, News, Role, DAY};
+use family_album_core::own::{Offer, Own};
 use family_album_core::ticket::Ticket;
 use family_album_core::timeline::{timeline, Block, Photo};
 use family_album_core::{AlbumId, Hash};
-use std::collections::HashMap;
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::os::fd::FromRawFd;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
@@ -114,6 +115,14 @@ pub struct PictureView {
 pub struct SaidView {
     pub by: String,
     pub text: String,
+}
+
+/// What one person deleted in one go.
+#[derive(uniffi::Record)]
+pub struct BinView {
+    pub pictures: Vec<PictureView>,
+    /// Milliseconds since 1970.
+    pub deleted: i64,
 }
 
 #[derive(uniffi::Record)]
@@ -243,6 +252,8 @@ pub struct View {
     pub devices: Vec<DeviceView>,
     pub albums: Vec<AlbumView>,
     pub blocks: Vec<BlockView>,
+    /// Deleted pictures this person may bring back, the latest first.
+    pub bin: Vec<BinView>,
     pub news: Vec<NewsView>,
     pub takeover: Option<TakeoverView>,
     pub may_take_over: bool,
@@ -330,16 +341,31 @@ const OWN: &str = "own";
 pub struct Album {
     // Before the runtime, so that it is let go first.
     homes: Arc<RwLock<Homes>>,
-    conductor: net::Conductor,
     dir: PathBuf,
-    key: [u8; 32],
+    place: Arc<Place>,
     /// Only one family at a time comes or goes.
     moving: Arc<tokio::sync::Mutex<()>>,
     runtime: tokio::runtime::Runtime,
     listener: Arc<dyn Listener>,
     pace: Arc<AtomicU64>,
     awake: Arc<tokio::sync::Notify>,
+}
+
+/// Where further families come to.
+struct Place {
+    conductor: net::Conductor,
+    dir: PathBuf,
+    key: [u8; 32],
     held: AtomicBool,
+}
+
+impl Place {
+    async fn new_home(&self) -> Result<Arc<Home>> {
+        let dir = format!("{OWN}-{}", now());
+        let engine = Engine::start(self.conductor.clone(), &self.dir.join(&dir), self.key).await?;
+        engine.hold(self.held.load(Ordering::Relaxed)).await?;
+        Ok(Arc::new(Home { dir, engine: Arc::new(engine), pictures: Default::default() }))
+    }
 }
 
 #[uniffi::export]
@@ -364,17 +390,17 @@ impl Album {
         let homes = Arc::new(RwLock::new(homes));
         let (pace, awake) = (Arc::new(AtomicU64::new(1000)), Arc::new(tokio::sync::Notify::new()));
         let moving: Arc<tokio::sync::Mutex<()>> = Default::default();
+        let place = Arc::new(Place { conductor, dir: dir.clone(), key, held: Default::default() });
+        let mut company = Company::new(&dir, key)?;
         let album = Arc::new(Self {
             homes: homes.clone(),
-            conductor,
             dir: dir.clone(),
-            key,
+            place: place.clone(),
             moving: moving.clone(),
             runtime,
             listener: listener.clone(),
             pace: pace.clone(),
             awake: awake.clone(),
-            held: Default::default(),
         });
         album.runtime.spawn(async move {
             loop {
@@ -396,6 +422,10 @@ impl Album {
                         Ok(gone) => changed |= gone,
                         Err(e) => tracing::warn!("leaving failed: {e}"),
                     }
+                }
+                match company.keep(&homes, &place, &moving).await {
+                    Ok(new) => changed |= new,
+                    Err(e) => tracing::warn!("own devices: {e}"),
                 }
                 if changed {
                     listener.changed();
@@ -424,7 +454,7 @@ impl Album {
 
     /// Holds back all albums; what is here stays readable.
     pub fn hold(&self, hold: bool) -> Result<()> {
-        self.held.store(hold, Ordering::Relaxed);
+        self.place.held.store(hold, Ordering::Relaxed);
         for home in self.all() {
             self.runtime.block_on(home.engine.hold(hold))?;
         }
@@ -581,7 +611,19 @@ impl Album {
 
     pub fn remove_device(&self, device: i64) -> Result<()> {
         let device = self.home().engine.see(|s| s.family.devices.keys().find(|d| id(*d) == device).copied());
-        self.run(self.home().engine.remove_device(device.ok_or_else(|| fail("no such device"))?))
+        let (home, device) = (self.home(), device.ok_or_else(|| fail("no such device"))?);
+        let which = home.engine.see(|s| s.own.get(&device).map(|own| own.id));
+        self.run(async {
+            home.engine.remove_device(device).await?;
+            // Whoever finds a lost phone must not stay in the other families either.
+            for other in self.all().iter().filter(|h| h.dir != home.dir && h.inside()) {
+                let there = other.engine.see(|s| s.others().find(|(_, own)| Some(own.id) == which).map(|(a, _)| *a));
+                if let Some(there) = there {
+                    other.engine.remove_device(there).await?;
+                }
+            }
+            Ok(())
+        })
     }
 
     pub fn set_admin(&self, person: i64, on: bool) -> Result<()> {
@@ -677,7 +719,7 @@ impl Album {
         let seen = engine.see(|s| s.album(&album).and_then(|a| a.texts.get(&day)?.last().map(|t| text_mark(&album, day, t.time))));
         if let Some(seen) = seen {
             engine.note(|s| {
-                s.seen_texts.insert(seen);
+                s.looked.texts.insert(engine::short(&seen));
             })?;
             self.listener.changed();
         }
@@ -711,6 +753,12 @@ impl Album {
     pub fn delete(&self, picture: i64) -> Result<()> {
         let (engine, album, picture) = self.picture(picture)?;
         self.run(engine.say_in(&album, album::Fact::Delete { picture })).map(|_| ())
+    }
+
+    /// Out of the bin again, with everything that was said about it.
+    pub fn restore(&self, picture: i64) -> Result<()> {
+        let (engine, album, picture) = self.picture(picture)?;
+        self.run(engine.say_in(&album, album::Fact::Restore { picture })).map(|_| ())
     }
 
     pub fn set_cover(&self, picture: i64) -> Result<()> {
@@ -794,7 +842,7 @@ impl Album {
 
     /// What is new until now has been looked at.
     pub fn seen(&self) -> Result<()> {
-        self.home().engine.note(|s| s.seen = now())?;
+        self.home().engine.look()?;
         self.listener.changed();
         Ok(())
     }
@@ -831,10 +879,7 @@ impl Album {
         if let Some(home) = [self.home()].into_iter().chain(self.all()).find(|h| h.id() == 0) {
             return Ok(home);
         }
-        let dir = format!("{OWN}-{}", now());
-        let engine = Engine::start(self.conductor.clone(), &self.dir.join(&dir), self.key).await?;
-        engine.hold(self.held.load(Ordering::Relaxed)).await?;
-        Ok(Arc::new(Home { dir, engine: Arc::new(engine), pictures: Default::default() }))
+        self.place.new_home().await
     }
 
     /// If this one is being shown, something else takes its place.
@@ -932,6 +977,117 @@ async fn clear(homes: &RwLock<Homes>, dir: &Path, home: &Arc<Home>) -> Result<()
     std::fs::remove_dir_all(dir.join(&home.dir)).map_err(fail)
 }
 
+/// Keeps the devices of this person together: a family on one of them comes to all, and what was
+/// looked at on one is not new on another.
+struct Company {
+    store: store::Store,
+    mine: store::Mine,
+}
+
+impl Company {
+    fn new(dir: &Path, key: [u8; 32]) -> Result<Self> {
+        let store = store::Store::new(dir, key)?;
+        let mut mine: store::Mine = store.read("mine")?;
+        if mine.id == [0; 16] {
+            mine.id = family_album_core::original::random().map_err(fail)?;
+            store.write("mine", &mine)?;
+        }
+        Ok(Self { store, mine })
+    }
+
+    async fn keep(&mut self, homes: &RwLock<Homes>, place: &Place, moving: &tokio::sync::Mutex<()>) -> Result<bool> {
+        let _moving = moving.lock().await;
+        let all = homes.read().unwrap().all.clone();
+        let seed = |h: &Arc<Home>| h.engine.see(|s| s.saved.family.as_ref().map(|f| f.seed));
+        let mut had = self.mine.had.clone();
+        had.extend(all.iter().filter(|h| h.engine.see(|s| s.saved.waiting.is_none())).filter_map(seed));
+        // A device that was taken out and is confirmed anew gets everything again.
+        all.iter().filter(|h| h.engine.see(State::put_out)).filter_map(seed).for_each(|seed| {
+            had.remove(&seed);
+        });
+        if had != self.mine.had {
+            self.mine.had = had;
+            self.store.write("mine", &self.mine)?;
+        }
+        let inside: Vec<_> = all.iter().filter(|h| h.inside()).collect();
+        let (mut offers, mut told): (Vec<Offer>, Vec<(Offer, String)>) = Default::default();
+        let mut devices: BTreeMap<[u8; 16], BTreeSet<[u8; 32]>> = BTreeMap::new();
+        for home in &inside {
+            home.engine.see(|s| {
+                let me = s.me().map(|me| name(s, &me)).unwrap_or_default();
+                offers.extend(s.own.iter().filter(|(a, _)| Some(**a) == s.device()).flat_map(|(_, own)| own.offers.clone()));
+                for (_, own) in s.others().filter(|(_, own)| own.id != self.mine.id) {
+                    devices.entry(own.id).or_default().extend(&own.had);
+                    told.extend(own.offers.iter().map(|o| (o.clone(), me.clone())));
+                }
+            });
+        }
+        let mut changed = false;
+        if devices.is_empty() && !all.iter().any(|h| h.engine.see(|s| s.saved.waiting.as_ref().is_some_and(|w| w.token.is_some()))) {
+            return self.tell(&inside, &[]).await;
+        }
+
+        // What others offer to this device.
+        for (offer, name) in told.iter().filter(|(o, _)| o.to == self.mine.id) {
+            let Some(ticket) = offer.ticket().filter(|t| !self.mine.had.contains(&t.network)) else { continue };
+            let here = homes.read().unwrap().all.iter().find(|h| seed(h) == Some(ticket.network)).cloned();
+            let home = match here {
+                Some(home) if home.engine.see(State::put_out) => home,
+                Some(_) => continue,
+                None => place.new_home().await?,
+            };
+            home.engine.join_with(&ticket, name, Some(offer.token.clone())).await?;
+            let mut homes = homes.write().unwrap();
+            if homes.all.iter().all(|h| h.dir != home.dir) {
+                homes.all.push(home);
+            }
+            paint(&homes.all);
+        }
+        // Whoever offered it may have left that family meanwhile. Somebody else can offer it then.
+        for home in &all {
+            let Some(token) = home.engine.see(|s| s.saved.waiting.as_ref().and_then(|w| w.token.clone())) else { continue };
+            if !told.iter().any(|(o, _)| o.token == token) {
+                clear(homes, &place.dir, home).await?;
+            }
+        }
+
+        // What this device offers to others, as long as they do not have it.
+        let mut mine: Vec<Offer> = Vec::new();
+        for home in inside.iter().filter(|h| h.engine.see(|s| s.ends().is_none())) {
+            let Some(seed) = seed(home) else { continue };
+            for (to, _) in devices.iter().filter(|(_, had)| !had.contains(&seed)) {
+                let before = offers.iter().find(|o| o.to == *to && o.ticket().is_some_and(|t| t.network == seed));
+                mine.push(match before {
+                    Some(offer) => offer.clone(),
+                    None => home.engine.offer(*to).await?,
+                });
+            }
+        }
+        changed |= self.tell(&inside, &mine).await?;
+
+        // Any device of this person may open the door, also for what another one has offered.
+        offers.extend(told.into_iter().map(|(o, _)| o));
+        for home in &inside {
+            changed |= home.engine.let_own_in(&offers).await?;
+        }
+        Ok(changed)
+    }
+
+    async fn tell(&self, inside: &[&Arc<Home>], offers: &[Offer]) -> Result<bool> {
+        let mut changed = false;
+        for home in inside {
+            let own = home.engine.see(|s| {
+                let here: BTreeSet<[u8; 16]> = s.others().map(|(_, own)| own.id).collect();
+                let mut seen = s.saved.looked.clone();
+                seen.visited = s.saved.visited;
+                Own { id: self.mine.id, had: self.mine.had.clone(), offers: offers.iter().filter(|o| here.contains(&o.to)).cloned().collect(), seen }
+            });
+            changed |= home.engine.tell_own(own).await?;
+        }
+        Ok(changed)
+    }
+}
+
 fn places(dir: &Path) -> Result<Vec<String>> {
     let mut all: Vec<String> = match std::fs::read_dir(dir) {
         Ok(entries) => entries.flatten().filter_map(|e| e.file_name().into_string().ok()).filter(|n| n == OWN || n.starts_with("own-")).collect(),
@@ -979,13 +1135,17 @@ fn place(s: &State) -> Where {
 
 /// What to know about a family without opening it. None if there is none.
 fn family_view(s: &State) -> Option<FamilyView> {
+    // Comes from another device of this person and needs nobody's attention until it is there.
+    if s.saved.waiting.as_ref().is_some_and(|w| w.token.is_some()) {
+        return None;
+    }
     let here = place(s);
     let me = s.me().unwrap_or_default();
     let (waiting, removed) = (matches!(here, Where::Waiting { .. }), matches!(here, Where::Removed));
     let leaving = s.saved.leaving.is_some();
     let quiet = waiting || removed || leaving;
     let family = &s.family;
-    let arrived = || family.albums.values().filter(|a| a.deleted.is_none()).any(|a| s.album(&a.id).is_some_and(|c| c.pictures.iter().any(|(hash, p)| p.by != me && s.arrived(&a.id, hash) > s.saved.seen)));
+    let arrived = || family.albums.values().filter(|a| a.deleted.is_none()).any(|a| s.album(&a.id).is_some_and(|c| c.pictures.iter().any(|(hash, p)| p.by != me && s.is_new(&a.id, hash, &p.by, p.since))));
     Some(FamilyView {
         id: id(&s.saved.family.as_ref()?.seed),
         name: s.saved.waiting.as_ref().map_or_else(|| family.name.clone(), |w| w.family.clone()),
@@ -997,7 +1157,7 @@ fn family_view(s: &State) -> Option<FamilyView> {
         shade: s.saved.shade.unwrap_or(0),
         ends: s.ends(),
         only_here: s.only_here() as u32,
-        fresh: !quiet && !s.saved.visited,
+        fresh: !quiet && !s.visited(),
         news: !quiet && arrived(),
         asking: if quiet { vec![] } else { s.asking().map(|a| asking(s, a)).collect() },
         takeover: family.takeover.as_ref().filter(|_| !leaving && family.people.get(&me).is_some_and(|p| p.role == Role::Head)).map(|t| name(s, &t.by)),
@@ -1009,7 +1169,7 @@ fn said(s: &State, me: &Hash) -> Vec<NewsOfComment> {
     // What was said before this person came is not news.
     let since = s.family.people.get(me).map_or(0, |p| p.since).max(s.saved.seen);
     let albums = s.family.albums.values().filter(|a| a.deleted.is_none()).filter_map(|a| Some((a.id, s.album(&a.id)?)));
-    let comments = albums.flat_map(|(album, c)| c.comments.iter().map(move |c| (s.arrived(&album, &c.hash), c)));
+    let comments = albums.flat_map(|(album, c)| c.comments.iter().filter(move |c| s.is_new(&album, &c.hash, &c.by, c.time)).map(move |c| (s.arrived(&album, &c.hash), c)));
     let mut new: Vec<_> = comments.filter(|(at, c)| *at > since && c.by != *me && !c.moved && c.time > s.family.people.get(me).map_or(0, |p| p.since)).collect();
     new.sort_by_key(|(at, c)| (*at, c.time));
     let few = new.len().saturating_sub(5);
@@ -1061,11 +1221,23 @@ fn view(s: &State) -> (View, Index) {
     let mut said: HashMap<Hash, &album::Comment> = HashMap::new();
     for (album, comment) in family.albums.keys().filter_map(|a| Some((a, s.album(a)?))).flat_map(|(id, a)| a.comments.iter().map(move |c| (id, c))) {
         *comments.entry(comment.picture).or_default() += 1;
-        if comment.by != my && s.arrived(album, &comment.hash) > s.saved.seen {
+        if comment.by != my && s.is_new(album, &comment.hash, &comment.by, comment.time) {
             said.insert(comment.picture, comment);
         }
     }
     let admin = family.admin(&my);
+    let mut gone: Vec<(&Hash, i64, u64)> = Vec::new();
+    for album in family.albums.values().filter(|a| a.deleted.is_none()) {
+        for (hash, binned) in s.album(&album.id).into_iter().flat_map(|a| &a.bin) {
+            if (admin || binned.shown.by == my) && now() < binned.time + family::BIN {
+                let short = id(hash);
+                index.insert(short, (album.id, *hash));
+                shown.insert(short as u64, (album.id, *hash, &binned.shown));
+                gone.push((&binned.by, binned.time, short as u64));
+            }
+        }
+    }
+    gone.sort_unstable();
     let picture = |short: u64| {
         let (album, hash, p) = &shown[&short];
         PictureView {
@@ -1079,7 +1251,7 @@ fn view(s: &State) -> (View, Index) {
             video_seconds: p.picture.video_seconds,
             mime: p.picture.mime.clone(),
             comments: comments.get(hash).copied().unwrap_or(0),
-            new: p.by != my && s.arrived(album, hash) > s.saved.seen,
+            new: p.by != my && s.is_new(album, hash, &p.by, p.since),
             said: said.get(hash).map(|c| SaidView { by: name(s, &c.by), text: c.text.clone() }),
         }
     };
@@ -1090,6 +1262,12 @@ fn view(s: &State) -> (View, Index) {
             Block::Trip { album, days, .. } => BlockView { album: Some(album as i64), pictures: days.into_iter().flat_map(|d| d.photos).map(picture).collect() },
         })
         .collect();
+    const AT_ONCE: i64 = 30_000_000;
+    let mut bin: Vec<BinView> = gone
+        .chunk_by(|a, b| a.0 == b.0 && b.1 - a.1 < AT_ONCE)
+        .map(|all| BinView { pictures: all.iter().map(|(_, _, short)| picture(*short)).collect(), deleted: all[0].1 / 1000 })
+        .collect();
+    bin.sort_by_key(|b| std::cmp::Reverse(b.deleted));
     let missing = |person: &Hash| -> u32 {
         // What this device has it knows at once; the others tell. Nobody misses a picture that lies on their tablet.
         let got = |c: &album::Contents, p: &Hash| *person == my && s.saved.complete.contains(p) || c.got.get(p).is_some_and(|who| who.contains(person));
@@ -1123,7 +1301,7 @@ fn view(s: &State) -> (View, Index) {
         .collect();
     devices.sort_by_key(|d| (!d.this, d.since));
     let albums = family.albums.values().map(|a| album_view(s, a, &my)).collect();
-    let news = family.news.iter().filter(|(time, _)| *time > s.saved.seen).filter_map(|(_, news)| match news {
+    let news = family.news.iter().filter(|(time, _)| s.is_news(*time)).filter_map(|(_, news)| match news {
         News::Joined(p) if *p != my => Some(NewsView::Joined { name: name(s, p), invited_by: family.people.get(p).and_then(|p| p.invited_by).map(|by| name(s, &by)) }),
         News::NewDevice(p) if *p != my => Some(NewsView::NewDevice { name: name(s, p) }),
         News::Removed { person, by } if *by != my => Some(NewsView::Removed { name: name(s, person), by: name(s, by) }),
@@ -1141,6 +1319,7 @@ fn view(s: &State) -> (View, Index) {
         devices,
         albums,
         blocks,
+        bin,
         news: news.collect(),
         takeover: family.takeover.as_ref().map(|t| TakeoverView { by: name(s, &t.by), days_left: ((t.effective - now()) / DAY).max(0) as u32 }),
         may_take_over: family.may_take_over(&my, now()),
@@ -1153,7 +1332,7 @@ fn album_view(s: &State, a: &family::Album, my: &Hash) -> AlbumView {
     let texts = contents.into_iter().flat_map(|c| &c.texts).filter_map(|(day, versions)| {
         let last = versions.last()?;
         let mine = versions.iter().rev().find(|t| t.by == *my);
-        let changed = last.by != *my && !s.saved.seen_texts.contains(&text_mark(&a.id, *day, last.time));
+        let changed = last.by != *my && !s.saved.seen_texts.contains(&text_mark(&a.id, *day, last.time)) && s.text_is_new(engine::short(&text_mark(&a.id, *day, last.time)));
         Some(TextView { day: *day, text: last.text.clone(), by: name(s, &last.by), before: mine.filter(|m| changed && m.text != last.text).map(|m| m.text.clone()) })
     });
     let place = s.saved.albums.get(&a.id);

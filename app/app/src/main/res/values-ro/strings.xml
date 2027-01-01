@@ -89,7 +89,7 @@
     <string name="into_album">În album</string>
     <string name="share">Distribuie</string>
     <string name="delete">Șterge</string>
-    <string name="delete_why">Dispar pentru toți din familie. Acest lucru nu poate fi anulat.</string>
+    <string name="delete_why">Dispar pentru toți din familie.</string>
     <string name="new_album">Album nou</string>
     <string name="new_album_what">Călătorie sau ocazie</string>
     <string name="album_name">Numele albumului</string>

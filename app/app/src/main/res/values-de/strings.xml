@@ -87,7 +87,7 @@
     <string name="into_album">In Album</string>
     <string name="share">Teilen</string>
     <string name="delete">Löschen</string>
-    <string name="delete_why">Sie verschwinden bei allen in der Familie. Das lässt sich nicht rückgängig machen.</string>
+    <string name="delete_why">Sie verschwinden bei allen in der Familie.</string>
     <string name="new_album">Neues Album</string>
     <string name="new_album_what">Reise oder Anlass</string>
     <string name="album_name">Name des Albums</string>

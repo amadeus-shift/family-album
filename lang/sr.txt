@@ -86,7 +86,7 @@ select	Изабери
 into_album	У албум
 share	Дели
 delete	Избриши
-delete_why	Нестају свима у породици. Ово не може да се опозове.
+delete_why	Нестају свима у породици.
 new_album	Нови албум
 new_album_what	Путовање или прилика
 album_name	Назив албума

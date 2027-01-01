@@ -86,7 +86,7 @@ select	Vybrať
 into_album	Do albumu
 share	Zdieľať
 delete	Odstrániť
-delete_why	Zmiznú všetkým v rodine. Nedá sa to vrátiť späť.
+delete_why	Zmiznú všetkým v rodine.
 new_album	Nový album
 new_album_what	Výlet alebo udalosť
 album_name	Názov albumu

@@ -86,7 +86,7 @@ select	Избери
 into_album	Во албум
 share	Сподели
 delete	Избриши
-delete_why	Исчезнуваат за сите во семејството. Ова не може да се врати.
+delete_why	Исчезнуваат за сите во семејството.
 new_album	Нов албум
 new_album_what	Патување или пригода
 album_name	Име на албумот

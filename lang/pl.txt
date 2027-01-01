@@ -86,7 +86,7 @@ select	Zaznacz
 into_album	Do albumu
 share	Udostępnij
 delete	Usuń
-delete_why	Znikną u wszystkich w rodzinie. Tego nie można cofnąć.
+delete_why	Znikną u wszystkich w rodzinie.
 new_album	Nowy album
 new_album_what	Podróż lub okazja
 album_name	Nazwa albumu

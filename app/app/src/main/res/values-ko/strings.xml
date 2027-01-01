@@ -89,7 +89,7 @@
     <string name="into_album">앨범에 넣기</string>
     <string name="share">공유</string>
     <string name="delete">삭제</string>
-    <string name="delete_why">가족 모두에게서 사라져요. 되돌릴 수 없어요.</string>
+    <string name="delete_why">가족 모두에게서 사라져요.</string>
     <string name="new_album">새 앨범</string>
     <string name="new_album_what">여행이나 행사</string>
     <string name="album_name">앨범 이름</string>

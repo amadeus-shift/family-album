@@ -89,7 +89,7 @@
     <string name="into_album">إلى ألبوم</string>
     <string name="share">مشاركة</string>
     <string name="delete">حذف</string>
-    <string name="delete_why">ستختفي لدى كل أفراد العائلة. لا يمكن التراجع.</string>
+    <string name="delete_why">ستختفي لدى كل أفراد العائلة.</string>
     <string name="new_album">ألبوم جديد</string>
     <string name="new_album_what">رحلة أو مناسبة</string>
     <string name="album_name">اسم الألبوم</string>

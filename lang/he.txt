@@ -86,7 +86,7 @@ select	בחירה
 into_album	לאלבום
 share	שיתוף
 delete	מחיקה
-delete_why	הן ייעלמו אצל כל המשפחה. אי אפשר לבטל את זה.
+delete_why	הן ייעלמו אצל כל המשפחה.
 new_album	אלבום חדש
 new_album_what	טיול או אירוע
 album_name	שם האלבום

@@ -89,7 +89,7 @@
     <string name="into_album">Albumba</string>
     <string name="share">Megosztás</string>
     <string name="delete">Törlés</string>
-    <string name="delete_why">Eltűnnek mindenkinél a családban. Ezt nem lehet visszavonni.</string>
+    <string name="delete_why">Eltűnnek mindenkinél a családban.</string>
     <string name="new_album">Új album</string>
     <string name="new_album_what">Utazás vagy alkalom</string>
     <string name="album_name">Az album neve</string>

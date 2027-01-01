@@ -89,7 +89,7 @@
     <string name="into_album">ඇල්බමයට</string>
     <string name="share">බෙදාගන්න</string>
     <string name="delete">මකන්න</string>
-    <string name="delete_why">ඒවා පවුලේ සැමටම නැති වී යයි. මෙය ආපසු හැරවිය නොහැක.</string>
+    <string name="delete_why">ඒවා පවුලේ සැමටම නැති වී යයි.</string>
     <string name="new_album">නව ඇල්බමය</string>
     <string name="new_album_what">චාරිකාවක් හෝ අවස්ථාවක්</string>
     <string name="album_name">ඇල්බමයේ නම</string>

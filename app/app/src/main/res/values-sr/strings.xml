@@ -89,7 +89,7 @@
     <string name="into_album">У албум</string>
     <string name="share">Дели</string>
     <string name="delete">Избриши</string>
-    <string name="delete_why">Нестају свима у породици. Ово не може да се опозове.</string>
+    <string name="delete_why">Нестају свима у породици.</string>
     <string name="new_album">Нови албум</string>
     <string name="new_album_what">Путовање или прилика</string>
     <string name="album_name">Назив албума</string>

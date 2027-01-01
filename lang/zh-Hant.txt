@@ -86,7 +86,7 @@ select	選取
 into_album	放入相簿
 share	分享
 delete	刪除
-delete_why	全家人那裡都會消失，而且無法復原。
+delete_why	全家人那裡都會消失。
 new_album	新增相簿
 new_album_what	旅行或活動
 album_name	相簿名稱

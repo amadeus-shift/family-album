@@ -89,7 +89,7 @@
     <string name="into_album">Í albúm</string>
     <string name="share">Deila</string>
     <string name="delete">Eyða</string>
-    <string name="delete_why">Þær hverfa hjá öllum í fjölskyldunni. Ekki er hægt að afturkalla þetta.</string>
+    <string name="delete_why">Þær hverfa hjá öllum í fjölskyldunni.</string>
     <string name="new_album">Nýtt albúm</string>
     <string name="new_album_what">Ferð eða tilefni</string>
     <string name="album_name">Heiti albúmsins</string>

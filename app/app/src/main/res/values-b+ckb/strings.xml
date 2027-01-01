@@ -89,7 +89,7 @@
     <string name="into_album">بۆ ناو ئەلبووم</string>
     <string name="share">هاوبەشی پێبکە</string>
     <string name="delete">سڕینەوە</string>
-    <string name="delete_why">بۆ هەموو کەسێکی خێزان نامێنن. ئەمە ناگەڕێتەوە.</string>
+    <string name="delete_why">بۆ هەموو کەسێکی خێزان نامێنن.</string>
     <string name="new_album">ئەلبوومی نوێ</string>
     <string name="new_album_what">گەشت یان بۆنە</string>
     <string name="album_name">ناوی ئەلبووم</string>

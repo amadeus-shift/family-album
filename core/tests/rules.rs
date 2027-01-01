@@ -63,8 +63,8 @@ impl Log {
     fn ask(&mut self, inviter: Agent, new: Agent, own: bool, time: i64) -> Hash {
         let mut id = [0; 16];
         id[0] = self.0.len() as u8;
-        self.fact(inviter, time, Fact::Invite { id, own });
-        self.say(new, time + 1, Said::Request { invite: id, request: Request { name: format!("P{}", new[0]), keys: public() } })
+        self.fact(inviter, time, Fact::Invite { id, own, quiet: false });
+        self.say(new, time + 1, Said::Request { invite: id, request: Request { name: format!("P{}", new[0]), keys: public(), proof: Default::default() } })
     }
 
     fn confirm(&mut self, by: Agent, member: Agent, request: Hash, own: bool, time: i64) {
@@ -556,4 +556,78 @@ fn leaving_says_what_one_had_said() {
     let family = log.see(100);
     assert!(!family.active(&PAPA) && family.left(&PAPA));
     assert_eq!(family.albums[&[7; 16]].title, "Ticino");
+}
+
+/// Everybody in the family can read a quiet invitation. Only the device it was made for may use it.
+#[test]
+fn a_quiet_invitation_fits_one_device_only() {
+    use family_album_core::keys::InviteSecret;
+    use family_album_core::own::{proof, Offer};
+    use family_album_core::ticket::Ticket;
+    let (id, token) = ([5; 16], InviteSecret([6; 32]));
+    let ticket = |invite| Ticket { network: [1; 32], founder: MAMA, invite, secret: InviteSecret([2; 32]), own: true, pictures: 0, bytes: 0, family: "Wandern".into(), invited_by: "Mama".into() };
+    let offer = Offer { to: [1; 16], code: ticket(id).code(), token: token.clone() };
+    let mut log = Log::founded();
+    log.fact(MAMA, 1, Fact::Invite { id, own: true, quiet: true });
+    let seen = proof(&token, &NOAH).unwrap();
+    for (device, shown) in [(NOAH, seen.clone()), (PAPA, seen), (LINA, Default::default())] {
+        log.say(device, 2, Said::Request { invite: id, request: Request { name: "Tablet".into(), keys: public(), proof: shown } });
+    }
+    let family = Family::replay(MAMA, FIRST, log.0.clone(), 20 * 60_000_000);
+    let fits: Vec<Agent> = family.asking.iter().filter(|a| offer.fits(a)).map(|a| a.device).collect();
+    assert_eq!((family.asking.len(), fits), (3, vec![NOAH]), "also long after ten minutes");
+    let other = Offer { code: ticket([8; 16]).code(), ..offer };
+    assert!(!family.asking.iter().any(|a| other.fits(a)));
+    // An ordinary invitation is never answered without a person.
+    log.0[1].said = Said::Fact(Fact::Invite { id, own: true, quiet: false });
+    let family = Family::replay(MAMA, FIRST, log.0, 3);
+    let open = Offer { to: [1; 16], code: ticket(id).code(), token };
+    assert!(family.asking.len() == 3 && !family.asking.iter().any(|a| open.fits(a)));
+}
+
+#[test]
+fn own_devices_understand_each_other_and_nobody_else() {
+    use family_album_core::keys::DeviceSecret;
+    use family_album_core::own::Own;
+    let (phone, papa) = (DeviceSecret::generate().unwrap(), DeviceSecret::generate().unwrap());
+    let lengths: Vec<usize> = [0u8, 3].iter().map(|n| {
+        let own = Own { id: [1; 16], had: (0..*n).map(|i| [i; 32]).collect(), offers: vec![], seen: Default::default() };
+        let sealed = own.seal([(&MAMA, &phone.public())].into_iter()).unwrap();
+        assert_eq!(Own::open(&sealed, &MAMA, &phone), Some(own));
+        assert!(Own::open(&sealed, &MAMA, &papa).is_none() && Own::open(&sealed, &PAPA, &papa).is_none());
+        sealed[0].1.len()
+    }).collect();
+    assert!(lengths[0].abs_diff(lengths[1]) < 8, "the length says nothing: {lengths:?}");
+}
+
+#[test]
+fn a_deleted_picture_comes_back_from_the_bin() {
+    let mut log = Log::three();
+    log.fact(MAMA, 20, Fact::Album { id: [7; 16], network: [8; 32], title: "Tessin".into(), year: None });
+    for (device, seat) in [(MAMA, 11), (PAPA, 12), (LINA, 13)] {
+        log.sit(device, 21, seat);
+    }
+    let family = log.see(2000);
+    let item = |n: u8, seat: u8, time: i64, fact| album::Item { hash: [n; 32], author: seat_of(seat), time, fact };
+    let (one, day) = ([1; 32], 24 * 60 * 60_000_000i64);
+    let base = || vec![
+        item(1, 12, 100, album::Fact::Picture(picture(1).into())),
+        item(2, 13, 101, album::Fact::Comment { picture: one, text: "schön".into(), origin: None, answers: None, signed: None }),
+        item(3, 12, 102, album::Fact::Delete { picture: one }),
+    ];
+    let with = |more: Vec<album::Item>| {
+        let mut items = base();
+        items.extend(more);
+        let all = Contents::replay(&family, items.clone());
+        items.reverse();
+        assert_eq!(Contents::replay(&family, items), all);
+        (all.pictures.len(), all.bin.len(), all.comments.len())
+    };
+    let back = |n, seat, time| item(n, seat, time, album::Fact::Restore { picture: one });
+    assert_eq!(with(vec![]), (0, 1, 0));
+    assert_eq!(with(vec![back(4, 13, 103)]), (0, 1, 0), "not hers");
+    assert_eq!(with(vec![back(4, 12, 103)]), (1, 0, 1), "his own, and what was said about it");
+    assert_eq!(with(vec![back(4, 11, 103)]), (1, 0, 1), "an admin");
+    assert_eq!(with(vec![back(4, 12, 103), item(5, 11, 104, album::Fact::Delete { picture: one })]), (0, 1, 0), "and gone again");
+    assert_eq!(with(vec![back(4, 12, 102 + 30 * day)]), (0, 1, 0), "too late");
 }

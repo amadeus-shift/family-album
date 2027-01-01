@@ -89,7 +89,7 @@
     <string name="into_album">Kwenye albamu</string>
     <string name="share">Shiriki</string>
     <string name="delete">Futa</string>
-    <string name="delete_why">Zitatoweka kwa kila mtu katika familia. Hili haliwezi kutenduliwa.</string>
+    <string name="delete_why">Zitatoweka kwa kila mtu katika familia.</string>
     <string name="new_album">Albamu mpya</string>
     <string name="new_album_what">Safari au tukio</string>
     <string name="album_name">Jina la albamu</string>
