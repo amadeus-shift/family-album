@@ -126,7 +126,7 @@ people	Մարդիկ
 years	Տարիներ
 kind	Տեսակ
 nothing_found	Ոչինչ չի գտնվել
-p_new_comments.one	Նոր մեկնաբանություն
+p_new_comments.one	%d նոր մեկնաբանություն
 p_new_comments.other	%d նոր մեկնաբանություն
 new_pictures	Նորություն
 settings	Կարգավորումներ
@@ -240,7 +240,7 @@ p_gone_in.one	Վերջնականապես կանհետանա %1$d օրից
 p_gone_in.other	Վերջնականապես կանհետանա %1$d օրից
 p_pages.one	%1$d էջ · A4 · օր առ օր
 p_pages.other	%1$d էջ · A4 · օր առ օր
-p_adding.one	Ավելացվում է
+p_adding.one	Ավելացվել է %1$d / %2$d
 p_adding.other	Ավելացվել է %1$d / %2$d
 p_not_added.one	%1$d ֆայլ չհաջողվեց ավելացնել
 p_not_added.other	%1$d ֆայլ չհաջողվեց ավելացնել
@@ -291,7 +291,7 @@ react	Արձագանքել %1$s
 to_gallery	Պահել պատկերասրահում
 in_gallery	Պահվեց պատկերասրահում
 saving	%1$d / %2$d՝ պատկերասրահ
-p_not_in_gallery.one	Մեկ նկար դեռ ամբողջությամբ չի հասել
+p_not_in_gallery.one	%d նկար դեռ ամբողջությամբ չի հասել
 p_not_in_gallery.other	%d նկար դեռ ամբողջությամբ չի հասել
 arriving	Նկարները գալիս են
 leave	Դուրս գալ «%1$s»-ից

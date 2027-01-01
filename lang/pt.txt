@@ -251,7 +251,7 @@ p_gone_in.other	Apagado de vez em %1$d dias
 p_pages.one	%1$d página · A4 · dia a dia
 p_pages.many	%1$d páginas · A4 · dia a dia
 p_pages.other	%1$d páginas · A4 · dia a dia
-p_adding.one	Adicionando
+p_adding.one	Adicionados %1$d de %2$d
 p_adding.many	Adicionados %1$d de %2$d
 p_adding.other	Adicionados %1$d de %2$d
 p_not_added.one	%1$d arquivo falhou

@@ -130,7 +130,7 @@
     <string name="kind">Տեսակ</string>
     <string name="nothing_found">Ոչինչ չի գտնվել</string>
     <plurals name="new_comments">
-        <item quantity="one">Նոր մեկնաբանություն</item>
+        <item quantity="one">%d նոր մեկնաբանություն</item>
         <item quantity="other">%d նոր մեկնաբանություն</item>
     </plurals>
     <string name="new_pictures">Նորություն</string>
@@ -266,7 +266,7 @@
         <item quantity="other">%1$d էջ · A4 · օր առ օր</item>
     </plurals>
     <plurals name="adding">
-        <item quantity="one">Ավելացվում է</item>
+        <item quantity="one">Ավելացվել է %1$d / %2$d</item>
         <item quantity="other">Ավելացվել է %1$d / %2$d</item>
     </plurals>
     <plurals name="not_added">
@@ -331,7 +331,7 @@
     <string name="in_gallery">Պահվեց պատկերասրահում</string>
     <string name="saving">%1$d / %2$d՝ պատկերասրահ</string>
     <plurals name="not_in_gallery">
-        <item quantity="one">Մեկ նկար դեռ ամբողջությամբ չի հասել</item>
+        <item quantity="one">%d նկար դեռ ամբողջությամբ չի հասել</item>
         <item quantity="other">%d նկար դեռ ամբողջությամբ չի հասել</item>
     </plurals>
     <string name="arriving">Նկարները գալիս են</string>

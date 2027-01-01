@@ -130,7 +130,7 @@
     <string name="kind">प्रकार</string>
     <string name="nothing_found">कुछ नहीं मिला</string>
     <plurals name="new_comments">
-        <item quantity="one">नई टिप्पणी</item>
+        <item quantity="one">%d नई टिप्पणी</item>
         <item quantity="other">%d नई टिप्पणियाँ</item>
     </plurals>
     <string name="new_pictures">यहाँ नया</string>
@@ -266,7 +266,7 @@
         <item quantity="other">%1$d पन्ने · A4 · दिन-ब-दिन</item>
     </plurals>
     <plurals name="adding">
-        <item quantity="one">जोड़ा जा रहा है</item>
+        <item quantity="one">%2$d में से %1$d जोड़ी गईं</item>
         <item quantity="other">%2$d में से %1$d जोड़ी गईं</item>
     </plurals>
     <plurals name="not_added">
@@ -331,7 +331,7 @@
     <string name="in_gallery">गैलरी में सेव हो गया</string>
     <string name="saving">गैलरी में %2$d में से %1$d</string>
     <plurals name="not_in_gallery">
-        <item quantity="one">एक तस्वीर अभी पूरी नहीं पहुँची है</item>
+        <item quantity="one">%d तस्वीर अभी पूरी नहीं पहुँची है</item>
         <item quantity="other">%d तस्वीरें अभी पूरी नहीं पहुँची हैं</item>
     </plurals>
     <string name="arriving">तस्वीरें आ रही हैं</string>

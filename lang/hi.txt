@@ -126,7 +126,7 @@ people	लोग
 years	साल
 kind	प्रकार
 nothing_found	कुछ नहीं मिला
-p_new_comments.one	नई टिप्पणी
+p_new_comments.one	%d नई टिप्पणी
 p_new_comments.other	%d नई टिप्पणियाँ
 new_pictures	यहाँ नया
 settings	सेटिंग
@@ -240,7 +240,7 @@ p_gone_in.one	%1$d दिन में हमेशा के लिए मि�
 p_gone_in.other	%1$d दिनों में हमेशा के लिए मिट जाएगा
 p_pages.one	%1$d पन्ना · A4 · दिन-ब-दिन
 p_pages.other	%1$d पन्ने · A4 · दिन-ब-दिन
-p_adding.one	जोड़ा जा रहा है
+p_adding.one	%2$d में से %1$d जोड़ी गईं
 p_adding.other	%2$d में से %1$d जोड़ी गईं
 p_not_added.one	%1$d फ़ाइल नहीं जुड़ पाई
 p_not_added.other	%1$d फ़ाइलें नहीं जुड़ पाईं
@@ -291,7 +291,7 @@ react	%1$s से प्रतिक्रिया दें
 to_gallery	गैलरी में सेव करें
 in_gallery	गैलरी में सेव हो गया
 saving	गैलरी में %2$d में से %1$d
-p_not_in_gallery.one	एक तस्वीर अभी पूरी नहीं पहुँची है
+p_not_in_gallery.one	%d तस्वीर अभी पूरी नहीं पहुँची है
 p_not_in_gallery.other	%d तस्वीरें अभी पूरी नहीं पहुँची हैं
 arriving	तस्वीरें आ रही हैं
 leave	“%1$s” छोड़ें

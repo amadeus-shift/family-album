@@ -240,7 +240,7 @@ p_gone_in.one	දින %1$dකින් සදහටම නැති වේ
 p_gone_in.other	දින %1$dකින් සදහටම නැති වේ
 p_pages.one	පිටු %1$d · A4 · දිනෙන් දිනට
 p_pages.other	පිටු %1$d · A4 · දිනෙන් දිනට
-p_adding.one	එක් කරමින්
+p_adding.one	%2$d න් %1$dක් එක් කළා
 p_adding.other	%2$d න් %1$dක් එක් කළා
 p_not_added.one	ගොනු %1$dක් එක් කළ නොහැකි විය
 p_not_added.other	ගොනු %1$dක් එක් කළ නොහැකි විය

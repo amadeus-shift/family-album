@@ -266,7 +266,7 @@
         <item quantity="other">%1$d পাতা · A4 · দিন অনুযায়ী</item>
     </plurals>
     <plurals name="adding">
-        <item quantity="one">যোগ হচ্ছে</item>
+        <item quantity="one">%2$dটির মধ্যে %1$dটি যোগ হয়েছে</item>
         <item quantity="other">%2$dটির মধ্যে %1$dটি যোগ হয়েছে</item>
     </plurals>
     <plurals name="not_added">

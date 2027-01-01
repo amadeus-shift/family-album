@@ -126,7 +126,7 @@ people	افراد
 years	سال‌ها
 kind	نوع
 nothing_found	چیزی پیدا نشد
-p_new_comments.one	نظر تازه
+p_new_comments.one	%d نظر تازه
 p_new_comments.other	%d نظر تازه
 new_pictures	تازه‌ها
 settings	تنظیمات
@@ -240,7 +240,7 @@ p_gone_in.one	تا %1$d روز دیگر برای همیشه حذف می‌شود
 p_gone_in.other	تا %1$d روز دیگر برای همیشه حذف می‌شود
 p_pages.one	%1$d صفحه · A4 · روز به روز
 p_pages.other	%1$d صفحه · A4 · روز به روز
-p_adding.one	در حال افزودن
+p_adding.one	%1$d از %2$d افزوده شد
 p_adding.other	%1$d از %2$d افزوده شد
 p_not_added.one	%1$d فایل ناموفق بود
 p_not_added.other	%1$d فایل ناموفق بود
@@ -291,7 +291,7 @@ react	واکنش با %1$s
 to_gallery	ذخیره در گالری
 in_gallery	در گالری ذخیره شد
 saving	%1$d از %2$d به گالری
-p_not_in_gallery.one	یک عکس هنوز کامل نرسیده است
+p_not_in_gallery.one	%d عکس هنوز کامل نرسیده است
 p_not_in_gallery.other	%d عکس هنوز کامل نرسیده‌اند
 arriving	عکس‌ها در حال رسیدن‌اند
 leave	ترک «%1$s»

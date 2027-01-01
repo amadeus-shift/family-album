@@ -126,7 +126,7 @@ people	ಜನರು
 years	ವರ್ಷಗಳು
 kind	ಬಗೆ
 nothing_found	ಏನೂ ಸಿಗಲಿಲ್ಲ
-p_new_comments.one	ಹೊಸ ಕಾಮೆಂಟ್
+p_new_comments.one	%d ಹೊಸ ಕಾಮೆಂಟ್
 p_new_comments.other	%d ಹೊಸ ಕಾಮೆಂಟ್‌ಗಳು
 new_pictures	ಹೊಸದು
 settings	ಸೆಟ್ಟಿಂಗ್‌ಗಳು
@@ -240,7 +240,7 @@ p_gone_in.one	%1$d ದಿನದಲ್ಲಿ ಶಾಶ್ವತವಾಗಿ ಹ�
 p_gone_in.other	%1$d ದಿನಗಳಲ್ಲಿ ಶಾಶ್ವತವಾಗಿ ಹೋಗುತ್ತದೆ
 p_pages.one	%1$d ಪುಟ · A4 · ದಿನವಾರು
 p_pages.other	%1$d ಪುಟಗಳು · A4 · ದಿನವಾರು
-p_adding.one	ಸೇರಿಸಲಾಗುತ್ತಿದೆ
+p_adding.one	%2$d ರಲ್ಲಿ %1$d ಸೇರಿಸಲಾಗಿದೆ
 p_adding.other	%2$d ರಲ್ಲಿ %1$d ಸೇರಿಸಲಾಗಿದೆ
 p_not_added.one	%1$d ಫೈಲ್ ಸೇರಲಿಲ್ಲ
 p_not_added.other	%1$d ಫೈಲ್‌ಗಳು ಸೇರಲಿಲ್ಲ
@@ -291,7 +291,7 @@ react	%1$s ಮೂಲಕ ಪ್ರತಿಕ್ರಿಯಿಸಿ
 to_gallery	ಗ್ಯಾಲರಿಗೆ ಉಳಿಸಿ
 in_gallery	ಗ್ಯಾಲರಿಗೆ ಉಳಿಸಲಾಗಿದೆ
 saving	ಗ್ಯಾಲರಿಗೆ %2$d ರಲ್ಲಿ %1$d
-p_not_in_gallery.one	ಒಂದು ಚಿತ್ರ ಇನ್ನೂ ಪೂರ್ತಿಯಾಗಿ ಬಂದಿಲ್ಲ
+p_not_in_gallery.one	%d ಚಿತ್ರ ಇನ್ನೂ ಪೂರ್ತಿಯಾಗಿ ಬಂದಿಲ್ಲ
 p_not_in_gallery.other	%d ಚಿತ್ರಗಳು ಇನ್ನೂ ಪೂರ್ತಿಯಾಗಿ ಬಂದಿಲ್ಲ
 arriving	ಚಿತ್ರಗಳು ಬರುತ್ತಿವೆ
 leave	“%1$s” ತೊರೆಯಿರಿ

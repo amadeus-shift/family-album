@@ -266,7 +266,7 @@
         <item quantity="other">%1$d ਸਫ਼ੇ · A4 · ਦਿਨ-ਬ-ਦਿਨ</item>
     </plurals>
     <plurals name="adding">
-        <item quantity="one">ਪਾਈ ਜਾ ਰਹੀ ਹੈ</item>
+        <item quantity="one">%2$d ਵਿੱਚੋਂ %1$d ਪਾ ਦਿੱਤੀਆਂ</item>
         <item quantity="other">%2$d ਵਿੱਚੋਂ %1$d ਪਾ ਦਿੱਤੀਆਂ</item>
     </plurals>
     <plurals name="not_added">

@@ -240,7 +240,7 @@ p_gone_in.one	በ%1$d ቀን ውስጥ እስከ መጨረሻው ይጠፋል
 p_gone_in.other	በ%1$d ቀናት ውስጥ እስከ መጨረሻው ይጠፋል
 p_pages.one	%1$d ገጽ · A4 · ቀን በቀን
 p_pages.other	%1$d ገጾች · A4 · ቀን በቀን
-p_adding.one	በመጨመር ላይ
+p_adding.one	%1$d ከ%2$d ተጨምሯል
 p_adding.other	%1$d ከ%2$d ተጨምሯል
 p_not_added.one	%1$d ፋይል አልተሳካም
 p_not_added.other	%1$d ፋይሎች አልተሳኩም

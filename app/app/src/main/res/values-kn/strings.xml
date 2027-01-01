@@ -130,7 +130,7 @@
     <string name="kind">ಬಗೆ</string>
     <string name="nothing_found">ಏನೂ ಸಿಗಲಿಲ್ಲ</string>
     <plurals name="new_comments">
-        <item quantity="one">ಹೊಸ ಕಾಮೆಂಟ್</item>
+        <item quantity="one">%d ಹೊಸ ಕಾಮೆಂಟ್</item>
         <item quantity="other">%d ಹೊಸ ಕಾಮೆಂಟ್‌ಗಳು</item>
     </plurals>
     <string name="new_pictures">ಹೊಸದು</string>
@@ -266,7 +266,7 @@
         <item quantity="other">%1$d ಪುಟಗಳು · A4 · ದಿನವಾರು</item>
     </plurals>
     <plurals name="adding">
-        <item quantity="one">ಸೇರಿಸಲಾಗುತ್ತಿದೆ</item>
+        <item quantity="one">%2$d ರಲ್ಲಿ %1$d ಸೇರಿಸಲಾಗಿದೆ</item>
         <item quantity="other">%2$d ರಲ್ಲಿ %1$d ಸೇರಿಸಲಾಗಿದೆ</item>
     </plurals>
     <plurals name="not_added">
@@ -331,7 +331,7 @@
     <string name="in_gallery">ಗ್ಯಾಲರಿಗೆ ಉಳಿಸಲಾಗಿದೆ</string>
     <string name="saving">ಗ್ಯಾಲರಿಗೆ %2$d ರಲ್ಲಿ %1$d</string>
     <plurals name="not_in_gallery">
-        <item quantity="one">ಒಂದು ಚಿತ್ರ ಇನ್ನೂ ಪೂರ್ತಿಯಾಗಿ ಬಂದಿಲ್ಲ</item>
+        <item quantity="one">%d ಚಿತ್ರ ಇನ್ನೂ ಪೂರ್ತಿಯಾಗಿ ಬಂದಿಲ್ಲ</item>
         <item quantity="other">%d ಚಿತ್ರಗಳು ಇನ್ನೂ ಪೂರ್ತಿಯಾಗಿ ಬಂದಿಲ್ಲ</item>
     </plurals>
     <string name="arriving">ಚಿತ್ರಗಳು ಬರುತ್ತಿವೆ</string>

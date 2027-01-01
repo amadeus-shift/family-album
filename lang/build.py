@@ -20,6 +20,9 @@ FORMS = {
     'ar': ['zero', 'one', 'two', 'few', 'many', 'other'], 'ga': ['one', 'two', 'few', 'many', 'other'], 'cy': ['zero', 'one', 'two', 'few', 'many', 'other'],
 }
 
+# Here the form `one` stands for more numbers than one, so the number has to be in the text.
+WIDE = set('am as be bn bs fa gu hi hr hy is kn lt lv mk pa pt ru si sl sr uk'.split())
+
 
 def forms(code):
     return FORMS.get(code, ['one', 'other'])
@@ -94,7 +97,7 @@ def build():
                     # "One picture" may say the number in words; but only where the form means exactly one number.
                     number = '%2$d' if key in ('p_takeover_why', 'p_back_again_why') else '%d' if '%d' in full else '%1$d'
                     source = text.get(form, full)
-                    if t := check(f'{key}.{form}', full, number if form in ('zero', 'one', 'two') else '', source):
+                    if t := check(f'{key}.{form}', full, number if form in ('zero', 'one', 'two') and code not in WIDE else '', full if code in WIDE else source):
                         items.append(f'        <item quantity="{form}">{escape(t)}</item>')
                 out.append(f'    <plurals name="{key[2:]}">\n' + '\n'.join(items) + '\n    </plurals>')
         rows = [f'{t}\t{have_t}' for k, t in desk.items() if (have_t := check(k, t))]

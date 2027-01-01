@@ -240,7 +240,7 @@ p_gone_in.one	%1$d ਦਿਨ ਵਿੱਚ ਹਮੇਸ਼ਾ ਲਈ ਮਿਟ �
 p_gone_in.other	%1$d ਦਿਨਾਂ ਵਿੱਚ ਹਮੇਸ਼ਾ ਲਈ ਮਿਟ ਜਾਵੇਗੀ
 p_pages.one	%1$d ਸਫ਼ਾ · A4 · ਦਿਨ-ਬ-ਦਿਨ
 p_pages.other	%1$d ਸਫ਼ੇ · A4 · ਦਿਨ-ਬ-ਦਿਨ
-p_adding.one	ਪਾਈ ਜਾ ਰਹੀ ਹੈ
+p_adding.one	%2$d ਵਿੱਚੋਂ %1$d ਪਾ ਦਿੱਤੀਆਂ
 p_adding.other	%2$d ਵਿੱਚੋਂ %1$d ਪਾ ਦਿੱਤੀਆਂ
 p_not_added.one	%1$d ਫ਼ਾਈਲ ਨਹੀਂ ਪੈ ਸਕੀ
 p_not_added.other	%1$d ਫ਼ਾਈਲਾਂ ਨਹੀਂ ਪੈ ਸਕੀਆਂ

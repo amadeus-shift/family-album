@@ -240,7 +240,7 @@ p_gone_in.one	%1$d দিন পরে চিরতরে মুছে যাব
 p_gone_in.other	%1$d দিন পরে চিরতরে মুছে যাবে
 p_pages.one	%1$d পাতা · A4 · দিন অনুযায়ী
 p_pages.other	%1$d পাতা · A4 · দিন অনুযায়ী
-p_adding.one	যোগ হচ্ছে
+p_adding.one	%2$dটির মধ্যে %1$dটি যোগ হয়েছে
 p_adding.other	%2$dটির মধ্যে %1$dটি যোগ হয়েছে
 p_not_added.one	%1$dটি ফাইল যোগ করা গেল না
 p_not_added.other	%1$dটি ফাইল যোগ করা গেল না

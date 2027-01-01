@@ -240,7 +240,7 @@ p_gone_in.one	%1$d દિવસમાં કાયમ માટે જતું 
 p_gone_in.other	%1$d દિવસમાં કાયમ માટે જતું રહેશે
 p_pages.one	%1$d પાનું · A4 · દિવસ પ્રમાણે
 p_pages.other	%1$d પાનાં · A4 · દિવસ પ્રમાણે
-p_adding.one	ઉમેરાય છે
+p_adding.one	%2$dમાંથી %1$d ઉમેરાયાં
 p_adding.other	%2$dમાંથી %1$d ઉમેરાયાં
 p_not_added.one	%1$d ફાઇલ ન ઉમેરાઈ
 p_not_added.other	%1$d ફાઇલો ન ઉમેરાઈ

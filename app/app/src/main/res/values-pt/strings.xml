@@ -277,7 +277,7 @@
         <item quantity="other">%1$d páginas · A4 · dia a dia</item>
     </plurals>
     <plurals name="adding">
-        <item quantity="one">Adicionando</item>
+        <item quantity="one">Adicionados %1$d de %2$d</item>
         <item quantity="many">Adicionados %1$d de %2$d</item>
         <item quantity="other">Adicionados %1$d de %2$d</item>
     </plurals>

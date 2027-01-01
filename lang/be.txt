@@ -126,7 +126,7 @@ people	Людзі
 years	Гады
 kind	Тып
 nothing_found	Нічога не знойдзена
-p_new_comments.one	Новы каментарый
+p_new_comments.one	%d новы каментарый
 p_new_comments.few	%d новыя каментарыі
 p_new_comments.many	%d новых каментарыяў
 p_new_comments.other	%d новага каментарыя
@@ -262,7 +262,7 @@ p_pages.one	%1$d старонка · A4 · дзень за днём
 p_pages.few	%1$d старонкі · A4 · дзень за днём
 p_pages.many	%1$d старонак · A4 · дзень за днём
 p_pages.other	%1$d старонкі · A4 · дзень за днём
-p_adding.one	Дадаванне
+p_adding.one	Дададзена %1$d з %2$d
 p_adding.few	Дададзена %1$d з %2$d
 p_adding.many	Дададзена %1$d з %2$d
 p_adding.other	Дададзена %1$d з %2$d
@@ -327,7 +327,7 @@ react	Рэакцыя %1$s
 to_gallery	Захаваць у галерэю
 in_gallery	Захавана ў галерэі
 saving	%1$d з %2$d у галерэю
-p_not_in_gallery.one	Адзін здымак яшчэ не дайшоў цалкам
+p_not_in_gallery.one	%d здымак яшчэ не дайшоў цалкам
 p_not_in_gallery.few	%d здымкі яшчэ не дайшлі цалкам
 p_not_in_gallery.many	%d здымкаў яшчэ не дайшлі цалкам
 p_not_in_gallery.other	%d здымка яшчэ не дайшло цалкам

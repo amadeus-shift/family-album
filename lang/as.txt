@@ -240,7 +240,7 @@ p_gone_in.one	%1$d দিনত চিৰদিনৰ বাবে মচি য
 p_gone_in.other	%1$d দিনত চিৰদিনৰ বাবে মচি যাব
 p_pages.one	%1$d পৃষ্ঠা · A4 · দিন অনুসৰি
 p_pages.other	%1$d পৃষ্ঠা · A4 · দিন অনুসৰি
-p_adding.one	যোগ হৈ আছে
+p_adding.one	%2$dটাৰ ভিতৰত %1$dটা যোগ হ’ল
 p_adding.other	%2$dটাৰ ভিতৰত %1$dটা যোগ হ’ল
 p_not_added.one	%1$dটা ফাইল যোগ নহ’ল
 p_not_added.other	%1$dটা ফাইল যোগ নহ’ল

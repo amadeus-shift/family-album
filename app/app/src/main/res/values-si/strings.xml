@@ -266,7 +266,7 @@
         <item quantity="other">පිටු %1$d · A4 · දිනෙන් දිනට</item>
     </plurals>
     <plurals name="adding">
-        <item quantity="one">එක් කරමින්</item>
+        <item quantity="one">%2$d න් %1$dක් එක් කළා</item>
         <item quantity="other">%2$d න් %1$dක් එක් කළා</item>
     </plurals>
     <plurals name="not_added">

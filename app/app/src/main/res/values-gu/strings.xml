@@ -266,7 +266,7 @@
         <item quantity="other">%1$d પાનાં · A4 · દિવસ પ્રમાણે</item>
     </plurals>
     <plurals name="adding">
-        <item quantity="one">ઉમેરાય છે</item>
+        <item quantity="one">%2$dમાંથી %1$d ઉમેરાયાં</item>
         <item quantity="other">%2$dમાંથી %1$d ઉમેરાયાં</item>
     </plurals>
     <plurals name="not_added">

@@ -130,7 +130,7 @@
     <string name="kind">Тып</string>
     <string name="nothing_found">Нічога не знойдзена</string>
     <plurals name="new_comments">
-        <item quantity="one">Новы каментарый</item>
+        <item quantity="one">%d новы каментарый</item>
         <item quantity="few">%d новыя каментарыі</item>
         <item quantity="many">%d новых каментарыяў</item>
         <item quantity="other">%d новага каментарыя</item>
@@ -288,7 +288,7 @@
         <item quantity="other">%1$d старонкі · A4 · дзень за днём</item>
     </plurals>
     <plurals name="adding">
-        <item quantity="one">Дадаванне</item>
+        <item quantity="one">Дададзена %1$d з %2$d</item>
         <item quantity="few">Дададзена %1$d з %2$d</item>
         <item quantity="many">Дададзена %1$d з %2$d</item>
         <item quantity="other">Дададзена %1$d з %2$d</item>
@@ -367,7 +367,7 @@
     <string name="in_gallery">Захавана ў галерэі</string>
     <string name="saving">%1$d з %2$d у галерэю</string>
     <plurals name="not_in_gallery">
-        <item quantity="one">Адзін здымак яшчэ не дайшоў цалкам</item>
+        <item quantity="one">%d здымак яшчэ не дайшоў цалкам</item>
         <item quantity="few">%d здымкі яшчэ не дайшлі цалкам</item>
         <item quantity="many">%d здымкаў яшчэ не дайшлі цалкам</item>
         <item quantity="other">%d здымка яшчэ не дайшло цалкам</item>
