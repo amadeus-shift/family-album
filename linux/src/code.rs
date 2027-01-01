@@ -144,7 +144,8 @@ impl Camera {
         let text = |e: glib::Error| e.to_string();
         gst::init().map_err(text)?;
         let source = match (&remote, stand_in()) {
-            (Some(fd), _) => format!("pipewiresrc fd={}", fd.as_raw_fd()),
+            // Without saying that it is about video, the desktop finds no camera.
+            (Some(fd), _) => format!("pipewiresrc fd={} stream-properties=\"p,media.type=Video,media.category=Capture,media.role=Camera\" ! video/x-raw;image/jpeg", fd.as_raw_fd()),
             (None, Some(source)) => source,
             _ => return Err("no camera".into()),
         };
@@ -187,6 +188,11 @@ fn read(sample: &gst::Sample) -> Option<String> {
     (bright.len() == width * height).then(|| family_album_node::code::read(&bright, width as u32, height as u32)).flatten()
 }
 
+fn unusable(why: &str) -> String {
+    eprintln!("camera: {why}");
+    tr("Die Kamera geht gerade nicht. Öffne stattdessen ein Bild des Codes.", "The camera does not work right now. Open a picture of the code instead.")
+}
+
 /// Shows what the camera sees until it sees an invitation.
 pub async fn scan(shown: &Rc<Shown>) -> Option<String> {
     let remote = match stand_in() {
@@ -194,7 +200,7 @@ pub async fn scan(shown: &Rc<Shown>) -> Option<String> {
         None => match allowed().await {
             Ok(Some(fd)) => Some(fd),
             Ok(None) => return None,
-            Err(e) => return shown.tell(Err(e.to_string())),
+            Err(e) => return shown.tell(Err(unusable(&e.to_string()))),
         },
     };
     let screen = gtk::Picture::builder().content_fit(gtk::ContentFit::Cover).hexpand(true).vexpand(true).overflow(gtk::Overflow::Hidden).build();
@@ -207,7 +213,7 @@ pub async fn scan(shown: &Rc<Shown>) -> Option<String> {
     bars.add_top_bar(&adw::HeaderBar::new());
     let dialog = adw::Dialog::builder().title(tr("Code scannen", "Scan Code")).content_width(480).content_height(460).child(&bars).build();
     let (found, finds) = async_channel::bounded(1);
-    let camera = RefCell::new(Some(shown.tell(Camera::start(remote, &screen, found.clone()))?));
+    let camera = RefCell::new(Some(shown.tell(Camera::start(remote, &screen, found.clone()).map_err(|e| unusable(&e.to_string())))?));
     dialog.connect_closed(move |_| {
         // Off at once, whether something was found or not.
         camera.take();
@@ -218,6 +224,6 @@ pub async fn scan(shown: &Rc<Shown>) -> Option<String> {
     dialog.close();
     match result? {
         Ok(code) => Some(code),
-        Err(e) => shown.tell(Err(e)),
+        Err(e) => shown.tell(Err(unusable(&e))),
     }
 }
