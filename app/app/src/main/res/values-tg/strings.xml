@@ -138,6 +138,9 @@
     <string name="your_devices">Дастгоҳҳои шумо</string>
     <string name="background">Қабул дар замина</string>
     <string name="background_what">Ҳамчунин пас аз фурӯзон кардани телефон</string>
+    <string name="guard">Қулф кардани барнома</string>
+    <string name="guard_what">Бо изи ангушт ё қулфи экран кушодан</string>
+    <string name="unlock">Кушодани қулф</string>
     <string name="mobile_data">Истифодаи интернети мобилӣ</string>
     <string name="mobile_data_what">Вагарна дар замина танҳо тавассути Wi-Fi</string>
     <string name="storage">Хотира</string>

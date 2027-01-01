@@ -138,6 +138,9 @@
     <string name="your_devices">Os teus dispositivos</string>
     <string name="background">Recibir en segundo plano</string>
     <string name="background_what">Tamén despois de acender o teléfono</string>
+    <string name="guard">Bloquear a app</string>
+    <string name="guard_what">Abrir coa pegada ou co bloqueo de pantalla</string>
+    <string name="unlock">Desbloquear</string>
     <string name="mobile_data">Usar datos móbiles</string>
     <string name="mobile_data_what">Se non, só wifi en segundo plano</string>
     <string name="storage">Almacenamento</string>

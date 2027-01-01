@@ -138,6 +138,9 @@
     <string name="your_devices">आपके डिवाइस</string>
     <string name="background">बैकग्राउंड में पाएँ</string>
     <string name="background_what">फ़ोन चालू होने के बाद भी</string>
+    <string name="guard">ऐप लॉक करो</string>
+    <string name="guard_what">फ़िंगरप्रिंट या स्क्रीन लॉक से खोलो</string>
+    <string name="unlock">अनलॉक करो</string>
     <string name="mobile_data">मोबाइल डेटा इस्तेमाल करें</string>
     <string name="mobile_data_what">वरना बैकग्राउंड में सिर्फ़ Wi-Fi पर</string>
     <string name="storage">स्टोरेज</string>

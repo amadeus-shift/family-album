@@ -139,6 +139,9 @@
     <string name="your_devices">Dispozitivele tale</string>
     <string name="background">Primește în fundal</string>
     <string name="background_what">Și după pornirea telefonului</string>
+    <string name="guard">Blochează aplicația</string>
+    <string name="guard_what">Deschide cu amprenta sau blocarea ecranului</string>
+    <string name="unlock">Deblochează</string>
     <string name="mobile_data">Folosește date mobile</string>
     <string name="mobile_data_what">Altfel, în fundal doar prin Wi-Fi</string>
     <string name="storage">Spațiu de stocare</string>

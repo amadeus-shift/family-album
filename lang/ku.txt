@@ -494,3 +494,6 @@ g_6ee8f7	Ji niha û pê ve Leporello piştî têketina te jî wêneyan digire
 g_c461db	Ekrana tijî
 g_59cdaa	Kurteriyên klavyeyê
 g_b3eb37	Derkeve
+guard	Sepanê kilît bike
+guard_what	Bi şopa tiliyê an kilîta ekranê veke
+unlock	Kilîtê veke

@@ -538,3 +538,6 @@ g_6ee8f7	Leporello zdaj prejema slike tudi po tvoji prijavi
 g_c461db	Celozaslonsko
 g_59cdaa	Tipkovne bližnjice
 g_b3eb37	Končaj
+guard	Zakleni aplikacijo
+guard_what	Odpri s prstnim odtisom ali zaklepanjem zaslona
+unlock	Odkleni

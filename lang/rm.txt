@@ -156,3 +156,6 @@ g_6ee8f7	Da qua davent retschaiva Leporello maletgs er suenter che ti es s'annun
 g_c461db	Maletg cumplain
 g_59cdaa	Cumbinaziuns da tastas
 g_b3eb37	Terminar
+guard	Bloccar l’app
+guard_what	Avrir cun l’impronta dal det u la bloccada dal visur
+unlock	Debloccar

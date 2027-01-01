@@ -137,6 +137,9 @@
     <string name="your_devices">Your devices</string>
     <string name="background">Receive in the background</string>
     <string name="background_what">Also after the phone was switched on</string>
+    <string name="guard">Lock the app</string>
+    <string name="guard_what">Open with fingerprint or screen lock</string>
+    <string name="unlock">Unlock</string>
     <string name="mobile_data">Use mobile data</string>
     <string name="mobile_data_what">Otherwise only Wi-Fi in the background</string>
     <string name="storage">Storage</string>

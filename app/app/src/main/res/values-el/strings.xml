@@ -138,6 +138,9 @@
     <string name="your_devices">Οι συσκευές σας</string>
     <string name="background">Λήψη στο παρασκήνιο</string>
     <string name="background_what">Και μετά την ενεργοποίηση του τηλεφώνου</string>
+    <string name="guard">Κλείδωμα εφαρμογής</string>
+    <string name="guard_what">Άνοιγμα με δακτυλικό αποτύπωμα ή κλείδωμα οθόνης</string>
+    <string name="unlock">Ξεκλείδωμα</string>
     <string name="mobile_data">Χρήση δεδομένων κινητής</string>
     <string name="mobile_data_what">Διαφορετικά μόνο Wi-Fi στο παρασκήνιο</string>
     <string name="storage">Αποθηκευτικός χώρος</string>

@@ -137,6 +137,9 @@
     <string name="your_devices">あなたの端末</string>
     <string name="background">バックグラウンドで受信</string>
     <string name="background_what">スマホの起動後も受信します</string>
+    <string name="guard">アプリをロック</string>
+    <string name="guard_what">指紋または画面ロックで開く</string>
+    <string name="unlock">ロックを解除</string>
     <string name="mobile_data">モバイルデータを使用</string>
     <string name="mobile_data_what">オフの場合、バックグラウンドではWi-Fiのみ</string>
     <string name="storage">ストレージ</string>

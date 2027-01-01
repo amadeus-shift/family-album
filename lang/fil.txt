@@ -494,3 +494,6 @@ g_6ee8f7	Mula ngayon, tatanggap din ang Leporello ng mga larawan pagka-log in mo
 g_c461db	Buong screen
 g_59cdaa	Mga shortcut sa keyboard
 g_b3eb37	Umalis
+guard	I-lock ang app
+guard_what	Buksan gamit ang fingerprint o lock ng screen
+unlock	I-unlock

@@ -138,6 +138,9 @@
     <string name="your_devices">ئامێرەکانت</string>
     <string name="background">لە پاشبنەمادا وەربگرە</string>
     <string name="background_what">دوای هەڵکردنی مۆبایلیش</string>
+    <string name="guard">قوفڵکردنی بەرنامە</string>
+    <string name="guard_what">بە پەنجەمۆر یان قوفڵی شاشە بکرێتەوە</string>
+    <string name="unlock">قوفڵ بکەرەوە</string>
     <string name="mobile_data">داتای مۆبایل بەکاربهێنە</string>
     <string name="mobile_data_what">ئەگینا لە پاشبنەمادا تەنها Wi-Fi</string>
     <string name="storage">بیرگە</string>

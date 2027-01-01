@@ -137,6 +137,9 @@
     <string name="your_devices">ອຸປະກອນຂອງເຈົ້າ</string>
     <string name="background">ຮັບໃນພື້ນຫຼັງ</string>
     <string name="background_what">ເຖິງວ່າຫາກໍເປີດໂທລະສັບ</string>
+    <string name="guard">ລັອກແອັບ</string>
+    <string name="guard_what">ເປີດດ້ວຍລາຍນິ້ວມື ຫຼື ລັອກໜ້າຈໍ</string>
+    <string name="unlock">ປົດລັອກ</string>
     <string name="mobile_data">ໃຊ້ອິນເຕີເນັດມືຖື</string>
     <string name="mobile_data_what">ຖ້າບໍ່ດັ່ງນັ້ນ ພື້ນຫຼັງໃຊ້ Wi-Fi ເທົ່ານັ້ນ</string>
     <string name="storage">ບ່ອນເກັບຂໍ້ມູນ</string>

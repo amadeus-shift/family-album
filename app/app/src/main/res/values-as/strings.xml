@@ -138,6 +138,9 @@
     <string name="your_devices">আপোনাৰ ডিভাইচ</string>
     <string name="background">নেপথ্যত গ্ৰহণ কৰক</string>
     <string name="background_what">ফোন অন কৰাৰ পিছতো</string>
+    <string name="guard">এপটো লক কৰক</string>
+    <string name="guard_what">ফিংগাৰপ্ৰিণ্ট বা স্ক্ৰীন লকেৰে খোলক</string>
+    <string name="unlock">আনলক কৰক</string>
     <string name="mobile_data">ম’বাইল ডাটা ব্যৱহাৰ কৰক</string>
     <string name="mobile_data_what">নহ’লে নেপথ্যত কেৱল Wi-Fi</string>
     <string name="storage">ষ্ট’ৰেজ</string>

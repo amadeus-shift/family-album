@@ -139,6 +139,9 @@
     <string name="your_devices">המכשירים שלך</string>
     <string name="background">קבלה ברקע</string>
     <string name="background_what">גם אחרי שהטלפון הופעל</string>
+    <string name="guard">נעילת האפליקציה</string>
+    <string name="guard_what">פתיחה בטביעת אצבע או בנעילת המסך</string>
+    <string name="unlock">ביטול הנעילה</string>
     <string name="mobile_data">שימוש בנתונים סלולריים</string>
     <string name="mobile_data_what">אחרת ברקע רק ב־Wi-Fi</string>
     <string name="storage">אחסון</string>

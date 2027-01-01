@@ -494,3 +494,6 @@ g_6ee8f7	Edaspidi võtab Leporello pilte vastu ka pärast sisselogimist
 g_c461db	Täisekraan
 g_59cdaa	Klaviatuuri kiirklahvid
 g_b3eb37	Välju
+guard	Lukusta rakendus
+guard_what	Ava sõrmejälje või ekraanilukuga
+unlock	Ava lukust

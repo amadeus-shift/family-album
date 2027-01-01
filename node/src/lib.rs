@@ -765,13 +765,13 @@ impl Album {
     pub fn comment(&self, picture: i64, text: String, answers: Option<i64>) -> Result<()> {
         let answers = answers.and_then(|a| self.comment_of(picture, a).ok());
         let (engine, album, picture) = self.picture(picture)?;
-        self.run(engine.say_in(&album, album::Fact::Comment { picture, text, origin: None, answers })).map(|_| ())
+        self.run(engine.say_in(&album, album::Fact::Comment { picture, text, origin: None, answers, signed: None })).map(|_| ())
     }
 
     pub fn edit_comment(&self, picture: i64, comment: i64, text: String) -> Result<()> {
         let comment = self.comment_of(picture, comment)?;
         let (engine, album, _) = self.picture(picture)?;
-        self.run(engine.say_in(&album, album::Fact::Edit { comment, text })).map(|_| ())
+        self.run(engine.say_in(&album, album::Fact::Edit { comment, text, signed: None })).map(|_| ())
     }
 
     pub fn reactions(&self, picture: i64) -> Vec<ReactionView> {
@@ -783,7 +783,7 @@ impl Album {
     pub fn react(&self, picture: i64, comment: Option<i64>, emoji: String) -> Result<()> {
         let (engine, album, hash) = self.picture(picture)?;
         let to = comment.map_or(Ok(hash), |c| self.comment_of(picture, c))?;
-        self.run(engine.say_in(&album, album::Fact::React { to, emoji, origin: None })).map(|_| ())
+        self.run(engine.say_in(&album, album::Fact::React { to, emoji, origin: None, signed: None })).map(|_| ())
     }
 
     pub fn delete_comment(&self, picture: i64, comment: i64) -> Result<()> {
@@ -1020,7 +1020,7 @@ fn said(s: &State, me: &Hash) -> Vec<NewsOfComment> {
 fn reactions(s: &State, album: &AlbumId, to: &Hash) -> Vec<ReactionView> {
     let me = s.me().unwrap_or_default();
     let mut all: Vec<ReactionView> = Vec::new();
-    for (by, emoji) in s.album(album).and_then(|a| a.reactions.get(to)).into_iter().flatten() {
+    for (by, family_album_core::album::Reaction { emoji, .. }) in s.album(album).and_then(|a| a.reactions.get(to)).into_iter().flatten() {
         let at = all.iter().position(|r| r.emoji == *emoji).unwrap_or_else(|| {
             all.push(ReactionView { emoji: emoji.clone(), by: vec![], mine: false });
             all.len() - 1

@@ -67,7 +67,8 @@ pub struct AlbumPlace {
     /// Grows with every return, because each needs a key of its own.
     pub times: u32,
     pub joined: bool,
-    pub seated: bool,
+    /// Has told the family its key there, signed with that key.
+    pub signed: bool,
     /// The user wants it off this phone; happens once another device promises to keep it.
     pub dropping: bool,
     pub dropped: Option<Dropped>,

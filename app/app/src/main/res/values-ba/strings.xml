@@ -138,6 +138,9 @@
     <string name="your_devices">Ҡоролмаларың</string>
     <string name="background">Фонда ҡабул итеү</string>
     <string name="background_what">Телефон ҡабыҙылғандан һуң да</string>
+    <string name="guard">Ҡушымтаны бикләү</string>
+    <string name="guard_what">Бармаҡ эҙе йәки экран йоҙағы менән асыу</string>
+    <string name="unlock">Йоҙаҡты асыу</string>
     <string name="mobile_data">Мобиль интернетты ҡулланыу</string>
     <string name="mobile_data_what">Юғиһә фонда Wi-Fi аша ғына</string>
     <string name="storage">Хәтер</string>

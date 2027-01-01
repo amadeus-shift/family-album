@@ -140,6 +140,9 @@
     <string name="your_devices">Твае прылады</string>
     <string name="background">Атрымліваць у фоне</string>
     <string name="background_what">Таксама пасля ўключэння тэлефона</string>
+    <string name="guard">Блакіраваць праграму</string>
+    <string name="guard_what">Адкрываць адбіткам пальца або блакіроўкай экрана</string>
+    <string name="unlock">Разблакіраваць</string>
     <string name="mobile_data">Мабільны трафік</string>
     <string name="mobile_data_what">Інакш у фоне толькі праз Wi-Fi</string>
     <string name="storage">Сховішча</string>

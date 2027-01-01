@@ -516,3 +516,6 @@ g_6ee8f7	A partir d’ara, el Leporello també rep fotos després d’iniciar la
 g_c461db	Pantalla completa
 g_59cdaa	Dreceres de teclat
 g_b3eb37	Surt
+guard	Bloqueja l’aplicació
+guard_what	Obre amb l’empremta o el bloqueig de pantalla
+unlock	Desbloqueja

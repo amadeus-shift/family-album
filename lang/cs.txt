@@ -538,3 +538,6 @@ g_6ee8f7	Leporello teď přijímá fotky i po tvém přihlášení
 g_c461db	Celá obrazovka
 g_59cdaa	Klávesové zkratky
 g_b3eb37	Ukončit
+guard	Zamknout aplikaci
+guard_what	Otevírat otiskem prstu nebo zámkem obrazovky
+unlock	Odemknout

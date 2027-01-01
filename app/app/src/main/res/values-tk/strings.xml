@@ -138,6 +138,9 @@
     <string name="your_devices">Enjamlaryň</string>
     <string name="background">Fonda kabul et</string>
     <string name="background_what">Telefon açylandan soň hem</string>
+    <string name="guard">Programmany gulpla</string>
+    <string name="guard_what">Barmak yzy ýa-da ekran gulpy bilen aç</string>
+    <string name="unlock">Gulpuny aç</string>
     <string name="mobile_data">Ykjam interneti ulan</string>
     <string name="mobile_data_what">Bolmasa fonda diňe Wi-Fi arkaly</string>
     <string name="storage">Ýat</string>

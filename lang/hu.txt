@@ -494,3 +494,6 @@ g_6ee8f7	Mostantól a Leporello bejelentkezés után is fogad képeket
 g_c461db	Teljes képernyő
 g_59cdaa	Gyorsbillentyűk
 g_b3eb37	Kilépés
+guard	Alkalmazás zárolása
+guard_what	Megnyitás ujjlenyomattal vagy képernyőzárral
+unlock	Feloldás

@@ -137,6 +137,9 @@
     <string name="your_devices">อุปกรณ์ของคุณ</string>
     <string name="background">รับในเบื้องหลัง</string>
     <string name="background_what">รวมถึงหลังเปิดเครื่องใหม่</string>
+    <string name="guard">ล็อกแอป</string>
+    <string name="guard_what">เปิดด้วยลายนิ้วมือหรือล็อกหน้าจอ</string>
+    <string name="unlock">ปลดล็อก</string>
     <string name="mobile_data">ใช้อินเทอร์เน็ตมือถือ</string>
     <string name="mobile_data_what">หากปิด เบื้องหลังจะใช้แค่ Wi-Fi</string>
     <string name="storage">พื้นที่เก็บข้อมูล</string>

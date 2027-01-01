@@ -138,6 +138,9 @@
     <string name="your_devices">Cihazlarınız</string>
     <string name="background">Arka planda al</string>
     <string name="background_what">Telefon açıldıktan sonra da</string>
+    <string name="guard">Uygulamayı kilitle</string>
+    <string name="guard_what">Parmak izi veya ekran kilidiyle aç</string>
+    <string name="unlock">Kilidi aç</string>
     <string name="mobile_data">Mobil veri kullan</string>
     <string name="mobile_data_what">Aksi halde arka planda yalnızca Wi-Fi</string>
     <string name="storage">Depolama</string>

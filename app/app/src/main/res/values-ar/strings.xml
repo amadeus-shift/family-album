@@ -142,6 +142,9 @@
     <string name="your_devices">أجهزتك</string>
     <string name="background">الاستلام في الخلفية</string>
     <string name="background_what">وكذلك بعد تشغيل الهاتف</string>
+    <string name="guard">قفل التطبيق</string>
+    <string name="guard_what">الفتح ببصمة الإصبع أو قفل الشاشة</string>
+    <string name="unlock">فتح القفل</string>
     <string name="mobile_data">استخدام بيانات الجوّال</string>
     <string name="mobile_data_what">وإلا فعبر Wi-Fi فقط في الخلفية</string>
     <string name="storage">التخزين</string>

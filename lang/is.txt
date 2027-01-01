@@ -494,3 +494,6 @@ g_6ee8f7	Héðan í frá tekur Leporello líka á móti myndum eftir að þú sk
 g_c461db	Allur skjárinn
 g_59cdaa	Flýtilyklar
 g_b3eb37	Hætta
+guard	Læsa forritinu
+guard_what	Opna með fingrafari eða skjálás
+unlock	Opna lás

@@ -138,6 +138,9 @@
     <string name="your_devices">Pajisjet e tua</string>
     <string name="background">Merr në sfond</string>
     <string name="background_what">Edhe pasi ndizet telefoni</string>
+    <string name="guard">Kyç aplikacionin</string>
+    <string name="guard_what">Hape me gjurmë gishti ose kyçjen e ekranit</string>
+    <string name="unlock">Shkyç</string>
     <string name="mobile_data">Përdor të dhënat celulare</string>
     <string name="mobile_data_what">Ndryshe, në sfond vetëm Wi-Fi</string>
     <string name="storage">Hapësira</string>

@@ -137,6 +137,9 @@
     <string name="your_devices">သင့်စက်များ</string>
     <string name="background">နောက်ကွယ်တွင် လက်ခံရန်</string>
     <string name="background_what">ဖုန်းဖွင့်ပြီးနောက်လည်း</string>
+    <string name="guard">အက်ပ်ကို လော့ခ်ချရန်</string>
+    <string name="guard_what">လက်ဗွေ သို့မဟုတ် ဖန်သားပြင်လော့ခ်ဖြင့် ဖွင့်ရန်</string>
+    <string name="unlock">လော့ခ်ဖွင့်ရန်</string>
     <string name="mobile_data">မိုဘိုင်းဒေတာ သုံးရန်</string>
     <string name="mobile_data_what">မဟုတ်လျှင် နောက်ကွယ်တွင် Wi-Fi ဖြင့်သာ</string>
     <string name="storage">သိုလှောင်ခန်း</string>

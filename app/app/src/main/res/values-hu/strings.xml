@@ -138,6 +138,9 @@
     <string name="your_devices">Eszközeid</string>
     <string name="background">Fogadás a háttérben</string>
     <string name="background_what">A telefon bekapcsolása után is</string>
+    <string name="guard">Alkalmazás zárolása</string>
+    <string name="guard_what">Megnyitás ujjlenyomattal vagy képernyőzárral</string>
+    <string name="unlock">Feloldás</string>
     <string name="mobile_data">Mobiladat használata</string>
     <string name="mobile_data_what">Különben a háttérben csak Wi-Fi</string>
     <string name="storage">Tárhely</string>

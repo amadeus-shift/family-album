@@ -138,6 +138,9 @@
     <string name="your_devices">तपाईंका उपकरण</string>
     <string name="background">पृष्ठभूमिमा प्राप्त गर्नुहोस्</string>
     <string name="background_what">फोन अन गरेपछि पनि</string>
+    <string name="guard">एप लक गर्नुहोस्</string>
+    <string name="guard_what">फिंगरप्रिन्ट वा स्क्रिन लकले खोल्नुहोस्</string>
+    <string name="unlock">अनलक गर्नुहोस्</string>
     <string name="mobile_data">मोबाइल डाटा प्रयोग गर्नुहोस्</string>
     <string name="mobile_data_what">नत्र पृष्ठभूमिमा Wi-Fi मात्र</string>
     <string name="storage">भण्डारण</string>

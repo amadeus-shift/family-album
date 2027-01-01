@@ -156,3 +156,6 @@ g_6ee8f7	D'ora in poi Leporello riceve le immagini anche dopo l'accesso
 g_c461db	Schermo intero
 g_59cdaa	Scorciatoie da tastiera
 g_b3eb37	Esci
+guard	Blocca l’app
+guard_what	Apri con l’impronta o il blocco schermo
+unlock	Sblocca

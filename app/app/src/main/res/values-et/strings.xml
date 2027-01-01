@@ -138,6 +138,9 @@
     <string name="your_devices">Sinu seadmed</string>
     <string name="background">Võta vastu taustal</string>
     <string name="background_what">Ka pärast telefoni sisselülitamist</string>
+    <string name="guard">Lukusta rakendus</string>
+    <string name="guard_what">Ava sõrmejälje või ekraanilukuga</string>
+    <string name="unlock">Ava lukust</string>
     <string name="mobile_data">Kasuta mobiilset andmesidet</string>
     <string name="mobile_data_what">Muidu taustal ainult WiFi kaudu</string>
     <string name="storage">Talletusruum</string>

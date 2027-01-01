@@ -138,6 +138,9 @@
     <string name="your_devices">আপনার ডিভাইস</string>
     <string name="background">ব্যাকগ্রাউন্ডে রিসিভ করুন</string>
     <string name="background_what">ফোন চালু করার পরেও</string>
+    <string name="guard">অ্যাপ লক করো</string>
+    <string name="guard_what">আঙুলের ছাপ বা স্ক্রিন লক দিয়ে খোলো</string>
+    <string name="unlock">আনলক করো</string>
     <string name="mobile_data">মোবাইল ডেটা ব্যবহার করুন</string>
     <string name="mobile_data_what">নাহলে ব্যাকগ্রাউন্ডে শুধু Wi-Fi</string>
     <string name="storage">স্টোরেজ</string>

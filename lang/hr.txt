@@ -516,3 +516,6 @@ g_6ee8f7	Leporello sada prima slike i nakon tvoje prijave
 g_c461db	Cijeli zaslon
 g_59cdaa	Tipkovni prečaci
 g_b3eb37	Zatvori aplikaciju
+guard	Zaključaj aplikaciju
+guard_what	Otvaranje otiskom prsta ili zaključavanjem zaslona
+unlock	Otključaj

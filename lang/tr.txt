@@ -494,3 +494,6 @@ g_6ee8f7	Bundan sonra Leporello oturum açtığınızda da resim alacak
 g_c461db	Tam ekran
 g_59cdaa	Klavye kısayolları
 g_b3eb37	Çık
+guard	Uygulamayı kilitle
+guard_what	Parmak izi veya ekran kilidiyle aç
+unlock	Kilidi aç

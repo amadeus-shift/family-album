@@ -138,6 +138,9 @@
     <string name="your_devices">Түзмөктөрүңүз</string>
     <string name="background">Фондо кабыл алуу</string>
     <string name="background_what">Телефон күйгүзүлгөндөн кийин да</string>
+    <string name="guard">Колдонмону кулпулоо</string>
+    <string name="guard_what">Манжа изи же экран кулпусу менен ачуу</string>
+    <string name="unlock">Кулпуну ачуу</string>
     <string name="mobile_data">Мобилдик интернетти колдонуу</string>
     <string name="mobile_data_what">Болбосо фондо Wi-Fi аркылуу гана</string>
     <string name="storage">Эс тутум</string>

@@ -137,6 +137,9 @@
     <string name="your_devices">내 기기</string>
     <string name="background">백그라운드에서 받기</string>
     <string name="background_what">휴대전화를 켠 뒤에도 받아요</string>
+    <string name="guard">앱 잠금</string>
+    <string name="guard_what">지문이나 화면 잠금으로 열기</string>
+    <string name="unlock">잠금 해제</string>
     <string name="mobile_data">모바일 데이터 사용</string>
     <string name="mobile_data_what">끄면 백그라운드에서는 Wi-Fi만 사용</string>
     <string name="storage">저장공간</string>

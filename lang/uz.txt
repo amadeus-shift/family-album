@@ -494,3 +494,6 @@ g_6ee8f7	Bundan buyon Leporello tizimga kirganingizdan keyin ham rasmlarni qabul
 g_c461db	Toʻliq ekran
 g_59cdaa	Tezkor tugmalar
 g_b3eb37	Chiqish
+guard	Ilovani qulflash
+guard_what	Barmoq izi yoki ekran qulfi bilan ochish
+unlock	Qulfni ochish

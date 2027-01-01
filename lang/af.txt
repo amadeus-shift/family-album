@@ -494,3 +494,6 @@ g_6ee8f7	Van nou af ontvang Leporello ook prente nadat jy aangemeld het
 g_c461db	Volskerm
 g_59cdaa	Sleutelbordkortpaaie
 g_b3eb37	Sluit af
+guard	Sluit die app
+guard_what	Maak oop met vingerafdruk of skermslot
+unlock	Ontsluit

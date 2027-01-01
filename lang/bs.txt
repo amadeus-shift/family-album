@@ -516,3 +516,6 @@ g_6ee8f7	Leporello sada prima slike i nakon tvoje prijave
 g_c461db	Cijeli ekran
 g_59cdaa	Prečice na tastaturi
 g_b3eb37	Izađi
+guard	Zaključaj aplikaciju
+guard_what	Otvaranje otiskom prsta ili zaključavanjem ekrana
+unlock	Otključaj

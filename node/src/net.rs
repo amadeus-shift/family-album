@@ -345,6 +345,12 @@ impl Net {
         }
     }
 
+    /// With the key this device has in this network.
+    pub async fn sign(&self, words: &[u8]) -> Result<Vec<u8>> {
+        let me = AgentPubKey::from_raw_32(self.agent.to_vec());
+        Ok(self.conductor.keystore().sign(me, words.into()).await.map_err(fail)?.0.to_vec())
+    }
+
     pub async fn add_piece(&self, data: &[u8], proof: Option<&Hash>) -> Result<Hash> {
         self.add("add_piece", data, proof).await
     }

@@ -494,3 +494,6 @@ g_6ee8f7	Tästä lähtien Leporello vastaanottaa kuvia myös sisäänkirjautumis
 g_c461db	Koko näyttö
 g_59cdaa	Pikanäppäimet
 g_b3eb37	Lopeta
+guard	Lukitse sovellus
+guard_what	Avaa sormenjäljellä tai näytön lukituksella
+unlock	Avaa lukitus

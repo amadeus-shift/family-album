@@ -137,6 +137,9 @@
     <string name="your_devices">Peranti anda</string>
     <string name="background">Terima di latar belakang</string>
     <string name="background_what">Juga selepas telefon dihidupkan</string>
+    <string name="guard">Kunci apl</string>
+    <string name="guard_what">Buka dengan cap jari atau kunci skrin</string>
+    <string name="unlock">Buka kunci</string>
     <string name="mobile_data">Guna data mudah alih</string>
     <string name="mobile_data_what">Jika tidak, hanya Wi-Fi di latar belakang</string>
     <string name="storage">Storan</string>

@@ -472,3 +472,6 @@ g_6ee8f7	Mulai sekarang, Leporello juga menerima gambar selepas anda log masuk
 g_c461db	Skrin penuh
 g_59cdaa	Pintasan Papan Kekunci
 g_b3eb37	Keluar
+guard	Kunci apl
+guard_what	Buka dengan cap jari atau kunci skrin
+unlock	Buka kunci

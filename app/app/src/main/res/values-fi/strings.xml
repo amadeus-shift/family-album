@@ -138,6 +138,9 @@
     <string name="your_devices">Omat laitteet</string>
     <string name="background">Vastaanota taustalla</string>
     <string name="background_what">Myös puhelimen käynnistyksen jälkeen</string>
+    <string name="guard">Lukitse sovellus</string>
+    <string name="guard_what">Avaa sormenjäljellä tai näytön lukituksella</string>
+    <string name="unlock">Avaa lukitus</string>
     <string name="mobile_data">Käytä mobiilidataa</string>
     <string name="mobile_data_what">Muuten taustalla vain Wi-Fi-verkossa</string>
     <string name="storage">Tallennustila</string>

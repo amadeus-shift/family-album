@@ -140,6 +140,9 @@
     <string name="your_devices">Tavo įrenginiai</string>
     <string name="background">Gauti fone</string>
     <string name="background_what">Ir įjungus telefoną iš naujo</string>
+    <string name="guard">Užrakinti programą</string>
+    <string name="guard_what">Atidaryti piršto atspaudu arba ekrano užraktu</string>
+    <string name="unlock">Atrakinti</string>
     <string name="mobile_data">Naudoti mobiliuosius duomenis</string>
     <string name="mobile_data_what">Kitaip fone – tik per Wi-Fi</string>
     <string name="storage">Saugykla</string>

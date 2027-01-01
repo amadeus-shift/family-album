@@ -494,3 +494,6 @@ g_6ee8f7	A partir de agora, Leporello tamén recibe imaxes despois de iniciares 
 g_c461db	Pantalla completa
 g_59cdaa	Atallos de teclado
 g_b3eb37	Saír
+guard	Bloquear a app
+guard_what	Abrir coa pegada ou co bloqueo de pantalla
+unlock	Desbloquear

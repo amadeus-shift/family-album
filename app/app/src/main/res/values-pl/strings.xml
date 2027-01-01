@@ -140,6 +140,9 @@
     <string name="your_devices">Twoje urządzenia</string>
     <string name="background">Odbieraj w tle</string>
     <string name="background_what">Także po włączeniu telefonu</string>
+    <string name="guard">Blokuj aplikację</string>
+    <string name="guard_what">Otwieraj odciskiem palca lub blokadą ekranu</string>
+    <string name="unlock">Odblokuj</string>
     <string name="mobile_data">Używaj danych komórkowych</string>
     <string name="mobile_data_what">W przeciwnym razie w tle tylko przez Wi-Fi</string>
     <string name="storage">Pamięć</string>

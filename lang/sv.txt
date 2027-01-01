@@ -494,3 +494,6 @@ g_6ee8f7	Från och med nu tar Leporello även emot bilder när du har loggat in
 g_c461db	Helskärm
 g_59cdaa	Tangentbordsgenvägar
 g_b3eb37	Avsluta
+guard	Lås appen
+guard_what	Öppna med fingeravtryck eller skärmlås
+unlock	Lås upp

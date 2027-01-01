@@ -138,6 +138,9 @@
     <string name="your_devices">உங்கள் சாதனங்கள்</string>
     <string name="background">பின்னணியில் பெறு</string>
     <string name="background_what">ஃபோனை ஆன் செய்த பிறகும்</string>
+    <string name="guard">ஆப்ஸைப் பூட்டு</string>
+    <string name="guard_what">கைரேகை அல்லது திரைப் பூட்டால் திற</string>
+    <string name="unlock">பூட்டைத் திற</string>
     <string name="mobile_data">மொபைல் டேட்டாவைப் பயன்படுத்து</string>
     <string name="mobile_data_what">இல்லையெனில் பின்னணியில் Wi-Fi மட்டும்</string>
     <string name="storage">சேமிப்பிடம்</string>

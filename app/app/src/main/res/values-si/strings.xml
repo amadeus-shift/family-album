@@ -138,6 +138,9 @@
     <string name="your_devices">ඔබේ උපාංග</string>
     <string name="background">පසුබිමේ ලබා ගන්න</string>
     <string name="background_what">දුරකථනය ක්‍රියාත්මක කළ පසුවද</string>
+    <string name="guard">යෙදුම අගුළු දමන්න</string>
+    <string name="guard_what">ඇඟිලි සලකුණෙන් හෝ තිර අගුලෙන් අරින්න</string>
+    <string name="unlock">අගුළු අරින්න</string>
     <string name="mobile_data">ජංගම දත්ත භාවිත කරන්න</string>
     <string name="mobile_data_what">නැතිනම් පසුබිමේ Wi-Fi පමණයි</string>
     <string name="storage">ආචයනය</string>

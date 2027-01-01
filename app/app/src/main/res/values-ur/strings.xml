@@ -138,6 +138,9 @@
     <string name="your_devices">آپ کے آلات</string>
     <string name="background">پس منظر میں وصول کریں</string>
     <string name="background_what">فون آن ہونے کے بعد بھی</string>
+    <string name="guard">ایپ لاک کریں</string>
+    <string name="guard_what">فنگر پرنٹ یا اسکرین لاک سے کھولیں</string>
+    <string name="unlock">ان لاک کریں</string>
     <string name="mobile_data">موبائل ڈیٹا استعمال کریں</string>
     <string name="mobile_data_what">ورنہ پس منظر میں صرف Wi-Fi</string>
     <string name="storage">اسٹوریج</string>

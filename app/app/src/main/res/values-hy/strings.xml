@@ -138,6 +138,9 @@
     <string name="your_devices">Քո սարքերը</string>
     <string name="background">Ստանալ ֆոնում</string>
     <string name="background_what">Նաև հեռախոսը միացնելուց հետո</string>
+    <string name="guard">Կողպել հավելվածը</string>
+    <string name="guard_what">Բացել մատնահետքով կամ էկրանի կողպումով</string>
+    <string name="unlock">Ապակողպել</string>
     <string name="mobile_data">Օգտագործել բջջային ինտերնետ</string>
     <string name="mobile_data_what">Այլապես ֆոնում միայն Wi-Fi-ով</string>
     <string name="storage">Հիշողություն</string>

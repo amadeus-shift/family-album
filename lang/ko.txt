@@ -472,3 +472,6 @@ g_6ee8f7	이제 로그인한 뒤에도 Leporello가 사진을 받아요
 g_c461db	전체 화면
 g_59cdaa	키보드 단축키
 g_b3eb37	끝내기
+guard	앱 잠금
+guard_what	지문이나 화면 잠금으로 열기
+unlock	잠금 해제

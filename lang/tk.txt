@@ -494,3 +494,6 @@ g_6ee8f7	Mundan beýläk Leporello sen ulgama gireniňden soň hem surat alýar
 g_c461db	Doly ekran
 g_59cdaa	Klawiatura gysga ýollary
 g_b3eb37	Çyk
+guard	Programmany gulpla
+guard_what	Barmak yzy ýa-da ekran gulpy bilen aç
+unlock	Gulpuny aç

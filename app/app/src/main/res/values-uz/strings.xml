@@ -138,6 +138,9 @@
     <string name="your_devices">Qurilmalaringiz</string>
     <string name="background">Fonda qabul qilish</string>
     <string name="background_what">Telefon yoqilgandan keyin ham</string>
+    <string name="guard">Ilovani qulflash</string>
+    <string name="guard_what">Barmoq izi yoki ekran qulfi bilan ochish</string>
+    <string name="unlock">Qulfni ochish</string>
     <string name="mobile_data">Mobil internetdan foydalanish</string>
     <string name="mobile_data_what">Aks holda fonda faqat Wi-Fi orqali</string>
     <string name="storage">Xotira</string>

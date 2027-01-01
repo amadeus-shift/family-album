@@ -137,6 +137,9 @@
     <string name="your_devices">Thiết bị của bạn</string>
     <string name="background">Nhận trong nền</string>
     <string name="background_what">Cả sau khi khởi động lại điện thoại</string>
+    <string name="guard">Khóa ứng dụng</string>
+    <string name="guard_what">Mở bằng vân tay hoặc khóa màn hình</string>
+    <string name="unlock">Mở khóa</string>
     <string name="mobile_data">Dùng dữ liệu di động</string>
     <string name="mobile_data_what">Nếu tắt, chỉ dùng Wi-Fi khi chạy nền</string>
     <string name="storage">Bộ nhớ</string>

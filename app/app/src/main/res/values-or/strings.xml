@@ -138,6 +138,9 @@
     <string name="your_devices">ଆପଣଙ୍କ ଡିଭାଇସ୍</string>
     <string name="background">ପୃଷ୍ଠଭୂମିରେ ଗ୍ରହଣ କରନ୍ତୁ</string>
     <string name="background_what">ଫୋନ୍ ଚାଲୁ କରିବା ପରେ ମଧ୍ୟ</string>
+    <string name="guard">ଆପ୍ ଲକ୍ କରନ୍ତୁ</string>
+    <string name="guard_what">ଟିପଚିହ୍ନ କିମ୍ବା ସ୍କ୍ରିନ୍ ଲକ୍ ଦ୍ୱାରା ଖୋଲନ୍ତୁ</string>
+    <string name="unlock">ଅନଲକ୍ କରନ୍ତୁ</string>
     <string name="mobile_data">ମୋବାଇଲ୍ ଡାଟା ବ୍ୟବହାର କରନ୍ତୁ</string>
     <string name="mobile_data_what">ନହେଲେ ପୃଷ୍ଠଭୂମିରେ କେବଳ Wi-Fi</string>
     <string name="storage">ଷ୍ଟୋରେଜ୍</string>

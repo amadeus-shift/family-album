@@ -63,6 +63,10 @@ class Prefs(context: Context) {
     var background: Boolean
         get() = store.getBoolean("background", true)
         set(value) = store.edit { putBoolean("background", value) }
+    /** Whether the app opens only with the fingerprint or the screen lock. */
+    var guarded: Boolean
+        get() = store.getBoolean("guarded", false)
+        set(value) = store.edit { putBoolean("guarded", value) }
     var askedForNotices: Boolean
         get() = store.getBoolean("askedForNotices", false)
         set(value) = store.edit { putBoolean("askedForNotices", value) }
@@ -100,7 +104,7 @@ fun SelectionBar(selection: Selection, photos: List<Photo>, node: Node, previews
         node.move(chosen.map(Photo::id), it)
         selection.clear()
     }
-    if (deleting && chosen.isNotEmpty()) AskDelete(chosen.size, { deleting = false }) {
+    if (deleting && chosen.isNotEmpty()) AskDelete(chosen, node, { deleting = false }) {
         node.delete(chosen.map(Photo::id))
         deleting = false
         selection.clear()
@@ -111,10 +115,16 @@ fun SelectionBar(selection: Selection, photos: List<Photo>, node: Node, previews
 fun Action(icon: androidx.compose.ui.graphics.vector.ImageVector, name: Int, onClick: () -> Unit) =
     IconButton(onClick, IconButtonDefaults.shapes()) { Icon(icon, stringResource(name)) }
 
+/** It takes the pictures from everybody. So for more than one of one's own the phone has to be unlocked. */
 @Composable
-fun AskDelete(count: Int, no: () -> Unit, yes: () -> Unit) = Ask(
-    pluralStringResource(R.plurals.delete_ask, count, count), stringResource(R.string.delete_why), stringResource(R.string.delete_all), onNo = no, onYes = yes,
-)
+fun AskDelete(photos: List<Photo>, node: Node, no: () -> Unit, yes: () -> Unit) {
+    val family by node.family.collectAsStateWithLifecycle()
+    val unlock = rememberUnlock()
+    val title = pluralStringResource(R.plurals.delete_ask, photos.size, photos.size)
+    Ask(title, stringResource(R.string.delete_why), stringResource(R.string.delete_all), onNo = no) {
+        if (photos.size > 1 || photos.any { it.by != family.self.name }) unlock(title, false, yes) else yes()
+    }
+}
 
 /** Files from the picker or from another app; the one question is where they go. */
 @Composable

@@ -189,7 +189,10 @@ fun Leave(family: Family, here: Circle?, node: Node, close: () -> Unit) {
     val next = heir
     val title = stringResource(R.string.leave_ask, family.name)
     when {
-        here?.removed == true -> Ask(stringResource(R.string.delete_here_ask, family.name), stringResource(R.string.delete_here_why), stringResource(R.string.delete_yes), onNo = close) { close(); node.forget(family.id) }
+        here?.removed == true -> {
+            val sure = stringResource(R.string.delete_here_ask, family.name)
+            Ask(sure, stringResource(R.string.delete_here_why), stringResource(R.string.delete_yes), onNo = close) { close(); unlock(sure, false) { node.forget(family.id) } }
+        }
         others.isEmpty() && !further -> {
             val sure = stringResource(R.string.delete_only_ask, family.name)
             Ask(sure, stringResource(R.string.leave_alone), stringResource(R.string.delete_yes), onNo = close) { close(); unlock(sure) { node.leave(family.id) } }
@@ -205,7 +208,7 @@ fun Leave(family: Family, here: Circle?, node: Node, close: () -> Unit) {
             val lines = listOfNotNull(next?.let { stringResource(R.string.leave_heir, it.name) }, stringResource(R.string.leave_why), here?.onlyHere?.takeIf { it > 0 }?.let { pluralStringResource(R.plurals.leave_only, it, it) })
             Ask(title, lines.joinToString(" "), stringResource(R.string.leave_yes), onNo = close) {
                 close()
-                if (next == null) node.leave(family.id) else unlock(title) { node.leave(family.id, next.id) }
+                unlock(title, next != null) { node.leave(family.id, next?.id) }
             }
         }
     }

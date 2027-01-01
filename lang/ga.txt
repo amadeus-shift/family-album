@@ -560,3 +560,6 @@ g_6ee8f7	As seo amach, gheobhaidh Leporello pictiúir freisin tar éis duit log�
 g_c461db	Lánscáileán
 g_59cdaa	Aicearraí méarchláir
 g_b3eb37	Scoir
+guard	Cuir glas ar an aip
+guard_what	Oscail le méarlorg nó glas scáileáin
+unlock	Díghlasáil

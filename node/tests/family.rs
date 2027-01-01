@@ -88,7 +88,7 @@ async fn a_family_shares_an_album() {
     until("the tablet is Papa", &[&mama, &papa, &tablet], || tablet.engine.see(|s| s.me()) == Some(papa_is)).await;
     drop(tablet);
 
-    papa.engine.say_in(&album, Say::Comment { picture, text: "schön".into(), origin: None, answers: None }).await.unwrap();
+    papa.engine.say_in(&album, Say::Comment { picture, text: "schön".into(), origin: None, answers: None, signed: None }).await.unwrap();
     until("Mama reads the comment", &[&mama, &papa], || mama.engine.see(|s| s.album(&album).unwrap().comments.len() == 1)).await;
 
     // An admin made later can let somebody in, although the network knows no names.
@@ -124,11 +124,19 @@ async fn a_family_shares_an_album() {
     // After removing somebody the others go on with a new key.
     let lina_id = lina.engine.see(|s| s.me().unwrap());
     let old = mama.engine.see(|s| s.family.key);
+    let title = |title: &str| Fact::Title { album, title: title.into() };
+    let called = |d: &Device| d.engine.see(|s| s.family.albums[&album].title.clone());
+    lina.engine.say(title("Ticino")).await.unwrap();
+    until("everybody calls it that", &all, || all.iter().all(|d| called(d) == "Ticino")).await;
+    // Papa does not know of this yet; it could just as well be dated back.
+    lina.engine.say(title("too late")).await.unwrap();
     papa.engine.remove(lina_id).await.unwrap();
     until("Mama has the new key", &[&mama, &papa], || mama.engine.see(|s| s.family.key != old && !s.family.active(&lina_id))).await;
     mama.engine.say(Fact::Name { name: "Mami".into() }).await.unwrap();
     until("Papa reads with the new key", &all, || papa.engine.see(|s| s.family.people.values().any(|p| p.name == "Mami"))).await;
     assert!(lina.engine.see(|s| s.family.people.values().all(|p| p.name != "Mami")), "Lina cannot read it");
+    until("they heard it and leave it out", &[&mama, &papa], || [&mama, &papa].iter().all(|d| d.engine.see(|s| s.family.unheard.len() == 1))).await;
+    assert!(called(&mama) == "Ticino" && called(&papa) == "Ticino", "what Papa knew still counts");
 }
 
 #[tokio::test(flavor = "multi_thread")]
@@ -157,7 +165,7 @@ async fn holding_back() {
     }
     assert!(papa.engine.see(|s| s.picture(&album, &second).is_none()), "held back");
     assert_eq!(papa.engine.read(album, first, 0, 10).await.unwrap(), vec![1; 10], "what is here stays readable");
-    papa.engine.say_in(&album, Say::Comment { picture: first, text: "schön".into(), origin: None, answers: None }).await.unwrap();
+    papa.engine.say_in(&album, Say::Comment { picture: first, text: "schön".into(), origin: None, answers: None, signed: None }).await.unwrap();
 
     papa.engine.hold(false).await.unwrap();
     until("the second comes after all", &both, || papa.engine.see(|s| s.saved.complete.contains(&second))).await;
@@ -289,7 +297,7 @@ async fn a_missing_key_is_replaced() {
 
     let gone = tablet.engine.see(|s| s.device()).unwrap();
     let nobody_has_it = Rekey { key: [9; 8], wrapped: vec![] };
-    phone.engine.say(Fact::RemoveDevice { device: gone, keys: nobody_has_it }).await.unwrap();
+    phone.engine.say(Fact::RemoveDevice { device: gone, keys: nobody_has_it, knew: None }).await.unwrap();
     until("the key is missing", &[&phone], || phone.engine.see(|s| s.family.key == [9; 8])).await;
     assert!(phone.engine.invite(true).await.is_err());
     until("there is a new one", &[&phone], || phone.engine.see(|s| s.family.key != [9; 8])).await;

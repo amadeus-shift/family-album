@@ -138,6 +138,9 @@
     <string name="your_devices">دستگاه‌های شما</string>
     <string name="background">دریافت در پس‌زمینه</string>
     <string name="background_what">همچنین پس از روشن شدن گوشی</string>
+    <string name="guard">قفل کردن برنامه</string>
+    <string name="guard_what">باز کردن با اثر انگشت یا قفل صفحه</string>
+    <string name="unlock">باز کردن قفل</string>
     <string name="mobile_data">استفاده از دادهٔ همراه</string>
     <string name="mobile_data_what">وگرنه در پس‌زمینه فقط با Wi-Fi</string>
     <string name="storage">حافظه</string>

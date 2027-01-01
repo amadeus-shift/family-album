@@ -494,3 +494,6 @@ g_6ee8f7	Tani e tutje Leporello merr foto edhe pasi të hysh në sistem
 g_c461db	Ekran i plotë
 g_59cdaa	Shkurtoret e tastierës
 g_b3eb37	Dil
+guard	Kyç aplikacionin
+guard_what	Hape me gjurmë gishti ose kyçjen e ekranit
+unlock	Shkyç

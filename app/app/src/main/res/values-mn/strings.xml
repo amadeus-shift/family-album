@@ -138,6 +138,9 @@
     <string name="your_devices">Таны төхөөрөмжүүд</string>
     <string name="background">Цаана нь хүлээж авах</string>
     <string name="background_what">Утсыг асаасны дараа ч</string>
+    <string name="guard">Аппыг түгжих</string>
+    <string name="guard_what">Хурууны хээ эсвэл дэлгэцийн түгжээгээр нээх</string>
+    <string name="unlock">Түгжээ тайлах</string>
     <string name="mobile_data">Мобайл дата ашиглах</string>
     <string name="mobile_data_what">Үгүй бол цаана нь зөвхөн Wi-Fi</string>
     <string name="storage">Санах ой</string>

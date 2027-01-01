@@ -516,3 +516,6 @@ g_6ee8f7	Turpmāk Leporello saņems attēlus arī pēc tam, kad piesakies
 g_c461db	Pilnekrāns
 g_59cdaa	Tastatūras saīsnes
 g_b3eb37	Iziet
+guard	Bloķēt lietotni
+guard_what	Atvērt ar pirksta nospiedumu vai ekrāna bloķēšanu
+unlock	Atbloķēt

@@ -138,6 +138,9 @@
     <string name="your_devices">ਤੁਹਾਡੇ ਡਿਵਾਈਸ</string>
     <string name="background">ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ ਪ੍ਰਾਪਤ ਕਰੋ</string>
     <string name="background_what">ਫ਼ੋਨ ਚਾਲੂ ਕਰਨ ਤੋਂ ਬਾਅਦ ਵੀ</string>
+    <string name="guard">ਐਪ ਲਾਕ ਕਰੋ</string>
+    <string name="guard_what">ਫਿੰਗਰਪ੍ਰਿੰਟ ਜਾਂ ਸਕ੍ਰੀਨ ਲਾਕ ਨਾਲ ਖੋਲ੍ਹੋ</string>
+    <string name="unlock">ਅਨਲਾਕ ਕਰੋ</string>
     <string name="mobile_data">ਮੋਬਾਈਲ ਡਾਟਾ ਵਰਤੋ</string>
     <string name="mobile_data_what">ਨਹੀਂ ਤਾਂ ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ ਸਿਰਫ਼ Wi-Fi</string>
     <string name="storage">ਸਟੋਰੇਜ</string>
