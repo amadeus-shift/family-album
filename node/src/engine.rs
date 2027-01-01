@@ -12,7 +12,7 @@ use serde_bytes::ByteBuf;
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::io::{Read, Seek};
 use std::path::Path;
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::{Mutex, RwLock};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
@@ -63,6 +63,9 @@ struct Line {
     flowed: Option<Instant>,
 }
 
+/// So much may come before missing pieces are looked for again, and so long may pass.
+const A_PIECE: u64 = 200_000;
+const LOOK_ANYWAY: Duration = Duration::from_secs(10);
 /// Devices in touch exchange a few words every two seconds.
 const SILENT: Duration = Duration::from_secs(12);
 /// More than these words: bytes per second.
@@ -76,6 +79,10 @@ pub struct Engine {
     working: tokio::sync::Mutex<()>,
     /// Pieces already seen of pictures that are not complete yet.
     partly: Mutex<HashMap<Hash, usize>>,
+    /// When missing pieces were last looked for to the end, and how much had been received by then.
+    counted: Mutex<Option<(Instant, u64)>>,
+    /// How many were looked at when there was no time for all, to go on from there.
+    turn: AtomicUsize,
     lines: Mutex<HashMap<String, Line>>,
     /// When this device last told others which pictures it got.
     told: Mutex<Option<Instant>>,
@@ -254,7 +261,7 @@ impl Engine {
         }
         state.replay_family();
         state.replay_albums();
-        Ok(Self { conductor, store, state: RwLock::new(state), working: Default::default(), partly: Default::default(), lines: Default::default(), told: Default::default(), held: Default::default(), pieces: Default::default() })
+        Ok(Self { conductor, store, state: RwLock::new(state), working: Default::default(), partly: Default::default(), counted: Default::default(), turn: Default::default(), lines: Default::default(), told: Default::default(), held: Default::default(), pieces: Default::default() })
     }
 
     /// Looks at the current state. Never waits for the network.
@@ -915,19 +922,36 @@ impl Engine {
     /// album is all here.
     async fn count_complete(&self) -> Result<bool> {
         let started = Instant::now();
+        // Looking costs a question for every picture, so only if something worth it has come. Now
+        // and then anyway, because what has come is sorted in a little later.
+        let received: u64 = self.conductor.traffic().await?.values().map(|(got, _)| got).sum();
+        let worth = self.counted.lock().unwrap().is_none_or(|(then, by_then)| then.elapsed() > LOOK_ANYWAY || received.abs_diff(by_then) > A_PIECE);
         let missing: Vec<(AlbumId, Hash)> = self.see(|s| {
             let all = s.albums.iter().flat_map(|(id, a)| a.contents.pictures.iter().map(move |(h, p)| (p.picture.taken, *id, *h)));
             let mut missing: Vec<_> = all.filter(|(_, _, h)| !s.saved.complete.contains(h)).collect();
             missing.sort_unstable_by(|a, b| b.cmp(a));
+            if !missing.is_empty() {
+                let from = self.turn.load(Ordering::Relaxed) % missing.len();
+                missing.rotate_left(from);
+            }
             missing.into_iter().map(|(_, a, h)| (a, h)).collect()
         });
         let mut changed = false;
-        for (album, picture) in missing {
+        let mut to_the_end = worth;
+        let mut looked = 0;
+        for (album, picture) in missing.into_iter().filter(|_| worth) {
             if started.elapsed() > Duration::from_millis(700) {
+                to_the_end = false;
+                self.turn.fetch_add(looked, Ordering::Relaxed);
                 break;
             }
+            looked += 1;
             let (here, all) = self.progress(album, picture).await?;
             changed |= here == all;
+        }
+        if to_the_end {
+            self.turn.store(0, Ordering::Relaxed);
+            *self.counted.lock().unwrap() = Some((started, received));
         }
         let full: Vec<(AlbumId, u32)> = self.see(|s| {
             let Some(me) = s.device() else { return vec![] };

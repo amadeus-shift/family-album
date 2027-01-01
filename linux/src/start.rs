@@ -68,7 +68,7 @@ impl Start {
 }
 
 /// A dialog with one group of rows and one button in its header that completes it.
-fn form(title: &str, done: &str) -> (adw::Dialog, adw::PreferencesGroup, gtk::Button) {
+pub fn form(title: &str, done: &str) -> (adw::Dialog, adw::PreferencesGroup, gtk::Button) {
     let group = adw::PreferencesGroup::new();
     let page = adw::PreferencesPage::new();
     page.add(&group);

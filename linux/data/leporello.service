@@ -3,6 +3,8 @@ Description=Leporello keeps the pictures of the family
 After=network-online.target
 
 [Service]
+# Otherwise the memory grows to 900 instead of 300 MB while many pictures arrive.
+Environment=MALLOC_ARENA_MAX=2
 ExecStart=%h/.local/bin/leporello
 # Removed from the family or without one it ends by itself; then trying again is no use.
 Restart=on-failure
@@ -11,7 +13,6 @@ NoNewPrivileges=yes
 PrivateTmp=yes
 ProtectSystem=strict
 ProtectHome=read-only
-StateDirectory=
 ReadWritePaths=%h/.local/share/leporello
 
 [Install]

@@ -166,6 +166,22 @@ async fn an_invitation_counts_once() {
     assert!(!papa.engine.see(|s| s.spent()) && mama.engine.see(|s| s.family.asking.is_empty()));
 }
 
+/// Somebody cancels, or scans once more, while the others are already sending.
+#[tokio::test(flavor = "multi_thread")]
+async fn joining_again_and_again() {
+    let srv = tokio::task::spawn_blocking(|| BootstrapSrv::new(Config::testing()).unwrap()).await.unwrap();
+    let url = format!("http://{}", srv.listen_addrs()[0]);
+    let servers = Servers { bootstrap: url.clone(), relay: url };
+    let (mama, papa) = (device(&servers).await, device(&servers).await);
+    let both = [&mama, &papa];
+    mama.engine.found("Mama", "Muster").await.unwrap();
+    let ticket = Ticket::read(&mama.engine.invite(false).await.unwrap()).unwrap();
+    for times in 1..=6 {
+        papa.engine.join(&ticket, "Papa").await.unwrap();
+        until("Mama sees the request", &both, || mama.engine.see(|s| s.family.asking.len() == times)).await;
+    }
+}
+
 /// Holochain alone would avoid a device for 20 minutes after one broken connection.
 #[tokio::test(flavor = "multi_thread")]
 async fn finding_each_other_again() {

@@ -5,7 +5,7 @@ use crate::tr;
 use crate::window::Shown;
 use adw::prelude::*;
 use adw::subclass::prelude::*;
-use family_album_node::{PictureView, View, Whereabouts};
+use family_album_node::{CommentView, PictureView, View, Whereabouts};
 use gtk::{gdk, gio, glib};
 use std::cell::{Cell, RefCell};
 use std::collections::VecDeque;
@@ -197,6 +197,55 @@ impl Gallery {
     }
 }
 
+/// What the family says about a picture.
+struct Talk {
+    whole: adw::ToolbarView,
+    faces: gtk::Stack,
+    list: gtk::ListBox,
+    entry: gtk::Entry,
+    now: RefCell<String>,
+}
+
+impl Talk {
+    fn new() -> Self {
+        let list = gtk::ListBox::builder().selection_mode(gtk::SelectionMode::None).build();
+        list.add_css_class("background");
+        let faces = gtk::Stack::new();
+        let empty = adw::StatusPage::builder().title(tr("Noch keine Kommentare", "No Comments Yet")).build();
+        empty.add_css_class("compact");
+        faces.add_named(&empty, Some("empty"));
+        faces.add_named(&gtk::ScrolledWindow::builder().hscrollbar_policy(gtk::PolicyType::Never).child(&list).build(), Some("all"));
+        let entry = gtk::Entry::builder().placeholder_text(tr("Kommentar schreiben", "Write a Comment")).secondary_icon_name("mail-send-symbolic").secondary_icon_tooltip_text(tr("Senden", "Send")).margin_start(12).margin_end(12).margin_top(6).margin_bottom(12).build();
+        let whole = adw::ToolbarView::builder().content(&faces).build();
+        whole.add_bottom_bar(&entry);
+        Self { whole, faces, list, entry, now: RefCell::default() }
+    }
+
+    fn show(&self, picture: i64, comments: &[CommentView]) {
+        let feelings = |c: &CommentView| c.reactions.iter().map(|r| if r.by.len() > 1 { format!("{} {}", r.emoji, r.by.len()) } else { r.emoji.clone() }).collect::<Vec<_>>().join("  ");
+        let now = comments.iter().map(|c| format!("{}{}{}", c.id, c.text, feelings(c))).chain([picture.to_string()]).collect::<Vec<_>>().join("\n");
+        if self.now.replace(now.clone()) == now {
+            return;
+        }
+        self.list.remove_all();
+        for c in comments {
+            let (who, text, what) = (gtk::Label::builder().label(&c.by).xalign(0.).build(), gtk::Label::builder().label(&c.text).xalign(0.).wrap(true).wrap_mode(gtk::pango::WrapMode::WordChar).selectable(true).build(), gtk::Label::builder().label(feelings(c)).xalign(0.).build());
+            who.add_css_class("caption-heading");
+            let words = gtk::Box::builder().orientation(gtk::Orientation::Vertical).spacing(3).hexpand(true).build();
+            words.append(&who);
+            words.append(&text);
+            if !c.reactions.is_empty() {
+                words.append(&what);
+            }
+            let row = gtk::Box::builder().spacing(12).margin_start(if c.answers.is_some() { 48 } else { 12 }).margin_end(12).margin_top(9).margin_bottom(9).build();
+            row.append(&adw::Avatar::builder().size(32).text(&c.by).show_initials(true).valign(gtk::Align::Start).build());
+            row.append(&words);
+            self.list.append(&gtk::ListBoxRow::builder().child(&row).activatable(false).build());
+        }
+        self.faces.set_visible_child_name(if comments.is_empty() { "empty" } else { "all" });
+    }
+}
+
 /// One picture in full, with its neighbours beside it.
 struct Viewer {
     shown: Rc<Shown>,
@@ -209,6 +258,7 @@ struct Viewer {
     next: gtk::Button,
     original: RefCell<Option<glib::Bytes>>,
     save: gtk::Button,
+    talk: Talk,
 }
 
 fn arrow(icon: &str, tip: &str, side: gtk::Align) -> gtk::Button {
@@ -233,19 +283,46 @@ impl Viewer {
         header.set_title_widget(Some(&title));
         let save = gtk::Button::builder().icon_name("document-save-symbolic").tooltip_text(tr("Original speichern", "Save Original")).build();
         header.pack_end(&save);
-        let bars = adw::ToolbarView::builder().content(&over).extend_content_to_top_edge(false).build();
+        let talk = Talk::new();
+        let side = adw::OverlaySplitView::builder().content(&over).sidebar(&talk.whole).sidebar_position(gtk::PackType::End).show_sidebar(false).min_sidebar_width(280.).max_sidebar_width(360.).build();
+        let toggle = gtk::ToggleButton::builder().icon_name("chat-message-new-symbolic").tooltip_text(tr("Kommentare", "Comments")).build();
+        toggle.bind_property("active", &side, "show-sidebar").bidirectional().sync_create().build();
+        header.pack_end(&toggle);
+        let bars = adw::ToolbarView::builder().content(&side).build();
         bars.add_top_bar(&header);
-        let page = adw::NavigationPage::builder().child(&bars).title(tr("Foto", "Photo")).build();
+        // Too narrow for both: the comments lie over the picture.
+        let fits = adw::BreakpointBin::builder().width_request(360).height_request(200).child(&bars).build();
+        let narrow = adw::Breakpoint::new(adw::BreakpointCondition::parse("max-width: 700sp").expect("valid"));
+        narrow.add_setter(&side, "collapsed", Some(&true.to_value()));
+        fits.add_breakpoint(narrow);
+        let page = adw::NavigationPage::builder().child(&fits).title(tr("Foto", "Photo")).build();
 
-        let viewer = Rc::new(Self { shown: shown.clone(), store: store.clone(), at: Cell::new(at), picture, faces, title, back, next, original: RefCell::default(), save });
+        let viewer = Rc::new(Self { shown: shown.clone(), store: store.clone(), at: Cell::new(at), picture, faces, title, back, next, original: RefCell::default(), save, talk });
+        viewer.talk.entry.connect_activate(glib::clone!(#[weak] viewer, move |_| viewer.say()));
+        viewer.talk.entry.connect_icon_release(glib::clone!(#[weak] viewer, move |_, _| viewer.say()));
         viewer.back.connect_clicked(glib::clone!(#[weak] viewer, move |_| viewer.turn(-1)));
         viewer.next.connect_clicked(glib::clone!(#[weak] viewer, move |_| viewer.turn(1)));
         viewer.save.connect_clicked(glib::clone!(#[weak] viewer, move |_| { glib::spawn_future_local(async move { viewer.keep().await }); }));
+        // What others say meanwhile appears by itself.
+        glib::spawn_future_local({
+            let viewer = Rc::downgrade(&viewer);
+            async move {
+                while let Some(viewer) = viewer.upgrade() {
+                    viewer.listen().await;
+                    drop(viewer);
+                    glib::timeout_future_seconds(2).await;
+                }
+            }
+        });
         let keys = gtk::EventControllerKey::new();
         keys.set_propagation_phase(gtk::PropagationPhase::Capture);
         // Holds the viewer for as long as its page lives.
         keys.connect_key_pressed(glib::clone!(#[strong] viewer, #[weak] bars, #[upgrade_or] glib::Propagation::Proceed, move |_, key, _, _| {
             let window = &viewer.shown.window;
+            // While somebody writes, the arrows belong to the text.
+            if viewer.talk.entry.has_focus() || viewer.talk.entry.focus_child().is_some() {
+                return glib::Propagation::Proceed;
+            }
             match key {
                 gdk::Key::Left => viewer.turn(-1),
                 gdk::Key::Right => viewer.turn(1),
@@ -287,6 +364,10 @@ impl Viewer {
         self.picture.set_alternative_text(Some(&format!("{}, {}", day(picture.taken), picture.by)));
         self.back.set_visible(self.at.get() > 0);
         self.next.set_visible(self.at.get() + 1 < self.store.n_items());
+        glib::spawn_future_local({
+            let viewer = self.clone();
+            async move { viewer.listen().await }
+        });
         self.original.replace(None);
         self.save.set_sensitive(false);
         self.faces.set_visible_child_name("wait");
@@ -311,6 +392,30 @@ impl Viewer {
                 }
                 return;
             }
+        });
+    }
+
+    async fn listen(&self) {
+        let Some(id) = self.now().map(|p| p.id) else { return };
+        let Ok(comments) = self.shown.core.run(move |a| Ok(a.comments(id))).await else { return };
+        if self.now().is_some_and(|p| p.id == id) {
+            self.talk.show(id, &comments);
+        }
+    }
+
+    fn say(self: &Rc<Self>) {
+        let (Some(id), text) = (self.now().map(|p| p.id), self.talk.entry.text().trim().to_string()) else { return };
+        if text.is_empty() {
+            return;
+        }
+        self.talk.entry.set_text("");
+        let viewer = self.clone();
+        glib::spawn_future_local(async move {
+            let said = text.clone();
+            if viewer.shown.tell(viewer.shown.core.run(move |a| a.comment(id, said, None)).await).is_none() {
+                viewer.talk.entry.set_text(&text);
+            }
+            viewer.listen().await;
         });
     }
 
@@ -376,14 +481,37 @@ impl Albums {
             let (id, title) = (*id, title.clone());
             button.connect_clicked(glib::clone!(#[weak] shown, move |_| {
                 let Some(view) = shown.view.borrow().clone() else { return };
-                let inside = Gallery::new();
+                let inside = Rc::new(Gallery::new());
                 inside.show(&shown, &view, Some(id));
                 let bars = adw::ToolbarView::builder().content(inside.widget()).build();
-                bars.add_top_bar(&adw::HeaderBar::new());
-                shown.pages.push(&adw::NavigationPage::builder().child(&bars).title(&title).build());
+                let top = adw::HeaderBar::new();
+                top.pack_end(&gtk::Button::builder().icon_name("list-add-symbolic").tooltip_text(tr("Bilder in dieses Album legen", "Add Pictures to This Album")).action_name("win.add").build());
+                bars.add_top_bar(&top);
+                let page = adw::NavigationPage::builder().child(&bars).title(&title).build();
+                page.connect_shown(glib::clone!(#[weak] shown, move |_| shown.into.set(Some(id))));
+                page.connect_hiding(glib::clone!(#[weak] shown, move |_| shown.into.set(None)));
+                shown.open.replace(Some((id, inside)));
+                shown.pages.push(&page);
             }));
             self.flow.append(&button);
         }
         self.now.replace(all);
     }
+}
+
+pub fn new_album(shown: &Rc<Shown>) {
+    let (dialog, group, done) = crate::start::form(&tr("Neues Album", "New Album"), &tr("Anlegen", "Create"));
+    let title = adw::EntryRow::builder().title(tr("Name", "Name")).activates_default(true).build();
+    group.add(&title);
+    title.connect_changed(glib::clone!(#[weak] done, move |t| done.set_sensitive(!t.text().trim().is_empty())));
+    done.connect_clicked(glib::clone!(#[strong] shown, #[weak] dialog, #[weak] title, move |done| {
+        done.set_sensitive(false);
+        let name = title.text().trim().to_string();
+        glib::spawn_future_local(glib::clone!(#[strong] shown, #[strong] dialog, async move {
+            shown.tell(shown.core.run(move |a| a.new_album(name)).await);
+            shown.refresh().await;
+            dialog.close();
+        }));
+    }));
+    dialog.present(Some(&shown.window));
 }

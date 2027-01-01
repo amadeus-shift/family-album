@@ -112,7 +112,8 @@ fn run() -> Result<(), String> {
             last = de;
         }
         let _ = rings.recv_timeout(Duration::from_secs(30));
-        std::thread::sleep(Duration::from_millis(500));
+        // Counting asks for every picture, and nobody is watching.
+        std::thread::sleep(Duration::from_secs(2));
     }
 }
 

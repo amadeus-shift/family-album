@@ -120,6 +120,17 @@ async fn quick_keystore(dir: &Path, passphrase: Arc<Mutex<sodoken::LockedArray>>
         std::fs::create_dir_all(dir).map_err(fail)?;
         let config = PwHashLimits::Minimum.with_exec(|| LairServerConfigInner::new(dir, passphrase)).await.map_err(fail)?;
         std::fs::write(file, config.to_string()).map_err(fail)?;
+        return Ok(());
+    }
+    // It remembers its full path. After the folder has moved, a copy would otherwise open the old one.
+    let mut config = LairServerConfigInner::from_bytes(&std::fs::read(&file).map_err(fail)?).map_err(fail)?;
+    let store = dir.join("store_file");
+    if config.store_file != store {
+        config.connection_url.set_path(&dir.join("socket").to_string_lossy());
+        config.store_file = store;
+        let part = dir.join("config.part");
+        std::fs::write(&part, config.to_string()).map_err(fail)?;
+        std::fs::rename(part, file).map_err(fail)?;
     }
     Ok(())
 }
@@ -139,6 +150,9 @@ impl Conductor {
                 "coreBootstrap": { "backoffMaxMs": 5000 },
                 "irohTransport": { "relayAllowPlainText": plain },
             })),
+            // Connecting may take 3/8 of it: 10 seconds, so that somebody who is offline does not hold
+            // up the others for long.
+            request_timeout_s: 27,
             ..NetworkConfig::default()
         };
         let config = ConductorConfig {

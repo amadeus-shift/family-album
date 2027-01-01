@@ -22,6 +22,9 @@ rqrr = { version = "0.12", default-features = false, features = ["img", "std"] }
 [patch.crates-io]
 # The same as in ../node/Cargo.toml.
 holochain = { path = "../node/vendor/holochain" }
+holochain_data = { path = "../node/vendor/holochain_data" }
+holochain_state = { path = "../node/vendor/holochain_state" }
+kitsune2_gossip = { path = "../node/vendor/kitsune2_gossip" }
 kitsune2_transport_iroh = { path = "../node/vendor/kitsune2_transport_iroh" }
 
 [profile.release]

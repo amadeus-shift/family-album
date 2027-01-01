@@ -1,0 +1,56 @@
+diff -ruN a/migrations/dht/20261121120001_entry_with_rowid.down.sql b/migrations/dht/20261121120001_entry_with_rowid.down.sql
+--- a/migrations/dht/20261121120001_entry_with_rowid.down.sql	1970-01-01 01:00:00.000000000 +0100
++++ b/migrations/dht/20261121120001_entry_with_rowid.down.sql	2027-01-01 17:01:30.891377798 +0100
+@@ -0,0 +1,7 @@
++CREATE TABLE EntryWithoutRowid (
++    hash BLOB PRIMARY KEY ON CONFLICT IGNORE,
++    blob BLOB NOT NULL
++) STRICT, WITHOUT ROWID;
++INSERT INTO EntryWithoutRowid (hash, blob) SELECT hash, blob FROM Entry;
++DROP TABLE Entry;
++ALTER TABLE EntryWithoutRowid RENAME TO Entry;
+diff -ruN a/migrations/dht/20261121120001_entry_with_rowid.up.sql b/migrations/dht/20261121120001_entry_with_rowid.up.sql
+--- a/migrations/dht/20261121120001_entry_with_rowid.up.sql	1970-01-01 01:00:00.000000000 +0100
++++ b/migrations/dht/20261121120001_entry_with_rowid.up.sql	2027-01-01 17:01:30.891472882 +0100
+@@ -0,0 +1,10 @@
++-- Entries of a megabyte do not belong in a table WITHOUT ROWID: there the data hangs on the key,
++-- and SQLite reads and decrypts whole entries at every step of a search. Measured with 300 entries:
++-- 1000 searches took 1.2 s before and 0.003 s afterwards.
++CREATE TABLE EntryWithRowid (
++    hash BLOB PRIMARY KEY ON CONFLICT IGNORE,
++    blob BLOB NOT NULL
++) STRICT;
++INSERT INTO EntryWithRowid (hash, blob) SELECT hash, blob FROM Entry;
++DROP TABLE Entry;
++ALTER TABLE EntryWithRowid RENAME TO Entry;
+diff -ruN a/src/dht/db_operations/limbo_chain_op.rs b/src/dht/db_operations/limbo_chain_op.rs
+--- a/src/dht/db_operations/limbo_chain_op.rs	2006-07-24 03:21:28.000000000 +0200
++++ b/src/dht/db_operations/limbo_chain_op.rs	2027-01-01 17:01:30.892906613 +0100
+@@ -9,6 +9,27 @@
+ use holochain_timestamp::Timestamp;
+ 
+ impl DbWrite<Dht> {
++    /// Leporello: these ops have to wait for something, so others come first next time. Returns
++    /// whether there are ops nobody has looked at yet. Without this, as many waiting ops as are
++    /// looked at together would hold up all others for good.
++    pub async fn put_limbo_chain_ops_back(&self, hashes: &[DhtOpHash], app: bool) -> sqlx::Result<bool> {
++        let (put_back, left) = if app {
++            (
++                "UPDATE LimboChainOp SET app_validation_attempts = app_validation_attempts + 1 WHERE hash = ?",
++                "SELECT EXISTS(SELECT 1 FROM LimboChainOp WHERE sys_validation_status = 1 AND app_validation_status IS NULL AND app_validation_attempts = 0)",
++            )
++        } else {
++            (
++                "UPDATE LimboChainOp SET sys_validation_attempts = sys_validation_attempts + 1 WHERE hash = ?",
++                "SELECT EXISTS(SELECT 1 FROM LimboChainOp WHERE sys_validation_status IS NULL AND sys_validation_attempts = 0)",
++            )
++        };
++        for hash in hashes {
++            sqlx::query(put_back).bind(hash.get_raw_36()).execute(self.pool()).await?;
++        }
++        sqlx::query_scalar(left).fetch_one(self.pool()).await
++    }
++
+     pub async fn insert_limbo_chain_op(&self, op: InsertLimboChainOp<'_>) -> sqlx::Result<()> {
+         limbo_chain_op::insert_limbo_chain_op(self.pool(), op).await
+     }

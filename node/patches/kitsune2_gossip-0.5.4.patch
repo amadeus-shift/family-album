@@ -1,0 +1,57 @@
+diff -ruN a/src/gossip.rs b/src/gossip.rs
+--- a/src/gossip.rs	2006-07-24 03:21:28.000000000 +0200
++++ b/src/gossip.rs	2027-01-01 17:01:30.966572125 +0100
+@@ -282,12 +282,27 @@
+             )
+             .await?;
+ 
+-        self.send_gossip_message(
+-            GossipMessage::Initiate(initiate),
+-            target_peer_url,
+-        )
+-        .await?;
++        // Sending may first have to connect, which takes long if the peer is offline. Without giving
++        // the lock back, nobody else would get an answer from us until then.
++        let session_id = round_state.session_id.clone();
+         *initiated_lock = Some(round_state);
++        drop(initiated_lock);
++        if let Err(err) = self
++            .send_gossip_message(
++                GossipMessage::Initiate(initiate),
++                target_peer_url,
++            )
++            .await
++        {
++            let mut initiated_lock = self.initiated_round_state.lock().await;
++            if initiated_lock
++                .as_ref()
++                .is_some_and(|state| state.session_id == session_id)
++            {
++                *initiated_lock = None;
++            }
++            return Err(err);
++        }
+ 
+         Ok(true)
+     }
+diff -ruN a/src/initiate.rs b/src/initiate.rs
+--- a/src/initiate.rs	2006-07-24 03:21:28.000000000 +0200
++++ b/src/initiate.rs	2027-01-01 17:01:30.963430197 +0100
+@@ -56,6 +56,17 @@
+                 continue;
+             }
+ 
++            // Leporello: our devices always keep everything. Kitsune only says so once a device was
++            // completely equal to another one, and forgets it at each start. Among two or three
++            // devices often nobody would count then: nothing is sent to them directly, and nobody
++            // can be asked for what is missing.
++            for agent in &local_agents {
++                if agent.get_cur_storage_arc() != agent.get_tgt_storage_arc() {
++                    agent.set_cur_storage_arc(agent.get_tgt_storage_arc());
++                    agent.invoke_cb();
++                }
++            }
++
+             // This logic isn't entirely sound with sharding. If a new local agent joins the space
+             // with a different target arc that isn't completely contained within the existing
+             // storage arc declared by the other local agents, then we might end up waiting a while

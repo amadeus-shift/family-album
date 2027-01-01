@@ -5,7 +5,8 @@ use crate::{gallery, people, start, tr};
 use adw::prelude::*;
 use family_album_node::{View, Where};
 use gtk::{gdk, gio, glib};
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
+use std::collections::HashSet;
 use std::path::PathBuf;
 use std::rc::Rc;
 
@@ -21,6 +22,11 @@ pub struct Shown {
     albums: gallery::Albums,
     people: people::People,
     asks: RefCell<Vec<i64>>,
+    /// What has been told outside the window already. None before the first look.
+    told: RefCell<Option<HashSet<i64>>>,
+    /// The album that is open; new pictures go there.
+    pub into: Cell<Option<i64>>,
+    pub open: RefCell<Option<(i64, Rc<gallery::Gallery>)>>,
 }
 
 impl Shown {
@@ -36,9 +42,14 @@ impl Shown {
         if let Where::Inside | Where::Removed = view.place {
             self.photos.show(self, &view, None);
             self.albums.show(self, &view);
+            let open = self.open.borrow().clone();
+            if let Some((id, inside)) = open {
+                inside.show(self, &view, Some(id));
+            }
             self.people.show(self, &view);
             self.faces.set_visible_child_name("family");
             self.ask(&view);
+            self.notify(&view);
         } else {
             self.welcome.show(&view.place);
             self.faces.set_visible_child_name("start");
@@ -57,8 +68,24 @@ impl Shown {
         }
     }
 
+    /// Tells the desktop who waits and who wrote, unless somebody is looking at the window.
+    fn notify(&self, view: &View) {
+        let asking = view.asking.iter().map(|a| (a.id, tr("{} will dazu", "{} wants to join").replace("{}", &a.name), view.family.clone()));
+        let said = view.families.iter().flat_map(|f| &f.said).map(|s| (s.id, s.by.clone(), s.text.clone()));
+        let all: Vec<_> = asking.chain(said).collect();
+        let ids: HashSet<i64> = all.iter().map(|(id, ..)| *id).collect();
+        let Some(told) = self.told.replace(Some(ids)) else { return };
+        let Some(app) = self.window.application().filter(|_| !self.window.is_active()) else { return };
+        for (id, title, body) in all.iter().filter(|(id, ..)| !told.contains(id)) {
+            let note = gio::Notification::new(title);
+            note.set_body(Some(body));
+            app.send_notification(Some(&id.to_string()), &note);
+        }
+    }
+
     pub async fn add(self: &Rc<Self>, files: Vec<PathBuf>) {
         let Some(view) = self.view.borrow().clone() else { return };
+        let into = self.into.get();
         let (all, mut new) = (files.len(), 0);
         let toast = adw::Toast::builder().timeout(0).build();
         for (i, file) in files.into_iter().enumerate() {
@@ -67,7 +94,7 @@ impl Shown {
                 self.toasts.add_toast(toast.clone());
             }
             let name = file.file_name().unwrap_or_default().to_string_lossy().into_owned();
-            match self.core.add(view.id, None, file).await {
+            match self.core.add(view.id, into, file).await {
                 Ok(true) => new += 1,
                 Ok(false) => {}
                 Err(why) => self.toasts.add_toast(adw::Toast::new(&format!("{name}: {why}"))),
@@ -85,6 +112,7 @@ fn menu() -> gio::Menu {
     let menu = gio::Menu::new();
     menu.append(Some(&tr("_Tastenkürzel", "_Keyboard Shortcuts")), Some("win.shortcuts"));
     menu.append(Some(&tr("_Info zu Leporello", "_About Leporello")), Some("app.about"));
+    menu.append(Some(&tr("_Beenden", "_Quit")), Some("app.quit"));
     menu
 }
 
@@ -111,7 +139,9 @@ async fn fill(window: adw::ApplicationWindow, core: Core, rings: async_channel::
 
     let header = adw::HeaderBar::new();
     header.set_title_widget(Some(&adw::ViewSwitcher::builder().stack(&stack).policy(adw::ViewSwitcherPolicy::Wide).build()));
-    let add = gtk::Button::builder().icon_name("list-add-symbolic").tooltip_text(tr("Bilder hineinlegen", "Add Pictures")).action_name("win.add").build();
+    let more = gio::Menu::new();
+    more.append(Some(&tr("_Neues Album …", "_New Album…")), Some("win.album"));
+    let add = adw::SplitButton::builder().icon_name("list-add-symbolic").tooltip_text(tr("Bilder hineinlegen", "Add Pictures")).dropdown_tooltip(tr("Mehr", "More")).menu_model(&more).action_name("win.add").build();
     header.pack_start(&add);
     header.pack_end(&gtk::MenuButton::builder().icon_name("open-menu-symbolic").tooltip_text(tr("Hauptmenü", "Main Menu")).menu_model(&menu()).primary(true).build());
     let switcher = adw::ViewSwitcherBar::builder().stack(&stack).build();
@@ -133,7 +163,7 @@ async fn fill(window: adw::ApplicationWindow, core: Core, rings: async_channel::
     narrow.add_setter(&header, "title-widget", Some(&None::<gtk::Widget>.to_value()));
     window.add_breakpoint(narrow);
 
-    let shown = Rc::new(Shown { core, window: window.clone(), toasts: toasts.clone(), pages, view: RefCell::default(), faces, welcome, photos, albums, people, asks: RefCell::default() });
+    let shown = Rc::new(Shown { core, window: window.clone(), toasts: toasts.clone(), pages, view: RefCell::default(), faces, welcome, photos, albums, people, asks: RefCell::default(), told: RefCell::default(), into: Cell::default(), open: RefCell::default() });
     shown.welcome.connect(&shown);
     shown.people.connect(&shown);
 
@@ -147,7 +177,16 @@ async fn fill(window: adw::ApplicationWindow, core: Core, rings: async_channel::
         }));
     })).build();
     let keys = gio::ActionEntry::builder("shortcuts").activate(|window: &adw::ApplicationWindow, _, _| shortcuts().present(Some(window))).build();
-    window.add_action_entries([choose, keys]);
+    let album = gio::ActionEntry::builder("album").activate(glib::clone!(#[strong] shown, move |_: &adw::ApplicationWindow, _, _| gallery::new_album(&shown))).build();
+    window.add_action_entries([choose, keys, album]);
+    // Closed is not gone: the family still gets its pictures. «Beenden» ends it.
+    window.connect_close_request(glib::clone!(#[strong] shown, move |window| {
+        if !shown.view.borrow().as_ref().is_some_and(|v| matches!(v.place, Where::Inside)) {
+            return glib::Propagation::Proceed;
+        }
+        window.set_visible(false);
+        glib::Propagation::Stop
+    }));
 
     let drop = gtk::DropTarget::new(gdk::FileList::static_type(), gdk::DragAction::COPY);
     drop.connect_drop(glib::clone!(#[strong] shown, move |_, files, _, _| {

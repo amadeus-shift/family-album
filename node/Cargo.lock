@@ -2836,8 +2836,6 @@ dependencies = [
 [[package]]
 name = "holochain_data"
 version = "0.7.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "30a21275011b23d9b844af3bdfde22246fff875c2873939453145d3a29551cf6"
 dependencies = [
  "base64 0.22.1",
  "bytes",
@@ -3031,8 +3029,6 @@ dependencies = [
 [[package]]
 name = "holochain_state"
 version = "0.7.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4df5c0d3d701bc739adb5d753ad30d10d5aae617caf9771fbc55f46033eb0d70"
 dependencies = [
  "async-recursion",
  "bytes",
@@ -4244,8 +4240,6 @@ dependencies = [
 [[package]]
 name = "kitsune2_gossip"
 version = "0.5.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cb2e21a2c114a1d237cce94b5774d3f7361a0d01f724267a52db1a96839a0746"
 dependencies = [
  "bytes",
  "futures",

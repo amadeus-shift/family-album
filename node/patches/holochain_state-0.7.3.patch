@@ -1,0 +1,26 @@
+diff -ruN a/src/dht_store.rs b/src/dht_store.rs
+--- a/src/dht_store.rs	2006-07-24 03:21:28.000000000 +0200
++++ b/src/dht_store.rs	2027-01-01 17:01:30.935060729 +0100
+@@ -800,6 +800,11 @@
+         Ok(())
+     }
+ 
++    /// Leporello: see `put_limbo_chain_ops_back`.
++    pub async fn put_back(&self, hashes: &[DhtOpHash], app: bool) -> StateMutationResult<bool> {
++        self.db.put_limbo_chain_ops_back(hashes, app).await.map_err(StateMutationError::from)
++    }
++
+     /// Record the system validation outcome for each warrant op.
+     ///
+     /// For each (op_hash, outcome) pair, updates `sys_validation_status` on the
+@@ -923,7 +928,9 @@
+         &self,
+         when_integrated: Timestamp,
+     ) -> StateMutationResult<Vec<IntegratedOpSummary>> {
+-        let mut tx = self.db.begin().await.map_err(StateMutationError::from)?;
++        // Reads first and writes then: while much arrives, SQLite refuses that without waiting
++        // ("database is locked"), again and again. So take the lock from the start.
++        let mut tx = self.db.begin_immediate().await.map_err(StateMutationError::from)?;
+         let mut out: Vec<IntegratedOpSummary> = Vec::new();
+ 
+         let chain_ready = tx
