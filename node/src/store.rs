@@ -52,6 +52,11 @@ pub struct Waiting {
     pub invite: [u8; 16],
     pub secret: InviteSecret,
     pub asked: bool,
+    /// As a further device of the inviting person.
+    #[serde(default)]
+    pub own: bool,
+    #[serde(default)]
+    pub since: i64,
 }
 
 #[derive(Clone, Default, Serialize, Deserialize)]

@@ -355,7 +355,7 @@ private fun Home(
     val colours = if (families.size < 2) MaterialTheme.colorScheme else shade(families.find { it.id == id }?.shade ?: 0)
     // A dot on "Family" while someone waits for this admin.
     val icon = @Composable { shown: Page ->
-        BadgedBox({ if (shown == Page.Family && family.canConfirm && family.requests.isNotEmpty()) Badge() }) { Icon(shown.icon, null) }
+        BadgedBox({ if (shown == Page.Family && family.requests.any(family::canAnswer)) Badge() }) { Icon(shown.icon, null) }
     }
     CompositionLocalProvider(LocalSwitcher provides { Switcher(id, node) { choosing = true } }) { BoxWithConstraints(Modifier.background(MaterialTheme.colorScheme.background)) {
         val wide = maxWidth > maxHeight

@@ -183,7 +183,7 @@ fn takeover_by_a_wrong_clock_comes_to_nothing() {
     let mut log = Log::three();
     log.fact(MAMA, 30, Fact::Admin { person: PAPA, on: true });
     log.fact(PAPA, 22 * DAY, Fact::Takeover);
-    assert!(log.see(2 * DAY).takeover.is_some(), "until Mama opens the app nobody knows better");
+    assert!(log.see(2 * DAY).takeover.is_none(), "dated three weeks ahead");
     // Today is the third day, Papa's clock is ahead.
     log.fact(MAMA, 3 * DAY, Fact::Opened);
     for day in [3, 23, 29, 40] {
@@ -317,4 +317,96 @@ fn album_rules() {
     assert_eq!(all.pictures.len(), 1, "not there yet, so it stays");
     all.let_go(|to, sum| *to == [8; 16] && *sum == [1; 32]);
     assert!(all.pictures.is_empty());
+}
+
+#[test]
+fn a_device_of_ones_own_is_asked_about_and_only_for_a_while() {
+    let mut log = Log::three();
+    let request = log.ask(PAPA, NOAH, true, 30);
+    let asking = |log: &Log| log.see(100).asking.clone();
+    let [one] = &asking(&log)[..] else { panic!("nobody asked") };
+    assert_eq!((one.request, one.invited_by, one.own, one.until), (request, PAPA, true, Some(30 + OWN_CODE)));
+    log.fact(MAMA, 40, Fact::Decline { request });
+    assert_eq!(asking(&log).len(), 1, "not even the head answers for him");
+    log.fact(PAPA, 41, Fact::Decline { request });
+    assert!(asking(&log).is_empty(), "he may, without being an admin");
+}
+
+#[test]
+fn a_clock_set_forward_does_not_make_anybody_head() {
+    let mut log = Log::three();
+    log.fact(MAMA, 30, Fact::Admin { person: PAPA, on: true });
+    assert!(log.see(DAY).admin(&PAPA));
+    log.fact(PAPA, 40 * DAY, Fact::Takeover);
+    log.fact(PAPA, 60 * DAY, Fact::Opened);
+    assert_eq!(log.see(DAY).head(), Some(MAMA), "the weeks have to pass for real");
+}
+
+#[test]
+fn nobody_hands_keys_to_whom_a_removed_person_let_in() {
+    let mut log = Log::three();
+    log.fact(MAMA, 30, Fact::Admin { person: PAPA, on: true });
+    log.fact(MAMA, 50, Fact::Admin { person: PAPA, on: false });
+    log.fact(MAMA, 60, Fact::Remove { person: PAPA, keys: rekey(1, &[MAMA, LINA]) });
+    // Written after the removal, but dated before it.
+    let request = log.ask(PAPA, NOAH, false, 40);
+    log.confirm(PAPA, NOAH, request, false, 42);
+    assert!(!log.see(100).devices.contains_key(&NOAH));
+}
+
+#[test]
+fn whom_a_removed_person_let_in_late_is_asked_about_again() {
+    let mut log = Log::three();
+    log.fact(MAMA, 30, Fact::Admin { person: PAPA, on: true });
+    let request = log.ask(PAPA, NOAH, false, 40);
+    log.confirm(PAPA, NOAH, request, false, 42);
+    log.fact(MAMA, 50, Fact::Admin { person: PAPA, on: false });
+    let mut knew = log.clone();
+    log.fact(LINA, 60, Fact::Remove { person: PAPA, keys: rekey(1, &[MAMA, LINA]) });
+    assert!(!log.see(100).active(&NOAH));
+    // Who had long been there stays, and the key has reached them.
+    knew.fact(LINA, 60, Fact::Remove { person: PAPA, keys: rekey(1, &[MAMA, LINA, NOAH]) });
+    assert!(knew.see(100).active(&NOAH) && knew.see(100).lacking().is_empty());
+}
+
+#[test]
+fn a_stolen_device_lets_no_other_in_afterwards() {
+    let mut log = Log::three();
+    log.fact(MAMA, 30, Fact::Admin { person: PAPA, on: true });
+    let tablet = log.ask(PAPA, NOAH, true, 40);
+    log.confirm(PAPA, NOAH, tablet, true, 42);
+    // The tablet is stolen and brings another one in, dated back.
+    let stranger = [9; 32];
+    let request = log.ask(NOAH, stranger, true, 50);
+    log.confirm(NOAH, stranger, request, true, 52);
+    log.fact(PAPA, 60, Fact::RemoveDevice { device: NOAH, keys: rekey(1, &[MAMA, PAPA, LINA]) });
+    let family = log.see(100);
+    assert!(!family.devices.contains_key(&stranger) && family.lacking().is_empty());
+}
+
+#[test]
+fn nobody_drops_an_admin_by_leaving_them_out() {
+    let mut log = Log::three();
+    log.fact(MAMA, 30, Fact::Admin { person: PAPA, on: true });
+    let request = log.ask(PAPA, NOAH, false, 40);
+    log.confirm(PAPA, NOAH, request, false, 42);
+    log.fact(MAMA, 44, Fact::Admin { person: NOAH, on: true });
+    log.fact(MAMA, 46, Fact::Admin { person: PAPA, on: false });
+    log.fact(LINA, 60, Fact::Remove { person: PAPA, keys: rekey(1, &[MAMA, LINA]) });
+    let family = log.see(100);
+    assert!(family.active(&NOAH));
+    assert_eq!(family.lacking(), vec![(NOAH, [1; 8])]);
+}
+
+#[test]
+fn who_leaves_does_not_know_the_next_key() {
+    let mut log = Log::three();
+    log.fact(PAPA, 30, Fact::Remove { person: PAPA, keys: rekey(1, &[MAMA, LINA]) });
+    assert!(log.see(100).needs_new_key());
+    log.fact(LINA, 40, Fact::NewKey(rekey(2, &[MAMA, LINA])));
+    // Mama noticed at the same moment.
+    log.fact(MAMA, 41, Fact::NewKey(rekey(3, &[MAMA, LINA])));
+    let family = log.see(100);
+    assert!(!family.needs_new_key() && family.lacking().is_empty());
+    assert_eq!(family.key, [2; 8]);
 }

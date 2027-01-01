@@ -119,7 +119,7 @@ fun RequestQuestion(node: Node) {
     val (family, request) = families.firstNotNullOfOrNull { f -> f.requests.find { it.id !in later }?.let { f to it } } ?: return
     val unlock = rememberUnlock()
     val haptic = LocalHapticFeedback.current
-    val title = stringResource(R.string.let_in, request.name)
+    val title = stringResource(if (request.own) R.string.own_in else R.string.let_in, request.name)
     fun answered() { later = later + request.id }
     BasicAlertDialog(::answered) {
         val colours = MaterialTheme.colorScheme
@@ -129,11 +129,12 @@ fun RequestQuestion(node: Node) {
             Modifier.leaving(::answered).clip(RoundedCornerShape(36.dp)).background(colours.primaryContainer).verticalScroll(rememberScrollState()).padding(24.dp, if (low) 16.dp else 28.dp, 24.dp, if (low) 12.dp else 20.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Face(request.id, request.name, if (low) 64.dp else 104.dp)
-            Text(stringResource(R.string.wants_in, request.name), Modifier.padding(top = 16.dp).semantics { heading() }, colours.onPrimaryContainer, textAlign = TextAlign.Center, style = MaterialTheme.typography.headlineLargeEmphasized)
+            if (request.own) Icon(Icons.phone, null, Modifier.size(if (low) 48.dp else 72.dp), colours.onPrimaryContainer)
+            else Face(request.id, request.name, if (low) 64.dp else 104.dp)
+            Text(if (request.own) title else stringResource(R.string.wants_in, request.name), Modifier.padding(top = 16.dp).semantics { heading() }, colours.onPrimaryContainer, textAlign = TextAlign.Center, style = MaterialTheme.typography.headlineLargeEmphasized)
             if (families.size > 1) Row(Modifier.padding(top = 8.dp), Arrangement.Center) { Text(family.name, color = colours.onPrimaryContainer, style = MaterialTheme.typography.titleLargeEmphasized) }
             Text(
-                stringResource(R.string.invited_by, request.invitedBy) + "\n" + stringResource(R.string.sees_all, request.name),
+                if (request.own) stringResource(R.string.own_in_why) else stringResource(R.string.invited_by, request.invitedBy) + "\n" + stringResource(R.string.sees_all, request.name),
                 Modifier.padding(top = 8.dp, bottom = 20.dp), colours.onPrimaryContainer, textAlign = TextAlign.Center,
             )
             val yes: @Composable () -> Unit = {

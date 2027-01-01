@@ -69,6 +69,7 @@ import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel
 import com.google.zxing.qrcode.encoder.ByteMatrix
 import com.google.zxing.qrcode.encoder.Encoder
 import kotlin.math.hypot
+import kotlinx.coroutines.delay
 
 /** A ticket for one person. It closes by itself as soon as that person has scanned it. */
 @Composable
@@ -76,6 +77,12 @@ fun Invite(family: Family, node: Node, own: Boolean, back: () -> Unit) {
     var code by rememberSaveable { mutableStateOf<String?>(null) }
     val before = rememberSaveable { family.requests.map { it.id }.toLongArray() }
     LaunchedEffect(Unit) { if (code == null) code = node.invite(own) }
+    // A code for a device of one's own is good for ten minutes, and showing another takes the screen lock again.
+    val made = rememberSaveable { System.currentTimeMillis() }
+    if (own) LaunchedEffect(Unit) {
+        delay(made + 10 * 60_000 - System.currentTimeMillis())
+        back()
+    }
     val devices = rememberSaveable { family.devices.size }
     LaunchedEffect(family.devices.size) { if (own && family.devices.size > devices) back() }
     LaunchedEffect(family.requests) { if (family.requests.any { it.id !in before && it.invitedBy == family.self.name }) back() }

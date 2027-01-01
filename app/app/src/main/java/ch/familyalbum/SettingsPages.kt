@@ -138,6 +138,9 @@ fun StoragePage(albums: List<Album>, node: Node, previews: Previews, back: () ->
 @Composable
 fun DevicesPage(family: Family, node: Node, onAdd: () -> Unit, back: () -> Unit) = Page(stringResource(R.string.your_devices), back) {
     var removing by remember { mutableStateOf<Device?>(null) }
+    val unlock = rememberUnlock()
+    val adding = stringResource(R.string.add_device)
+    val signingOut = stringResource(R.string.sign_out_ask)
     val devices = family.devices.sortedByDescending { it.isThis }
     Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
         devices.forEachIndexed { i, device ->
@@ -148,11 +151,11 @@ fun DevicesPage(family: Family, node: Node, onAdd: () -> Unit, back: () -> Unit)
             )
         }
     }
-    BigButton(stringResource(R.string.add_device), Modifier.padding(top = 20.dp), onClick = onAdd)
+    BigButton(adding, Modifier.padding(top = 20.dp)) { unlock(adding, onAdd) }
     removing?.let { device ->
-        Ask(stringResource(R.string.sign_out_ask), stringResource(R.string.sign_out_why), stringResource(R.string.sign_out), onNo = { removing = null }) {
-            node.remove(device)
+        Ask(signingOut, stringResource(R.string.sign_out_why), stringResource(R.string.sign_out), onNo = { removing = null }) {
             removing = null
+            unlock(signingOut) { node.remove(device) }
         }
     }
 }

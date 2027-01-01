@@ -19,8 +19,11 @@ data class Person(
     val isNew: Boolean = false,
 )
 
-/** Someone has scanned an invitation and sees nothing until an admin confirms. */
-data class Request(val id: Long, val name: String, val invitedBy: String)
+/**
+ * Someone has scanned an invitation and sees nothing until an admin confirms. With [own] it is a further device of
+ * this person, [name] is that of the device, and only this person is asked.
+ */
+data class Request(val id: Long, val name: String, val invitedBy: String, val own: Boolean = false)
 
 /** One of the families or groups on this phone, whether it is the one being shown or not. */
 data class Circle(
@@ -71,6 +74,8 @@ data class Family(
     fun canRemove(person: Person) = person.id != me && person.role == Role.Member
 
     fun canSetAdmin(person: Person) = self.role == Role.Founder && person.id != me
+
+    fun canAnswer(request: Request) = canConfirm || request.own
 
     fun confirm(request: Request) = if (!canConfirm || request !in requests) this else copy(
         members = members + Person(request.id, request.name, request.invitedBy, isNew = true), requests = requests - request,

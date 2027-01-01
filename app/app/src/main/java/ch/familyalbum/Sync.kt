@@ -79,7 +79,10 @@ class Notices(private val context: Context, node: Node, private val visible: () 
                 for (family in families) {
                     val which = if (families.size > 1) " · ${family.name}" else ""
                     for (request in family.requests) {
-                        now[request.id.hashCode()] = Notice(family.id, context.getString(R.string.wants_in, request.name) + which, context.getString(R.string.notice_confirm, request.invitedBy))
+                        now[request.id.hashCode()] = Notice(
+                            family.id, context.getString(if (request.own) R.string.own_in else R.string.wants_in, request.name) + which,
+                            if (request.own) context.getString(R.string.own_in_why) else context.getString(R.string.notice_confirm, request.invitedBy),
+                        )
                     }
                     val last = announced.getLong("${family.id}", 0)
                     for (comment in family.said) if (comment.arrived > last || comment.id.hashCode() in before) {

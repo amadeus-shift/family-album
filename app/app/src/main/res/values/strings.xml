@@ -76,8 +76,8 @@
     <string name="be_there">I\'m in</string>
     <string name="almost">Almost there</string>
     <string name="almost_why">An admin of “%1$s” still has to confirm you. You can close the app.</string>
-    <string name="spent">Invitation already used</string>
-    <string name="spent_why">Each invitation lets in one person. Ask in “%1$s” for a new one.</string>
+    <string name="spent">Invitation no longer valid</string>
+    <string name="spent_why">It was already used or is too old. Ask in “%1$s” for a new one.</string>
     <string name="scan_new">Scan a new one</string>
     <string name="dismiss">Dismiss</string>
     <string name="select">Select</string>
@@ -152,7 +152,7 @@
     <string name="other_device">Another device</string>
     <string name="since">Since: %1$s</string>
     <string name="add_device">Add device</string>
-    <string name="device_hint">Install Leporello on your other device, tap “Join” and scan this code. Only for your own devices.</string>
+    <string name="device_hint">Install Leporello on your other device, tap “Join” and scan this code. Only for your own devices. The code is good for 10 minutes, then you confirm the device here.</string>
     <string name="sign_out_ask">Sign this device out?</string>
     <string name="sign_out_why">It gets nothing new any more. Only sign it out once everything has arrived here.</string>
     <string name="sign_out">Sign out</string>
@@ -375,4 +375,7 @@
     <string name="copied">Copied</string>
     <string name="as_text">Share as text</string>
     <string name="brightness">Brightness</string>
+    <string name="own_in">Add “%1$s”?</string>
+    <string name="own_in_why">It will belong to you and see everything. Confirm only if you are adding a device yourself right now.</string>
+    <string name="almost_own">Confirm this device on your other one. You can close the app.</string>
 </resources>

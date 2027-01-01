@@ -82,9 +82,9 @@ fun FamilyPage(family: Family, node: Node, onSettings: () -> Unit, onFamilies: (
                 ) { if (takeover == null) unlock(title, node::takeOver) else node.stopTakeover() }
             }
             items(family.requests, { "r${it.id}" }) { request ->
-                val title = stringResource(R.string.let_in, request.name)
+                val title = stringResource(if (request.own) R.string.own_in else R.string.let_in, request.name)
                 Asking(
-                    request, family.canConfirm,
+                    request, family.canAnswer(request),
                     Modifier.animateItem(motion.defaultEffectsSpec(), motion.defaultSpatialSpec(), motion.fastEffectsSpec()).padding(bottom = 13.dp),
                     confirm = {
                         unlock(title) {
@@ -136,7 +136,8 @@ fun FamilyPage(family: Family, node: Node, onSettings: () -> Unit, onFamilies: (
                 val count = listOf(admin, handOver, remove).count { it }
                 if (admin) {
                     val already = person.role == Role.Admin
-                    Choice(stringResource(if (already) R.string.no_admin else R.string.make_admin), stringResource(if (already) R.string.no_admin_what else R.string.make_admin_what), group(0, count), start = { Sign(Icons.star) }) { node.setAdmin(person, !already); chosen = null }
+                    val title = stringResource(if (already) R.string.no_admin else R.string.make_admin)
+                    Choice(title, stringResource(if (already) R.string.no_admin_what else R.string.make_admin_what), group(0, count), start = { Sign(Icons.star) }) { unlock(title) { node.setAdmin(person, !already) }; chosen = null }
                 }
                 val sure = stringResource(R.string.hand_over)
                 if (handOver) Choice(sure, stringResource(R.string.hand_over_what), group(1, count), start = { Sign(Icons.family) }) {
@@ -172,8 +173,9 @@ fun FamilyPage(family: Family, node: Node, onSettings: () -> Unit, onFamilies: (
         }
     }
     removing?.let { person ->
-        Ask(stringResource(R.string.remove_ask, person.name), stringResource(R.string.remove_why, person.name), stringResource(R.string.remove_yes), onNo = { removing = null }) {
-            node.remove(person)
+        val sure = stringResource(R.string.remove_ask, person.name)
+        Ask(sure, stringResource(R.string.remove_why, person.name), stringResource(R.string.remove_yes), onNo = { removing = null }) {
+            unlock(sure) { node.remove(person) }
             removing = null
         }
     }
@@ -240,10 +242,10 @@ private fun Asking(request: Request, canConfirm: Boolean, modifier: Modifier, co
         modifier.fillMaxWidth().clip(RoundedCornerShape(36.dp)).background(colours.primaryContainer).padding(20.dp, 24.dp, 20.dp, 20.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Face(request.id, request.name, 76.dp)
-        Text(stringResource(R.string.wants_in, request.name), Modifier.padding(top = 14.dp), colours.onPrimaryContainer, style = MaterialTheme.typography.headlineMediumEmphasized)
+        if (request.own) Icon(Icons.phone, null, Modifier.size(56.dp), colours.onPrimaryContainer) else Face(request.id, request.name, 76.dp)
+        Text(stringResource(if (request.own) R.string.own_in else R.string.wants_in, request.name), Modifier.padding(top = 14.dp), colours.onPrimaryContainer, style = MaterialTheme.typography.headlineMediumEmphasized)
         Text(
-            stringResource(R.string.invited_by, request.invitedBy) + "\n" + stringResource(if (canConfirm) R.string.sees_all else R.string.admin_decides, request.name),
+            if (request.own) stringResource(R.string.own_in_why) else stringResource(R.string.invited_by, request.invitedBy) + "\n" + stringResource(if (canConfirm) R.string.sees_all else R.string.admin_decides, request.name),
             Modifier.padding(top = 4.dp), colours.onPrimaryContainer, textAlign = TextAlign.Center,
         )
         if (canConfirm) Row(Modifier.padding(top = 20.dp), Arrangement.spacedBy(8.dp)) {

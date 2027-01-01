@@ -112,7 +112,7 @@ impl Shown {
         for family in &view.families {
             let new = family.id != view.id && (family.fresh || family.news || !family.asking.is_empty());
             news |= new;
-            let what = if family.spent { Some(tr("Einladung schon benutzt", "invitation already used")) } else if family.waiting { Some(tr("wartet auf Bestätigung", "waits for confirmation")) } else if family.ends.is_some() && family.leaving { Some(tr("wird gelöscht", "being deleted")) } else if family.leaving { Some(tr("wird verlassen", "being left")) } else { new.then(|| tr("Neues", "news")) };
+            let what = if family.spent { Some(tr("Einladung nicht mehr gültig", "invitation no longer valid")) } else if family.waiting { Some(tr("wartet auf Bestätigung", "waits for confirmation")) } else if family.ends.is_some() && family.leaving { Some(tr("wird gelöscht", "being deleted")) } else if family.leaving { Some(tr("wird verlassen", "being left")) } else { new.then(|| tr("Neues", "news")) };
             // An underscore in a menu would become a shortcut.
             let label = [Some(family.name.replace('_', "__")), what].into_iter().flatten().collect::<Vec<_>>().join(" · ");
             let item = gio::MenuItem::new(Some(&label), None);
@@ -173,7 +173,7 @@ impl Shown {
 
     /// Tells the desktop who waits and who wrote, unless somebody is looking at the window.
     fn notify(&self, view: &View) {
-        let asking = view.families.iter().flat_map(|f| f.asking.iter().map(move |a| (a.id, tr("{} will dazu", "{} wants to join").replace("{}", &a.name), f.name.clone())));
+        let asking = view.families.iter().flat_map(|f| f.asking.iter().map(move |a| (a.id, if a.own { tr("«{}» hinzufügen?", "Add “{}”?") } else { tr("{} will dazu", "{} wants to join") }.replace("{}", &a.name), f.name.clone())));
         let said = view.families.iter().flat_map(|f| &f.said).map(|s| (s.id, s.by.clone(), s.text.clone()));
         let all: Vec<_> = asking.chain(said).collect();
         let ids: HashSet<i64> = all.iter().map(|(id, ..)| *id).collect();

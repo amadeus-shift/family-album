@@ -270,14 +270,16 @@ Der eigene Teil kommt zuerst. Volla Cloud folgt, sobald Volla einen Dienst mit 0
 
 | Schlüssel | Wofür | Wo |
 |---|---|---|
-| Familienschlüssel (256 Bit Zufall) | daraus abgeleitet (HKDF): Texte, Vorschauen, Stücke (AES-256-GCM) | Android Keystore |
+| Familienschlüssel (256 Bit Zufall) | daraus abgeleitet (HKDF): Texte, Vorschauen, Stücke (AES-256-GCM) | Android: verpackt mit einem Schlüssel im Keystore. Linux: Datei, nur für den eigenen Benutzer lesbar |
 | Geräteschlüssel | Unterschriften in Holochain, Ed25519 | Keystore von Holochain |
 
 Originale liegen **verschlüsselt** auf dem Gerät und werden erst beim Ansehen entschlüsselt. Es entsteht keine zweite Kopie.
 
 ### Einladung
 
-Der QR-Code enthält Netzwerk-Kennwort und einen Einmal-Ausweis, unterschrieben von der einladenden Person, **aber keinen Familienschlüssel**. Das neue Gerät unterschreibt mit dem Ausweis seinen eigenen Schlüssel und veröffentlicht seinen öffentlichen Schlüssel (X25519 und ML-KEM-768). Erst wenn der Admin bestätigt, verpackt sein Gerät den Familienschlüssel für genau dieses Gerät. Er verpackt dabei auch die früheren Familienschlüssel, sonst blieben ältere Bilder unlesbar. Bis dahin sieht das neue Gerät im Familien-Netz nur Verschlüsseltes; die Kennwörter der Alben-Netze sind mitverschlüsselt. Der Code selbst geht nie übers Netz.
+Der QR-Code enthält Netzwerk-Kennwort und einen Einmal-Ausweis, abgeleitet aus dem Familienschlüssel, **aber keinen Familienschlüssel**. Das neue Gerät unterschreibt mit dem Ausweis seinen eigenen Schlüssel und veröffentlicht seinen öffentlichen Schlüssel (X25519 und ML-KEM-768). Erst wenn der Admin bestätigt, verpackt sein Gerät den Familienschlüssel für genau dieses Gerät. Er verpackt dabei auch die früheren Familienschlüssel, sonst blieben ältere Bilder unlesbar. Bis dahin sieht das neue Gerät im Familien-Netz nur Verschlüsseltes; die Kennwörter der Alben-Netze sind mitverschlüsselt. Der Code selbst geht nie übers Netz.
+
+- Eine gewöhnliche Einladung gilt einmal, läuft aber nicht ab. Ohne Bestätigung eines Admins nützt sie niemandem.
 
 - **Kein Zahlenvergleich** (entschieden: zu kompliziert). Folge: Ein weitergeleiteter Code mit dem Namen «Lina» sähe echt aus. Im Zweifel fragt der Admin bei Papa nach.
 - Ist kein Admin erreichbar, wartet die neue Person.
@@ -301,6 +303,8 @@ Der QR-Code enthält Netzwerk-Kennwort und einen Einmal-Ausweis, unterschrieben 
 - Entfernen sich zwei gleichzeitig gegenseitig, gelten beide, und jemand anderes lädt sie neu ein.
 - Danach gilt ein neuer Familienschlüssel, neue Alben bekommen neue Netze. Was die Person schon hat, behält sie. Bestehendes wird nicht neu veröffentlicht, das wären bis zu 20 GB.
 - Der neue Schlüssel reist übers Netz. Damit das quantensicher bleibt, hat jedes Gerät ein Schlüsselpaar aus **X25519 und ML-KEM-768**, und der neue Schlüssel wird für jedes verbleibende Gerät einzeln verpackt.
+- Wer freiwillig geht, macht den neuen Schlüssel für die anderen und kennt ihn darum. Ein Gerät, das bleibt, ersetzt ihn sofort durch einen eigenen.
+- **Nachträglich hereinlassen geht nicht:** Ein entferntes Gerät kann noch schreiben und zurückdatieren. Lässt es so jemanden herein, den der Entfernende nicht kannte, zählt das nicht; die Admins werden neu gefragt. Das kann auch eine ehrliche Bestätigung treffen, die zur selben Zeit unterwegs war.
 - **Offen:** wie das entfernte Gerät sicher aus den alten Netzen ausgesperrt wird.
 
 ### Für alle löschen
@@ -325,10 +329,11 @@ Gewünscht am 30.12.2026. **Eine Person kann mehrere Geräte haben.** Name, Roll
 
 **Gerät hinzufügen** (Einstellungen → Deine Geräte):
 
-1. Das vorhandene Gerät verlangt den Fingerabdruck oder die Gerätesperre und zeigt einen einmaligen QR-Code.
+1. Das vorhandene Gerät verlangt den Fingerabdruck oder die Gerätesperre und zeigt einen einmaligen QR-Code. Er gilt **10 Minuten** (entschieden am 01.01.2027).
 2. Das neue Gerät tippt auf «Beitreten» und scannt ihn. Die App erkennt selbst, dass es kein neues Mitglied ist.
-3. Das vorhandene Gerät verpackt die Familienschlüssel für das neue. Im QR-Code steht kein Familienschlüssel.
-4. Die Familie sieht eine Karte: «Mama hat ein neues Gerät.»
+3. Auf den vorhandenen Geräten der Person springt die Frage auf: «Dein neues Gerät?» Erst nach dem Ja, wieder mit Fingerabdruck oder Gerätesperre, kommt es hinein. Kein anderer kann das beantworten, auch kein Admin.
+4. Das vorhandene Gerät verpackt die Familienschlüssel für das neue. Im QR-Code steht kein Familienschlüssel.
+5. Die Familie sieht eine Karte: «Mama hat ein neues Gerät.»
 
 **Umzug:** derselbe Weg. Hat das neue Handy alles, fragt die App: «Altes Handy abmelden?» Vorher geht es nicht, damit kein Bild verloren geht. Abmelden löscht das Album auf dem alten Handy.
 
@@ -338,9 +343,32 @@ Gewünscht am 30.12.2026. **Eine Person kann mehrere Geräte haben.** Name, Roll
 - **Einziges Gerät verloren:** neue Einladung und Bestätigung, wie bisher. Der Haupt-Admin geht den Weg der Übernahme.
 - Entfernt jemand eine Person, gilt das für alle ihre Geräte. «Da sein» zählt auf jedem Gerät.
 - Tablet: dieselbe Android-App. Linux: gleicher Weg, kommt mit Phase 8; am PC liest die Webcam den Code. Ohne Webcam geht ein Screenshot oder der Text aus «Als Text teilen» unter dem Code.
-- **Kein Admin nötig** (entschieden am 30.12.2026): Fingerabdruck oder Gerätesperre am vorhandenen Gerät genügt, die Familie sieht die Karte.
+- **Kein Admin nötig** (entschieden am 30.12.2026): Die Person bestätigt ihr Gerät selbst, die Familie sieht die Karte.
 - Meine Annahme: Hat das Handy gar keine Bildschirmsperre, bittet die App, zuerst eine einzurichten. Das gilt überall, wo ein Fingerabdruck verlangt wird.
 - **Offen (Technik):** wie die Netzregeln die Kette Person → Gerät in jedem Alben-Netz prüfen, und was gilt, wenn sich zwei Geräte gegenseitig abmelden.
+
+### Sicherheitsaudit vom 01.01.2027
+
+Anlass: Ein eigenes Gerät kam ohne Fingerabdruck und ohne Frage hinein, obwohl es hier anders stand. Darauf wurde jede Zusage dieses Abschnitts mit dem Code verglichen. Selbst geprüft, kein unabhängiges Gutachten.
+
+| Gefunden | Behoben |
+|---|---|
+| Eigenes Gerät: keine Sperre, kein Ablauf, keine Bestätigung | Sperre, 10 Minuten, Bestätigung |
+| Entferntes Gerät konnte zurückdatiert jemanden hereinlassen, der den neuen Schlüssel bekam | zählt nicht, Regel mit Tests |
+| Admin mit vorgestellter Uhr wurde sofort Haupt-Admin | Vordatiertes wartet, bis die Zeit da ist |
+| Wer ging, kannte den nächsten Familienschlüssel | wird sofort ersetzt |
+| Admin machen, Person entfernen, Gerät abmelden: ohne Sperre | mit Sperre |
+
+In Ordnung: Verschlüsselung und Schlüsselverteilung, Ablage auf Android, keine Sicherung in Googles Cloud, Freigabe an andere Apps, Prüfung von Updates und nachgeladenem Teil, keine Schlüssel im Repository.
+
+Bleibt offen:
+
+- **Linux:** Der Schlüssel liegt als Datei neben den Daten. Wer an die unverschlüsselte Festplatte kommt, liest alles. Die App fragt am PC vor wichtigen Schritten nicht nach einem Kennwort; es zählt die entsperrte Sitzung.
+- Die Sperre ist eine Frage der App, keine Regel im Netz. Gegen ein aufgebrochenes Gerät hilft sie nicht.
+- Ein Admin mit falscher Uhr kann ein Album so löschen, dass der Papierkorb kürzer ist oder entfällt.
+- **Bekannte Lücken in Bibliotheken** (931 mit osv.dev verglichen): Alle hängen an Holochain und lassen sich nicht einzeln heben. `quinn` steht nur in der Liste und wird nicht aufgerufen, `zip` braucht nur das Bauen. Übrig sind `libsqlite3-sys`, `lru`, `memmap2` und `ruzstd`, bei denen wir keinen Weg von aussen gesehen, es aber nicht bewiesen haben. Bei jeder Version neu prüfen.
+
+**Damit es nicht wieder vorkommt:** Eine Zusage in diesem Abschnitt gilt erst als gebaut, wenn ein Test sie bricht, sobald sie fehlt. Ausgenommen sind Fragen der Oberfläche; die werden am Gerät geprüft.
 
 ### Admins
 

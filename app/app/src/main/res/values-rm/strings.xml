@@ -76,8 +76,8 @@
     <string name="be_there">Esser da la partida</string>
     <string name="almost">Bunamain qua</string>
     <string name="almost_why">In admin da «%1$s» sto anc confermar tai. Ti pos serrar l’app.</string>
-    <string name="spent">Invit gia duvrà</string>
-    <string name="spent_why">Mintga invit vala per ina persuna. Dumonda en «%1$s» in nov.</string>
+    <string name="spent">Invit betg pli valaivel</string>
+    <string name="spent_why">El è gia duvrà u scadì. Dumonda en «%1$s» in nov.</string>
     <string name="scan_new">Scannar in nov</string>
     <string name="dismiss">Zuppentar</string>
     <string name="select">Selecziunar</string>
@@ -152,7 +152,7 @@
     <string name="other_device">Auter apparat</string>
     <string name="since">Qua dapi: %1$s</string>
     <string name="add_device">Agiuntar in apparat</string>
-    <string name="device_hint">Installescha Leporello sin tes auter apparat, tutga «Sa participar» e scanna quest code. Mo per tes agens apparats.</string>
+    <string name="device_hint">Installescha Leporello sin tes auter apparat, tutga «Sa participar» e scanna quest code. Mo per tes agens apparats. Il code vala 10 minutas, silsuenter confermas ti l’apparat qua.</string>
     <string name="sign_out_ask">Deconnectar l\'apparat?</string>
     <string name="sign_out_why">El na survegn nagut nov pli. Deconnectescha el pir cur che tut è qua.</string>
     <string name="sign_out">Deconnectar</string>
@@ -375,4 +375,7 @@
     <string name="copied">Copià</string>
     <string name="as_text">Parter sco text</string>
     <string name="brightness">Clerezza</string>
+    <string name="own_in">Agiuntar «%1$s»?</string>
+    <string name="own_in_why">L’apparat tutga lura a tai e vesa tut. Conferma mo sche ti agiuntas gist sez in apparat.</string>
+    <string name="almost_own">Conferma quest apparat sin tes auter. Ti pos serrar l’app.</string>
 </resources>

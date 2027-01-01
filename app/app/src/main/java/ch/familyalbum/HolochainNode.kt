@@ -139,12 +139,12 @@ class HolochainNode(private val context: Context, private val servers: Servers) 
                     it.missing.toInt(), it.daysAway.toInt(), it.online, it.busy,
                 )
             },
-            view.asking.map { Request(it.id, it.name, it.invitedBy) },
+            view.asking.map { Request(it.id, it.name, it.invitedBy, it.own) },
             view.devices.map { Device(it.id, it.`this`, Instant.ofEpochMilli(it.since)) },
             view.takeover?.let { Takeover(it.by, it.daysLeft.toInt()) }, view.mayTakeOver, view.id,
         )
         families.value = view.families.map { f ->
-            Circle(f.id, f.name, f.people.toInt(), f.waiting, f.spent, f.removed, f.leaving, f.ends?.toInt(), f.onlyHere.toInt(), f.shade.toInt(), f.fresh, f.news, f.asking.map { Request(it.id, it.name, it.invitedBy) }, f.takeover, f.said.map { NewComment(it.id, it.picture, it.by, it.text, it.arrived) })
+            Circle(f.id, f.name, f.people.toInt(), f.waiting, f.spent, f.removed, f.leaving, f.ends?.toInt(), f.onlyHere.toInt(), f.shade.toInt(), f.fresh, f.news, f.asking.map { Request(it.id, it.name, it.invitedBy, it.own) }, f.takeover, f.said.map { NewComment(it.id, it.picture, it.by, it.text, it.arrived) })
         }
         news.value = view.news.map {
             when (it) {
@@ -156,7 +156,7 @@ class HolochainNode(private val context: Context, private val servers: Servers) 
         // Last, so that nobody sees an empty family for a moment.
         setup.value = when (val place = view.place) {
             is Where.Outside -> Setup.Ready
-            is Where.Waiting -> Setup.Waiting(place.family, place.name, place.spent)
+            is Where.Waiting -> Setup.Waiting(place.family, place.name, place.spent, place.own)
             is Where.Inside -> Setup.Inside
             is Where.Removed -> Setup.Removed(view.family)
         }
