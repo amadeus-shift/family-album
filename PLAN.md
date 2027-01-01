@@ -355,7 +355,7 @@ Entschieden am 30.12.2026:
   4. Danach ist das alte Gerät ein gewöhnliches Mitglied und kann entfernt werden.
   - «Da sein» heisst: die App **selbst geöffnet** haben. Abgleich im Hintergrund zählt nicht, sonst würde ein gestohlenes Handy am Ladekabel die Übernahme für immer verhindern. Wer das gestohlene Handy entsperren kann, verhindert sie trotzdem.
   - Ohne zweiten Admin gibt es keine Übernahme. Die App erinnert nach dem Gründen: «Mach eine zweite Person zum Admin.»
-  - **Offen (Technik):** Ohne Server gibt es keine gemeinsame Uhr. Die Netzregeln können nicht sicher prüfen, dass wirklich 21 Tage still waren. Jedes Gerät muss selbst prüfen und den Antrag verwerfen, wenn ein Lebenszeichen zeigt, dass es beim Antrag noch keine 21 Tage waren.
+  - **Ohne gemeinsame Uhr** können die Netzregeln nicht sicher prüfen, dass wirklich 21 Tage still waren. Gelöst und getestet: Jedes Gerät prüft selbst und verwirft den Antrag, wenn ein Lebenszeichen zeigt, dass es beim Antrag noch keine 21 Tage waren.
 - Ein gelöschtes Album liegt **30 Tage im Papierkorb**; Admins können es zurückholen. Erst dann wird der Platz frei.
 
 ## 8. Abgleich
@@ -408,7 +408,7 @@ Gewünscht am 30.12.2026. Schalter in den Einstellungen, an.
 | Beschädigte Datei | Prüfsumme schlägt an, neu holen |
 | Uhr falsch | Zeitleiste nutzt die Aufnahmezeit des Bildes, sonst den Zeitpunkt des Hinzufügens |
 | Kaputtes oder riesiges Bild | Verständliche Meldung, kein Absturz |
-| HEIC, Bewegtfotos | Original bleibt unangetastet; **offen:** Anzeige je Gerät |
+| HEIC, Bewegtfotos | Original bleibt unangetastet; HEIC wird angezeigt, vom Bewegtfoto das Standbild |
 
 ## 11. Ziele zum Messen
 
@@ -459,9 +459,26 @@ Die Phasen 2 bis 5 sind gebaut. Zwei Emulatoren (Android 17) teilen ein Album ü
 - **Ausprobiert im Emulator:** mehrere Familien, Pop-up bei Anfragen, Fotos und Video, Alben, Texte, Suche, Kommentare mit Antworten, Bearbeiten und Emojis, Mitteilung bei Kommentaren, Live-Mitteilung auf beiden Seiten, Pille, «Angekommen bei», Galerie, Export der Originale und Teilen hinein und hinaus (die Dateien sind Byte für Byte das Original), Fotobuch, Löschen und Zurückholen, Admins, zweites Gerät, Entfernen, Zurück-Vorschau, Dunkelmodus, Querformat, automatisches Update mit nachgestelltem GitHub, Nachladen des Holochain-Teils samt falscher Prüfsumme.
 - **Nach einem Abbruch** (Lift, Tunnel, überlastetes Gerät) meidet Holochain den anderen bis zu 20 Minuten, auch über einen Neustart hinweg, und vergisst, was gerade unterwegs war. Am 01.01.2027 im Emulator gefunden: Der andere war gut sechs Minuten weg. Unser Teil versucht es jetzt nach 5, 15, 30 und dann alle 60 Sekunden wieder und bietet Unbestätigtes alle 20 Sekunden nochmals an (`reconnect` in `net.rs`). Gemessen nach 45 Sekunden Flugmodus: Das neue Bild war rund 80 Sekunden nach der Wiederverbindung da. **Offen:** schneller, denn jeder vergebliche Versuch kostet 22 Sekunden.
 - **Mitteilung im Hintergrund:** kam rund 80 s nach dem Aufwachen der App, auf einem ausgelasteten PC. Android weckt sie etwa alle 15 Minuten.
-- **Vorlesefunktion:** Alle Knöpfe auf den elf geprüften Seiten haben einen Namen. Mit TalkBack selbst bedient hat sie noch niemand.
+- **Vorlesefunktion:** Alle Knöpfe auf den elf geprüften Seiten haben einen Namen. Seitentitel sind als Überschriften gekennzeichnet. TalkBack läuft im Emulator und liest die Startseite richtig; ganz bedient hat die App damit noch niemand.
 - **Shiftphone** (01.01.2027, im Querformat, über die öffentlichen Server): gründen, einladen, bestätigen, ablehnen, Bilder und ein Album in beide Richtungen mit einem Emulator geteilt. Eine Anfrage kam nach 9 bis 27 Sekunden, ein Bild mit Album nach 31, nach einer Minute ohne Netz nach 63. Nicht geprüft: Kamera, Fingerabdruck, Hintergrund, zwei echte Handys.
-- **Offen:** Jede Einladung gilt nur einmal. Wer einen verbrauchten Code benutzt, wartet ohne Hinweis.
+- **Verbrauchte Einladung:** Wer mit einer Einladung wartet, die schon jemand benutzt hat, erfährt es und kann eine neue scannen. Die Nummer der Einladung liegt offen in jeder Anfrage, darum geht das ohne Schlüssel.
+- **Wieder im Netz:** Android sagt dem Netzteil nicht, wenn sich das Netz ändert. Die App gibt es jetzt weiter (`online`). Gemessen nach einer Minute Flugmodus: Ein neues Bild war nach 27 statt 63 Sekunden da.
+- **Viele Bilder:** 400 Bilder zu 1,8 MB (707 MB) im Emulator hineingelegt und ganz auf ein zweites Gerät übertragen, den Linux-Dienst. Der Arbeitsspeicher blieb bei rund 230 MB. Hineinlegen brauchte im ausgelasteten Emulator 2 bis 3 Sekunden je Bild; auf einem Handy ist es nicht gemessen. **Offen:** Wird die App währenddessen ganz beendet, geht der Rest der Auswahl nicht von selbst weiter.
+- **Neu in einer grossen Familie** (403 Bilder, das einzige volle Gerät der zweite Apparat eines Mitglieds): Am 01.01.2027 blieb das nach 6 Bildern stehen. Fünf Ursachen, alle behoben, siehe `node/patches/`:
+  1. Unsere Begrenzung auf 50 Stücke je Prüfung: Warteten die ersten 50 auf etwas, kamen die anderen nie dran. Wer wartet, stellt sich jetzt hinten an.
+  2. Kein Gerät galt als vollständig, darum wurde nichts direkt zugeschickt und niemand gefragt. Unsere Geräte behalten immer alles und sagen das jetzt auch.
+  3. Wer ausgeschaltet ist, hielt die Antworten an alle anderen 22 Sekunden lang auf.
+  4. Jede Suche nach einem Stück las mehrere ganze Stücke. Gemessen 400-mal schneller mit anderer Tabellenart (eigene Migration; bestehende Daten wandern beim ersten Öffnen mit).
+  5. «database is locked» beim Einsortieren.
+  Danach auf dem PC: 403 Bilder (rund 700 MB) in gut vier Minuten nach dem Dazulassen, Arbeitsspeicher höchstens 330 MB (vorher 920 MB; `MALLOC_ARENA_MAX=2`). Den Holochain-Leuten melden (2 bis 5).
+- **Abbrechen und denselben Code nochmals scannen** konnte mit «no such table: Action» scheitern, ohne dass die App etwas sagte: Eine eintreffende Nachricht öffnete den Bereich, während Holochain ihn löschte. Behoben (`purge_dna_resources`), Test `joining_again_and_again`. Auch melden.
+- **Viele Geräte ausgeschaltet:** Wer beitrat, blieb manchmal minutenlang ohne Album. Drei Ursachen, alle behoben: Der Ausweis eines Mitglieds wurde aus dem Netz geholt, auch wenn er schon hier lag (`must_get_valid_record`); ein einziges fehlendes Stück hielt die ganze Prüfung auf, bis ein ausgeschaltetes Gerät nicht antwortete; die Wartezeit von 10 Sekunden liess sich nicht wecken. Geprüft mit rund 35 ausgeschalteten Geräten: 8 von 8 Beitritten, 26 bis 42 Sekunden bis zu den ersten Bildern, der Rest davon ist Datenmenge. Auch melden.
+- **Bei einer neuen Holochain-Version:** `node/patches/` prüfen. Die Migration in `holochain_data` ist unsere eigene; kommt dort eine mit gleicher Aufgabe, müssen sich beide vertragen.
+- **Kaltstart:** Holochain brauchte im Emulator 12,5 Sekunden, weil es zweimal einen Passwortschutz mit 256 MB rechnete. Unser Schlüssel ist zufällig und braucht das nicht, siehe `node/patches/`. Jetzt sind es 2,4 Sekunden mit 400 Bildern. **Offen:** Der Rest ist das Verzeichnis, das Holochain je Album beim Start aufbaut (1,6 Sekunden für 2841 Einträge); es wächst mit der Zahl der Bilder. Ausweg wäre, die Übersicht aus unserem eigenen Speicher zu zeigen, bevor Holochain bereit ist.
+- **HEIC und Bewegtfotos:** Beide gehen hinein und kommen auf dem zweiten Gerät an. HEIC zeigt Android selbst, auf Linux der Bildlader von GNOME. Vom Bewegtfoto sieht man das Standbild, der Film bleibt im Original erhalten.
+- **Falsche Uhr:** Im Emulator ging die Uhr gut drei Minuten nach; der Vermittlungsserver wies ihn ab (Antwort 500), und die anderen fanden ihn nicht mehr. Mit richtiger Uhr ging es sofort. **Offen:** ein Hinweis in der App.
+- **Übernahme bei falscher Uhr:** Wer seine Uhr vorstellt, kann eine Übernahme beantragen; sie fällt weg, sobald der Haupt-Admin die App öffnet (getestet).
+- **Linux:** Der Dienst ist beigetreten, hat 400 Bilder geholt und bekommt Neues. Die App für GNOME zeigt Übersicht, Bild, Alben und Familie. Gebaut sind auch Kommentare, neue Alben, Mitteilungen und das Weiterlaufen im Hintergrund, Kommentar und neues Album sind von Hand geprüft, auch HEIC im installierten Flatpak; Mitteilungen und das schmale Fenster noch nicht. Eine Einladung wurde vom Bildschirmfoto des Codes gelesen und im Fenster bestätigt. **Fehlt dort noch:** Videos hineinlegen, Texte zu Tagen und Alben, Suche, mehrere Familien.
 - **Zurückhalten** (`Hold.kt`): Alben warten bei fast vollem Speicher (unter 1,5 GB) und im Hintergrund über mobile Daten. Nur am PC geprüft. Braucht eine Zeile in Holochain, siehe `node/patches/`.
 - **Nicht geprüft:** Übernahme nach 21 + 7 Tagen in der App (die Regeln sind getestet), Akku, viele Bilder auf Android, echte mobile Verbindung, Update vom echten GitHub.
 - **Selber testen:** in `node/` `cargo run --example server`, dann je Emulator `adb reverse tcp:5000 tcp:5000` und `adb shell setprop debug.familyalbum http://127.0.0.1:5000` (oder `volla`). Beitreten ohne Kamera über `app/app/src/debug/.../Test.kt`. `:app:assembleTrial` baut die schnelle Testfassung, mit `-Psmall` lädt sie den Holochain-Teil nach. `release.sh` baut alles für eine Veröffentlichung.
@@ -514,7 +531,7 @@ Nur am PC gemessen: Holochain 0.7.3, beide Knoten in einem Programm auf demselbe
 
 | Frage | Stand |
 |---|---|
-| Name | **Leporello** (01.01.2027), nach dem gefalteten Album. Im Netz keine App mit diesem Namen gefunden; die Markenregister sind **noch nicht** abgefragt. «Family Album» fiel weg, weil es «FamilyAlbum» schon gibt |
+| Name | **Leporello** (01.01.2027), nach dem gefalteten Album. Im Netz keine App mit diesem Namen gefunden; in TMview (Klassen 9 und 42, abgefragt am 01.01.2027) sind drei Marken mit diesem Wort eingetragen, in Deutschland keine: Schweiz 02936/2021 Bonebridge AG (10, 42, 44; 42 umfasst auch Software), Benelux 1035234 Leporello Uitgevers (9, 35, 41), Italien eine Wortfolge für einen Künstlerkatalog (9, 35). Ein Urteil dazu kann nur eine Fachperson geben. «Family Album» fiel weg, weil es «FamilyAlbum» schon gibt |
 | Kennung der App | `io.github.amadeus_shift.leporello`, endgültig ab der ersten Veröffentlichung |
 | Lizenz | **GPL-3.0** mit Ausnahme für Holochain |
 | Signatur | Schlüssel liegt ausserhalb des Projekts und als GitHub-Secret. Ohne Kopie davon sind keine Updates mehr möglich |
@@ -528,7 +545,7 @@ Nur am PC gemessen: Holochain 0.7.3, beide Knoten in einem Programm auf demselbe
 3. Originale exportieren und Teilen aus anderen Apps am Gerät.
 4. Vorlesefunktion (TalkBack) auf allen Seiten.
 5. Rätoromanische Texte von jemandem lesen lassen, der die Sprache spricht.
-6. Markenregister zu «Leporello» abfragen.
+6. Die eingetragene Schweizer Marke «Leporello» beurteilen lassen, siehe Name.
 
 ### Was danach kommt
 
@@ -536,4 +553,6 @@ Nur am PC gemessen: Holochain 0.7.3, beide Knoten in einem Programm auf demselbe
 - **Brückenversion** (Abschnitt 9): nötig vor dem ersten Holochain-Sprung, der alte Daten nicht übernimmt. Davor darf kein solcher Sprung erscheinen.
 - **Reihenfolge innerhalb eines Albums** (sichtbare Bilder zuerst): Holochain kann das nicht, offen.
 - **Entferntes Gerät aus alten Netzen aussperren:** offen. Neues liest es nicht, Altes hat es ohnehin.
-- **Linux als Heimgerät** (Phase 8).
+- **Linux** (Phase 8), zwei Teile über demselben Kern:
+  - **Dienst ohne Fenster**, der immer läuft und alles weitergibt. Erste Fassung in `node/src/bin/leporello.rs`.
+  - **App für GNOME** (entschieden am 01.01.2027): GTK 4 und die neuste libadwaita, streng nach den GNOME-Richtlinien. Bedienelemente, Farben und Schrift von GNOME, kein Material. Sie kommt als Flatpak mit der Laufzeit GNOME 51, weil ältere Systeme keine aktuelle libadwaita haben. In Rust, damit sie den Kern direkt benutzt.

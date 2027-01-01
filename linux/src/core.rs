@@ -1,0 +1,191 @@
+//! Between the window and the part that syncs. Nothing here may hold up the window.
+
+use adw::prelude::*;
+use family_album_node::{Album, Failure, Listener, NewPicture, PictureView, View};
+use gtk::{gdk, gio, glib};
+use std::io::{Cursor, Read, Write};
+use std::os::fd::IntoRawFd;
+use std::os::unix::fs::{DirBuilderExt, OpenOptionsExt};
+use std::path::{Path, PathBuf};
+use std::sync::Arc;
+
+const BOOTSTRAP: &str = "https://relay2.volla.tech";
+const RELAY: &str = "https://iroh-relay.volla.tech";
+/// Shorter side of a preview, as on the phone.
+const PREVIEW: u32 = 400;
+
+pub type Result<T> = std::result::Result<T, String>;
+
+struct Bell(async_channel::Sender<()>);
+
+impl Listener for Bell {
+    fn changed(&self) {
+        let _ = self.0.try_send(());
+    }
+}
+
+#[derive(Clone)]
+pub struct Core {
+    pub album: Arc<Album>,
+    _lock: Arc<std::fs::File>,
+}
+
+fn text(e: impl std::fmt::Display) -> String {
+    e.to_string()
+}
+
+fn key(dir: &Path) -> Result<Vec<u8>> {
+    let file = dir.join("key");
+    if let Ok(key) = std::fs::read(&file) {
+        return if key.len() == 32 { Ok(key) } else { Err(format!("{} is damaged", file.display())) };
+    }
+    let mut key = [0; 32];
+    getrandom::fill(&mut key).map_err(text)?;
+    // Under its final name only once it is complete.
+    let part = dir.join("key.part");
+    let mut out = std::fs::OpenOptions::new().write(true).create(true).truncate(true).mode(0o600).open(&part).map_err(text)?;
+    out.write_all(&key).and_then(|_| out.sync_all()).and_then(|_| std::fs::rename(&part, &file)).map_err(text)?;
+    Ok(key.to_vec())
+}
+
+impl Core {
+    /// Takes seconds. The receiver hears of every change.
+    pub fn open() -> Result<(Self, async_channel::Receiver<()>)> {
+        let dir: PathBuf = glib::user_data_dir().join("leporello");
+        std::fs::DirBuilder::new().recursive(true).mode(0o700).create(&dir).map_err(text)?;
+        let lock = std::fs::OpenOptions::new().write(true).create(true).truncate(false).mode(0o600).open(dir.join("lock")).map_err(text)?;
+        lock.try_lock().map_err(|_| crate::tr("Leporello läuft schon ohne Fenster.", "Leporello is running already without a window."))?;
+        let server = |name: &str, usual: &str| std::env::var(name).unwrap_or_else(|_| usual.into());
+        let (bell, rings) = async_channel::bounded(1);
+        let album = Album::open(
+            dir.join("data").to_string_lossy().into(), key(&dir)?,
+            server("LEPORELLO_BOOTSTRAP", BOOTSTRAP), server("LEPORELLO_RELAY", RELAY), Arc::new(Bell(bell)),
+        ).map_err(text)?;
+        Ok((Self { album, _lock: Arc::new(lock) }, rings))
+    }
+
+    /// Does something with the family away from the window.
+    pub async fn run<T: Send + 'static>(&self, what: impl FnOnce(&Album) -> std::result::Result<T, Failure> + Send + 'static) -> Result<T> {
+        let album = self.album.clone();
+        gio::spawn_blocking(move || what(&album).map_err(text)).await.map_err(|_| "stopped".to_string())?
+    }
+
+    pub async fn view(&self) -> Result<View> {
+        self.run(|a| Ok(a.view())).await
+    }
+
+    pub async fn preview(&self, picture: i64) -> Option<gdk::Texture> {
+        let album = self.album.clone();
+        let pixels = gio::spawn_blocking(move || {
+            let bytes = album.preview(picture).ok()??;
+            Some(image::load_from_memory(&bytes).ok()?.to_rgba8())
+        }).await.ok()??;
+        let (width, height) = pixels.dimensions();
+        let bytes = glib::Bytes::from_owned(pixels.into_raw());
+        Some(gdk::MemoryTexture::new(width as i32, height as i32, gdk::MemoryFormat::R8g8b8a8, &bytes, width as usize * 4).upcast())
+    }
+
+    /// The whole original. None as long as it has not arrived completely.
+    pub async fn original(&self, picture: &PictureView) -> Option<glib::Bytes> {
+        let (album, id, len) = (self.album.clone(), picture.id, picture.bytes);
+        let bytes = gio::spawn_blocking(move || {
+            let mut all = Vec::with_capacity(len as usize);
+            while (all.len() as u64) < len {
+                let some = album.read(id, all.len() as u64, (len - all.len() as u64).min(4_000_000) as u32).ok()?;
+                if some.is_empty() {
+                    return None;
+                }
+                all.extend(some);
+            }
+            Some(all)
+        }).await.ok()??;
+        Some(glib::Bytes::from_owned(bytes))
+    }
+
+    /// False if it was there already.
+    pub async fn add(&self, family: i64, album: Option<i64>, file: PathBuf) -> Result<bool> {
+        self.run(move |a| {
+            let new = describe(&file).map_err(|e| Failure::Internal(e))?;
+            let file = std::fs::File::open(&file).map_err(|e| Failure::Internal(text(e)))?;
+            a.add(family, album, file.into_raw_fd(), new)
+        }).await
+    }
+}
+
+/// A picture the right way up. What Rust cannot read, like HEIC, is left to the loaders of GNOME.
+fn decode(bytes: &[u8]) -> Option<image::DynamicImage> {
+    use image::ImageDecoder;
+    let own = || {
+        let mut decoder = image::ImageReader::new(Cursor::new(bytes)).with_guessed_format().ok()?.into_decoder().ok()?;
+        let turned = decoder.orientation().ok()?;
+        let mut picture = image::DynamicImage::from_decoder(decoder).ok()?;
+        picture.apply_orientation(turned);
+        Some(picture)
+    };
+    own().or_else(|| {
+        let stream = gio::MemoryInputStream::from_bytes(&glib::Bytes::from(bytes));
+        let picture = gtk::gdk_pixbuf::Pixbuf::from_stream(&stream, gio::Cancellable::NONE).ok()?;
+        let picture = picture.apply_embedded_orientation().unwrap_or(picture);
+        let (width, height, channels) = (picture.width() as usize, picture.height() as usize, picture.n_channels() as usize);
+        let all = picture.read_pixel_bytes();
+        let rows: Vec<u8> = all.chunks(picture.rowstride() as usize).take(height).flat_map(|row| row[..width * channels].iter().copied()).collect();
+        if channels == 4 {
+            image::RgbaImage::from_raw(width as u32, height as u32, rows).map(Into::into)
+        } else {
+            image::RgbImage::from_raw(width as u32, height as u32, rows).map(Into::into)
+        }
+    })
+}
+
+/// An original as something to paint.
+pub async fn paint(bytes: glib::Bytes) -> Option<gdk::Texture> {
+    gio::spawn_blocking(move || {
+        let picture = decode(&bytes)?;
+        let (width, height) = (picture.width() as i32, picture.height() as i32);
+        let (format, channels, pixels) = if picture.color().has_alpha() { (gdk::MemoryFormat::R8g8b8a8, 4, picture.into_rgba8().into_raw()) } else { (gdk::MemoryFormat::R8g8b8, 3, picture.into_rgb8().into_raw()) };
+        Some(gdk::MemoryTexture::new(width, height, format, &glib::Bytes::from_owned(pixels), width as usize * channels).upcast())
+    }).await.ok()?
+}
+
+/// When it was taken, as a clock there showed it.
+fn taken(file: &Path) -> Option<i64> {
+    let mut reader = std::io::BufReader::new(std::fs::File::open(file).ok()?);
+    let exif = exif::Reader::new().read_from_container(&mut reader).ok()?;
+    let field = [exif::Tag::DateTimeOriginal, exif::Tag::DateTime].iter().find_map(|t| exif.get_field(*t, exif::In::PRIMARY))?;
+    let exif::Value::Ascii(ref lines) = field.value else { return None };
+    let time = exif::DateTime::from_ascii(lines.first()?).ok()?;
+    let day = chrono::NaiveDate::from_ymd_opt(time.year.into(), time.month.into(), time.day.into())?;
+    Some(day.and_hms_opt(time.hour.into(), time.minute.into(), time.second.into())?.and_utc().timestamp())
+}
+
+fn describe(file: &Path) -> Result<NewPicture> {
+    let mut start = vec![0; 4096];
+    let len = std::fs::File::open(file).and_then(|mut f| f.read(&mut start)).map_err(text)?;
+    let (kind, _) = gio::content_type_guess(Some(file), &start[..len]);
+    let mime = gio::content_type_get_mime_type(&kind).unwrap_or_default().to_string();
+    if !mime.starts_with("image/") {
+        return Err(crate::tr("Videos gehen hier noch nicht.", "Videos do not work here yet."));
+    }
+    let picture = std::fs::read(file).map_err(text).map(|b| decode(&b))?.ok_or_else(|| crate::tr("Dieses Format lässt sich hier nicht lesen.", "This format cannot be read here."))?;
+    let (width, height) = (picture.width(), picture.height());
+    // The middle of it; panoramas would otherwise become large in one direction.
+    let scale = PREVIEW as f64 / width.min(height) as f64;
+    let size = |side: u32| ((side as f64 * scale) as u32).clamp(1, PREVIEW * 2);
+    let (w, h) = (size(width), size(height));
+    let cut = |side: u32, shown: u32| ((shown as f64 / scale) as u32).clamp(1, side);
+    let (cw, ch) = (cut(width, w), cut(height, h));
+    let small = picture.crop_imm((width - cw) / 2, (height - ch) / 2, cw, ch).thumbnail_exact(w, h).into_rgb8();
+    let mut preview = Cursor::new(Vec::new());
+    image::codecs::jpeg::JpegEncoder::new_with_quality(&mut preview, 80).encode_image(&small).map_err(text)?;
+    let changed = || {
+        let time = std::fs::metadata(file).and_then(|m| m.modified()).unwrap_or_else(|_| std::time::SystemTime::now());
+        chrono::DateTime::<chrono::Local>::from(time).naive_local().and_utc().timestamp()
+    };
+    Ok(NewPicture { preview: preview.into_inner(), taken: taken(file).unwrap_or_else(changed), width, height, video_seconds: None, mime })
+}
+
+/// The text in a picture of an invitation.
+pub fn code_in(file: &Path) -> Option<String> {
+    let mut picture = rqrr::PreparedImage::prepare(image::open(file).ok()?.to_luma8());
+    picture.detect_grids().into_iter().find_map(|g| g.decode().ok()).map(|(_, text)| text)
+}

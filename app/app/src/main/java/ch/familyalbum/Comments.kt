@@ -1,5 +1,7 @@
 package ch.familyalbum
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
@@ -126,7 +128,7 @@ fun Comments(photo: Photo, node: Node, close: () -> Unit) = ModalBottomSheet(clo
     }
 
     Column(Modifier.imePadding().padding(16.dp, 0.dp, 16.dp, 16.dp)) {
-        Text(stringResource(R.string.comments), Modifier.padding(8.dp, 0.dp, 8.dp, 8.dp), style = MaterialTheme.typography.headlineMediumEmphasized)
+        Text(stringResource(R.string.comments), Modifier.padding(8.dp, 0.dp, 8.dp, 8.dp).semantics { heading() }, style = MaterialTheme.typography.headlineMediumEmphasized)
         Emojis(reactions, Modifier.padding(bottom = 8.dp)) { emoji, mine -> react(null, emoji, mine) }
         LazyColumn(Modifier.weight(1f, fill = false).heightIn(max = 420.dp), list) {
             if (comments.isEmpty()) item { Text(stringResource(R.string.no_comments), Modifier.padding(8.dp, 12.dp), MaterialTheme.colorScheme.onSurfaceVariant) }

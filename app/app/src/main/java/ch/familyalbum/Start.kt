@@ -1,5 +1,7 @@
 package ch.familyalbum
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
 import android.os.StatFs
 import android.text.format.Formatter
 import androidx.activity.compose.PredictiveBackHandler
@@ -131,7 +133,7 @@ private fun Start(setup: Setup, node: Node) {
             Step.Found -> Found({ name, family -> busy = true; node.found(name, family) }) { step = Step.Welcome }
             Step.Scan -> Scan({ text -> (node.read(text) != null).also { if (it) { code = text; step = Step.Join } } }) { step = Step.Welcome }
             Step.Join -> ticket?.let { Join(it, { name -> busy = true; node.join(it, name) }) { step = Step.Welcome } }
-            Step.Wait -> (setup as? Setup.Waiting)?.let { Wait(it, { busy = false; step = Step.Welcome; node.forget(node.family.value.id) }) }
+            Step.Wait -> (setup as? Setup.Waiting)?.let { Wait(it) { next -> busy = false; code = null; step = next; node.forget(node.family.value.id) } }
         }
     }
 }
@@ -172,7 +174,7 @@ private fun Welcome(setup: Setup, node: Node, onFound: () -> Unit, onJoin: () ->
 
 @Composable
 private fun Heading(title: String, line: String) {
-    Text(title, textAlign = TextAlign.Center, style = MaterialTheme.typography.headlineLargeEmphasized)
+    Text(title, Modifier.semantics { heading() }, textAlign = TextAlign.Center, style = MaterialTheme.typography.headlineLargeEmphasized)
     Text(line, Modifier.padding(16.dp, 6.dp, 16.dp, 24.dp), MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyLarge)
 }
 
@@ -255,11 +257,12 @@ private fun Join(ticket: Ticket, onJoin: (String) -> Unit, known: String = "", b
 }
 
 @Composable
-private fun Wait(waiting: Setup.Waiting, cancel: () -> Unit) = Halves({
+private fun Wait(waiting: Setup.Waiting, leave: (Step) -> Unit) = Halves({
     val turn = remember { Animatable(0f) }
-    LaunchedEffect(Unit) { while (true) turn.animateTo(turn.value + 45f, tween(1600)) }
+    LaunchedEffect(waiting.spent) { while (!waiting.spent) turn.animateTo(turn.value + 45f, tween(1600)) }
     Face(waiting.name.hashCode().toLong(), waiting.name, 148.dp, turn = turn::value)
 }) {
-    Heading(stringResource(R.string.almost), stringResource(R.string.almost_why, waiting.family))
-    BigButton(stringResource(R.string.cancel), quiet = true, onClick = cancel)
+    Heading(stringResource(if (waiting.spent) R.string.spent else R.string.almost), stringResource(if (waiting.spent) R.string.spent_why else R.string.almost_why, waiting.family))
+    if (waiting.spent) BigButton(stringResource(R.string.scan_new)) { leave(Step.Scan) }
+    BigButton(stringResource(R.string.cancel), quiet = true) { leave(Step.Welcome) }
 }

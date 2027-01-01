@@ -76,6 +76,9 @@
     <string name="be_there">Esser da la partida</string>
     <string name="almost">Bunamain qua</string>
     <string name="almost_why">In admin da «%1$s» sto anc confermar tai. Ti pos serrar l’app.</string>
+    <string name="spent">Invit gia duvrà</string>
+    <string name="spent_why">Mintga invit vala per ina persuna. Dumonda en «%1$s» in nov.</string>
+    <string name="scan_new">Scannar in nov</string>
     <string name="dismiss">Zuppentar</string>
     <string name="select">Selecziunar</string>
     <string name="into_album">En l\'album</string>

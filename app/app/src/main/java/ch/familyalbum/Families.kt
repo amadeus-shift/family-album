@@ -1,5 +1,7 @@
 package ch.familyalbum
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
 import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.foundation.background
@@ -63,6 +65,7 @@ fun Families(id: Long, node: Node, close: () -> Unit, open: (Screen) -> Unit) {
     Sheet(stringResource(if (families.size > 1) R.string.families else R.string.further), close) {
         if (families.size > 1) families.forEachIndexed { i, family ->
             val what = when {
+                family.spent -> stringResource(R.string.spent)
                 family.waiting -> stringResource(R.string.waits)
                 family.removed -> stringResource(R.string.not_in)
                 else -> pluralStringResource(R.plurals.people, family.people, family.people)
@@ -118,7 +121,7 @@ fun RequestQuestion(node: Node) {
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Face(request.id, request.name, if (low) 64.dp else 104.dp)
-            Text(stringResource(R.string.wants_in, request.name), Modifier.padding(top = 16.dp), colours.onPrimaryContainer, textAlign = TextAlign.Center, style = MaterialTheme.typography.headlineLargeEmphasized)
+            Text(stringResource(R.string.wants_in, request.name), Modifier.padding(top = 16.dp).semantics { heading() }, colours.onPrimaryContainer, textAlign = TextAlign.Center, style = MaterialTheme.typography.headlineLargeEmphasized)
             if (families.size > 1) Row(Modifier.padding(top = 8.dp), Arrangement.Center) { Text(family.name, color = colours.onPrimaryContainer, style = MaterialTheme.typography.titleLargeEmphasized) }
             Text(
                 stringResource(R.string.invited_by, request.invitedBy) + "\n" + stringResource(R.string.sees_all, request.name),

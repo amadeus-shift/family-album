@@ -54,6 +54,8 @@ class SampleNode : Node {
 
     override fun leave() = forget(0)
 
+    override fun online() = Unit
+
     override fun hold(hold: Boolean) = Unit
 
     override fun open(open: Boolean) = Unit

@@ -76,6 +76,9 @@
     <string name="be_there">I\'m in</string>
     <string name="almost">Almost there</string>
     <string name="almost_why">An admin of “%1$s” still has to confirm you. You can close the app.</string>
+    <string name="spent">Invitation already used</string>
+    <string name="spent_why">Each invitation lets in one person. Ask in “%1$s” for a new one.</string>
+    <string name="scan_new">Scan a new one</string>
     <string name="dismiss">Dismiss</string>
     <string name="select">Select</string>
     <string name="into_album">Into album</string>

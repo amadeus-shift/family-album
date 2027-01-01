@@ -140,7 +140,7 @@ fun Timeline(blocks: List<Block>, previews: Previews, seen: Long?, selection: Se
 
 @Composable
 fun Title(text: String, bar: TopAppBarScrollBehavior, back: (() -> Unit)? = null, actions: @Composable RowScope.() -> Unit = {}) = LargeFlexibleTopAppBar(
-    title = { Text(text) }, navigationIcon = { if (back != null) BackButton(back, Modifier.padding(horizontal = 8.dp)) else LocalSwitcher.current() }, actions = actions,
+    title = { Text(text, Modifier.semantics { heading() }) }, navigationIcon = { if (back != null) BackButton(back, Modifier.padding(horizontal = 8.dp)) else LocalSwitcher.current() }, actions = actions,
     colors = TopAppBarDefaults.topAppBarColors(MaterialTheme.colorScheme.background, MaterialTheme.colorScheme.background),
     scrollBehavior = bar,
 )
@@ -217,7 +217,7 @@ private fun Trip(trip: Block.Trip, open: Boolean, previews: Previews, modifier: 
         Line(Modifier.padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text(stringResource(R.string.trip), color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLargeEmphasized)
-                Text(trip.title, style = MaterialTheme.typography.headlineMediumEmphasized)
+                Text(trip.title, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineMediumEmphasized)
                 Text(
                     "${range(trip.first, trip.last)} · ${pluralStringResource(R.plurals.pictures, trip.photos.size, trip.photos.size)}",
                     color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium,

@@ -1,0 +1,24 @@
+{
+  "id": "io.github.amadeus_shift.leporello",
+  "runtime": "org.gnome.Platform",
+  "runtime-version": "51",
+  "sdk": "org.gnome.Sdk",
+  "command": "leporello",
+  "finish-args": ["--share=network", "--share=ipc", "--socket=wayland", "--socket=fallback-x11", "--device=dri", "--socket=pulseaudio", "--env=MALLOC_ARENA_MAX=2"],
+  "modules": [
+    {
+      "name": "leporello",
+      "buildsystem": "simple",
+      "build-commands": [
+        "install -Dm755 leporello -t /app/bin",
+        "install -Dm644 data/io.github.amadeus_shift.leporello.desktop -t /app/share/applications",
+        "install -Dm644 data/io.github.amadeus_shift.leporello.metainfo.xml -t /app/share/metainfo",
+        "install -Dm644 data/io.github.amadeus_shift.leporello.svg -t /app/share/icons/hicolor/scalable/apps"
+      ],
+      "sources": [
+        { "type": "file", "path": "dist/leporello" },
+        { "type": "dir", "path": "data", "dest": "data" }
+      ]
+    }
+  ]
+}

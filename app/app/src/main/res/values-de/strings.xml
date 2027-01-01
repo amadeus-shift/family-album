@@ -75,6 +75,9 @@
     <string name="be_there">Dabei sein</string>
     <string name="almost">Fast dabei</string>
     <string name="almost_why">Ein Admin von «%1$s» muss dich noch bestätigen. Du kannst die App schliessen.</string>
+    <string name="spent">Einladung schon benutzt</string>
+    <string name="spent_why">Jede Einladung gilt für eine Person. Bitte in «%1$s» um eine neue.</string>
+    <string name="scan_new">Neue scannen</string>
     <string name="dismiss">Ausblenden</string>
     <string name="select">Auswählen</string>
     <string name="into_album">In Album</string>

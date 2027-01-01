@@ -12,7 +12,7 @@ const val LITTLE = 1_500_000_000L
 
 /**
  * Decides when albums wait: always while the phone is almost full, and in the background on a network that costs money,
- * unless the person allowed that.
+ * unless the person allowed that. Also passes on that there is a network again.
  */
 class Hold(private val context: Context, private val node: Node, private val visible: () -> Boolean) {
     private val handler = Handler(Looper.getMainLooper())
@@ -32,6 +32,8 @@ class Hold(private val context: Context, private val node: Node, private val vis
 
     init {
         context.getSystemService(ConnectivityManager::class.java).registerDefaultNetworkCallback(object : ConnectivityManager.NetworkCallback() {
+            override fun onAvailable(network: Network) = node.online()
+
             override fun onCapabilitiesChanged(network: Network, capabilities: NetworkCapabilities) {
                 val now = !capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED)
                 if (now != costs) {

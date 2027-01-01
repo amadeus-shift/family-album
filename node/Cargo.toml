@@ -12,8 +12,15 @@ name = "uniffi-bindgen"
 path = "src/bin/uniffi-bindgen.rs"
 required-features = ["bindgen"]
 
+# The device at home that is always on.
+[[bin]]
+name = "leporello"
+path = "src/bin/leporello.rs"
+required-features = ["home"]
+
 [features]
 bindgen = ["uniffi/cli"]
+home = ["dep:getrandom", "dep:holochain_trace", "dep:image", "dep:rqrr"]
 
 [workspace]
 
@@ -22,11 +29,16 @@ lair_keystore_api = "0.9.0"
 family-album-core = { path = "../core" }
 bytes = "1"
 futures = "0.3"
+getrandom = { version = "0.4", optional = true }
+image = { version = "0.25", optional = true, default-features = false, features = ["jpeg", "png"] }
+kitsune2_transport_iroh = "0.5.4"
 holochain = { version = "=0.7.3", default-features = false, features = ["encryption", "wasmer-sys-cranelift"] }
 holochain_conductor_api = "=0.7.3"
 holochain_nonce = "=0.7.3"
+holochain_trace = { version = "=0.7.3", optional = true }
 holochain_types = "=0.7.3"
 rmp-serde = "1"
+rqrr = { version = "0.12", optional = true, default-features = false, features = ["img", "std"] }
 rustls = "0.23"
 serde = { version = "1", features = ["derive"] }
 serde_bytes = "0.11"
@@ -53,8 +65,12 @@ mr_bundle = { version = "=0.7.3", features = ["fs"] }
 tempfile = "3"
 
 [patch.crates-io]
-# Holochain 0.7.3 with patches/holochain-0.7.3.patch, made by vendor.sh.
+# With our patches, made by vendor.sh.
 holochain = { path = "vendor/holochain" }
+holochain_data = { path = "vendor/holochain_data" }
+holochain_state = { path = "vendor/holochain_state" }
+kitsune2_gossip = { path = "vendor/kitsune2_gossip" }
+kitsune2_transport_iroh = { path = "vendor/kitsune2_transport_iroh" }
 
 [profile.release]
 opt-level = "s"

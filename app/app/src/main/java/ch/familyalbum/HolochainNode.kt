@@ -26,6 +26,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.buffer
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.asFlow
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flow
@@ -88,6 +91,8 @@ class HolochainNode(private val context: Context, private val servers: Servers) 
 
     private fun pace(core: Core) = core.pace(if (looking) 1_000uL else if (hurrying) 2_000uL else 10_000uL)
 
+    override fun online() = act { it.online() }
+
     override fun hold(hold: Boolean) = act { it.hold(hold) }
 
     private fun act(what: (Core) -> Unit) {
@@ -139,7 +144,7 @@ class HolochainNode(private val context: Context, private val servers: Servers) 
             view.takeover?.let { Takeover(it.by, it.daysLeft.toInt()) }, view.mayTakeOver, view.id,
         )
         families.value = view.families.map { f ->
-            Circle(f.id, f.name, f.people.toInt(), f.waiting, f.removed, f.fresh, f.news, f.asking.map { Request(it.id, it.name, it.invitedBy) }, f.takeover, f.said.map { NewComment(it.id, it.picture, it.by, it.text, it.arrived) })
+            Circle(f.id, f.name, f.people.toInt(), f.waiting, f.spent, f.removed, f.fresh, f.news, f.asking.map { Request(it.id, it.name, it.invitedBy) }, f.takeover, f.said.map { NewComment(it.id, it.picture, it.by, it.text, it.arrived) })
         }
         news.value = view.news.map {
             when (it) {
@@ -151,7 +156,7 @@ class HolochainNode(private val context: Context, private val servers: Servers) 
         // Last, so that nobody sees an empty family for a moment.
         setup.value = when (val place = view.place) {
             is Where.Outside -> Setup.Ready
-            is Where.Waiting -> Setup.Waiting(place.family, place.name)
+            is Where.Waiting -> Setup.Waiting(place.family, place.name, place.spent)
             is Where.Inside -> Setup.Inside
             is Where.Removed -> Setup.Removed(view.family)
         }
@@ -212,11 +217,12 @@ class HolochainNode(private val context: Context, private val servers: Servers) 
         adding.update { Adding(it?.done ?: 0, (it?.total ?: 0) + files.size, it?.failed ?: 0) }
         scope.launch {
             one.withLock {
-                for (file in files) {
+                // The next picture is being prepared while the last one is going in.
+                files.asFlow().map { it to runCatching { context.describe(it) } }.buffer(1).flowOn(Dispatchers.IO).collect { (file, new) ->
                     val worked = runCatching {
-                        val new = context.describe(file)
+                        val described = new.getOrThrow()
                         val descriptor = context.contentResolver.openFileDescriptor(file, "r")!!.detachFd()
-                        core.await().add(to, album, descriptor, new)
+                        core.await().add(to, album, descriptor, described)
                     }.onFailure { Log.w(TAG, "could not add a file", it) }.isSuccess
                     adding.update { it?.copy(done = it.done + 1, failed = it.failed + if (worked) 0 else 1) }
                 }

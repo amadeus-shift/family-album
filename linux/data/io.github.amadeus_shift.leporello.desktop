@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Leporello
+GenericName=Family Album
+GenericName[de]=Familienalbum
+Comment=Share original photos with your family, without a cloud
+Comment[de]=Originale Fotos mit der Familie teilen, ohne Cloud
+Exec=leporello
+Icon=io.github.amadeus_shift.leporello
+Terminal=false
+Categories=GNOME;GTK;Graphics;Photography;
+Keywords=Photos;Album;Family;Fotos;Familie;
+StartupNotify=true

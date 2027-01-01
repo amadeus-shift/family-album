@@ -120,6 +120,17 @@ async fn quick_keystore(dir: &Path, passphrase: Arc<Mutex<sodoken::LockedArray>>
         std::fs::create_dir_all(dir).map_err(fail)?;
         let config = PwHashLimits::Minimum.with_exec(|| LairServerConfigInner::new(dir, passphrase)).await.map_err(fail)?;
         std::fs::write(file, config.to_string()).map_err(fail)?;
+        return Ok(());
+    }
+    // It remembers its full path. After the folder has moved, a copy would otherwise open the old one.
+    let mut config = LairServerConfigInner::from_bytes(&std::fs::read(&file).map_err(fail)?).map_err(fail)?;
+    let store = dir.join("store_file");
+    if config.store_file != store {
+        config.connection_url.set_path(&dir.join("socket").to_string_lossy());
+        config.store_file = store;
+        let part = dir.join("config.part");
+        std::fs::write(&part, config.to_string()).map_err(fail)?;
+        std::fs::rename(part, file).map_err(fail)?;
     }
     Ok(())
 }
@@ -139,6 +150,9 @@ impl Conductor {
                 "coreBootstrap": { "backoffMaxMs": 5000 },
                 "irohTransport": { "relayAllowPlainText": plain },
             })),
+            // Connecting may take 3/8 of it: 10 seconds, so that somebody who is offline does not hold
+            // up the others for long.
+            request_timeout_s: 27,
             ..NetworkConfig::default()
         };
         let config = ConductorConfig {
@@ -211,6 +225,8 @@ impl Conductor {
         }
         retries.looked = Some(Instant::now());
         let now = Timestamp::now().as_micros();
+        // Who has come to us by themselves need not be avoided any longer.
+        let here = self.traffic().await?;
         let mut due = HashMap::new();
         for dna in self.networks() {
             let store = self.0.peer_meta_store(&dna).map_err(fail)?;
@@ -218,7 +234,8 @@ impl Conductor {
                 let when = serde_json::from_slice::<i64>(&when).unwrap_or(0);
                 let due = *due.entry(url.clone()).or_insert_with(|| {
                     let tries = retries.tries.get(&url).filter(|(_, at)| at.elapsed() < RELIABLE).map_or(0, |(tries, _)| *tries);
-                    let due = now - when >= WAITS[tries.min(WAITS.len() - 1)] as i64 * 1_000_000;
+                    let came = url.rsplit('/').next().is_some_and(|p| here.contains_key(p));
+                    let due = came || now - when >= WAITS[tries.min(WAITS.len() - 1)] as i64 * 1_000_000;
                     if due {
                         retries.tries.insert(url.clone(), (tries + 1, Instant::now()));
                     }
@@ -237,6 +254,21 @@ impl Conductor {
                 self.0.publish_again(&cell).await.map_err(fail)?;
             }
         }
+        Ok(())
+    }
+
+    /// The device has a network again: nobody is to blame for what failed without one.
+    pub async fn online(&self) -> Result<()> {
+        kitsune2_transport_iroh::network_changed().await;
+        let mut retries = self.1.lock().await;
+        for dna in self.networks() {
+            let store = self.0.peer_meta_store(&dna).map_err(fail)?;
+            for (url, _) in store.as_read().get_all_by_key(AVOIDED).await.map_err(fail)? {
+                store.delete(&url, AVOIDED).await.map_err(fail)?;
+                retries.tries.insert(url, (0, Instant::now()));
+            }
+        }
+        (retries.looked, retries.offered) = (None, None);
         Ok(())
     }
 
