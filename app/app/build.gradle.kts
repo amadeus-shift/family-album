@@ -15,6 +15,8 @@ android {
         applicationId = "io.github.amadeus_shift.leporello"
         // The generated Kotlin of the Rust half needs 28.
         minSdk = 28
+        // Holochain runs on 64 bits only.
+        ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
         targetSdk = 37
         versionCode = 1
         versionName = "0.1.0"
