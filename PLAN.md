@@ -191,7 +191,7 @@ Kotlin und Rust sprechen über UniFFI. Holochain hängt hinter **einer** Schnitt
 
 | | Grösse |
 |---|---|
-| App ohne Holochain | 4 MB (gemessen am 01.01.2027) |
+| App ohne Holochain | 5 MB (gemessen am 01.01.2027) |
 | Eigener Holochain-Teil für arm64, gepackt | 13 MB, ausgepackt 57 MB (gemessen am 01.01.2027) |
 
 - Der eigene Teil liegt beim selben GitHub-Release (`holochain-arm64-v8a-….xz`). Die signierte App kennt seine **Prüfsumme** und nimmt keinen anderen; eine eigene Unterschrift braucht er darum nicht.
