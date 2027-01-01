@@ -1,5 +1,7 @@
 package ch.familyalbum
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -109,25 +111,36 @@ fun RequestQuestion(node: Node) {
     fun answered() { later = later + request.id }
     BasicAlertDialog(::answered) {
         val colours = MaterialTheme.colorScheme
+        // On a phone lying on its side both answers have to be in sight as well.
+        val low = LocalConfiguration.current.screenHeightDp < 480
         Column(
-            Modifier.leaving(::answered).clip(RoundedCornerShape(36.dp)).background(colours.primaryContainer).verticalScroll(rememberScrollState()).padding(24.dp, 28.dp, 24.dp, 20.dp),
+            Modifier.leaving(::answered).clip(RoundedCornerShape(36.dp)).background(colours.primaryContainer).verticalScroll(rememberScrollState()).padding(24.dp, if (low) 16.dp else 28.dp, 24.dp, if (low) 12.dp else 20.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Face(request.id, request.name, 104.dp)
+            Face(request.id, request.name, if (low) 64.dp else 104.dp)
             Text(stringResource(R.string.wants_in, request.name), Modifier.padding(top = 16.dp), colours.onPrimaryContainer, textAlign = TextAlign.Center, style = MaterialTheme.typography.headlineLargeEmphasized)
             if (families.size > 1) Row(Modifier.padding(top = 8.dp), Arrangement.Center) { Text(family.name, color = colours.onPrimaryContainer, style = MaterialTheme.typography.titleLargeEmphasized) }
             Text(
                 stringResource(R.string.invited_by, request.invitedBy) + "\n" + stringResource(R.string.sees_all, request.name),
                 Modifier.padding(top = 8.dp, bottom = 20.dp), colours.onPrimaryContainer, textAlign = TextAlign.Center,
             )
-            BigButton(stringResource(R.string.confirm)) {
-                unlock(title) {
-                    node.confirm(request)
-                    answered()
-                    haptic.performHapticFeedback(HapticFeedbackType.Confirm)
+            val yes: @Composable () -> Unit = {
+                BigButton(stringResource(R.string.confirm)) {
+                    unlock(title) {
+                        node.confirm(request)
+                        answered()
+                        haptic.performHapticFeedback(HapticFeedbackType.Confirm)
+                    }
                 }
             }
-            BigButton(stringResource(R.string.decline), quiet = true) { node.decline(request); answered() }
+            val no: @Composable () -> Unit = { BigButton(stringResource(R.string.decline), quiet = true) { node.decline(request); answered() } }
+            if (low) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Box(Modifier.weight(1f)) { no() }
+                Box(Modifier.weight(1f)) { yes() }
+            } else {
+                yes()
+                no()
+            }
         }
     }
 }

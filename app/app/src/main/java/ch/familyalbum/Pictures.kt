@@ -51,6 +51,7 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.temporal.TemporalAccessor
 import java.util.Locale
+import kotlinx.coroutines.delay
 
 const val GAP = 4
 
@@ -67,7 +68,16 @@ class Previews(private val node: Node) {
 
 @Composable
 fun Preview(photo: Long, previews: Previews, description: String?, shape: Shape, modifier: Modifier = Modifier) {
-    val bitmap by produceState(previews.ready(photo), photo) { value = previews.load(photo) }
+    val bitmap by produceState(previews.ready(photo), photo) {
+        // A picture is often known before its preview has arrived.
+        var wait = 500L
+        while (true) {
+            value = previews.load(photo)
+            if (value != null) break
+            delay(wait)
+            wait = minOf(wait * 2, 4_000)
+        }
+    }
     val place = modifier.fillMaxSize().clip(shape).background(MaterialTheme.colorScheme.surfaceContainerHighest)
     bitmap?.let { Image(remember(it) { it.asImageBitmap() }, description, place, contentScale = ContentScale.Crop) } ?: Box(place)
 }

@@ -105,9 +105,11 @@ private fun Waiting(blocks: List<Block>, albums: List<Album>, family: Family, no
     if (all.isNotEmpty()) {
         val photo = all.firstNotNullOfOrNull { it.photo }
         val only = all.singleOrNull()
+        // Somebody new gives the card its title, then the rest needs no second one.
+        val first = people.firstOrNull()
         Card(
-            only?.title ?: stringResource(R.string.new_pictures),
-            if (only != null) only.text else all.joinToString("\n") { if (it === pictures || it === comments) it.text!! else it.title },
+            only?.title ?: first?.title ?: stringResource(R.string.new_pictures),
+            if (only != null) only.text else all.filter { it !== first }.joinToString("\n") { if (it === pictures || it === comments) it.text!! else it.title },
             picture = { if (photo == null) Icon(Icons.family, null) else Box(Modifier.size(56.dp)) { Preview(photo.id, previews, null, RoundedCornerShape(16.dp)) } },
             close = node::seen, onClick = photo?.let { { open(Screen.New) } },
         )

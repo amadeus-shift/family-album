@@ -1,5 +1,9 @@
 package ch.familyalbum
 
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -135,15 +139,26 @@ private fun Caption(title: String, below: String, style: TextStyle, modifier: Mo
 
 /** Nothing here yet, and what to do about it. */
 @Composable
-fun Empty(title: String, why: String, actions: @Composable () -> Unit) = Column(
-    Modifier.fillMaxSize().padding(32.dp, 0.dp, 32.dp, 48.dp), Arrangement.Center, Alignment.CenterHorizontally,
-) {
-    Box(Modifier.size(132.dp).background(MaterialTheme.colorScheme.primaryContainer, androidx.compose.material3.MaterialShapes.Cookie12Sided.toShape()), Alignment.Center) {
-        Icon(Icons.photos, null, Modifier.size(52.dp), MaterialTheme.colorScheme.onPrimaryContainer)
+fun Empty(title: String, why: String, actions: @Composable () -> Unit) = BoxWithConstraints(Modifier.fillMaxSize()) {
+    val words: @Composable () -> Unit = {
+        Text(title, style = MaterialTheme.typography.headlineMediumEmphasized, textAlign = TextAlign.Center)
+        Text(why, Modifier.padding(top = 6.dp, bottom = 24.dp), MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+        actions()
     }
-    Text(title, Modifier.padding(top = 24.dp), style = MaterialTheme.typography.headlineMediumEmphasized, textAlign = TextAlign.Center)
-    Text(why, Modifier.padding(top = 6.dp, bottom = 24.dp), MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
-    actions()
+    val sign: @Composable () -> Unit = {
+        Box(Modifier.size(132.dp).background(MaterialTheme.colorScheme.primaryContainer, androidx.compose.material3.MaterialShapes.Cookie12Sided.toShape()), Alignment.Center) {
+            Icon(Icons.photos, null, Modifier.size(52.dp), MaterialTheme.colorScheme.onPrimaryContainer)
+        }
+    }
+    // A phone lying on its side has no room below, but plenty beside.
+    if (maxHeight < 440.dp && maxWidth > 520.dp) Row(Modifier.fillMaxSize().padding(horizontal = 32.dp), Arrangement.spacedBy(40.dp, Alignment.CenterHorizontally), Alignment.CenterVertically) {
+        sign()
+        Column(Modifier.widthIn(max = 380.dp).fillMaxHeight().verticalScroll(rememberScrollState()).padding(bottom = 16.dp), Arrangement.Center, Alignment.CenterHorizontally) { words() }
+    } else Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(32.dp, 0.dp, 32.dp, 48.dp), Arrangement.Center, Alignment.CenterHorizontally) {
+        sign()
+        Spacer(Modifier.height(24.dp))
+        words()
+    }
 }
 
 @Composable
