@@ -169,7 +169,7 @@ interface Node {
     fun renameFamily(name: String)
 
     /** Text for the QR code: a ticket for one person or one device, without the family key. */
-    suspend fun invite(own: Boolean = false): String
+    suspend fun invite(own: Boolean = false): String?
 
     fun confirm(request: Request)
 
@@ -197,7 +197,7 @@ interface Node {
     /** Copies the files in, unchanged, into [album] or to the pictures without one. */
     fun add(files: List<Uri>, album: Long?)
 
-    suspend fun newAlbum(title: String): Long
+    suspend fun newAlbum(title: String): Long?
 
     fun rename(album: Long, title: String)
 

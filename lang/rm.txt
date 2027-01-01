@@ -1,0 +1,158 @@
+g_f54abc	Code da l'invit
+g_491957	La camera na funcziunescha betg gist. Avra empè in maletg dal code.
+g_6b38ed	Tegna il code sin il telefonin davant la camera. Sche ti vesas mo in flatg cler, al stgirenta cun il regulatur sutvart.
+g_308e60	Scannar il code
+g_4dacae	Leporello va gia senza fanestra.
+g_fdf8a1	L'original n'è anc betg arrivà cumplettamain.
+g_a3eae5	Quest format na sa lascha betg leger qua.
+g_71e27a	%-d %B %Y
+g_df99e8	Anc vid
+g_fcb48f	Trai maletgs u videos nà qua u als avra cun il plus.
+g_4cadb0	Chattà nagut
+g_c4b86f	Tschertga in album, in mais u ina persuna.
+g_3a54aa	%A, %-d %B %Y
+g_d534be	Video
+g_d84eeb	Foto
+g_c550bf	Text per l'album
+g_13e71f	Scriver in text
+g_ce27a4	Anc nagins commentaris
+g_b9509b	Scriver in commentari
+g_f6f468	Trametter
+g_ee0eaa	Na po betg vegnir mussà qua
+g_4b5cfc	L'original è qua e po vegnir memorisà.
+g_ad260c	Maletg precedent
+g_d885cc	Proxim maletg
+g_61a1e4	Memorisar l'original
+g_355f79	Commentaris
+g_7fd909	Original memorisà
+g_efb503	Anc nagins albums
+g_2cea27	maletg
+g_752f50	maletgs
+g_9cb87b	Agiuntar maletgs a quest album
+g_243092	Nov album
+g_475949	Crear
+g_dcd1d5	Num
+g_94c70a	Vossas fotos, mo sin voss apparats.
+g_1c2686	Stizzar per tuts
+g_1fd9ae	Envidar
+g_e4bb9f	Fundar
+g_fd30fe	Sa participar
+g_f1c553	Midar il num da la famiglia
+g_b14bf1	Vulan sa participar
+g_e6b752	Tes nov apparat?
+g_340ad7	Envidà da {}
+g_55cc67	Admin principal
+g_0ad460	Barat da maletgs
+g_baf223	Ha tut
+g_d0bde7	Anc 1 maletg
+g_1456c4	Anc {} maletgs
+g_bb0347	ti
+g_0d21bd	Online
+g_47cefe	Ulteriura famiglia u gruppa
+g_ce0640	Cun atgnas persunas ed agens albums
+g_ce1211	Stizzar «{}» da quest apparat
+g_6ce372	Stizzar «{}»
+g_15bcab	Bandunar «{}»
+g_347443	Agiuntar «{}»?
+g_bdd482	L'apparat tutga lura a tai e vesa tut. Conferma mo sche ti agiuntas gist sez in apparat.
+g_0d8010	Laschar entrar {}?
+g_90ec61	Envidà da {1}. {0} vesa silsuenter tut las fotos da «{2}».
+g_73b6e4	Pli tard
+g_a2d285	Refusar
+g_9fd728	Agiuntar
+g_967e07	Laschar entrar
+g_19766e	Interrumper
+g_a3ec52	Stizzar «{}» da quest apparat?
+g_0f78dc	Ti n'es betg pli en questa famiglia. Quai ch'è qua è silsuenter pers per adina. Ils auters mantegnan tut.
+g_e2d0a5	Stizzar
+g_ebad8b	Stizzar «{}»?
+g_4290bd	Ti es sulet en questa famiglia. Silsuenter èn tut ses albums e maletgs pers per adina.
+g_fb1b7f	La famiglia svanescha qua immediat. Tes maletgs restan tar ils auters.
+g_9d1b6c	 1 maletg è fin ussa mo sin quest apparat. El va tuttina davos las culissas tar ils auters.
+g_3c1c72	 {} maletgs èn fin ussa mo sin quest apparat. Els van tuttina davos las culissas tar ils auters.
+g_3cfda5	Bandunar «{}»?
+g_fc6e4a	Bandunar
+g_18623d	Nov Admin principal
+g_708fae	Stizzar «{}» per tuts?
+g_0232a7	La famiglia svanescha qua immediat. Sin ils apparats dals auters vegnan tut ils albums e maletgs stizzads en 30 dis. Fin lura pos ti revocar quai.
+g_9cd26b	Tes num
+g_52d0db	Num e maletg
+g_11a676	Fatg
+g_19f6e7	Num da la famiglia u gruppa
+g_cc036a	Betg pli Admin
+g_0da0b3	Surdar la rolla principala a {}?
+g_62139f	Mo {} po la dar enavos a tai. Ti restas Admin.
+g_e54e55	Surdar
+g_9f0276	Surdar la rolla principala…
+g_f60d9e	Far Admin
+g_9861b6	Allontanar {}?
+g_c538ca	{} mantegna quai ch'è gia arrivà, ma na survegn nagut nov pli.
+g_c3812f	Allontanar
+g_708d25	Allontanar…
+g_5af3f8	Administrar {}
+g_d31e23	Copiar sco text
+g_dd69a6	Scannescha el cun Leporello sin l'auter apparat. L'invit vala per ina persuna, e ti la confermas silsuenter.
+g_af4ea0	Invit
+g_a4c64c	Invit copià
+g_870a17	Retschaiver novs maletgs da la famiglia
+g_fc70e2	Fundar ina famiglia
+g_248911	Invit betg pli valaivel
+g_d5ba5f	El è gia duvrà u scadì. Dumonda en «{}» in nov.
+g_50f2ec	Bunamain qua
+g_9c3452	Conferma quest apparat sin tes auter.
+g_4f90bd	In admin da «{}» sto anc confermar tai.
+g_6d0d18	Tscherna in maletg da tai
+g_41ce87	Allontanar il maletg
+g_7cbf9c	Quest maletg na sa lascha betg leger.
+g_46b4bf	Scannescha il code da l'invit, avra in maletg da quel u al encolla sco text.
+g_69cd7e	Avrir in maletg
+g_10969f	Scannar cun la camera
+g_8b561c	{} envida tai en «{}».
+g_bd1b93	En quest maletg n'è nagin code.
+g_1227db	In Admin sto anc confermar tai.
+g_a9b719	{} ha adattà tes text
+g_eb25bd	Modifitgar il text
+g_71988c	Text
+g_40c842	Midadas da {}
+g_4d2c53	Recuperar mes text
+g_fa6730	Va bain
+g_a45446	«{0}» vegn stizzada per tuts en {1} dis. Salva quai che ti vuls mantegnair.
+g_39aa38	invit betg pli valaivel
+g_ce5603	spetga sin conferma
+g_5f784e	vegn stizzada
+g_7a2ddf	vegn bandunada
+g_19fba0	novitads
+g_7fb8c3	Stizzada per tuts en {} dis.
+g_31b0ad	I va vinavant davos las culissas fin ch'ils auters san quai ed han tut ils maletgs. Lura sa stizza tut qua da sasez.
+g_964725	I va vinavant davos las culissas fin ch'ils auters han tut ils maletgs. {} dad els n'ha anc nagin auter, els giessan ussa a perder.
+g_7d9eb7	Serrar
+g_51cc46	Stizzar qua immediat
+g_4acc2d	Mantegnair la famiglia
+g_974283	Retrair la dumonda?
+g_afc7f9	Lura na vegns ti betg tar «{}».
+g_164546	Retrair
+g_05248f	{} vul sa participar
+g_4909e4	{} da {} agiuntads
+g_37096c	1 nov maletg
+g_c350df	{} novs maletgs
+g_54cadb	Aviar cun l'_annunzia
+g_aee09a	_Cumbinaziuns da tastas
+g_7827e2	_Davart Leporello
+g_8e6e1e	_Terminar
+g_5153a5	Leporello na po betg vegnir avià
+g_5e3147	Fotos
+g_57bca6	Albums
+g_bd2d67	Famiglia
+g_65f172	Album, mais u persuna
+g_e5f307	_Nov album…
+g_424810	Agiuntar maletgs
+g_d47d7c	Dapli
+g_35f989	Menu principal
+g_49c266	Tschertgar
+g_e23e04	Famiglias
+g_410763	Datas limitadas: originals spetgan in'autra rait
+g_2fa9c5	Chargiar tuttina
+g_6ee8f7	Da qua davent retschaiva Leporello maletgs er suenter che ti es s'annunzià
+g_c461db	Maletg cumplain
+g_59cdaa	Cumbinaziuns da tastas
+g_b3eb37	Terminar

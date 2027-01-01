@@ -127,7 +127,7 @@ impl People {
         further.add(&self.join);
         groups.push(further);
         let last = adw::PreferencesGroup::new();
-        let (inside, alone) = (matches!(view.place, Where::Inside), view.people.len() < 2);
+        let (inside, alone) = (matches!(view.place, Where::Inside), view.people.len() < 2 && view.devices.len() < 2);
         self.leave.set_title(&if !inside { tr("«{}» von diesem Gerät löschen", "Delete “{}” from This Device") } else if alone { tr("«{}» löschen", "Delete “{}”") } else { tr("«{}» verlassen", "Leave “{}”") }.replace("{}", &view.family));
         if inside && !alone { self.leave.remove_css_class("destructive-action") } else { self.leave.add_css_class("destructive-action") }
         last.add(&self.leave);
@@ -184,7 +184,9 @@ async fn leave(shown: Rc<Shown>) {
         }
         return shown.refresh().await;
     }
-    if others.is_empty() {
+    // With further devices only this one leaves, and the person stays.
+    let further = view.devices.len() > 1;
+    if others.is_empty() && !further {
         if sure(&shown, &called("«{}» löschen?", "Delete “{}”?"), &tr("Du bist allein in dieser Familie. Alle Alben und Bilder darin sind danach endgültig weg.", "You are alone in this family. All albums and pictures in it will be gone for good."), &tr("Löschen", "Delete")).await {
             shown.tell(shown.core.run(move |a| a.leave(id, None)).await);
         }
@@ -200,7 +202,7 @@ async fn leave(shown: Rc<Shown>) {
     dialog.add_responses(&[("no", &tr("Abbrechen", "Cancel")), ("yes", &tr("Verlassen", "Leave"))]);
     dialog.set_response_appearance("yes", adw::ResponseAppearance::Destructive);
     // The family must not be left without a head.
-    let heirs = view.people.iter().any(|p| p.id == view.me && matches!(p.role, RoleView::Head)).then(|| {
+    let heirs = (!further && view.people.iter().any(|p| p.id == view.me && matches!(p.role, RoleView::Head))).then(|| {
         let mut heirs = others.clone();
         heirs.sort_by_key(|p| !matches!(p.role, RoleView::Admin));
         let names = gtk::StringList::new(&heirs.iter().map(|p| p.name.as_str()).collect::<Vec<_>>());

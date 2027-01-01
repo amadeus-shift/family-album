@@ -1,0 +1,496 @@
+photos	Foton
+albums	Album
+family	Familj
+trip	Resa
+trip_end	Slut på %1$s
+open	Öppna
+close	Stäng
+photo_on	Foto, %1$s
+video_on	Video, %1$s
+range	%1$s till %2$s
+back	Tillbaka
+info	Info
+loading	Läser in originalet
+taken	Tagen
+added_by	Tillagd av
+album	Album
+no_album	Inget
+size	Storlek
+invite	Bjud in
+invitation	Inbjudan
+scan	Skanna med den andra telefonen.
+then_you	Sedan bekräftar du.
+then_admin	Sedan bekräftar en administratör.
+qr	Inbjudans QR-kod
+wants_in	%1$s vill gå med
+invited_by	Inbjuden av %1$s
+sees_all	%1$s kommer då att se alla familjens foton.
+admin_decides	En administratör måste fortfarande bekräfta %1$s.
+let_in	Bekräfta %1$s
+confirm	Bekräfta
+decline	Avböj
+you	%1$s (du)
+admin	Administratör
+founded	Startade familjen
+complete	Har allt
+just_joined	Ny i familjen
+make_admin	Gör till administratör
+make_admin_what	Får bekräfta och radera för alla
+no_admin	Inte längre administratör
+no_admin_what	Stannar kvar i familjen
+remove	Ta bort ur familjen
+remove_what	Får inget nytt längre
+remove_ask	Ta bort %1$s?
+remove_why	%1$s behåller de foton som redan kommit fram men får inget nytt.
+remove_yes	Ta bort
+cancel	Avbryt
+no_lock	Din telefon har inget skärmlås
+no_lock_why	Utan det kan vem som helst som har din telefon släppa in folk i familjen.
+set_lock	Ställ in lås
+app_line	Dina foton, bara på era enheter.
+found	Starta en familj
+join	Gå med
+preparing	Förbereder · %1$d av %2$d MB
+no_internet	Inget internet
+no_internet_why	Förberedelsen behöver internet en gång. Sedan fortsätter den av sig själv.
+volla_ask	Ansluta till Volla Cloud?
+volla_why	Det körs redan på den här telefonen. Det sparar lagring och batteri.
+volla_yes	Anslut
+volla_no	Utan Volla Cloud
+your_name	Ditt namn
+your_family	Namn på familjen eller gruppen
+name_face	Namn och bild
+choose_face	Välj en bild på dig själv
+remove_face	Ta bort bilden
+face_unreadable	Den här bilden kan inte läsas.
+name_hint	Så ser de andra dig, till exempel Mamma eller Lina.
+scan_hint	Håll den andras kod i ramen.
+scan_wrong	Det där är ingen inbjudan till Leporello.
+camera_why	Appen behöver kameran för att skanna koden.
+camera_allow	Tillåt kameran
+invitation_from	Inbjudan från %1$s
+pictures_label	Bilder
+needs	Albumet behöver
+free	Ledigt på den här telefonen
+soon	Snart klart
+coming	Bilderna kommer så småningom, snabbast via wifi.
+too_little	%1$s saknas. Tills det finns plats väntar nya original.
+be_there	Jag är med
+almost	Snart klart
+almost_why	En administratör för ”%1$s” måste fortfarande bekräfta dig. Du kan stänga appen.
+spent	Inbjudan gäller inte längre
+spent_why	Den har redan använts eller är för gammal. Be om en ny i ”%1$s”.
+scan_new	Skanna en ny
+dismiss	Stäng
+select	Markera
+into_album	Till album
+share	Dela
+delete	Radera
+delete_why	De försvinner för alla i familjen. Det går inte att ångra.
+new_album	Nytt album
+new_album_what	Resa eller tillfälle
+album_name	Albumets namn
+create_album	Skapa album
+fits_date	Passar datumet
+last_used	Senast använt
+only_timeline	Bara tidslinjen
+only_timeline_what	Inte i något album
+no_albums	Inga album än
+no_albums_why	Lägg till bilder och välj ”Nytt album”.
+fetch_ask	Hämta tillbaka ”%1$s”?
+fetch_why	Det behöver %1$s på den här telefonen.
+fetch	Hämta
+not_here	Inte på den här telefonen · %1$s
+empty	Tomt än
+write_text	Skriv en text
+edit_text	Redigera text
+text_changed	%1$s har ändrat din text
+look	Titta
+look_changes	Titta på ändringarna
+done	Klar
+more	Mer
+rename	Byt namn
+delete_album_ask	Radera ”%1$s” för alla?
+export	Exportera
+export_what	Att skriva ut eller spara
+drop	Ta bort från den här telefonen
+drop_what	Frigör %1$s
+drop_ask	Ta bort från den här telefonen?
+drop_why	Det frigör %1$s. Familjen behåller ”%2$s” och du kan hämta tillbaka det.
+only_admin	Bara som administratör
+search	Sök
+search_hint	Album, månad eller person
+remove_filter	Ta bort filtret
+videos	Videor
+people	Personer
+years	År
+kind	Typ
+nothing_found	Inget hittades
+p_new_comments.one	Ny kommentar
+p_new_comments.other	%d nya kommentarer
+new_pictures	Nytt
+settings	Inställningar
+your_devices	Dina enheter
+background	Ta emot i bakgrunden
+background_what	Även efter att telefonen startats
+mobile_data	Använd mobildata
+mobile_data_what	Annars bara via wifi i bakgrunden
+storage	Lagring
+used_free	%1$s används · %2$s ledigt
+bin	Papperskorgen
+notices	Aviseringar
+in_android	Ställs in i Android
+about	Om Leporello
+version	Version %1$s · Licenser
+leave_yes	Lämna
+storage_used	används av albumet på den här telefonen
+storage_free	%1$s ledigt
+by_album	Per album
+loose	Utan album %1$d
+storage_hint	Tryck för att ta bort ett album från den här telefonen. Familjen behåller det.
+this_device	Den här enheten
+other_device	En annan enhet
+since	Sedan: %1$s
+add_device	Lägg till enhet
+device_hint	För din andra enhet. Koden gäller i 10 minuter.
+sign_out_ask	Logga ut den här enheten?
+sign_out_why	Den får inget nytt längre. Logga inte ut den förrän allt har kommit hit.
+sign_out	Logga ut
+bin_empty	Papperskorgen är tom.
+bin_hint	Tryck för att hämta tillbaka ett album.
+bin_hint_member	En administratör kan hämta tillbaka ett album.
+restore_ask	Hämta tillbaka ”%1$s”?
+restore_why	Alla får se det igen.
+restore	Hämta tillbaka
+about_text	Bilderna lagras krypterade, bara på din familjs enheter. Inget konto, inget moln, ingen reklam.
+built_with	Byggd med
+changes	Ändringar
+by	av %1$s
+fine	Ser bra ut
+my_text_back	Återställ min text
+book	Fotobok (PDF)
+book_what	Sidor klara att skriva ut
+originals	Original
+originals_what	Alla foton och videor i en mapp
+not_encrypted	Exporterade filer är inte längre krypterade.
+exporting	Exporterar. Håll appen öppen.
+exported	Exporterat
+export_failed	Det gick inte. Finns det tillräckligt med plats?
+save_pdf	Spara PDF
+comments_in_book	Kommentarer: %1$d av %2$d
+which_comments	Vilka kommentarer ska med i boken?
+comments	Kommentarer
+no_comments	Inga än. Skriv den första.
+write_comment	Skriv en kommentar
+send	Skicka
+delete_comment	Radera kommentaren?
+today	i dag
+yesterday	i går
+play	Spela upp
+pause	Pausa
+other_album	Annat album
+as_cover	Använd som omslag
+cannot_show	Den här telefonen kan inte visa originalet. Du kan dela eller exportera det.
+empty_title	Tomt än
+empty_why	Lägg till de första bilderna eller bjud in familjen.
+add_pictures	Lägg till bilder
+removed_title	Du är inte längre med i ”%1$s”
+removed_why	Det som finns här blir kvar. Inget nytt kommer.
+added	Tillagt
+almost_full	Lagringen nästan full
+almost_full_why	Nya bilder väntar. Ta bort album från telefonen för att få plats.
+no_net	Inget nätverk
+no_net_why	Nya bilder skickas så fort du är ansluten igen.
+joined	Ny i familjen: %1$s
+new_device	%1$s har en ny enhet
+new_device_why	Fråga om det verkar fel.
+was_removed	%1$s har tagit bort %2$s
+and	%1$s och %2$s
+make_trip	Göra det till en resa?
+head	Huvudadministratör
+takeover	Övertagande begärt
+take_over	Bli huvudadministratör
+take_back	Dra tillbaka begäran
+may_take_over	Som administratör kan du begära huvudrollen.
+head_away	%1$s har varit borta i %2$d dagar
+hand_over	Lämna över huvudrollen
+hand_over_what	Du är fortfarande administratör
+stay_head	Stoppa, jag stannar
+back_again	Du är tillbaka
+let_take_over	Låt %1$s ta över
+notice_confirm	Inbjuden av %1$s. Tryck för att bekräfta.
+notice_takeover	%1$s har begärt det. Tryck för att titta.
+p_pictures.one	%1$d bild
+p_pictures.other	%1$d bilder
+p_on_the_way.one	%1$d bild på väg
+p_on_the_way.other	%1$d bilder på väg
+p_away.one	Inte synts på %1$d dag
+p_away.other	Inte synts på %1$d dagar
+p_move.one	Flytta %1$d bild
+p_move.other	Flytta %1$d bilder
+p_add.one	Lägg till %1$d bild
+p_add.other	Lägg till %1$d bilder
+p_delete_ask.one	Radera %1$d bild för alla?
+p_delete_ask.other	Radera %1$d bilder för alla?
+p_delete_album_why.one	%1$d bild försvinner för alla. Administratörer kan hämta tillbaka albumet i 30 dagar.
+p_delete_album_why.other	%1$d bilder försvinner för alla. Administratörer kan hämta tillbaka albumet i 30 dagar.
+p_devices.one	%1$d enhet
+p_devices.other	%1$d enheter
+p_gone_in.one	Borta för gott om %1$d dag
+p_gone_in.other	Borta för gott om %1$d dagar
+p_pages.one	%1$d sida · A4 · dag för dag
+p_pages.other	%1$d sidor · A4 · dag för dag
+p_adding.one	Lägger till
+p_adding.other	Lagt till %1$d av %2$d
+p_not_added.one	%1$d fil gick inte
+p_not_added.other	%1$d filer gick inte
+p_pictures_from.one	%1$d bild från %2$s
+p_pictures_from.other	%1$d bilder från %2$s
+p_takeover_why.one	%1$s blir huvudadministratör om %2$d dag om inte %3$s stoppar det.
+p_takeover_why.other	%1$s blir huvudadministratör om %2$d dagar om inte %3$s stoppar det.
+p_back_again_why.one	%1$s har begärt att bli huvudadministratör. Utan ditt nej sker det om %2$d dag.
+p_back_again_why.other	%1$s har begärt att bli huvudadministratör. Utan ditt nej sker det om %2$d dagar.
+p_albums.one	%1$d album
+p_albums.other	%1$d album
+further	En annan familj eller grupp
+found_further	Starta en familj eller grupp
+found_new	Starta
+found_new_what	Med egna personer och album
+join_what	Skanna en inbjudan
+families	Dina familjer och grupper
+waits	Väntar på bekräftelse
+not_in	Du är inte längre med
+shown_now	Visas nu
+withdraw_ask	Dra tillbaka begäran?
+withdraw_why	Då går du inte med i ”%1$s”.
+withdraw	Dra tillbaka
+let_in_now	Nu är du med i ”%1$s”
+look_there	Tryck för att titta
+seen_by	Alla i ”%1$s” kan se det här.
+p_people.one	%d person
+p_people.other	%d personer
+auto_update	Uppdatera automatiskt
+auto_update_what	Nya versioner kommer via wifi
+new_version	Ny version %1$s
+update_now	Tryck för att uppdatera
+update_allow	Android frågar om lov en gång
+updating	Uppdaterar
+update_failed	Uppdateringen gick inte
+try_again	Tryck för att försöka igen
+syncs_with	Synkar med %1$s
+sync	Synka
+pictures_of	%1$d av %2$d bilder
+arrived_at	Framme hos %1$d av %2$d
+has_it	Har den
+not_yet	På väg
+reply	Svara
+edit_comment	Redigera
+edited	redigerad
+reply_to	Svara %1$s
+react	Reagera med %1$s
+to_gallery	Spara i galleriet
+in_gallery	Sparad i galleriet
+saving	%1$d av %2$d till galleriet
+p_not_in_gallery.one	En bild har inte kommit helt än
+p_not_in_gallery.other	%d bilder har inte kommit helt än
+arriving	Bilder är på väg in
+leave	Lämna ”%1$s”
+leave_ask	Lämna ”%1$s”?
+leave_why	Familjen försvinner härifrån direkt. Dina bilder finns kvar hos de andra.
+delete_all	Radera för alla
+delete_all_what	Alla får 30 dagar på sig att spara bilder
+delete_all_ask	Radera ”%1$s” för alla?
+delete_all_why	Familjen försvinner härifrån direkt. På de andras telefoner raderas alla album och bilder om 30 dagar. Fram till dess kan du ångra dig.
+delete_only	Radera ”%1$s”
+delete_only_ask	Radera ”%1$s”?
+leave_alone	Du är ensam i den här familjen. Alla album och bilder i den försvinner för gott.
+delete_here	Radera från den här telefonen
+delete_here_ask	Radera ”%1$s” från den här telefonen?
+delete_here_why	Du är inte längre med i familjen. Det som finns här försvinner för gott. De andra behåller allt.
+delete_yes	Radera
+heir	Vem blir huvudadministratör?
+heir_why	Hittills är det du. Någon måste ta hand om ”%1$s”.
+leave_heir	%1$s blir huvudadministratör.
+leaving	Lämnas
+leaving_why	Det fortsätter i bakgrunden tills de andra vet om det och har alla bilder. Sedan raderas allt här av sig självt.
+ending	Raderas
+delete_now	Radera härifrån nu
+stay	Behåll familjen
+rename_family	Byt namn på familjen
+has_left	%1$s har lämnat familjen
+ends_title	”%1$s” raderas
+ends_soon	Spara det du vill behålla.
+p_leave_only.one	%d bild finns hittills bara på den här telefonen. Den skickas ändå till de andra i bakgrunden.
+p_leave_only.other	%d bilder finns hittills bara på den här telefonen. De skickas ändå till de andra i bakgrunden.
+p_ends_in.one	Borta för alla om %d dag.
+p_ends_in.other	Borta för alla om %d dagar.
+p_now_loses.one	%d bild skulle gå förlorad, eftersom ingen annan har den än.
+p_now_loses.other	%d bilder skulle gå förlorade, eftersom ingen annan har dem än.
+support	Stöd Leporello
+support_what	En liten gåva
+support_why	Leporello är gratis, utan reklam och utan att sälja data. En liten gåva hjälper appen att leva vidare.
+copy	Kopiera
+copied	Kopierat
+as_text	Dela som text
+brightness	Ljusstyrka
+own_in	Lägga till ”%1$s”?
+own_in_why	Den kommer att tillhöra dig och se allt. Bekräfta bara om du själv lägger till en enhet just nu.
+almost_own	Bekräfta den här enheten på din andra. Du kan stänga appen.
+g_f54abc	Inbjudans kod
+g_491957	Kameran fungerar inte just nu. Öppna en bild av koden i stället.
+g_6b38ed	Håll koden på telefonen framför kameran. Syns bara en ljus fläck, dämpa med reglaget nedanför.
+g_308e60	Skanna kod
+g_4dacae	Leporello körs redan utan fönster.
+g_fdf8a1	Originalet har inte kommit helt än.
+g_a3eae5	Det här formatet kan inte läsas här.
+g_71e27a	%-d %B %Y
+g_df99e8	Tomt än
+g_fcb48f	Dra bilder eller videor hit eller öppna dem med plusknappen.
+g_4cadb0	Inga resultat
+g_c4b86f	Sök efter ett album, en månad eller en person.
+g_3a54aa	%A %-d %B %Y
+g_d534be	Video
+g_d84eeb	Foto
+g_c550bf	Text till albumet
+g_13e71f	Skriv text
+g_ce27a4	Inga kommentarer än
+g_b9509b	Skriv en kommentar
+g_f6f468	Skicka
+g_ee0eaa	Kan inte visas här
+g_4b5cfc	Originalet finns här och kan sparas.
+g_ad260c	Föregående bild
+g_d885cc	Nästa bild
+g_61a1e4	Spara original
+g_355f79	Kommentarer
+g_7fd909	Originalet sparat
+g_efb503	Inga album än
+g_2cea27	bild
+g_752f50	bilder
+g_9cb87b	Lägg till bilder i albumet
+g_243092	Nytt album
+g_475949	Skapa
+g_dcd1d5	Namn
+g_94c70a	Dina foton, bara på era enheter.
+g_1c2686	Radera för alla
+g_1fd9ae	Bjud in
+g_e4bb9f	Starta
+g_fd30fe	Gå med
+g_f1c553	Byt namn på familjen
+g_b14bf1	Vill gå med
+g_e6b752	Din nya enhet?
+g_340ad7	Inbjuden av {}
+g_55cc67	Huvudadministratör
+g_0ad460	Utbyter bilder
+g_baf223	Har allt
+g_d0bde7	1 bild kvar
+g_1456c4	{} bilder kvar
+g_bb0347	du
+g_0d21bd	Online
+g_47cefe	Ytterligare familj eller grupp
+g_ce0640	Med egna personer och album
+g_ce1211	Radera ”{}” från den här enheten
+g_6ce372	Radera ”{}”
+g_15bcab	Lämna ”{}”
+g_347443	Lägga till ”{}”?
+g_bdd482	Den kommer att tillhöra dig och se allt. Bekräfta bara om du själv lägger till en enhet just nu.
+g_0d8010	Släppa in {}?
+g_90ec61	Inbjuden av {1}. {0} kommer då att se alla foton i ”{2}”.
+g_73b6e4	Senare
+g_a2d285	Avböj
+g_9fd728	Lägg till
+g_967e07	Släpp in
+g_19766e	Avbryt
+g_a3ec52	Radera ”{}” från den här enheten?
+g_0f78dc	Du är inte längre med i familjen. Det som finns här försvinner för gott. De andra behåller allt.
+g_e2d0a5	Radera
+g_ebad8b	Radera ”{}”?
+g_4290bd	Du är ensam i den här familjen. Alla album och bilder i den försvinner för gott.
+g_fb1b7f	Familjen försvinner härifrån direkt. Dina bilder finns kvar hos de andra.
+g_9d1b6c	 1 bild finns hittills bara på den här enheten. Den skickas ändå till de andra i bakgrunden.
+g_3c1c72	 {} bilder finns hittills bara på den här enheten. De skickas ändå till de andra i bakgrunden.
+g_3cfda5	Lämna ”{}”?
+g_fc6e4a	Lämna
+g_18623d	Ny huvudadministratör
+g_708fae	Radera ”{}” för alla?
+g_0232a7	Familjen försvinner härifrån direkt. På de andras enheter raderas alla album och bilder om 30 dagar. Fram till dess kan du ångra dig.
+g_9cd26b	Ditt namn
+g_52d0db	Namn och bild
+g_11a676	Klar
+g_19f6e7	Namn på familjen eller gruppen
+g_cc036a	Inte längre administratör
+g_0da0b3	Lämna över huvudrollen till {}?
+g_62139f	Bara {} kan ge tillbaka den till dig. Du är fortfarande administratör.
+g_e54e55	Lämna över
+g_9f0276	Lämna över huvudrollen…
+g_f60d9e	Gör till administratör
+g_9861b6	Ta bort {}?
+g_c538ca	{} behåller det som redan kommit fram men får inget nytt.
+g_c3812f	Ta bort
+g_708d25	Ta bort…
+g_5af3f8	Hantera {}
+g_d31e23	Kopiera som text
+g_dd69a6	Skanna den med Leporello på den andra enheten. Inbjudan är för en person, och sedan bekräftar du den personen.
+g_af4ea0	Inbjudan
+g_a4c64c	Inbjudan kopierad
+g_870a17	Ta emot familjens nya bilder
+g_fc70e2	Starta en familj
+g_248911	Inbjudan gäller inte längre
+g_d5ba5f	Den har redan använts eller är för gammal. Be om en ny i ”{}”.
+g_50f2ec	Snart klart
+g_9c3452	Bekräfta den här enheten på din andra.
+g_4f90bd	En administratör för ”{}” måste fortfarande bekräfta dig.
+g_6d0d18	Välj en bild på dig själv
+g_41ce87	Ta bort bilden
+g_7cbf9c	Den här bilden kan inte läsas.
+g_46b4bf	Skanna inbjudans kod, öppna en bild av den eller klistra in den som text.
+g_69cd7e	Öppna bild
+g_10969f	Skanna med kameran
+g_8b561c	{} bjuder in dig till ”{}”.
+g_bd1b93	Det finns ingen kod i den här bilden.
+g_1227db	En administratör måste fortfarande bekräfta dig.
+g_a9b719	{} har ändrat din text
+g_eb25bd	Redigera text
+g_71988c	Text
+g_40c842	Ändringar av {}
+g_4d2c53	Återställ min text
+g_fa6730	Bra
+g_a45446	”{0}” raderas för alla om {1} dagar. Spara det du vill behålla.
+g_39aa38	inbjudan gäller inte längre
+g_ce5603	väntar på bekräftelse
+g_5f784e	raderas
+g_7a2ddf	lämnas
+g_19fba0	nytt
+g_7fb8c3	Borta för alla om {} dagar.
+g_31b0ad	Det fortsätter i bakgrunden tills de andra vet om det och har alla bilder. Sedan raderas allt här av sig självt.
+g_964725	Det fortsätter i bakgrunden tills de andra har alla bilder. Ingen annan har {} av dem än, de skulle gå förlorade nu.
+g_7d9eb7	Stäng
+g_51cc46	Radera härifrån nu
+g_4acc2d	Behåll familjen
+g_974283	Dra tillbaka begäran?
+g_afc7f9	Då går du inte med i ”{}”.
+g_164546	Dra tillbaka
+g_05248f	{} vill gå med
+g_4909e4	{} av {} tillagda
+g_37096c	1 ny bild
+g_c350df	{} nya bilder
+g_54cadb	Starta vid _inloggning
+g_aee09a	_Tangentbordsgenvägar
+g_7827e2	_Om Leporello
+g_8e6e1e	_Avsluta
+g_5153a5	Leporello kan inte starta
+g_5e3147	Foton
+g_57bca6	Album
+g_bd2d67	Familj
+g_65f172	Album, månad eller person
+g_e5f307	_Nytt album…
+g_424810	Lägg till bilder
+g_d47d7c	Mer
+g_35f989	Huvudmeny
+g_49c266	Sök
+g_e23e04	Familjer
+g_410763	Begränsad data: original väntar på ett annat nätverk
+g_2fa9c5	Läs in ändå
+g_6ee8f7	Från och med nu tar Leporello även emot bilder när du har loggat in
+g_c461db	Helskärm
+g_59cdaa	Tangentbordsgenvägar
+g_b3eb37	Avsluta

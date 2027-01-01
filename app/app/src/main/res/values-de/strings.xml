@@ -155,7 +155,7 @@
     <string name="other_device">Weiteres Gerät</string>
     <string name="since">Dabei seit: %1$s</string>
     <string name="add_device">Gerät hinzufügen</string>
-    <string name="device_hint">Installiere Leporello auf deinem anderen Gerät, tippe auf «Beitreten» und scanne diesen Code. Nur für deine eigenen Geräte. Der Code gilt 10 Minuten, danach bestätigst du das Gerät hier.</string>
+    <string name="device_hint">Für dein anderes Gerät. Der Code gilt 10 Minuten.</string>
     <string name="sign_out_ask">Gerät abmelden?</string>
     <string name="sign_out_why">Es bekommt nichts Neues mehr. Melde es erst ab, wenn hier alles da ist.</string>
     <string name="sign_out">Abmelden</string>

@@ -1,0 +1,158 @@
+Code of the invitation	निम्तोको कोड
+The camera does not work right now. Open a picture of the code instead.	क्यामेरा अहिले चलिरहेको छैन। बरु कोडको तस्बिर खोल्नुहोस्।
+Hold the code on the phone in front of the camera. If you only see a bright spot, dim it with the slider below it.	फोनको कोड क्यामेराअगाडि राख्नुहोस्। उज्यालो धब्बा मात्र देखिए तलको स्लाइडरले उज्यालो घटाउनुहोस्।
+Scan Code	कोड स्क्यान गर्नुहोस्
+Leporello is running already without a window.	Leporello पहिल्यै विन्डोबिना चलिरहेको छ।
+The original has not arrived completely yet.	मूल फाइल अझै पूरा आइपुगेको छैन।
+This format cannot be read here.	यो ढाँचा यहाँ पढ्न सकिँदैन।
+%-d %B %Y	%-d %B %Y
+Still Empty	अझै खाली
+Drag pictures or videos here or open them with the plus.	तस्बिर वा भिडियो यहाँ तान्नुहोस् वा प्लसबाट खोल्नुहोस्।
+No Results Found	कुनै नतिजा भेटिएन
+Search for an album, a month or a person.	एल्बम, महिना वा व्यक्ति खोज्नुहोस्।
+%A, %-d %B %Y	%A, %-d %B %Y
+Video	भिडियो
+Photo	फोटो
+Text for the Album	एल्बमका लागि पाठ
+Write Text	केही लेख्नुहोस्
+No Comments Yet	अहिलेसम्म कुनै टिप्पणी छैन
+Write a Comment	टिप्पणी लेख्नुहोस्
+Send	पठाउनुहोस्
+Cannot Be Shown Here	यहाँ देखाउन सकिँदैन
+The original is here and can be saved.	मूल फाइल यहाँ छ र सेभ गर्न सकिन्छ।
+Previous Picture	अघिल्लो तस्बिर
+Next Picture	अर्को तस्बिर
+Save Original	मूल फाइल सेभ गर्नुहोस्
+Comments	टिप्पणीहरू
+Original saved	मूल फाइल सेभ भयो
+No Albums Yet	अहिलेसम्म कुनै एल्बम छैन
+picture	तस्बिर
+pictures	तस्बिरहरू
+Add Pictures to This Album	यस एल्बममा तस्बिर थप्नुहोस्
+New Album	नयाँ एल्बम
+Create	बनाउनुहोस्
+Name	नाम
+Your photos, only on your devices.	तपाईंका फोटो, तपाईंकै उपकरणहरूमा मात्र।
+Delete for Everybody	सबैका लागि मेटाउनुहोस्
+Invite	निम्तो दिनुहोस्
+Start	सुरु गर्नुहोस्
+Join	सामेल हुनुहोस्
+Rename Family	परिवारको नाम बदल्नुहोस्
+Want to Join	सामेल हुन चाहनुहुन्छ
+Your new device?	तपाईंको नयाँ उपकरण?
+Invited by {}	{} को निम्तो
+Head Admin	मुख्य एडमिन
+Exchanging pictures	तस्बिर साटासाट हुँदै
+Has everything	सबै कुरा आइसक्यो
+1 picture to go	१ तस्बिर बाँकी
+{} pictures to go	{} तस्बिर बाँकी
+you	तपाईं
+Online	अनलाइन
+Further Family or Group	अर्को परिवार वा समूह
+With its own people and albums	आफ्नै मानिस र एल्बमसहित
+Delete “{}” from This Device	यस उपकरणबाट “{}” मेटाउनुहोस्
+Delete “{}”	“{}” मेटाउनुहोस्
+Leave “{}”	“{}” छोड्नुहोस्
+Add “{}”?	“{}” थप्ने हो?
+It will belong to you and see everything. Confirm only if you are adding a device yourself right now.	यो तपाईंकै हुनेछ र सबै कुरा देख्नेछ। तपाईंले आफैँ अहिले उपकरण थप्दै हुनुहुन्छ भने मात्र पुष्टि गर्नुहोस्।
+Let {} In?	{} लाई आउन दिने हो?
+Invited by {1}. {0} will then see all photos of “{2}”.	{1} को निम्तो। अनि {0} ले “{2}” का सबै फोटो देख्नुहुनेछ।
+Later	पछि
+Decline	अस्वीकार गर्नुहोस्
+Add	थप्नुहोस्
+Let In	आउन दिनुहोस्
+Cancel	रद्द गर्नुहोस्
+Delete “{}” from This Device?	यस उपकरणबाट “{}” मेटाउने हो?
+You are no longer in this family. What is here will be gone for good. The others keep everything.	तपाईं अब यस परिवारमा हुनुहुन्न। यहाँ भएको कुरा सधैँका लागि हट्नेछ। अरूसँग सबै रहन्छ।
+Delete	मेटाउनुहोस्
+Delete “{}”?	“{}” मेटाउने हो?
+You are alone in this family. All albums and pictures in it will be gone for good.	यस परिवारमा तपाईं एक्लै हुनुहुन्छ। यसका सबै एल्बम र तस्बिर सधैँका लागि हट्नेछन्।
+The family disappears from here at once. Your pictures stay with the others.	परिवार यहाँबाट तुरुन्तै हट्छ। तपाईंका तस्बिर अरूसँग रहन्छन्।
+ 1 picture is only on this device so far. It still goes to the others in the background.	१ तस्बिर अहिले यस उपकरणमा मात्र छ। यो पृष्ठभूमिमा अरूकहाँ पुग्नेछ।
+ {} pictures are only on this device so far. They still go to the others in the background.	{} तस्बिर अहिले यस उपकरणमा मात्र छन्। यी पृष्ठभूमिमा अरूकहाँ पुग्नेछन्।
+Leave “{}”?	“{}” छोड्ने हो?
+Leave	छोड्नुहोस्
+New Head Admin	नयाँ मुख्य एडमिन
+Delete “{}” for Everybody?	सबैका लागि “{}” मेटाउने हो?
+The family disappears from here at once. On the devices of the others, all albums and pictures are deleted in 30 days. You can take it back until then.	परिवार यहाँबाट तुरुन्तै हट्छ। अरूका उपकरणमा सबै एल्बम र तस्बिर ३० दिनमा मेटिन्छन्। त्यतिन्जेल तपाईं यसलाई फिर्ता लिन सक्नुहुन्छ।
+Your Name	तपाईंको नाम
+Name and Picture	नाम र तस्बिर
+Done	भयो
+Name of the Family or Group	परिवार वा समूहको नाम
+No Longer Admin	अब एडमिन होइन
+Hand the Head Role to {}?	{} लाई मुख्य भूमिका सुम्पने हो?
+Only {} can give it back to you. You stay an admin.	{} ले मात्र तपाईंलाई यो फिर्ता दिन सक्नुहुन्छ। तपाईं एडमिन नै रहनुहुन्छ।
+Hand Over	सुम्पनुहोस्
+Hand Over Head Role…	मुख्य भूमिका सुम्पनुहोस्…
+Make Admin	एडमिन बनाउनुहोस्
+Remove {}?	{} लाई हटाउने हो?
+{} keeps what has arrived already but gets nothing new.	{} सँग पहिले आइसकेका कुरा रहनेछन्, तर नयाँ केही पाउनुहुने छैन।
+Remove	हटाउनुहोस्
+Remove…	हटाउनुहोस्…
+Manage {}	{} व्यवस्थापन गर्नुहोस्
+Copy as Text	पाठका रूपमा कपी गर्नुहोस्
+Scan it with Leporello on the other device. The invitation is for one person, and you confirm them afterwards.	अर्को उपकरणमा Leporello ले स्क्यान गर्नुहोस्। निम्तो एक जनाका लागि हो, र पछि तपाईं उहाँलाई पुष्टि गर्नुहुन्छ।
+Invitation	निम्तो
+Invitation copied	निम्तो कपी भयो
+Receive new pictures of the family	परिवारका नयाँ तस्बिर प्राप्त गर्नुहोस्
+Start a Family	परिवार सुरु गर्नुहोस्
+Invitation No Longer Valid	निम्तो अब मान्य छैन
+It was already used or is too old. Ask in “{}” for a new one.	यो पहिल्यै प्रयोग भइसक्यो वा धेरै पुरानो भयो। “{}” मा नयाँ माग्नुहोस्।
+Almost There	झन्डै भयो
+Confirm this device on your other one.	तपाईंको अर्को उपकरणमा यसलाई पुष्टि गर्नुहोस्।
+An admin of “{}” still has to confirm you.	“{}” का एक जना एडमिनले अझै तपाईंलाई पुष्टि गर्न बाँकी छ।
+Choose a Picture of Yourself	आफ्नो एउटा तस्बिर छान्नुहोस्
+Remove Picture	तस्बिर हटाउनुहोस्
+This picture cannot be read.	यो तस्बिर पढ्न सकिएन।
+Scan the code of the invitation, open a picture of it or paste it as text.	निम्तोको कोड स्क्यान गर्नुहोस्, त्यसको तस्बिर खोल्नुहोस् वा पाठका रूपमा टाँस्नुहोस्।
+Open Picture	तस्बिर खोल्नुहोस्
+Scan with the Camera	क्यामेराले स्क्यान गर्नुहोस्
+{} invites you to “{}”.	{} ले तपाईंलाई “{}” मा निम्तो दिनुभयो।
+There is no code in this picture.	यस तस्बिरमा कुनै कोड छैन।
+An admin still has to confirm you.	एक जना एडमिनले अझै तपाईंलाई पुष्टि गर्न बाँकी छ।
+{} changed your text	{} ले तपाईंको पाठ बदल्नुभयो
+Edit Text	पाठ सम्पादन गर्नुहोस्
+Text	पाठ
+Changes by {}	{} का परिवर्तनहरू
+Restore My Text	मेरो पाठ फिर्ता ल्याउनुहोस्
+Fine	ठीक
+“{0}” will be deleted for everybody in {1} days. Save what you want to keep.	“{0}” {1} दिनमा सबैका लागि मेटिनेछ। राख्न चाहेको कुरा सेभ गर्नुहोस्।
+invitation no longer valid	निम्तो अब मान्य छैन
+waits for confirmation	पुष्टिको पर्खाइमा
+being deleted	मेटिँदै
+being left	छोडिँदै
+news	नयाँ खबर
+Gone for everybody in {} days.	{} दिनमा सबैका लागि हट्नेछ।
+It goes on in the background until the others know and have all pictures. Then everything here deletes itself.	अरूले थाहा पाएर सबै तस्बिर नपाउन्जेल यो पृष्ठभूमिमा चलिरहन्छ। त्यसपछि यहाँका सबै कुरा आफैँ मेटिन्छन्।
+It goes on in the background until the others have all pictures. Nobody else has {} of them yet, they would be lost now.	अरूले सबै तस्बिर नपाउन्जेल यो पृष्ठभूमिमा चलिरहन्छ। तीमध्ये {} अरू कसैसँग अझै छैनन्, अहिले मेटाए हराउनेछन्।
+Close	बन्द गर्नुहोस्
+Delete from Here Now	यहाँबाट अहिल्यै मेटाउनुहोस्
+Keep the Family	परिवार राख्नुहोस्
+Withdraw the Request?	अनुरोध फिर्ता लिने हो?
+You will then not join “{}”.	त्यसो भए तपाईं “{}” मा सामेल हुनुहुने छैन।
+Withdraw	फिर्ता लिनुहोस्
+{} wants to join	{} सामेल हुन चाहनुहुन्छ
+{} of {} added	{}/{} थपियो
+1 new picture	१ नयाँ तस्बिर
+{} new pictures	{} नयाँ तस्बिर
+Start at _Login	लगइन गर्दा सुरु गर्नुहोस् (_L)
+_Keyboard Shortcuts	किबोर्ड सर्टकट (_K)
+_About Leporello	Leporello बारे (_A)
+_Quit	बाहिरिनुहोस् (_Q)
+Leporello Cannot Start	Leporello सुरु हुन सक्दैन
+Photos	फोटोहरू
+Albums	एल्बमहरू
+Family	परिवार
+Album, month or person	एल्बम, महिना वा व्यक्ति
+_New Album…	नयाँ एल्बम… (_N)
+Add Pictures	तस्बिर थप्नुहोस्
+More	थप
+Main Menu	मुख्य मेनु
+Search	खोज्नुहोस्
+Families	परिवारहरू
+Limited data: originals wait for another network	सीमित डाटा: मूल फाइलहरू अर्को नेटवर्कको पर्खाइमा
+Load Anyway	तैपनि लोड गर्नुहोस्
+From now on, Leporello also receives pictures after you log in	अबदेखि तपाईंले लगइन गरेपछि पनि Leporello ले तस्बिर प्राप्त गर्छ
+Fullscreen	पूरा स्क्रिन
+Keyboard Shortcuts	किबोर्ड सर्टकट
+Quit	बाहिरिनुहोस्

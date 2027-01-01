@@ -159,6 +159,8 @@ Nur das Nötige: Dein Name · Deine Geräte · Über mobile Daten (aus) · Speic
 
 **Verlassen und löschen** (gewünscht am 01.01.2027), zuunterst auf der Seite «Familie», immer mit dem Namen der Familie:
 - **«Muster» verlassen:** Die Familie verschwindet sofort von der Oberfläche. Im Hintergrund läuft es weiter, bis die anderen es wissen und alle Bilder haben, höchstens 30 Tage. Bis dahin steht sie unter den Familien als «Wird verlassen» und lässt sich behalten oder sofort löschen.
+- **Mit mehreren Geräten geht nur dieses eine Gerät** (Fehler vom 01.01.2027): Bisher nahm «Verlassen» am PC die ganze Person heraus, also auch das Handy. Jetzt bleibt die Person auf den anderen Geräten dabei, samt Haupt-Admin. Erst mit dem letzten Gerät geht die Person.
+- **Wer draussen ist,** sieht weder «Einladen» noch «Gerät hinzufügen», und die Technik lehnt es ebenfalls ab. Eine Anfrage an den Kern darf die App nie beenden.
 - Der **Haupt-Admin** wählt dabei, wer die Rolle übernimmt.
 - **Für alle löschen** kann nur der Haupt-Admin, mit Fingerabdruck. Alle sehen eine Karte und haben 30 Tage, um Bilder zu sichern; so lange kann er es zurücknehmen. Danach löscht jedes Gerät die Familie von selbst.
 - Wer allein ist, löscht die Familie sofort. Wer entfernt wurde, löscht das Album von seinem Handy.
@@ -181,6 +183,8 @@ Mitglieder mit dem Stand in Worten: «Alles da», «12 Bilder unterwegs», «Sei
 **Weitere Familien und Gruppen** (gewünscht am 31.12.2026): Unter Familie steht «Weitere Familie oder Gruppe», zum Gründen oder Beitreten. Ab zwei steht über dem Seitentitel der Name der gezeigten, Antippen wechselt. Jede hat eigene Leute, Alben und Schlüssel; nichts davon erscheint in einer anderen. Anfragen springen auch auf, wenn gerade eine andere gezeigt wird. Beim Hineinlegen steht, wer die Bilder sieht.
 
 Gestaltung: Material 3 Expressive mit den Systemfarben (bestätigt am 31.12.2026; die App soll ein Vorzeigestück dafür sein), hell und dunkel, kein floret-kit. Sprachen: Deutsch, Französisch, Italienisch, Rätoromanisch, Englisch.
+
+**Weitere Sprachen** (gewünscht am 01.01.2027): alle von Voilà Speech, dazu Katalanisch, Galicisch, Baskisch, Irisch, Suaheli, Filipino, Nepalesisch, traditionelles Chinesisch und Rätoromanisch. Die Texte liegen in `lang/`, `lang/build.py` prüft sie und schreibt sie für Android und GNOME. Niemand mit der jeweiligen Muttersprache hat sie gelesen.
 
 ## 4. Aufbau
 
@@ -304,6 +308,7 @@ Der QR-Code enthält Netzwerk-Kennwort und einen Einmal-Ausweis, abgeleitet aus 
 - Danach gilt ein neuer Familienschlüssel, neue Alben bekommen neue Netze. Was die Person schon hat, behält sie. Bestehendes wird nicht neu veröffentlicht, das wären bis zu 20 GB.
 - Der neue Schlüssel reist übers Netz. Damit das quantensicher bleibt, hat jedes Gerät ein Schlüsselpaar aus **X25519 und ML-KEM-768**, und der neue Schlüssel wird für jedes verbleibende Gerät einzeln verpackt.
 - Wer freiwillig geht, macht den neuen Schlüssel für die anderen und kennt ihn darum. Ein Gerät, das bleibt, ersetzt ihn sofort durch einen eigenen.
+- Fehlt einem Gerät der aktuelle Schlüssel und gibt ihn in 20 Sekunden niemand weiter, macht es einen neuen für alle. Sonst wäre es für immer stumm.
 - **Nachträglich hereinlassen geht nicht:** Ein entferntes Gerät kann noch schreiben und zurückdatieren. Lässt es so jemanden herein, den der Entfernende nicht kannte, zählt das nicht; die Admins werden neu gefragt. Das kann auch eine ehrliche Bestätigung treffen, die zur selben Zeit unterwegs war.
 - **Offen:** wie das entfernte Gerät sicher aus den alten Netzen ausgesperrt wird.
 
@@ -329,9 +334,9 @@ Gewünscht am 30.12.2026. **Eine Person kann mehrere Geräte haben.** Name, Roll
 
 **Gerät hinzufügen** (Einstellungen → Deine Geräte):
 
-1. Das vorhandene Gerät verlangt den Fingerabdruck oder die Gerätesperre und zeigt einen einmaligen QR-Code. Er gilt **10 Minuten** (entschieden am 01.01.2027).
+1. Das vorhandene Gerät zeigt einen einmaligen QR-Code. Dafür braucht es keine Sperre (01.01.2027): Der Code allein öffnet nichts. Er gilt **10 Minuten** (entschieden am 01.01.2027).
 2. Das neue Gerät tippt auf «Beitreten» und scannt ihn. Die App erkennt selbst, dass es kein neues Mitglied ist.
-3. Auf den vorhandenen Geräten der Person springt die Frage auf: «Dein neues Gerät?» Erst nach dem Ja, wieder mit Fingerabdruck oder Gerätesperre, kommt es hinein. Kein anderer kann das beantworten, auch kein Admin.
+3. Auf den vorhandenen Geräten der Person springt die Frage auf: «Dein neues Gerät?» Erst nach dem Ja, mit Fingerabdruck oder Gerätesperre, kommt es hinein. Kein anderer kann das beantworten, auch kein Admin.
 4. Das vorhandene Gerät verpackt die Familienschlüssel für das neue. Im QR-Code steht kein Familienschlüssel.
 5. Die Familie sieht eine Karte: «Mama hat ein neues Gerät.»
 
@@ -353,7 +358,7 @@ Anlass: Ein eigenes Gerät kam ohne Fingerabdruck und ohne Frage hinein, obwohl 
 
 | Gefunden | Behoben |
 |---|---|
-| Eigenes Gerät: keine Sperre, kein Ablauf, keine Bestätigung | Sperre, 10 Minuten, Bestätigung |
+| Eigenes Gerät: keine Sperre, kein Ablauf, keine Bestätigung | 10 Minuten, Bestätigung mit Sperre |
 | Entferntes Gerät konnte zurückdatiert jemanden hereinlassen, der den neuen Schlüssel bekam | zählt nicht, Regel mit Tests |
 | Admin mit vorgestellter Uhr wurde sofort Haupt-Admin | Vordatiertes wartet, bis die Zeit da ist |
 | Wer ging, kannte den nächsten Familienschlüssel | wird sofort ersetzt |

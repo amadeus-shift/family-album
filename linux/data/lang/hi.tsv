@@ -1,0 +1,158 @@
+Code of the invitation	न्योते का कोड
+The camera does not work right now. Open a picture of the code instead.	कैमरा अभी काम नहीं कर रहा। इसकी जगह कोड की तस्वीर खोलें।
+Hold the code on the phone in front of the camera. If you only see a bright spot, dim it with the slider below it.	फ़ोन पर दिख रहा कोड कैमरे के सामने रखें। अगर सिर्फ़ एक चमकीला धब्बा दिखे, तो नीचे के स्लाइडर से उसकी रोशनी कम करें।
+Scan Code	कोड स्कैन करें
+Leporello is running already without a window.	Leporello पहले से बिना विंडो के चल रहा है।
+The original has not arrived completely yet.	मूल फ़ाइल अभी पूरी नहीं पहुँची है।
+This format cannot be read here.	यह फ़ॉर्मैट यहाँ पढ़ा नहीं जा सकता।
+%-d %B %Y	%-d %B %Y
+Still Empty	अभी खाली है
+Drag pictures or videos here or open them with the plus.	तस्वीरें या वीडियो यहाँ खींचकर लाएँ या प्लस से खोलें।
+No Results Found	कोई नतीजा नहीं मिला
+Search for an album, a month or a person.	कोई एल्बम, महीना या व्यक्ति खोजें।
+%A, %-d %B %Y	%A, %-d %B %Y
+Video	वीडियो
+Photo	फ़ोटो
+Text for the Album	एल्बम के लिए टेक्स्ट
+Write Text	टेक्स्ट लिखें
+No Comments Yet	अभी कोई टिप्पणी नहीं
+Write a Comment	टिप्पणी लिखें
+Send	भेजें
+Cannot Be Shown Here	यहाँ दिखाया नहीं जा सकता
+The original is here and can be saved.	मूल फ़ाइल यहाँ है और सेव की जा सकती है।
+Previous Picture	पिछली तस्वीर
+Next Picture	अगली तस्वीर
+Save Original	मूल फ़ाइल सेव करें
+Comments	टिप्पणियाँ
+Original saved	मूल फ़ाइल सेव हो गई
+No Albums Yet	अभी कोई एल्बम नहीं
+picture	तस्वीर
+pictures	तस्वीरें
+Add Pictures to This Album	इस एल्बम में तस्वीरें जोड़ें
+New Album	नया एल्बम
+Create	बनाएँ
+Name	नाम
+Your photos, only on your devices.	आपकी फ़ोटो, सिर्फ़ आपके डिवाइस पर।
+Delete for Everybody	सबके लिए मिटाएँ
+Invite	न्योता दें
+Start	बनाएँ
+Join	शामिल हों
+Rename Family	परिवार का नाम बदलें
+Want to Join	शामिल होना चाहते हैं
+Your new device?	आपका नया डिवाइस?
+Invited by {}	{} का न्योता
+Head Admin	मुख्य एडमिन
+Exchanging pictures	तस्वीरों का आदान-प्रदान हो रहा है
+Has everything	सब कुछ मिल चुका है
+1 picture to go	1 तस्वीर बाकी
+{} pictures to go	{} तस्वीरें बाकी
+you	आप
+Online	ऑनलाइन
+Further Family or Group	एक और परिवार या ग्रुप
+With its own people and albums	अपने लोगों और एल्बम के साथ
+Delete “{}” from This Device	“{}” को इस डिवाइस से मिटाएँ
+Delete “{}”	“{}” मिटाएँ
+Leave “{}”	“{}” छोड़ें
+Add “{}”?	“{}” जोड़ें?
+It will belong to you and see everything. Confirm only if you are adding a device yourself right now.	यह आपका होगा और सब कुछ देख सकेगा। पुष्टि तभी करें जब आप खुद अभी कोई डिवाइस जोड़ रहे हों।
+Let {} In?	{} को अंदर आने दें?
+Invited by {1}. {0} will then see all photos of “{2}”.	{1} का न्योता। इसके बाद {0} “{2}” की सभी फ़ोटो देख सकेंगे।
+Later	बाद में
+Decline	अस्वीकार करें
+Add	जोड़ें
+Let In	अंदर आने दें
+Cancel	रद्द करें
+Delete “{}” from This Device?	“{}” को इस डिवाइस से मिटाएँ?
+You are no longer in this family. What is here will be gone for good. The others keep everything.	आप अब इस परिवार में नहीं हैं। जो यहाँ है वह हमेशा के लिए मिट जाएगा। बाकी लोगों के पास सब कुछ रहेगा।
+Delete	मिटाएँ
+Delete “{}”?	“{}” मिटाएँ?
+You are alone in this family. All albums and pictures in it will be gone for good.	इस परिवार में सिर्फ़ आप हैं। इसके सभी एल्बम और तस्वीरें हमेशा के लिए मिट जाएँगी।
+The family disappears from here at once. Your pictures stay with the others.	परिवार यहाँ से तुरंत हट जाएगा। आपकी तस्वीरें बाकी लोगों के पास रहेंगी।
+ 1 picture is only on this device so far. It still goes to the others in the background.	1 तस्वीर अभी सिर्फ़ इस डिवाइस पर है। वह फिर भी बैकग्राउंड में बाकी लोगों तक पहुँचेगी।
+ {} pictures are only on this device so far. They still go to the others in the background.	{} तस्वीरें अभी सिर्फ़ इस डिवाइस पर हैं। वे फिर भी बैकग्राउंड में बाकी लोगों तक पहुँचेंगी।
+Leave “{}”?	“{}” छोड़ें?
+Leave	छोड़ें
+New Head Admin	नया मुख्य एडमिन
+Delete “{}” for Everybody?	“{}” सबके लिए मिटाएँ?
+The family disappears from here at once. On the devices of the others, all albums and pictures are deleted in 30 days. You can take it back until then.	परिवार यहाँ से तुरंत हट जाएगा। बाकी लोगों के डिवाइस पर सभी एल्बम और तस्वीरें 30 दिनों में मिट जाएँगी। तब तक आप इसे वापस ले सकते हैं।
+Your Name	आपका नाम
+Name and Picture	नाम और तस्वीर
+Done	हो गया
+Name of the Family or Group	परिवार या ग्रुप का नाम
+No Longer Admin	एडमिन से हटाएँ
+Hand the Head Role to {}?	मुख्य एडमिन की भूमिका {} को सौंपें?
+Only {} can give it back to you. You stay an admin.	सिर्फ़ {} ही इसे आपको लौटा सकते हैं। आप एडमिन बने रहेंगे।
+Hand Over	सौंपें
+Hand Over Head Role…	मुख्य एडमिन की भूमिका सौंपें…
+Make Admin	एडमिन बनाएँ
+Remove {}?	{} को निकालें?
+{} keeps what has arrived already but gets nothing new.	{} के पास पहले पहुँची चीज़ें रहेंगी, पर कुछ नया नहीं मिलेगा।
+Remove	निकालें
+Remove…	निकालें…
+Manage {}	{} को मैनेज करें
+Copy as Text	टेक्स्ट के रूप में कॉपी करें
+Scan it with Leporello on the other device. The invitation is for one person, and you confirm them afterwards.	इसे दूसरे डिवाइस पर Leporello से स्कैन करें। न्योता एक व्यक्ति के लिए है, और बाद में आप उनकी पुष्टि करते हैं।
+Invitation	न्योता
+Invitation copied	न्योता कॉपी हो गया
+Receive new pictures of the family	परिवार की नई तस्वीरें पाएँ
+Start a Family	परिवार बनाएँ
+Invitation No Longer Valid	न्योता अब मान्य नहीं
+It was already used or is too old. Ask in “{}” for a new one.	यह इस्तेमाल हो चुका है या बहुत पुराना है। “{}” में नया माँगें।
+Almost There	बस थोड़ा और
+Confirm this device on your other one.	अपने दूसरे डिवाइस पर इस डिवाइस की पुष्टि करें।
+An admin of “{}” still has to confirm you.	“{}” के किसी एडमिन को अभी आपकी पुष्टि करनी है।
+Choose a Picture of Yourself	अपनी तस्वीर चुनें
+Remove Picture	तस्वीर हटाएँ
+This picture cannot be read.	यह तस्वीर पढ़ी नहीं जा सकती।
+Scan the code of the invitation, open a picture of it or paste it as text.	न्योते का कोड स्कैन करें, उसकी तस्वीर खोलें या उसे टेक्स्ट के रूप में पेस्ट करें।
+Open Picture	तस्वीर खोलें
+Scan with the Camera	कैमरे से स्कैन करें
+{} invites you to “{}”.	{} आपको “{}” में बुला रहे हैं।
+There is no code in this picture.	इस तस्वीर में कोई कोड नहीं है।
+An admin still has to confirm you.	अभी किसी एडमिन को आपकी पुष्टि करनी है।
+{} changed your text	{} ने आपका टेक्स्ट बदला
+Edit Text	टेक्स्ट बदलें
+Text	टेक्स्ट
+Changes by {}	{} के बदलाव
+Restore My Text	मेरा टेक्स्ट वापस लाएँ
+Fine	ठीक है
+“{0}” will be deleted for everybody in {1} days. Save what you want to keep.	“{0}” {1} दिनों में सबके लिए मिट जाएगा। जो रखना चाहें, सेव कर लें।
+invitation no longer valid	न्योता अब मान्य नहीं
+waits for confirmation	पुष्टि का इंतज़ार
+being deleted	मिटाया जा रहा है
+being left	छोड़ा जा रहा है
+news	नया
+Gone for everybody in {} days.	{} दिनों में सबके लिए मिट जाएगा।
+It goes on in the background until the others know and have all pictures. Then everything here deletes itself.	यह बैकग्राउंड में चलता रहेगा, जब तक बाकी लोगों को पता न चल जाए और सभी तस्वीरें न मिल जाएँ। फिर यहाँ सब अपने आप मिट जाएगा।
+It goes on in the background until the others have all pictures. Nobody else has {} of them yet, they would be lost now.	यह बैकग्राउंड में चलता रहेगा, जब तक बाकी लोगों को सभी तस्वीरें न मिल जाएँ। इनमें से {} अभी किसी और के पास नहीं हैं, वे अब खो जाएँगी।
+Close	बंद करें
+Delete from Here Now	यहाँ से अभी मिटाएँ
+Keep the Family	परिवार रहने दें
+Withdraw the Request?	अनुरोध वापस लें?
+You will then not join “{}”.	फिर आप “{}” में शामिल नहीं होंगे।
+Withdraw	वापस लें
+{} wants to join	{} शामिल होना चाहते हैं
+{} of {} added	{}/{} जोड़ी गईं
+1 new picture	1 नई तस्वीर
+{} new pictures	{} नई तस्वीरें
+Start at _Login	_लॉगिन पर शुरू करें
+_Keyboard Shortcuts	_कीबोर्ड शॉर्टकट
+_About Leporello	Leporello के _बारे में
+_Quit	_बंद करें
+Leporello Cannot Start	Leporello शुरू नहीं हो सकता
+Photos	फ़ोटो
+Albums	एल्बम
+Family	परिवार
+Album, month or person	एल्बम, महीना या व्यक्ति
+_New Album…	_नया एल्बम…
+Add Pictures	तस्वीरें जोड़ें
+More	और
+Main Menu	मुख्य मेन्यू
+Search	खोजें
+Families	परिवार
+Limited data: originals wait for another network	सीमित डेटा: मूल फ़ाइलें दूसरे नेटवर्क का इंतज़ार कर रही हैं
+Load Anyway	फिर भी लोड करें
+From now on, Leporello also receives pictures after you log in	अब से Leporello आपके लॉगिन के बाद भी तस्वीरें पाता रहेगा
+Fullscreen	फ़ुल स्क्रीन
+Keyboard Shortcuts	कीबोर्ड शॉर्टकट
+Quit	बंद करें

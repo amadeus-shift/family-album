@@ -1,0 +1,158 @@
+Code of the invitation	Код на поканата
+The camera does not work right now. Open a picture of the code instead.	Камерата моментално не работи. Наместо тоа отворете слика од кодот.
+Hold the code on the phone in front of the camera. If you only see a bright spot, dim it with the slider below it.	Држете го кодот на телефонот пред камерата. Ако гледате само светла дамка, затемнете го со лизгачот под него.
+Scan Code	Скенирај код
+Leporello is running already without a window.	Leporello веќе работи без прозорец.
+The original has not arrived completely yet.	Оригиналот сè уште не е целосно пристигнат.
+This format cannot be read here.	Овој формат не може да се прочита тука.
+%-d %B %Y	%-d %B %Y
+Still Empty	Сè уште празно
+Drag pictures or videos here or open them with the plus.	Довлечете слики или видеа тука или отворете ги со плусот.
+No Results Found	Нема резултати
+Search for an album, a month or a person.	Пребарајте албум, месец или лице.
+%A, %-d %B %Y	%A, %-d %B %Y
+Video	Видео
+Photo	Фотографија
+Text for the Album	Текст за албумот
+Write Text	Напиши текст
+No Comments Yet	Сè уште нема коментари
+Write a Comment	Напишете коментар
+Send	Испрати
+Cannot Be Shown Here	Не може да се прикаже тука
+The original is here and can be saved.	Оригиналот е тука и може да се зачува.
+Previous Picture	Претходна слика
+Next Picture	Следна слика
+Save Original	Зачувај оригинал
+Comments	Коментари
+Original saved	Оригиналот е зачуван
+No Albums Yet	Сè уште нема албуми
+picture	слика
+pictures	слики
+Add Pictures to This Album	Додај слики во овој албум
+New Album	Нов албум
+Create	Создај
+Name	Име
+Your photos, only on your devices.	Вашите фотографии, само на вашите уреди.
+Delete for Everybody	Избриши за сите
+Invite	Покани
+Start	Создај
+Join	Приклучи се
+Rename Family	Преименувај семејство
+Want to Join	Сака да се приклучи
+Your new device?	Вашиот нов уред?
+Invited by {}	Покана од {}
+Head Admin	Главен администратор
+Exchanging pictures	Се разменуваат слики
+Has everything	Има сè
+1 picture to go	Уште 1 слика
+{} pictures to go	Уште {} слики
+you	вие
+Online	На линија
+Further Family or Group	Друго семејство или група
+With its own people and albums	Со свои луѓе и албуми
+Delete “{}” from This Device	Избриши „{}“ од овој уред
+Delete “{}”	Избриши „{}“
+Leave “{}”	Напушти „{}“
+Add “{}”?	Да се додаде „{}“?
+It will belong to you and see everything. Confirm only if you are adding a device yourself right now.	Ќе биде ваш и ќе гледа сè. Потврдете само ако вие сега додавате уред.
+Let {} In?	Да се пушти {}?
+Invited by {1}. {0} will then see all photos of “{2}”.	Покана од {1}. {0} ќе ги гледа сите фотографии на „{2}“.
+Later	Подоцна
+Decline	Одбиј
+Add	Додај
+Let In	Пушти
+Cancel	Откажи
+Delete “{}” from This Device?	Да се избрише „{}“ од овој уред?
+You are no longer in this family. What is here will be gone for good. The others keep everything.	Повеќе не сте во ова семејство. Тоа што е тука ќе исчезне засекогаш. Другите задржуваат сè.
+Delete	Избриши
+Delete “{}”?	Да се избрише „{}“?
+You are alone in this family. All albums and pictures in it will be gone for good.	Сами сте во ова семејство. Сите албуми и слики во него ќе исчезнат засекогаш.
+The family disappears from here at once. Your pictures stay with the others.	Семејството веднаш исчезнува одовде. Вашите слики остануваат кај другите.
+ 1 picture is only on this device so far. It still goes to the others in the background.	1 слика засега е само на овој уред. Сепак ќе стигне до другите во позадина.
+ {} pictures are only on this device so far. They still go to the others in the background.	{} слики засега се само на овој уред. Сепак ќе стигнат до другите во позадина.
+Leave “{}”?	Да го напуштите „{}“?
+Leave	Напушти
+New Head Admin	Нов главен администратор
+Delete “{}” for Everybody?	Да се избрише „{}“ за сите?
+The family disappears from here at once. On the devices of the others, all albums and pictures are deleted in 30 days. You can take it back until then.	Семејството веднаш исчезнува одовде. На уредите на другите сите албуми и слики се бришат за 30 дена. Дотогаш можете да го откажете.
+Your Name	Вашето име
+Name and Picture	Име и слика
+Done	Готово
+Name of the Family or Group	Име на семејството или групата
+No Longer Admin	Повеќе не е администратор
+Hand the Head Role to {}?	Да се предаде главната улога на {}?
+Only {} can give it back to you. You stay an admin.	Само {} може да ви ја врати. Останувате администратор.
+Hand Over	Предај
+Hand Over Head Role…	Предај ја главната улога…
+Make Admin	Направи администратор
+Remove {}?	Да се отстрани {}?
+{} keeps what has arrived already but gets nothing new.	{} го задржува веќе пристигнатото, но не добива ништо ново.
+Remove	Отстрани
+Remove…	Отстрани…
+Manage {}	Управувај со {}
+Copy as Text	Копирај како текст
+Scan it with Leporello on the other device. The invitation is for one person, and you confirm them afterwards.	Скенирајте го со Leporello на другиот уред. Поканата е за едно лице, а потоа вие го потврдувате.
+Invitation	Покана
+Invitation copied	Поканата е копирана
+Receive new pictures of the family	Примај нови слики од семејството
+Start a Family	Создај семејство
+Invitation No Longer Valid	Поканата повеќе не важи
+It was already used or is too old. Ask in “{}” for a new one.	Веќе е искористена или е премногу стара. Побарајте нова во „{}“.
+Almost There	Уште малку
+Confirm this device on your other one.	Потврдете го уредот на вашиот друг уред.
+An admin of “{}” still has to confirm you.	Администратор на „{}“ сè уште треба да ве потврди.
+Choose a Picture of Yourself	Изберете своја слика
+Remove Picture	Отстрани слика
+This picture cannot be read.	Оваа слика не може да се прочита.
+Scan the code of the invitation, open a picture of it or paste it as text.	Скенирајте го кодот на поканата, отворете слика од него или вметнете го како текст.
+Open Picture	Отвори слика
+Scan with the Camera	Скенирај со камерата
+{} invites you to “{}”.	{} ве кани во „{}“.
+There is no code in this picture.	Во оваа слика нема код.
+An admin still has to confirm you.	Администратор сè уште треба да ве потврди.
+{} changed your text	{} го измени вашиот текст
+Edit Text	Уреди текст
+Text	Текст
+Changes by {}	Измени од {}
+Restore My Text	Врати го мојот текст
+Fine	Добро
+“{0}” will be deleted for everybody in {1} days. Save what you want to keep.	„{0}“ ќе се избрише за сите за {1} дена. Зачувајте го тоа што сакате да остане.
+invitation no longer valid	поканата повеќе не важи
+waits for confirmation	чека потврда
+being deleted	се брише
+being left	се напушта
+news	новости
+Gone for everybody in {} days.	Исчезнува за сите за {} дена.
+It goes on in the background until the others know and have all pictures. Then everything here deletes itself.	Продолжува во позадина додека другите не дознаат и не ги добијат сите слики. Потоа сè тука се брише само.
+It goes on in the background until the others have all pictures. Nobody else has {} of them yet, they would be lost now.	Продолжува во позадина додека другите не ги добијат сите слики. {} од нив сè уште ги нема никој друг – сега би се изгубиле.
+Close	Затвори
+Delete from Here Now	Избриши одовде сега
+Keep the Family	Задржи го семејството
+Withdraw the Request?	Да се повлече барањето?
+You will then not join “{}”.	Тогаш нема да се приклучите на „{}“.
+Withdraw	Повлечи
+{} wants to join	{} сака да се приклучи
+{} of {} added	Додадени {} од {}
+1 new picture	1 нова слика
+{} new pictures	{} нови слики
+Start at _Login	Стартувај при _најава
+_Keyboard Shortcuts	_Кратенки од тастатура
+_About Leporello	_За Leporello
+_Quit	_Излез
+Leporello Cannot Start	Leporello не може да се стартува
+Photos	Фотографии
+Albums	Албуми
+Family	Семејство
+Album, month or person	Албум, месец или лице
+_New Album…	_Нов албум…
+Add Pictures	Додај слики
+More	Повеќе
+Main Menu	Главно мени
+Search	Пребарај
+Families	Семејства
+Limited data: originals wait for another network	Ограничен интернет: оригиналите чекаат друга мрежа
+Load Anyway	Сепак вчитај
+From now on, Leporello also receives pictures after you log in	Отсега Leporello прима слики и откако ќе се најавите
+Fullscreen	Цел екран
+Keyboard Shortcuts	Кратенки од тастатура
+Quit	Излез

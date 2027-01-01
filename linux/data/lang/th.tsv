@@ -1,0 +1,158 @@
+Code of the invitation	โค้ดของคำเชิญ
+The camera does not work right now. Open a picture of the code instead.	ตอนนี้กล้องใช้ไม่ได้ ให้เปิดรูปของโค้ดแทน
+Hold the code on the phone in front of the camera. If you only see a bright spot, dim it with the slider below it.	ถือโค้ดบนโทรศัพท์ไว้หน้ากล้อง ถ้าเห็นเป็นจุดสว่างจ้า ให้หรี่ด้วยแถบเลื่อนด้านล่าง
+Scan Code	สแกนโค้ด
+Leporello is running already without a window.	Leporello ทำงานอยู่แล้วโดยไม่มีหน้าต่าง
+The original has not arrived completely yet.	ต้นฉบับยังมาไม่ครบ
+This format cannot be read here.	อ่านรูปแบบนี้ที่นี่ไม่ได้
+%-d %B %Y	%-d %B %Y
+Still Empty	ยังว่างอยู่
+Drag pictures or videos here or open them with the plus.	ลากรูปหรือวิดีโอมาที่นี่ หรือเปิดด้วยปุ่มบวก
+No Results Found	ไม่พบผลลัพธ์
+Search for an album, a month or a person.	ค้นหาอัลบั้ม เดือน หรือคน
+%A, %-d %B %Y	%Aที่ %-d %B %Y
+Video	วิดีโอ
+Photo	รูปภาพ
+Text for the Album	ข้อความของอัลบั้ม
+Write Text	เขียนข้อความ
+No Comments Yet	ยังไม่มีความคิดเห็น
+Write a Comment	เขียนความคิดเห็น
+Send	ส่ง
+Cannot Be Shown Here	แสดงที่นี่ไม่ได้
+The original is here and can be saved.	ต้นฉบับอยู่ที่นี่และบันทึกได้
+Previous Picture	รูปก่อนหน้า
+Next Picture	รูปถัดไป
+Save Original	บันทึกต้นฉบับ
+Comments	ความคิดเห็น
+Original saved	บันทึกต้นฉบับแล้ว
+No Albums Yet	ยังไม่มีอัลบั้ม
+picture	รูป
+pictures	รูป
+Add Pictures to This Album	เพิ่มรูปในอัลบั้มนี้
+New Album	อัลบั้มใหม่
+Create	สร้าง
+Name	ชื่อ
+Your photos, only on your devices.	รูปของคุณ อยู่บนอุปกรณ์ของคุณเท่านั้น
+Delete for Everybody	ลบสำหรับทุกคน
+Invite	เชิญ
+Start	สร้าง
+Join	เข้าร่วม
+Rename Family	เปลี่ยนชื่อครอบครัว
+Want to Join	อยากเข้าร่วม
+Your new device?	อุปกรณ์ใหม่ของคุณหรือ
+Invited by {}	{} เป็นคนเชิญ
+Head Admin	ผู้ดูแลหลัก
+Exchanging pictures	กำลังแลกเปลี่ยนรูป
+Has everything	มีครบทุกอย่าง
+1 picture to go	เหลืออีก 1 รูป
+{} pictures to go	เหลืออีก {} รูป
+you	คุณ
+Online	ออนไลน์
+Further Family or Group	ครอบครัวหรือกลุ่มอื่น
+With its own people and albums	มีสมาชิกและอัลบั้มของตัวเอง
+Delete “{}” from This Device	ลบ “{}” จากอุปกรณ์นี้
+Delete “{}”	ลบ “{}”
+Leave “{}”	ออกจาก “{}”
+Add “{}”?	เพิ่ม “{}” ไหม
+It will belong to you and see everything. Confirm only if you are adding a device yourself right now.	อุปกรณ์นี้จะเป็นของคุณและเห็นทุกอย่าง ยืนยันเฉพาะเมื่อคุณกำลังเพิ่มอุปกรณ์เองอยู่ตอนนี้
+Let {} In?	ให้ {} เข้ามาไหม
+Invited by {1}. {0} will then see all photos of “{2}”.	{1} เป็นคนเชิญ จากนั้น {0} จะเห็นรูปทั้งหมดของ “{2}”
+Later	ไว้ทีหลัง
+Decline	ปฏิเสธ
+Add	เพิ่ม
+Let In	ให้เข้า
+Cancel	ยกเลิก
+Delete “{}” from This Device?	ลบ “{}” จากอุปกรณ์นี้ไหม
+You are no longer in this family. What is here will be gone for good. The others keep everything.	คุณไม่ได้อยู่ในครอบครัวนี้แล้ว สิ่งที่อยู่ที่นี่จะหายไปถาวร คนอื่นยังเก็บไว้ครบ
+Delete	ลบ
+Delete “{}”?	ลบ “{}” ไหม
+You are alone in this family. All albums and pictures in it will be gone for good.	ครอบครัวนี้เหลือคุณคนเดียว อัลบั้มและรูปทั้งหมดจะหายไปถาวร
+The family disappears from here at once. Your pictures stay with the others.	ครอบครัวจะหายไปจากที่นี่ทันที รูปของคุณยังอยู่กับคนอื่น
+ 1 picture is only on this device so far. It still goes to the others in the background.	ตอนนี้ 1 รูปอยู่ในอุปกรณ์นี้เท่านั้น รูปยังจะถูกส่งให้คนอื่นในเบื้องหลัง
+ {} pictures are only on this device so far. They still go to the others in the background.	ตอนนี้ {} รูปอยู่ในอุปกรณ์นี้เท่านั้น รูปยังจะถูกส่งให้คนอื่นในเบื้องหลัง
+Leave “{}”?	ออกจาก “{}” ไหม
+Leave	ออก
+New Head Admin	ผู้ดูแลหลักคนใหม่
+Delete “{}” for Everybody?	ลบ “{}” สำหรับทุกคนไหม
+The family disappears from here at once. On the devices of the others, all albums and pictures are deleted in 30 days. You can take it back until then.	ครอบครัวจะหายไปจากที่นี่ทันที บนอุปกรณ์ของคนอื่น อัลบั้มและรูปทั้งหมดจะถูกลบใน 30 วัน ก่อนถึงตอนนั้นคุณยกเลิกได้
+Your Name	ชื่อของคุณ
+Name and Picture	ชื่อและรูป
+Done	เสร็จ
+Name of the Family or Group	ชื่อครอบครัวหรือกลุ่ม
+No Longer Admin	เลิกเป็นผู้ดูแล
+Hand the Head Role to {}?	ส่งต่อตำแหน่งผู้ดูแลหลักให้ {} ไหม
+Only {} can give it back to you. You stay an admin.	มีแค่ {} ที่คืนตำแหน่งให้คุณได้ คุณยังเป็นผู้ดูแล
+Hand Over	ส่งต่อ
+Hand Over Head Role…	ส่งต่อตำแหน่งผู้ดูแลหลัก…
+Make Admin	ตั้งเป็นผู้ดูแล
+Remove {}?	นำ {} ออกไหม
+{} keeps what has arrived already but gets nothing new.	{} ยังเก็บสิ่งที่มาถึงแล้วไว้ แต่จะไม่ได้รับของใหม่
+Remove	นำออก
+Remove…	นำออก…
+Manage {}	จัดการ {}
+Copy as Text	คัดลอกเป็นข้อความ
+Scan it with Leporello on the other device. The invitation is for one person, and you confirm them afterwards.	สแกนด้วย Leporello บนอุปกรณ์อีกเครื่อง คำเชิญใช้ได้หนึ่งคน แล้วคุณค่อยยืนยันเขา
+Invitation	คำเชิญ
+Invitation copied	คัดลอกคำเชิญแล้ว
+Receive new pictures of the family	รับรูปใหม่ของครอบครัว
+Start a Family	สร้างครอบครัว
+Invitation No Longer Valid	คำเชิญใช้ไม่ได้แล้ว
+It was already used or is too old. Ask in “{}” for a new one.	ถูกใช้ไปแล้วหรือเก่าเกินไป ขออันใหม่ใน “{}”
+Almost There	ใกล้เสร็จแล้ว
+Confirm this device on your other one.	ยืนยันอุปกรณ์นี้บนอีกเครื่องของคุณ
+An admin of “{}” still has to confirm you.	ผู้ดูแลของ “{}” ยังต้องยืนยันคุณ
+Choose a Picture of Yourself	เลือกรูปของคุณ
+Remove Picture	ลบรูป
+This picture cannot be read.	อ่านรูปนี้ไม่ได้
+Scan the code of the invitation, open a picture of it or paste it as text.	สแกนโค้ดของคำเชิญ เปิดรูปของโค้ด หรือวางเป็นข้อความ
+Open Picture	เปิดรูปภาพ
+Scan with the Camera	สแกนด้วยกล้อง
+{} invites you to “{}”.	{} เชิญคุณเข้า “{}”
+There is no code in this picture.	ไม่มีโค้ดในรูปนี้
+An admin still has to confirm you.	ผู้ดูแลยังต้องยืนยันคุณ
+{} changed your text	{} แก้ข้อความของคุณ
+Edit Text	แก้ไขข้อความ
+Text	ข้อความ
+Changes by {}	การเปลี่ยนแปลงโดย {}
+Restore My Text	กู้คืนข้อความของฉัน
+Fine	โอเค
+“{0}” will be deleted for everybody in {1} days. Save what you want to keep.	“{0}” จะถูกลบสำหรับทุกคนใน {1} วัน บันทึกสิ่งที่คุณอยากเก็บไว้
+invitation no longer valid	คำเชิญใช้ไม่ได้แล้ว
+waits for confirmation	รอการยืนยัน
+being deleted	กำลังถูกลบ
+being left	กำลังออก
+news	มีอะไรใหม่
+Gone for everybody in {} days.	จะหายไปสำหรับทุกคนใน {} วัน
+It goes on in the background until the others know and have all pictures. Then everything here deletes itself.	จะทำงานต่อในเบื้องหลังจนกว่าคนอื่นจะรู้และมีรูปครบ จากนั้นทุกอย่างที่นี่จะลบตัวเอง
+It goes on in the background until the others have all pictures. Nobody else has {} of them yet, they would be lost now.	จะทำงานต่อในเบื้องหลังจนกว่าคนอื่นจะมีรูปครบ ยังมี {} รูปที่ไม่มีใครอื่นมี ถ้าลบตอนนี้รูปจะหายไป
+Close	ปิด
+Delete from Here Now	ลบจากที่นี่เลย
+Keep the Family	เก็บครอบครัวไว้
+Withdraw the Request?	ถอนคำขอไหม
+You will then not join “{}”.	คุณจะไม่ได้เข้าร่วม “{}”
+Withdraw	ถอนคำขอ
+{} wants to join	{} อยากเข้าร่วม
+{} of {} added	เพิ่มแล้ว {} จาก {}
+1 new picture	รูปใหม่ 1 รูป
+{} new pictures	รูปใหม่ {} รูป
+Start at _Login	เริ่มเมื่อเข้าสู่ระ_บบ
+_Keyboard Shortcuts	_ปุ่มลัด
+_About Leporello	เ_กี่ยวกับ Leporello
+_Quit	_ออก
+Leporello Cannot Start	Leporello เริ่มทำงานไม่ได้
+Photos	รูปภาพ
+Albums	อัลบั้ม
+Family	ครอบครัว
+Album, month or person	อัลบั้ม เดือน หรือคน
+_New Album…	อัลบั้มให_ม่…
+Add Pictures	เพิ่มรูป
+More	เพิ่มเติม
+Main Menu	เมนูหลัก
+Search	ค้นหา
+Families	ครอบครัว
+Limited data: originals wait for another network	อินเทอร์เน็ตจำกัด: ต้นฉบับรอเครือข่ายอื่น
+Load Anyway	โหลดเลย
+From now on, Leporello also receives pictures after you log in	จากนี้ Leporello จะรับรูปหลังคุณเข้าสู่ระบบด้วย
+Fullscreen	เต็มหน้าจอ
+Keyboard Shortcuts	ปุ่มลัด
+Quit	ออก

@@ -1,0 +1,158 @@
+Code of the invitation	កូដនៃការអញ្ជើញ
+The camera does not work right now. Open a picture of the code instead.	កាមេរ៉ាមិនដំណើរការឥឡូវនេះទេ។ សូមបើករូបភាពនៃកូដជំនួស។
+Hold the code on the phone in front of the camera. If you only see a bright spot, dim it with the slider below it.	កាន់កូដលើទូរសព្ទពីមុខកាមេរ៉ា។ បើអ្នកឃើញតែចំណុចភ្លឺ សូមបន្ថយពន្លឺដោយរបារខាងក្រោម។
+Scan Code	ស្កេនកូដ
+Leporello is running already without a window.	Leporello កំពុងដំណើរការរួចហើយដោយគ្មានបង្អួច។
+The original has not arrived completely yet.	ឯកសារដើមមិនទាន់មកដល់ពេញលេញទេ។
+This format cannot be read here.	មិនអាចអានទម្រង់នេះនៅទីនេះបានទេ។
+%-d %B %Y	%-d %B %Y
+Still Empty	នៅទទេ
+Drag pictures or videos here or open them with the plus.	អូសរូបភាព ឬវីដេអូមកទីនេះ ឬបើកដោយសញ្ញាបូក។
+No Results Found	រកមិនឃើញលទ្ធផល
+Search for an album, a month or a person.	ស្វែងរកអាល់ប៊ុម ខែ ឬមនុស្ស។
+%A, %-d %B %Y	%A %-d %B %Y
+Video	វីដេអូ
+Photo	រូបថត
+Text for the Album	អត្ថបទសម្រាប់អាល់ប៊ុម
+Write Text	សរសេរអត្ថបទ
+No Comments Yet	មិនទាន់មានមតិ
+Write a Comment	សរសេរមតិ
+Send	ផ្ញើ
+Cannot Be Shown Here	មិនអាចបង្ហាញនៅទីនេះ
+The original is here and can be saved.	ឯកសារដើមនៅទីនេះ ហើយអាចរក្សាទុកបាន។
+Previous Picture	រូបភាពមុន
+Next Picture	រូបភាពបន្ទាប់
+Save Original	រក្សាទុកឯកសារដើម
+Comments	មតិ
+Original saved	បានរក្សាទុកឯកសារដើម
+No Albums Yet	មិនទាន់មានអាល់ប៊ុម
+picture	រូបភាព
+pictures	រូបភាព
+Add Pictures to This Album	បន្ថែមរូបភាពទៅអាល់ប៊ុមនេះ
+New Album	អាល់ប៊ុមថ្មី
+Create	បង្កើត
+Name	ឈ្មោះ
+Your photos, only on your devices.	រូបថតរបស់អ្នក នៅតែលើឧបករណ៍របស់អ្នក។
+Delete for Everybody	លុបសម្រាប់គ្រប់គ្នា
+Invite	អញ្ជើញ
+Start	បង្កើត
+Join	ចូលរួម
+Rename Family	ប្ដូរឈ្មោះគ្រួសារ
+Want to Join	ចង់ចូលរួម
+Your new device?	ឧបករណ៍ថ្មីរបស់អ្នក?
+Invited by {}	អញ្ជើញដោយ {}
+Head Admin	អ្នកគ្រប់គ្រងចម្បង
+Exchanging pictures	កំពុងផ្លាស់ប្ដូររូបភាព
+Has everything	មានគ្រប់ហើយ
+1 picture to go	នៅសល់រូបភាព 1
+{} pictures to go	នៅសល់រូបភាព {}
+you	អ្នក
+Online	អនឡាញ
+Further Family or Group	គ្រួសារ ឬក្រុមមួយទៀត
+With its own people and albums	មានមនុស្ស និងអាល់ប៊ុមផ្ទាល់ខ្លួន
+Delete “{}” from This Device	លុប «{}» ពីឧបករណ៍នេះ
+Delete “{}”	លុប «{}»
+Leave “{}”	ចាកចេញពី «{}»
+Add “{}”?	បន្ថែម «{}»?
+It will belong to you and see everything. Confirm only if you are adding a device yourself right now.	វានឹងជារបស់អ្នក ហើយឃើញអ្វីៗទាំងអស់។ បញ្ជាក់តែបើអ្នកកំពុងបន្ថែមឧបករណ៍ដោយខ្លួនឯងឥឡូវនេះ។
+Let {} In?	ឱ្យ {} ចូល?
+Invited by {1}. {0} will then see all photos of “{2}”.	អញ្ជើញដោយ {1}។ បន្ទាប់មក {0} នឹងឃើញរូបថតទាំងអស់របស់ «{2}»។
+Later	ពេលក្រោយ
+Decline	បដិសេធ
+Add	បន្ថែម
+Let In	ឱ្យចូល
+Cancel	បោះបង់
+Delete “{}” from This Device?	លុប «{}» ពីឧបករណ៍នេះ?
+You are no longer in this family. What is here will be gone for good. The others keep everything.	អ្នកលែងនៅក្នុងគ្រួសារនេះទៀតហើយ។ អ្វីដែលមាននៅទីនេះនឹងបាត់ជាអចិន្ត្រៃយ៍។ អ្នកផ្សេងរក្សាអ្វីៗទាំងអស់។
+Delete	លុប
+Delete “{}”?	លុប «{}»?
+You are alone in this family. All albums and pictures in it will be gone for good.	អ្នកនៅម្នាក់ឯងក្នុងគ្រួសារនេះ។ អាល់ប៊ុម និងរូបភាពទាំងអស់នឹងបាត់ជាអចិន្ត្រៃយ៍។
+The family disappears from here at once. Your pictures stay with the others.	គ្រួសារបាត់ពីទីនេះភ្លាម។ រូបភាពរបស់អ្នកនៅជាមួយអ្នកផ្សេង។
+ 1 picture is only on this device so far. It still goes to the others in the background.	រូបភាព 1 មានតែលើឧបករណ៍នេះប៉ុណ្ណោះ។ វានៅតែបន្តផ្ញើទៅអ្នកផ្សេងនៅផ្ទៃខាងក្រោយ។
+ {} pictures are only on this device so far. They still go to the others in the background.	រូបភាព {} មានតែលើឧបករណ៍នេះប៉ុណ្ណោះ។ វានៅតែបន្តផ្ញើទៅអ្នកផ្សេងនៅផ្ទៃខាងក្រោយ។
+Leave “{}”?	ចាកចេញពី «{}»?
+Leave	ចាកចេញ
+New Head Admin	អ្នកគ្រប់គ្រងចម្បងថ្មី
+Delete “{}” for Everybody?	លុប «{}» សម្រាប់គ្រប់គ្នា?
+The family disappears from here at once. On the devices of the others, all albums and pictures are deleted in 30 days. You can take it back until then.	គ្រួសារបាត់ពីទីនេះភ្លាម។ លើឧបករណ៍អ្នកផ្សេង អាល់ប៊ុម និងរូបភាពទាំងអស់នឹងត្រូវលុបក្នុង 30 ថ្ងៃ។ អ្នកអាចដកវិញបានរហូតដល់ពេលនោះ។
+Your Name	ឈ្មោះរបស់អ្នក
+Name and Picture	ឈ្មោះ និងរូប
+Done	រួចរាល់
+Name of the Family or Group	ឈ្មោះគ្រួសារ ឬក្រុម
+No Longer Admin	ដកពីអ្នកគ្រប់គ្រង
+Hand the Head Role to {}?	ប្រគល់តួនាទីចម្បងទៅ {}?
+Only {} can give it back to you. You stay an admin.	មានតែ {} ទេ ដែលអាចប្រគល់វាឱ្យអ្នកវិញ។ អ្នកនៅជាអ្នកគ្រប់គ្រង។
+Hand Over	ប្រគល់
+Hand Over Head Role…	ប្រគល់តួនាទីចម្បង…
+Make Admin	តែងតាំងជាអ្នកគ្រប់គ្រង
+Remove {}?	ដក {} ចេញ?
+{} keeps what has arrived already but gets nothing new.	{} រក្សាអ្វីដែលបានមកដល់រួច តែមិនទទួលបានអ្វីថ្មីទេ។
+Remove	ដកចេញ
+Remove…	ដកចេញ…
+Manage {}	គ្រប់គ្រង {}
+Copy as Text	ចម្លងជាអក្សរ
+Scan it with Leporello on the other device. The invitation is for one person, and you confirm them afterwards.	ស្កេនវាដោយ Leporello លើឧបករណ៍មួយទៀត។ ការអញ្ជើញគឺសម្រាប់មនុស្សម្នាក់ ហើយអ្នកត្រូវបញ្ជាក់ពេលក្រោយ។
+Invitation	ការអញ្ជើញ
+Invitation copied	បានចម្លងការអញ្ជើញ
+Receive new pictures of the family	ទទួលរូបភាពថ្មីរបស់គ្រួសារ
+Start a Family	បង្កើតគ្រួសារ
+Invitation No Longer Valid	ការអញ្ជើញលែងមានសុពលភាព
+It was already used or is too old. Ask in “{}” for a new one.	វាត្រូវបានប្រើរួច ឬចាស់ពេក។ សូមសុំថ្មីក្នុង «{}»។
+Almost There	ជិតរួចហើយ
+Confirm this device on your other one.	បញ្ជាក់វាលើឧបករណ៍មួយទៀតរបស់អ្នក។
+An admin of “{}” still has to confirm you.	អ្នកគ្រប់គ្រងនៃ «{}» នៅត្រូវបញ្ជាក់អ្នក។
+Choose a Picture of Yourself	ជ្រើសរូបរបស់អ្នក
+Remove Picture	ដករូបចេញ
+This picture cannot be read.	មិនអាចអានរូបនេះបានទេ។
+Scan the code of the invitation, open a picture of it or paste it as text.	ស្កេនកូដនៃការអញ្ជើញ បើករូបភាពរបស់វា ឬបិទភ្ជាប់ជាអក្សរ។
+Open Picture	បើករូបភាព
+Scan with the Camera	ស្កេនដោយកាមេរ៉ា
+{} invites you to “{}”.	{} អញ្ជើញអ្នកចូល «{}»។
+There is no code in this picture.	គ្មានកូដក្នុងរូបភាពនេះទេ។
+An admin still has to confirm you.	អ្នកគ្រប់គ្រងម្នាក់នៅត្រូវបញ្ជាក់អ្នក។
+{} changed your text	{} បានកែអត្ថបទរបស់អ្នក
+Edit Text	កែអត្ថបទ
+Text	អត្ថបទ
+Changes by {}	ការកែប្រែដោយ {}
+Restore My Text	ស្ដារអត្ថបទខ្ញុំ
+Fine	អូខេ
+“{0}” will be deleted for everybody in {1} days. Save what you want to keep.	«{0}» នឹងត្រូវលុបសម្រាប់គ្រប់គ្នាក្នុង {1} ថ្ងៃ។ រក្សាទុកអ្វីដែលអ្នកចង់ទុក។
+invitation no longer valid	ការអញ្ជើញលែងមានសុពលភាព
+waits for confirmation	រង់ចាំការបញ្ជាក់
+being deleted	កំពុងលុប
+being left	កំពុងចាកចេញ
+news	ថ្មី
+Gone for everybody in {} days.	បាត់ពីគ្រប់គ្នាក្នុង {} ថ្ងៃ។
+It goes on in the background until the others know and have all pictures. Then everything here deletes itself.	វាបន្តនៅផ្ទៃខាងក្រោយ រហូតអ្នកផ្សេងដឹង ហើយមានរូបភាពទាំងអស់។ បន្ទាប់មក អ្វីៗនៅទីនេះលុបដោយខ្លួនឯង។
+It goes on in the background until the others have all pictures. Nobody else has {} of them yet, they would be lost now.	វាបន្តនៅផ្ទៃខាងក្រោយ រហូតអ្នកផ្សេងមានរូបភាពទាំងអស់។ រូបភាព {} មិនទាន់មានអ្នកផ្សេងទេ ហើយនឹងបាត់បង់ បើលុបឥឡូវ។
+Close	បិទ
+Delete from Here Now	លុបពីទីនេះឥឡូវ
+Keep the Family	រក្សាគ្រួសារ
+Withdraw the Request?	ដកសំណើ?
+You will then not join “{}”.	អ្នកនឹងមិនចូលរួម «{}» ទេ។
+Withdraw	ដកវិញ
+{} wants to join	{} ចង់ចូលរួម
+{} of {} added	បានបន្ថែម {} ក្នុង {}
+1 new picture	រូបភាពថ្មី 1
+{} new pictures	រូបភាពថ្មី {}
+Start at _Login	ចាប់ផ្ដើមពេលចូលគណនី (_L)
+_Keyboard Shortcuts	ផ្លូវកាត់ក្ដារចុច (_K)
+_About Leporello	អំពី Leporello (_A)
+_Quit	ចេញ (_Q)
+Leporello Cannot Start	Leporello មិនអាចចាប់ផ្ដើមបាន
+Photos	រូបថត
+Albums	អាល់ប៊ុម
+Family	គ្រួសារ
+Album, month or person	អាល់ប៊ុម ខែ ឬមនុស្ស
+_New Album…	អាល់ប៊ុមថ្មី… (_N)
+Add Pictures	បន្ថែមរូបភាព
+More	ច្រើនទៀត
+Main Menu	ម៉ឺនុយមេ
+Search	ស្វែងរក
+Families	គ្រួសារ
+Limited data: originals wait for another network	ទិន្នន័យមានកំណត់៖ ឯកសារដើមរង់ចាំបណ្ដាញផ្សេង
+Load Anyway	ផ្ទុកទោះយ៉ាងណា
+From now on, Leporello also receives pictures after you log in	ចាប់ពីពេលនេះ Leporello ក៏ទទួលរូបភាព ក្រោយពេលអ្នកចូលគណនី
+Fullscreen	ពេញអេក្រង់
+Keyboard Shortcuts	ផ្លូវកាត់ក្ដារចុច
+Quit	ចេញ

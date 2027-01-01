@@ -1,0 +1,496 @@
+photos	Fotos
+albums	Álbums
+family	Familia
+trip	Viaxe
+trip_end	Fin de %1$s
+open	Abrir
+close	Pechar
+photo_on	Foto, %1$s
+video_on	Vídeo, %1$s
+range	Do %1$s ao %2$s
+back	Atrás
+info	Información
+loading	Cargando o orixinal
+taken	Feita
+added_by	Engadida por
+album	Álbum
+no_album	Ningún
+size	Tamaño
+invite	Convidar
+invitation	Convite
+scan	Escanea co outro teléfono.
+then_you	Despois confirmas ti.
+then_admin	Despois confirma un administrador.
+qr	Código QR do convite
+wants_in	%1$s quere unirse
+invited_by	Convidado por %1$s
+sees_all	%1$s poderá ver todas as fotos da familia.
+admin_decides	Un administrador aínda ten que confirmar a %1$s.
+let_in	Confirmar a %1$s
+confirm	Confirmar
+decline	Rexeitar
+you	%1$s (ti)
+admin	Administrador
+founded	Fundou a familia
+complete	Ten todo
+just_joined	Novo na familia
+make_admin	Facer administrador
+make_admin_what	Pode confirmar e eliminar para todos
+no_admin	Xa non é administrador
+no_admin_what	Segue na familia
+remove	Quitar da familia
+remove_what	Xa non recibe nada novo
+remove_ask	Quitar a %1$s?
+remove_why	%1$s conserva as fotos xa recibidas pero non recibe nada novo.
+remove_yes	Quitar
+cancel	Cancelar
+no_lock	O teu teléfono non ten bloqueo de pantalla
+no_lock_why	Sen el, calquera que colla o teu teléfono pode meter xente na familia.
+set_lock	Configurar un bloqueo
+app_line	As túas fotos, só nos vosos dispositivos.
+found	Crear unha familia
+join	Unirse
+preparing	Preparando · %1$d de %2$d MB
+no_internet	Sen internet
+no_internet_why	A preparación precisa internet unha vez. Despois continúa soa.
+volla_ask	Conectar con Volla Cloud?
+volla_why	Xa está en marcha neste teléfono. Así afórrase espazo e batería.
+volla_yes	Conectar
+volla_no	Sen Volla Cloud
+your_name	O teu nome
+your_family	Nome da familia ou grupo
+name_face	Nome e imaxe
+choose_face	Escolle unha foto túa
+remove_face	Quitar a imaxe
+face_unreadable	Non se pode ler esta imaxe.
+name_hint	Así te verán os demais, por exemplo Mamá ou Lina.
+scan_hint	Mantén o código da outra persoa dentro do marco.
+scan_wrong	Iso non é un convite de Leporello.
+camera_why	Para escanear o código, a aplicación precisa a cámara.
+camera_allow	Permitir a cámara
+invitation_from	Convite de %1$s
+pictures_label	Imaxes
+needs	O álbum precisa
+free	Libre neste teléfono
+soon	Xa case está
+coming	As imaxes van chegando pouco a pouco, máis rápido con wifi.
+too_little	Faltan %1$s. Ata que haxa sitio, os novos orixinais agardan.
+be_there	Apúntome
+almost	Xa case está
+almost_why	Un administrador de «%1$s» aínda ten que confirmarte. Podes pechar a aplicación.
+spent	O convite xa non é válido
+spent_why	Xa se usou ou é demasiado antigo. Pide un novo en «%1$s».
+scan_new	Escanear un novo
+dismiss	Descartar
+select	Seleccionar
+into_album	Ao álbum
+share	Compartir
+delete	Eliminar
+delete_why	Desaparecerán para todos na familia. Isto non se pode desfacer.
+new_album	Novo álbum
+new_album_what	Viaxe ou ocasión
+album_name	Nome do álbum
+create_album	Crear álbum
+fits_date	Coincide coa data
+last_used	Último usado
+only_timeline	Só na cronoloxía
+only_timeline_what	En ningún álbum
+no_albums	Aínda non hai álbums
+no_albums_why	Engade imaxes e escolle «Novo álbum».
+fetch_ask	Recuperar «%1$s»?
+fetch_why	Precisa %1$s neste teléfono.
+fetch	Recuperar
+not_here	Non está neste teléfono · %1$s
+empty	Aínda baleiro
+write_text	Escribir un texto
+edit_text	Editar o texto
+text_changed	%1$s cambiou o teu texto
+look	Ver
+look_changes	Bótalle unha ollada aos cambios
+done	Feito
+more	Máis
+rename	Cambiar o nome
+delete_album_ask	Eliminar «%1$s» para todos?
+export	Exportar
+export_what	Para imprimir ou gardar
+drop	Quitar deste teléfono
+drop_what	Libera %1$s
+drop_ask	Quitar deste teléfono?
+drop_why	Isto libera %1$s. A familia conserva «%2$s» e podes recuperalo.
+only_admin	Só como administrador
+search	Buscar
+search_hint	Álbum, mes ou persoa
+remove_filter	Quitar o filtro
+videos	Vídeos
+people	Persoas
+years	Anos
+kind	Tipo
+nothing_found	Non se atopou nada
+p_new_comments.one	Novo comentario
+p_new_comments.other	%d comentarios novos
+new_pictures	Novidades
+settings	Configuración
+your_devices	Os teus dispositivos
+background	Recibir en segundo plano
+background_what	Tamén despois de acender o teléfono
+mobile_data	Usar datos móbiles
+mobile_data_what	Se non, só wifi en segundo plano
+storage	Almacenamento
+used_free	%1$s usados · %2$s libres
+bin	Papeleira
+notices	Notificacións
+in_android	Configurar en Android
+about	Acerca de Leporello
+version	Versión %1$s · Licenzas
+leave_yes	Saír
+storage_used	usado polo álbum neste teléfono
+storage_free	%1$s libres
+by_album	Por álbum
+loose	Sen álbum %1$d
+storage_hint	Toca para quitar un álbum deste teléfono. A familia consérvao.
+this_device	Este dispositivo
+other_device	Outro dispositivo
+since	Desde: %1$s
+add_device	Engadir dispositivo
+device_hint	Para o teu outro dispositivo. O código vale durante 10 minutos.
+sign_out_ask	Pechar a sesión neste dispositivo?
+sign_out_why	Xa non recibirá nada novo. Faino só cando chegase todo aquí.
+sign_out	Pechar sesión
+bin_empty	A papeleira está baleira.
+bin_hint	Toca para recuperar un álbum.
+bin_hint_member	Un administrador pode recuperar un álbum.
+restore_ask	Recuperar «%1$s»?
+restore_why	Todos volverán velo.
+restore	Restaurar
+about_text	As imaxes gárdanse cifradas, só nos dispositivos da túa familia. Sen conta, sen nube, sen anuncios.
+built_with	Feito con
+changes	Cambios
+by	por %1$s
+fine	Está ben
+my_text_back	Recuperar o meu texto
+book	Libro de fotos (PDF)
+book_what	Páxinas listas para imprimir
+originals	Orixinais
+originals_what	Todas as fotos e vídeos nun cartafol
+not_encrypted	Os ficheiros exportados xa non están cifrados.
+exporting	Exportando. Deixa a aplicación aberta.
+exported	Exportado
+export_failed	Non funcionou. Hai espazo abondo?
+save_pdf	Gardar o PDF
+comments_in_book	Comentarios: %1$d de %2$d
+which_comments	Que comentarios van no libro?
+comments	Comentarios
+no_comments	Aínda ningún. Escribe o primeiro.
+write_comment	Escribe un comentario
+send	Enviar
+delete_comment	Eliminar o comentario?
+today	hoxe
+yesterday	onte
+play	Reproducir
+pause	Pausa
+other_album	Outro álbum
+as_cover	Usar como portada
+cannot_show	Este teléfono non pode amosar o orixinal. Podes compartilo ou exportalo.
+empty_title	Aínda baleiro
+empty_why	Engade as primeiras imaxes ou trae a familia.
+add_pictures	Engadir imaxes
+removed_title	Xa non estás en «%1$s»
+removed_why	O que hai aquí queda. Non chega nada novo.
+added	Engadido
+almost_full	Almacenamento case cheo
+almost_full_why	As imaxes novas agardan. Quita álbums do teléfono para facer sitio.
+no_net	Sen rede
+no_net_why	As imaxes novas sairán en canto teñas conexión.
+joined	Novo na familia: %1$s
+new_device	%1$s ten un dispositivo novo
+new_device_why	Se che parece raro, pregunta.
+was_removed	%1$s quitou a %2$s
+and	%1$s e %2$s
+make_trip	Facer disto unha viaxe?
+head	Administrador principal
+takeover	Relevo solicitado
+take_over	Ser administrador principal
+take_back	Retirar a solicitude
+may_take_over	Como administrador podes pedir o cargo principal.
+head_away	%1$s leva %2$d días sen aparecer
+hand_over	Ceder o cargo principal
+hand_over_what	Segues sendo administrador
+stay_head	Paralo, quedo eu
+back_again	Volviches
+let_take_over	Deixar que %1$s tome o relevo
+notice_confirm	Convidado por %1$s. Toca para confirmar.
+notice_takeover	Pediuno %1$s. Toca para velo.
+p_pictures.one	%1$d imaxe
+p_pictures.other	%1$d imaxes
+p_on_the_way.one	%1$d imaxe en camiño
+p_on_the_way.other	%1$d imaxes en camiño
+p_away.one	Leva %1$d día sen aparecer
+p_away.other	Leva %1$d días sen aparecer
+p_move.one	Mover %1$d imaxe
+p_move.other	Mover %1$d imaxes
+p_add.one	Engadir %1$d imaxe
+p_add.other	Engadir %1$d imaxes
+p_delete_ask.one	Eliminar %1$d imaxe para todos?
+p_delete_ask.other	Eliminar %1$d imaxes para todos?
+p_delete_album_why.one	%1$d imaxe desaparece para todos. Os administradores poden recuperar o álbum durante 30 días.
+p_delete_album_why.other	%1$d imaxes desaparecen para todos. Os administradores poden recuperar o álbum durante 30 días.
+p_devices.one	%1$d dispositivo
+p_devices.other	%1$d dispositivos
+p_gone_in.one	Desaparece para sempre en %1$d día
+p_gone_in.other	Desaparece para sempre en %1$d días
+p_pages.one	%1$d páxina · A4 · día a día
+p_pages.other	%1$d páxinas · A4 · día a día
+p_adding.one	Engadindo
+p_adding.other	Engadidas %1$d de %2$d
+p_not_added.one	%1$d ficheiro non funcionou
+p_not_added.other	%1$d ficheiros non funcionaron
+p_pictures_from.one	%1$d imaxe de %2$s
+p_pictures_from.other	%1$d imaxes de %2$s
+p_takeover_why.one	%1$s será administrador principal en %2$d día se %3$s non o impide.
+p_takeover_why.other	%1$s será administrador principal en %2$d días se %3$s non o impide.
+p_back_again_why.one	%1$s pediu ser administrador principal. Se non dis que non, será en %2$d día.
+p_back_again_why.other	%1$s pediu ser administrador principal. Se non dis que non, será en %2$d días.
+p_albums.one	%1$d álbum
+p_albums.other	%1$d álbums
+further	Outra familia ou grupo
+found_further	Crear unha familia ou grupo
+found_new	Crear
+found_new_what	Coa súa propia xente e os seus álbums
+join_what	Escanear un convite
+families	As túas familias e grupos
+waits	Agardando confirmación
+not_in	Xa non estás nela
+shown_now	Á vista agora
+withdraw_ask	Retirar a solicitude?
+withdraw_why	Entón non te unirás a «%1$s».
+withdraw	Retirar
+let_in_now	Xa estás en «%1$s»
+look_there	Toca para botar unha ollada
+seen_by	Todos en «%1$s» poden ver isto.
+p_people.one	%d persoa
+p_people.other	%d persoas
+auto_update	Actualizar automaticamente
+auto_update_what	As versións novas chegan por wifi
+new_version	Nova versión %1$s
+update_now	Toca para actualizar
+update_allow	Android pide permiso unha vez
+updating	Actualizando
+update_failed	A actualización non funcionou
+try_again	Toca para tentalo de novo
+syncs_with	Sincronizando con %1$s
+sync	Sincronizar
+pictures_of	%1$d de %2$d imaxes
+arrived_at	Chegou a %1$d de %2$d
+has_it	Xa o ten
+not_yet	En camiño
+reply	Responder
+edit_comment	Editar
+edited	editado
+reply_to	Responder a %1$s
+react	Reaccionar con %1$s
+to_gallery	Gardar na galería
+in_gallery	Gardado na galería
+saving	%1$d de %2$d á galería
+p_not_in_gallery.one	Hai unha imaxe que aínda non chegou enteira
+p_not_in_gallery.other	%d imaxes aínda non chegaron enteiras
+arriving	Están chegando imaxes
+leave	Saír de «%1$s»
+leave_ask	Saír de «%1$s»?
+leave_why	A familia desaparece de aquí ao momento. As túas imaxes quedan cos demais.
+delete_all	Eliminar para todos
+delete_all_what	Todos teñen 30 días para gardar imaxes
+delete_all_ask	Eliminar «%1$s» para todos?
+delete_all_why	A familia desaparece de aquí ao momento. Nos teléfonos dos demais, todos os álbums e imaxes eliminaranse en 30 días. Ata entón podes desfacelo.
+delete_only	Eliminar «%1$s»
+delete_only_ask	Eliminar «%1$s»?
+leave_alone	Estás só nesta familia. Todos os seus álbums e imaxes perderanse para sempre.
+delete_here	Eliminar deste teléfono
+delete_here_ask	Eliminar «%1$s» deste teléfono?
+delete_here_why	Xa non estás nesta familia. O que hai aquí perderase para sempre. Os demais consérvano todo.
+delete_yes	Eliminar
+heir	Quen será o administrador principal?
+heir_why	Ata agora es ti. Alguén ten que levar «%1$s» adiante.
+leave_heir	%1$s pasa a ser administrador principal.
+leaving	Saíndo
+leaving_why	Continúa en segundo plano ata que os demais o saiban e teñan todas as imaxes. Despois, todo o de aquí elimínase só.
+ending	Eliminándose
+delete_now	Eliminar de aquí xa
+stay	Quedar na familia
+rename_family	Cambiar o nome da familia
+has_left	%1$s saíu da familia
+ends_title	«%1$s» vaise eliminar
+ends_soon	Garda o que queiras conservar.
+p_leave_only.one	De momento, %d imaxe está só neste teléfono. Aínda se envía aos demais en segundo plano.
+p_leave_only.other	De momento, %d imaxes están só neste teléfono. Aínda se envían aos demais en segundo plano.
+p_ends_in.one	Desaparece para todos en %d día.
+p_ends_in.other	Desaparece para todos en %d días.
+p_now_loses.one	Perderíase %d imaxe, porque aínda non a ten ninguén máis.
+p_now_loses.other	Perderíanse %d imaxes, porque aínda non as ten ninguén máis.
+support	Apoiar Leporello
+support_what	Un pequeno donativo
+support_why	Leporello é gratuíto, sen anuncios e sen vender datos. Un pequeno donativo axuda a que siga adiante.
+copy	Copiar
+copied	Copiado
+as_text	Compartir como texto
+brightness	Brillo
+own_in	Engadir «%1$s»?
+own_in_why	Será teu e verao todo. Confirma só se estás engadindo un dispositivo ti mesmo agora.
+almost_own	Confirma este dispositivo no teu outro. Podes pechar a aplicación.
+g_f54abc	Código do convite
+g_491957	A cámara non funciona agora mesmo. Abre mellor unha imaxe do código.
+g_6b38ed	Pon o código do teléfono diante da cámara. Se só ves unha mancha brillante, atenúao co control que ten debaixo.
+g_308e60	Escanear o código
+g_4dacae	Leporello xa está en marcha sen xanela.
+g_fdf8a1	O orixinal aínda non chegou enteiro.
+g_a3eae5	Este formato non se pode ler aquí.
+g_71e27a	%-d de %B de %Y
+g_df99e8	Aínda baleiro
+g_fcb48f	Arrastra aquí imaxes ou vídeos ou ábreos co botón de máis.
+g_4cadb0	Non hai resultados
+g_c4b86f	Busca un álbum, un mes ou unha persoa.
+g_3a54aa	%A, %-d de %B de %Y
+g_d534be	Vídeo
+g_d84eeb	Foto
+g_c550bf	Texto para o álbum
+g_13e71f	Escribir texto
+g_ce27a4	Aínda non hai comentarios
+g_b9509b	Escribe un comentario
+g_f6f468	Enviar
+g_ee0eaa	Non se pode amosar aquí
+g_4b5cfc	O orixinal está aquí e pódese gardar.
+g_ad260c	Imaxe anterior
+g_d885cc	Imaxe seguinte
+g_61a1e4	Gardar o orixinal
+g_355f79	Comentarios
+g_7fd909	Orixinal gardado
+g_efb503	Aínda non hai álbums
+g_2cea27	imaxe
+g_752f50	imaxes
+g_9cb87b	Engadir imaxes a este álbum
+g_243092	Novo álbum
+g_475949	Crear
+g_dcd1d5	Nome
+g_94c70a	As túas fotos, só nos vosos dispositivos.
+g_1c2686	Eliminar para todos
+g_1fd9ae	Convidar
+g_e4bb9f	Crear
+g_fd30fe	Unirse
+g_f1c553	Cambiar o nome da familia
+g_b14bf1	Queren unirse
+g_e6b752	O teu novo dispositivo?
+g_340ad7	Convidado por {}
+g_55cc67	Administrador principal
+g_0ad460	Intercambiando imaxes
+g_baf223	Ten todo
+g_d0bde7	Falta 1 imaxe
+g_1456c4	Faltan {} imaxes
+g_bb0347	ti
+g_0d21bd	En liña
+g_47cefe	Outra familia ou grupo
+g_ce0640	Coa súa propia xente e os seus álbums
+g_ce1211	Eliminar «{}» deste dispositivo
+g_6ce372	Eliminar «{}»
+g_15bcab	Saír de «{}»
+g_347443	Engadir «{}»?
+g_bdd482	Será teu e verao todo. Confirma só se estás engadindo un dispositivo ti mesmo agora.
+g_0d8010	Deixar entrar a {}?
+g_90ec61	Convidado por {1}. {0} poderá ver todas as fotos de «{2}».
+g_73b6e4	Máis tarde
+g_a2d285	Rexeitar
+g_9fd728	Engadir
+g_967e07	Deixar entrar
+g_19766e	Cancelar
+g_a3ec52	Eliminar «{}» deste dispositivo?
+g_0f78dc	Xa non estás nesta familia. O que hai aquí perderase para sempre. Os demais consérvano todo.
+g_e2d0a5	Eliminar
+g_ebad8b	Eliminar «{}»?
+g_4290bd	Estás só nesta familia. Todos os seus álbums e imaxes perderanse para sempre.
+g_fb1b7f	A familia desaparece de aquí ao momento. As túas imaxes quedan cos demais.
+g_9d1b6c	 De momento, 1 imaxe está só neste dispositivo. Aínda se envía aos demais en segundo plano.
+g_3c1c72	 De momento, {} imaxes están só neste dispositivo. Aínda se envían aos demais en segundo plano.
+g_3cfda5	Saír de «{}»?
+g_fc6e4a	Saír
+g_18623d	Novo administrador principal
+g_708fae	Eliminar «{}» para todos?
+g_0232a7	A familia desaparece de aquí ao momento. Nos dispositivos dos demais, todos os álbums e imaxes eliminaranse en 30 días. Ata entón podes desfacelo.
+g_9cd26b	O teu nome
+g_52d0db	Nome e imaxe
+g_11a676	Feito
+g_19f6e7	Nome da familia ou grupo
+g_cc036a	Xa non é administrador
+g_0da0b3	Ceder o cargo principal a {}?
+g_62139f	Só {} pode devolvercho. Segues sendo administrador.
+g_e54e55	Ceder
+g_9f0276	Ceder o cargo principal…
+g_f60d9e	Facer administrador
+g_9861b6	Quitar a {}?
+g_c538ca	{} conserva o que xa chegou pero non recibe nada novo.
+g_c3812f	Quitar
+g_708d25	Quitar…
+g_5af3f8	Xestionar a {}
+g_d31e23	Copiar como texto
+g_dd69a6	Escanéao con Leporello no outro dispositivo. O convite é para unha persoa, e despois confírmala ti.
+g_af4ea0	Convite
+g_a4c64c	Convite copiado
+g_870a17	Recibir as imaxes novas da familia
+g_fc70e2	Crear unha familia
+g_248911	O convite xa non é válido
+g_d5ba5f	Xa se usou ou é demasiado antigo. Pide un novo en «{}».
+g_50f2ec	Xa case está
+g_9c3452	Confirma este dispositivo no teu outro.
+g_4f90bd	Un administrador de «{}» aínda ten que confirmarte.
+g_6d0d18	Escolle unha foto túa
+g_41ce87	Quitar a imaxe
+g_7cbf9c	Non se pode ler esta imaxe.
+g_46b4bf	Escanea o código do convite, abre unha imaxe del ou pégao como texto.
+g_69cd7e	Abrir imaxe
+g_10969f	Escanear coa cámara
+g_8b561c	{} convídate a «{}».
+g_bd1b93	Nesta imaxe non hai ningún código.
+g_1227db	Un administrador aínda ten que confirmarte.
+g_a9b719	{} cambiou o teu texto
+g_eb25bd	Editar o texto
+g_71988c	Texto
+g_40c842	Cambios de {}
+g_4d2c53	Restaurar o meu texto
+g_fa6730	Vale
+g_a45446	«{0}» eliminarase para todos en {1} días. Garda o que queiras conservar.
+g_39aa38	o convite xa non é válido
+g_ce5603	agarda confirmación
+g_5f784e	eliminándose
+g_7a2ddf	saíndo
+g_19fba0	novas
+g_7fb8c3	Desaparece para todos en {} días.
+g_31b0ad	Continúa en segundo plano ata que os demais o saiban e teñan todas as imaxes. Despois, todo o de aquí elimínase só.
+g_964725	Continúa en segundo plano ata que os demais teñan todas as imaxes. Ninguén máis ten aínda {} delas, perderíanse agora.
+g_7d9eb7	Pechar
+g_51cc46	Eliminar de aquí xa
+g_4acc2d	Quedar na familia
+g_974283	Retirar a solicitude?
+g_afc7f9	Entón non te unirás a «{}».
+g_164546	Retirar
+g_05248f	{} quere unirse
+g_4909e4	{} de {} engadidas
+g_37096c	1 imaxe nova
+g_c350df	{} imaxes novas
+g_54cadb	Iniciar ao abrir a _sesión
+g_aee09a	Atallos de _teclado
+g_7827e2	_Acerca de Leporello
+g_8e6e1e	_Saír
+g_5153a5	Leporello non pode iniciarse
+g_5e3147	Fotos
+g_57bca6	Álbums
+g_bd2d67	Familia
+g_65f172	Álbum, mes ou persoa
+g_e5f307	_Novo álbum…
+g_424810	Engadir imaxes
+g_d47d7c	Máis
+g_35f989	Menú principal
+g_49c266	Buscar
+g_e23e04	Familias
+g_410763	Datos limitados: os orixinais agardan outra rede
+g_2fa9c5	Cargar igualmente
+g_6ee8f7	A partir de agora, Leporello tamén recibe imaxes despois de iniciares sesión
+g_c461db	Pantalla completa
+g_59cdaa	Atallos de teclado
+g_b3eb37	Saír

@@ -56,6 +56,8 @@ android {
     }
     // Swiss spelling has no ß.
     lint { disable += "Typos" }
+    // The languages for the settings of Android, one for each values folder.
+    androidResources { generateLocaleConfig = true }
     buildFeatures {
         compose = true
         buildConfig = true

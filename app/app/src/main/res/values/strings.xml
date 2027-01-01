@@ -156,7 +156,7 @@
     <string name="other_device">Another device</string>
     <string name="since">Since: %1$s</string>
     <string name="add_device">Add device</string>
-    <string name="device_hint">Install Leporello on your other device, tap “Join” and scan this code. Only for your own devices. The code is good for 10 minutes, then you confirm the device here.</string>
+    <string name="device_hint">For your other device. The code is valid for 10 minutes.</string>
     <string name="sign_out_ask">Sign this device out?</string>
     <string name="sign_out_why">It gets nothing new any more. Only sign it out once everything has arrived here.</string>
     <string name="sign_out">Sign out</string>

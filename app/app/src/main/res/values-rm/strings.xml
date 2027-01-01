@@ -156,7 +156,7 @@
     <string name="other_device">Auter apparat</string>
     <string name="since">Qua dapi: %1$s</string>
     <string name="add_device">Agiuntar in apparat</string>
-    <string name="device_hint">Installescha Leporello sin tes auter apparat, tutga «Sa participar» e scanna quest code. Mo per tes agens apparats. Il code vala 10 minutas, silsuenter confermas ti l’apparat qua.</string>
+    <string name="device_hint">Per tes auter apparat. Il code vala 10 minutas.</string>
     <string name="sign_out_ask">Deconnectar l\'apparat?</string>
     <string name="sign_out_why">El na survegn nagut nov pli. Deconnectescha el pir cur che tut è qua.</string>
     <string name="sign_out">Deconnectar</string>

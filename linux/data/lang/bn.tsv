@@ -1,0 +1,158 @@
+Code of the invitation	আমন্ত্রণের কোড
+The camera does not work right now. Open a picture of the code instead.	ক্যামেরা এখন কাজ করছে না। বরং কোডের একটি ছবি খুলুন।
+Hold the code on the phone in front of the camera. If you only see a bright spot, dim it with the slider below it.	ফোনের কোডটি ক্যামেরার সামনে ধরুন। শুধু একটি উজ্জ্বল দাগ দেখলে, নিচের স্লাইডার দিয়ে আলো কমান।
+Scan Code	কোড স্ক্যান করুন
+Leporello is running already without a window.	Leporello আগে থেকেই উইন্ডো ছাড়া চলছে।
+The original has not arrived completely yet.	আসল ফাইলটি এখনও পুরোপুরি আসেনি।
+This format cannot be read here.	এই ফরম্যাট এখানে পড়া যায় না।
+%-d %B %Y	%-d %B %Y
+Still Empty	এখনও খালি
+Drag pictures or videos here or open them with the plus.	ছবি বা ভিডিও এখানে টেনে আনুন, অথবা প্লাস দিয়ে খুলুন।
+No Results Found	কোনো ফলাফল নেই
+Search for an album, a month or a person.	অ্যালবাম, মাস বা মানুষ খুঁজুন।
+%A, %-d %B %Y	%A, %-d %B %Y
+Video	ভিডিও
+Photo	ফটো
+Text for the Album	অ্যালবামের লেখা
+Write Text	কিছু লিখুন
+No Comments Yet	এখনও কোনো কমেন্ট নেই
+Write a Comment	কমেন্ট লিখুন
+Send	পাঠান
+Cannot Be Shown Here	এখানে দেখানো যাচ্ছে না
+The original is here and can be saved.	আসল ফাইলটি এখানে আছে, সেভ করা যাবে।
+Previous Picture	আগের ছবি
+Next Picture	পরের ছবি
+Save Original	আসল ফাইল সেভ করুন
+Comments	কমেন্ট
+Original saved	আসল ফাইল সেভ হয়েছে
+No Albums Yet	এখনও কোনো অ্যালবাম নেই
+picture	ছবি
+pictures	ছবি
+Add Pictures to This Album	এই অ্যালবামে ছবি যোগ করুন
+New Album	নতুন অ্যালবাম
+Create	তৈরি করুন
+Name	নাম
+Your photos, only on your devices.	আপনার ফটো, শুধু আপনাদের ডিভাইসে।
+Delete for Everybody	সবার জন্য মুছুন
+Invite	আমন্ত্রণ করুন
+Start	শুরু করুন
+Join	যোগ দিন
+Rename Family	পরিবারের নাম বদলান
+Want to Join	যোগ দিতে চান
+Your new device?	আপনার নতুন ডিভাইস?
+Invited by {}	আমন্ত্রণ করেছেন {}
+Head Admin	প্রধান অ্যাডমিন
+Exchanging pictures	ছবি আদান-প্রদান হচ্ছে
+Has everything	সব কিছু আছে
+1 picture to go	আর ১টি ছবি বাকি
+{} pictures to go	আর {}টি ছবি বাকি
+you	আপনি
+Online	অনলাইন
+Further Family or Group	আরেকটি পরিবার বা দল
+With its own people and albums	নিজস্ব সদস্য ও অ্যালবাম সহ
+Delete “{}” from This Device	এই ডিভাইস থেকে “{}” মুছুন
+Delete “{}”	“{}” মুছুন
+Leave “{}”	“{}” ছেড়ে যান
+Add “{}”?	“{}”-কে যোগ করবেন?
+It will belong to you and see everything. Confirm only if you are adding a device yourself right now.	এটি আপনার হয়ে যাবে এবং সব কিছু দেখতে পাবে। এই মুহূর্তে আপনি নিজে কোনো ডিভাইস যোগ করলে তবেই নিশ্চিত করুন।
+Let {} In?	{}-কে আসতে দেবেন?
+Invited by {1}. {0} will then see all photos of “{2}”.	আমন্ত্রণ করেছেন {1}। {0} তখন “{2}”-এর সব ফটো দেখতে পাবেন।
+Later	পরে
+Decline	প্রত্যাখ্যান করুন
+Add	যোগ করুন
+Let In	আসতে দিন
+Cancel	বাতিল করুন
+Delete “{}” from This Device?	এই ডিভাইস থেকে “{}” মুছবেন?
+You are no longer in this family. What is here will be gone for good. The others keep everything.	আপনি আর এই পরিবারে নেই। এখানে যা আছে তা চিরতরে মুছে যাবে। অন্যদের কাছে সব থাকবে।
+Delete	মুছুন
+Delete “{}”?	“{}” মুছবেন?
+You are alone in this family. All albums and pictures in it will be gone for good.	এই পরিবারে আপনি একা। এর সব অ্যালবাম ও ছবি চিরতরে মুছে যাবে।
+The family disappears from here at once. Your pictures stay with the others.	পরিবারটি এখান থেকে সঙ্গে সঙ্গে চলে যাবে। আপনার ছবি অন্যদের কাছে থেকে যাবে।
+ 1 picture is only on this device so far. It still goes to the others in the background.	১টি ছবি এখনও শুধু এই ডিভাইসে আছে। এটি ব্যাকগ্রাউন্ডে অন্যদের কাছে যাবে।
+ {} pictures are only on this device so far. They still go to the others in the background.	{}টি ছবি এখনও শুধু এই ডিভাইসে আছে। এগুলো ব্যাকগ্রাউন্ডে অন্যদের কাছে যাবে।
+Leave “{}”?	“{}” ছেড়ে যাবেন?
+Leave	ছেড়ে যান
+New Head Admin	নতুন প্রধান অ্যাডমিন
+Delete “{}” for Everybody?	সবার জন্য “{}” মুছবেন?
+The family disappears from here at once. On the devices of the others, all albums and pictures are deleted in 30 days. You can take it back until then.	পরিবারটি এখান থেকে সঙ্গে সঙ্গে চলে যাবে। অন্যদের ডিভাইসে সব অ্যালবাম ও ছবি ৩০ দিন পরে মুছে যাবে। ততদিন আপনি এটি ফিরিয়ে নিতে পারবেন।
+Your Name	আপনার নাম
+Name and Picture	নাম ও ছবি
+Done	হয়ে গেছে
+Name of the Family or Group	পরিবার বা দলের নাম
+No Longer Admin	আর অ্যাডমিন নয়
+Hand the Head Role to {}?	{}-কে প্রধানের দায়িত্ব দেবেন?
+Only {} can give it back to you. You stay an admin.	শুধু {} এটি আপনাকে ফিরিয়ে দিতে পারবেন। আপনি অ্যাডমিন থাকবেন।
+Hand Over	দায়িত্ব দিন
+Hand Over Head Role…	প্রধানের দায়িত্ব দিন…
+Make Admin	অ্যাডমিন করুন
+Remove {}?	{}-কে সরাবেন?
+{} keeps what has arrived already but gets nothing new.	{} আগে পৌঁছানো সব কিছু রাখবেন, কিন্তু নতুন কিছু পাবেন না।
+Remove	সরান
+Remove…	সরান…
+Manage {}	{} পরিচালনা করুন
+Copy as Text	টেক্সট হিসেবে কপি করুন
+Scan it with Leporello on the other device. The invitation is for one person, and you confirm them afterwards.	অন্য ডিভাইসে Leporello দিয়ে স্ক্যান করুন। আমন্ত্রণটি একজনের জন্য, আর পরে আপনি তাঁকে নিশ্চিত করবেন।
+Invitation	আমন্ত্রণ
+Invitation copied	আমন্ত্রণ কপি হয়েছে
+Receive new pictures of the family	পরিবারের নতুন ছবি রিসিভ করুন
+Start a Family	পরিবার শুরু করুন
+Invitation No Longer Valid	আমন্ত্রণটি আর বৈধ নয়
+It was already used or is too old. Ask in “{}” for a new one.	এটি আগেই ব্যবহার হয়ে গেছে বা অনেক পুরোনো। “{}”-এ নতুন একটি চেয়ে নিন।
+Almost There	প্রায় হয়ে এসেছে
+Confirm this device on your other one.	আপনার অন্য ডিভাইসে এটি নিশ্চিত করুন।
+An admin of “{}” still has to confirm you.	“{}”-এর একজন অ্যাডমিনকে এখনও আপনাকে নিশ্চিত করতে হবে।
+Choose a Picture of Yourself	নিজের একটি ছবি বেছে নিন
+Remove Picture	ছবি সরান
+This picture cannot be read.	এই ছবিটি পড়া যাচ্ছে না।
+Scan the code of the invitation, open a picture of it or paste it as text.	আমন্ত্রণের কোড স্ক্যান করুন, তার একটি ছবি খুলুন বা টেক্সট হিসেবে পেস্ট করুন।
+Open Picture	ছবি খুলুন
+Scan with the Camera	ক্যামেরা দিয়ে স্ক্যান করুন
+{} invites you to “{}”.	{} আপনাকে “{}”-এ আমন্ত্রণ করেছেন।
+There is no code in this picture.	এই ছবিতে কোনো কোড নেই।
+An admin still has to confirm you.	একজন অ্যাডমিনকে এখনও আপনাকে নিশ্চিত করতে হবে।
+{} changed your text	{} আপনার লেখা বদলেছেন
+Edit Text	লেখা এডিট করুন
+Text	লেখা
+Changes by {}	{}-এর করা পরিবর্তন
+Restore My Text	আমার লেখা ফিরিয়ে আনুন
+Fine	ঠিক আছে
+“{0}” will be deleted for everybody in {1} days. Save what you want to keep.	“{0}” {1} দিন পরে সবার জন্য মুছে যাবে। যা রাখতে চান সেভ করে নিন।
+invitation no longer valid	আমন্ত্রণটি আর বৈধ নয়
+waits for confirmation	নিশ্চিত হওয়ার অপেক্ষায়
+being deleted	মোছা হচ্ছে
+being left	ছেড়ে যাওয়া হচ্ছে
+news	নতুন খবর
+Gone for everybody in {} days.	{} দিন পরে সবার কাছ থেকে মুছে যাবে।
+It goes on in the background until the others know and have all pictures. Then everything here deletes itself.	অন্যরা জানা ও সব ছবি পাওয়া পর্যন্ত এটি ব্যাকগ্রাউন্ডে চলবে। তারপর এখানকার সব কিছু নিজে থেকে মুছে যাবে।
+It goes on in the background until the others have all pictures. Nobody else has {} of them yet, they would be lost now.	অন্যরা সব ছবি পাওয়া পর্যন্ত এটি ব্যাকগ্রাউন্ডে চলবে। এর মধ্যে {}টি ছবি আর কারও কাছে এখনও নেই, এখন মুছলে সেগুলো হারিয়ে যাবে।
+Close	বন্ধ করুন
+Delete from Here Now	এখনই এখান থেকে মুছুন
+Keep the Family	পরিবারটি রাখুন
+Withdraw the Request?	অনুরোধ তুলে নেবেন?
+You will then not join “{}”.	তাহলে আপনি “{}”-এ যোগ দেবেন না।
+Withdraw	তুলে নিন
+{} wants to join	{} যোগ দিতে চান
+{} of {} added	{}/{} যোগ হয়েছে
+1 new picture	১টি নতুন ছবি
+{} new pictures	{}টি নতুন ছবি
+Start at _Login	লগ-ইন করলে চালু হোক (_L)
+_Keyboard Shortcuts	কীবোর্ড শর্টকাট (_K)
+_About Leporello	Leporello সম্পর্কে (_A)
+_Quit	বন্ধ করুন (_Q)
+Leporello Cannot Start	Leporello চালু হতে পারছে না
+Photos	ফটো
+Albums	অ্যালবাম
+Family	পরিবার
+Album, month or person	অ্যালবাম, মাস বা মানুষ
+_New Album…	নতুন অ্যালবাম… (_N)
+Add Pictures	ছবি যোগ করুন
+More	আরও
+Main Menu	প্রধান মেনু
+Search	খুঁজুন
+Families	পরিবার
+Limited data: originals wait for another network	সীমিত ডেটা: আসল ফাইল অন্য নেটওয়ার্কের অপেক্ষায়
+Load Anyway	তবুও লোড করুন
+From now on, Leporello also receives pictures after you log in	এখন থেকে আপনি লগ-ইন করার পরেও Leporello ছবি রিসিভ করবে
+Fullscreen	ফুলস্ক্রিন
+Keyboard Shortcuts	কীবোর্ড শর্টকাট
+Quit	বন্ধ করুন

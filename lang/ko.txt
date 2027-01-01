@@ -1,0 +1,474 @@
+photos	사진
+albums	앨범
+family	가족
+trip	여행
+trip_end	%1$s 끝
+open	펼치기
+close	접기
+photo_on	사진, %1$s
+video_on	동영상, %1$s
+range	%1$s~%2$s
+back	뒤로
+info	정보
+loading	원본 불러오는 중
+taken	촬영 날짜
+added_by	추가한 사람
+album	앨범
+no_album	없음
+size	크기
+invite	초대
+invitation	초대
+scan	다른 휴대전화로 스캔하세요.
+then_you	그다음 내가 확인해요.
+then_admin	그다음 관리자가 확인해요.
+qr	초대 QR 코드
+wants_in	%1$s님이 참여하고 싶어 해요
+invited_by	%1$s님의 초대
+sees_all	그러면 %1$s님이 가족의 모든 사진을 볼 수 있어요.
+admin_decides	아직 관리자가 %1$s님을 확인해야 해요.
+let_in	%1$s님 확인
+confirm	확인
+decline	거절
+you	%1$s(나)
+admin	관리자
+founded	가족을 만든 사람
+complete	모두 받았어요
+just_joined	새 가족
+make_admin	관리자로 지정
+make_admin_what	모두를 위해 확인하고 삭제할 수 있어요
+no_admin	관리자 해제
+no_admin_what	가족에는 남아요
+remove	가족에서 내보내기
+remove_what	더 이상 새 항목을 받지 않아요
+remove_ask	%1$s님을 내보낼까요?
+remove_why	%1$s님이 이미 받은 사진은 남지만 새 항목은 받지 않아요.
+remove_yes	내보내기
+cancel	취소
+no_lock	휴대전화에 화면 잠금이 없어요
+no_lock_why	잠금이 없으면 휴대전화를 든 누구나 다른 사람을 가족에 들일 수 있어요.
+set_lock	잠금 설정
+app_line	내 사진은 내 기기에만.
+found	가족 만들기
+join	참여
+preparing	설정 중 · %1$d/%2$d MB
+no_internet	인터넷 없음
+no_internet_why	설정할 때 한 번만 인터넷이 필요해요. 그다음에는 알아서 계속돼요.
+volla_ask	Volla Cloud에 연결할까요?
+volla_why	이 휴대전화에서 이미 실행 중이에요. 저장공간과 배터리를 아낄 수 있어요.
+volla_yes	연결
+volla_no	Volla Cloud 없이
+your_name	내 이름
+your_family	가족 또는 그룹 이름
+name_face	이름과 사진
+choose_face	내 사진 선택
+remove_face	사진 삭제
+face_unreadable	이 사진은 읽을 수 없어요.
+name_hint	다른 사람에게 이렇게 보여요. 예: 엄마, 리나
+scan_hint	상대방의 코드를 틀 안에 맞추세요.
+scan_wrong	Leporello 초대가 아니에요.
+camera_why	코드를 스캔하려면 카메라가 필요해요.
+camera_allow	카메라 허용
+invitation_from	%1$s님의 초대
+pictures_label	사진
+needs	앨범에 필요한 공간
+free	이 휴대전화의 남은 공간
+soon	거의 다 됐어요
+coming	사진이 조금씩 도착해요. Wi-Fi에서 가장 빨라요.
+too_little	%1$s가 부족해요. 공간이 생길 때까지 새 원본은 기다려요.
+be_there	참여할게요
+almost	조금만 더
+almost_why	‘%1$s’의 관리자가 아직 나를 확인해야 해요. 앱을 닫아도 돼요.
+spent	더 이상 유효하지 않은 초대
+spent_why	이미 사용했거나 너무 오래됐어요. ‘%1$s’에 새 초대를 요청하세요.
+scan_new	새 초대 스캔
+dismiss	닫기
+select	선택
+into_album	앨범에 넣기
+share	공유
+delete	삭제
+delete_why	가족 모두에게서 사라져요. 되돌릴 수 없어요.
+new_album	새 앨범
+new_album_what	여행이나 행사
+album_name	앨범 이름
+create_album	앨범 만들기
+fits_date	날짜가 맞음
+last_used	최근 사용
+only_timeline	타임라인만
+only_timeline_what	어느 앨범에도 넣지 않음
+no_albums	아직 앨범이 없어요
+no_albums_why	사진을 추가하고 ‘새 앨범’을 선택하세요.
+fetch_ask	‘%1$s’ 다시 가져올까요?
+fetch_why	이 휴대전화에 %1$s가 필요해요.
+fetch	가져오기
+not_here	이 휴대전화에 없음 · %1$s
+empty	아직 비어 있어요
+write_text	글쓰기
+edit_text	글 수정
+text_changed	%1$s님이 내 글을 수정했어요
+look	보기
+look_changes	바뀐 내용을 확인해 보세요
+done	완료
+more	더보기
+rename	이름 바꾸기
+delete_album_ask	모두에게서 ‘%1$s’ 삭제할까요?
+export	내보내기
+export_what	인쇄하거나 보관하기
+drop	이 휴대전화에서 빼기
+drop_what	%1$s 확보
+drop_ask	이 휴대전화에서 뺄까요?
+drop_why	%1$s가 확보돼요. ‘%2$s’ 앨범은 가족에게 남고 다시 가져올 수 있어요.
+only_admin	관리자만
+search	검색
+search_hint	앨범, 월 또는 사람
+remove_filter	필터 해제
+videos	동영상
+people	사람
+years	연도
+kind	종류
+nothing_found	결과 없음
+p_new_comments.other	새 댓글 %d개
+new_pictures	새 소식
+settings	설정
+your_devices	내 기기
+background	백그라운드에서 받기
+background_what	휴대전화를 켠 뒤에도 받아요
+mobile_data	모바일 데이터 사용
+mobile_data_what	끄면 백그라운드에서는 Wi-Fi만 사용
+storage	저장공간
+used_free	%1$s 사용 중 · %2$s 남음
+bin	휴지통
+notices	알림
+in_android	Android에서 설정
+about	Leporello 정보
+version	버전 %1$s · 라이선스
+leave_yes	나가기
+storage_used	이 휴대전화의 앨범 사용량
+storage_free	%1$s 남음
+by_album	앨범별
+loose	앨범 없음 %1$d
+storage_hint	앨범을 탭하면 이 휴대전화에서 뺄 수 있어요. 가족에게는 남아요.
+this_device	이 기기
+other_device	다른 기기
+since	시작: %1$s
+add_device	기기 추가
+device_hint	내 다른 기기용이에요. 코드는 10분 동안 유효해요.
+sign_out_ask	이 기기를 로그아웃할까요?
+sign_out_why	더 이상 새 항목을 받지 않아요. 여기에 모두 도착한 뒤에 로그아웃하세요.
+sign_out	로그아웃
+bin_empty	휴지통이 비어 있어요.
+bin_hint	앨범을 탭하면 되돌릴 수 있어요.
+bin_hint_member	관리자가 앨범을 되돌릴 수 있어요.
+restore_ask	‘%1$s’ 복원할까요?
+restore_why	모두가 다시 볼 수 있어요.
+restore	복원
+about_text	사진은 암호화되어 가족의 기기에만 저장돼요. 계정도, 클라우드도, 광고도 없어요.
+built_with	사용한 기술
+changes	변경 사항
+by	%1$s님
+fine	좋아요
+my_text_back	내 글 되돌리기
+book	포토북(PDF)
+book_what	바로 인쇄할 수 있는 페이지
+originals	원본
+originals_what	모든 사진과 동영상을 폴더에 저장
+not_encrypted	내보낸 파일은 더 이상 암호화되지 않아요.
+exporting	내보내는 중이에요. 앱을 열어 두세요.
+exported	내보냈어요
+export_failed	실패했어요. 공간이 충분한가요?
+save_pdf	PDF 저장
+comments_in_book	댓글: %1$d/%2$d
+which_comments	어떤 댓글을 책에 넣을까요?
+comments	댓글
+no_comments	아직 없어요. 첫 댓글을 남겨 보세요.
+write_comment	댓글 쓰기
+send	보내기
+delete_comment	댓글을 삭제할까요?
+today	오늘
+yesterday	어제
+play	재생
+pause	일시중지
+other_album	다른 앨범
+as_cover	표지로 사용
+cannot_show	이 휴대전화에서는 원본을 볼 수 없어요. 공유하거나 내보낼 수 있어요.
+empty_title	아직 비어 있어요
+empty_why	첫 사진을 추가하거나 가족을 초대하세요.
+add_pictures	사진 추가
+removed_title	더 이상 ‘%1$s’에 속해 있지 않아요
+removed_why	여기 있는 것은 남아요. 새 항목은 오지 않아요.
+added	추가됨
+almost_full	저장공간이 거의 찼어요
+almost_full_why	새 사진이 기다리고 있어요. 앨범을 휴대전화에서 빼서 공간을 만드세요.
+no_net	네트워크 없음
+no_net_why	다시 연결되면 새 사진이 바로 전송돼요.
+joined	새 가족: %1$s
+new_device	%1$s님에게 새 기기가 있어요
+new_device_why	이상하다면 물어보세요.
+was_removed	%1$s님이 %2$s님을 내보냈어요
+and	%1$s, %2$s
+make_trip	여행으로 묶을까요?
+head	대표 관리자
+takeover	승계 요청이 있어요
+take_over	대표 관리자 되기
+take_back	요청 취소
+may_take_over	관리자는 대표 관리자 역할을 요청할 수 있어요.
+head_away	%1$s님이 %2$d일째 안 보여요
+hand_over	대표 관리자 넘기기
+hand_over_what	나는 관리자로 남아요
+stay_head	중단, 내가 계속할게요
+back_again	다시 오셨네요
+let_take_over	%1$s님에게 맡기기
+notice_confirm	%1$s님의 초대예요. 탭해서 확인하세요.
+notice_takeover	%1$s님이 요청했어요. 탭해서 보세요.
+p_pictures.other	사진 %1$d장
+p_on_the_way.other	사진 %1$d장 오는 중
+p_away.other	%1$d일째 안 보임
+p_move.other	사진 %1$d장 이동
+p_add.other	사진 %1$d장 추가
+p_delete_ask.other	모두에게서 사진 %1$d장을 삭제할까요?
+p_delete_album_why.other	사진 %1$d장이 모두에게서 사라져요. 관리자는 30일 동안 앨범을 복원할 수 있어요.
+p_devices.other	기기 %1$d대
+p_gone_in.other	%1$d일 후 완전히 삭제
+p_pages.other	%1$d쪽 · A4 · 날짜순
+p_adding.other	%1$d/%2$d개 추가됨
+p_not_added.other	파일 %1$d개를 추가하지 못했어요
+p_pictures_from.other	%2$s님의 사진 %1$d장
+p_takeover_why.other	%3$s님이 막지 않으면 %2$d일 후 %1$s님이 대표 관리자가 돼요.
+p_back_again_why.other	%1$s님이 대표 관리자를 요청했어요. 거절하지 않으면 %2$d일 후에 바뀌어요.
+p_albums.other	앨범 %1$d개
+further	다른 가족 또는 그룹
+found_further	가족 또는 그룹 만들기
+found_new	만들기
+found_new_what	별도의 구성원과 앨범
+join_what	초대 스캔
+families	내 가족과 그룹
+waits	확인 대기 중
+not_in	더 이상 속해 있지 않아요
+shown_now	지금 표시 중
+withdraw_ask	요청을 취소할까요?
+withdraw_why	그러면 ‘%1$s’에 참여하지 않게 돼요.
+withdraw	요청 취소
+let_in_now	이제 ‘%1$s’에 참여했어요
+look_there	탭해서 보기
+seen_by	‘%1$s’의 모두가 볼 수 있어요.
+p_people.other	%d명
+auto_update	자동 업데이트
+auto_update_what	새 버전은 Wi-Fi로 받아요
+new_version	새 버전 %1$s
+update_now	탭해서 업데이트
+update_allow	Android에서 권한을 한 번 요청해요
+updating	업데이트 중
+update_failed	업데이트하지 못했어요
+try_again	탭해서 다시 시도
+syncs_with	%1$s와(과) 동기화 중
+sync	동기화
+pictures_of	사진 %1$d/%2$d장
+arrived_at	%2$d 중 %1$d에 도착
+has_it	받았어요
+not_yet	가는 중
+reply	답글
+edit_comment	수정
+edited	수정됨
+reply_to	%1$s님에게 답글
+react	%1$s(으)로 반응하기
+to_gallery	갤러리에 저장
+in_gallery	갤러리에 저장했어요
+saving	갤러리에 저장 중 %1$d/%2$d
+p_not_in_gallery.other	사진 %d장이 아직 다 도착하지 않았어요
+arriving	사진이 도착하고 있어요
+leave	‘%1$s’ 나가기
+leave_ask	‘%1$s’에서 나갈까요?
+leave_why	이 가족은 여기에서 바로 사라져요. 내 사진은 다른 사람들에게 남아요.
+delete_all	모두에게서 삭제
+delete_all_what	모두에게 사진을 저장할 30일이 주어져요
+delete_all_ask	모두에게서 ‘%1$s’ 삭제할까요?
+delete_all_why	이 가족은 여기에서 바로 사라져요. 다른 사람들의 휴대전화에서는 30일 후 모든 앨범과 사진이 삭제돼요. 그전까지는 취소할 수 있어요.
+delete_only	‘%1$s’ 삭제
+delete_only_ask	‘%1$s’ 삭제할까요?
+leave_alone	이 가족에는 나 혼자예요. 모든 앨범과 사진이 완전히 사라져요.
+delete_here	이 휴대전화에서 삭제
+delete_here_ask	이 휴대전화에서 ‘%1$s’ 삭제할까요?
+delete_here_why	더 이상 이 가족에 속해 있지 않아요. 여기 있는 것은 완전히 사라져요. 다른 사람들은 모두 그대로 가지고 있어요.
+delete_yes	삭제
+heir	누가 대표 관리자가 될까요?
+heir_why	지금은 나예요. 누군가 ‘%1$s’의 관리를 이어가야 해요.
+leave_heir	%1$s님이 대표 관리자가 돼요.
+leaving	나가는 중
+leaving_why	다른 사람들이 알게 되고 모든 사진을 받을 때까지 백그라운드에서 계속돼요. 그 후 여기의 모든 것이 저절로 삭제돼요.
+ending	삭제 중
+delete_now	지금 여기에서 삭제
+stay	가족 유지
+rename_family	가족 이름 바꾸기
+has_left	%1$s님이 가족에서 나갔어요
+ends_title	‘%1$s’ 삭제 예정
+ends_soon	남기고 싶은 것은 저장하세요.
+p_leave_only.other	사진 %d장은 아직 이 휴대전화에만 있어요. 백그라운드에서 다른 사람들에게 계속 전송돼요.
+p_ends_in.other	%d일 후 모두에게서 삭제돼요.
+p_now_loses.other	아직 다른 누구에게도 없어서 사진 %d장이 사라지게 돼요.
+support	Leporello 후원
+support_what	작은 기부
+support_why	Leporello는 무료이며 광고도 없고 데이터를 팔지 않아요. 작은 기부가 계속 이어가는 데 도움이 돼요.
+copy	복사
+copied	복사했어요
+as_text	텍스트로 공유
+brightness	밝기
+own_in	‘%1$s’ 추가할까요?
+own_in_why	이 기기는 내 것이 되어 모든 것을 볼 수 있어요. 지금 직접 기기를 추가하는 중일 때만 확인하세요.
+almost_own	다른 내 기기에서 이 기기를 확인하세요. 앱을 닫아도 돼요.
+g_f54abc	초대 코드
+g_491957	지금은 카메라가 작동하지 않아요. 대신 코드 사진을 여세요.
+g_6b38ed	휴대전화의 코드를 카메라 앞에 두세요. 밝은 점만 보이면 아래 슬라이더로 어둡게 하세요.
+g_308e60	코드 스캔
+g_4dacae	Leporello가 이미 창 없이 실행 중이에요.
+g_fdf8a1	원본이 아직 다 도착하지 않았어요.
+g_a3eae5	이 형식은 여기에서 읽을 수 없어요.
+g_71e27a	%Y년 %-m월 %-d일
+g_df99e8	아직 비어 있어요
+g_fcb48f	사진이나 동영상을 여기로 끌어오거나 더하기 버튼으로 여세요.
+g_4cadb0	결과 없음
+g_c4b86f	앨범, 월 또는 사람을 검색하세요.
+g_3a54aa	%Y년 %-m월 %-d일 %A
+g_d534be	동영상
+g_d84eeb	사진
+g_c550bf	앨범에 넣을 글
+g_13e71f	글쓰기
+g_ce27a4	아직 댓글이 없어요
+g_b9509b	댓글 쓰기
+g_f6f468	보내기
+g_ee0eaa	여기에서는 표시할 수 없어요
+g_4b5cfc	원본이 여기에 있어 저장할 수 있어요.
+g_ad260c	이전 사진
+g_d885cc	다음 사진
+g_61a1e4	원본 저장
+g_355f79	댓글
+g_7fd909	원본을 저장했어요
+g_efb503	아직 앨범이 없어요
+g_2cea27	장의 사진
+g_752f50	장의 사진
+g_9cb87b	이 앨범에 사진 추가
+g_243092	새 앨범
+g_475949	만들기
+g_dcd1d5	이름
+g_94c70a	내 사진은 내 기기에만.
+g_1c2686	모두에게서 삭제
+g_1fd9ae	초대
+g_e4bb9f	만들기
+g_fd30fe	참여
+g_f1c553	가족 이름 바꾸기
+g_b14bf1	참여 요청
+g_e6b752	내 새 기기인가요?
+g_340ad7	{}님의 초대
+g_55cc67	대표 관리자
+g_0ad460	사진을 주고받는 중
+g_baf223	모두 받았어요
+g_d0bde7	남은 사진 1장
+g_1456c4	남은 사진 {}장
+g_bb0347	나
+g_0d21bd	온라인
+g_47cefe	다른 가족 또는 그룹
+g_ce0640	별도의 구성원과 앨범
+g_ce1211	이 기기에서 ‘{}’ 삭제
+g_6ce372	‘{}’ 삭제
+g_15bcab	‘{}’ 나가기
+g_347443	‘{}’ 추가할까요?
+g_bdd482	이 기기는 내 것이 되어 모든 것을 볼 수 있어요. 지금 직접 기기를 추가하는 중일 때만 확인하세요.
+g_0d8010	{}님을 들일까요?
+g_90ec61	{1}님의 초대예요. 그러면 {0}님이 ‘{2}’의 모든 사진을 볼 수 있어요.
+g_73b6e4	나중에
+g_a2d285	거절
+g_9fd728	추가
+g_967e07	들이기
+g_19766e	취소
+g_a3ec52	이 기기에서 ‘{}’ 삭제할까요?
+g_0f78dc	더 이상 이 가족에 속해 있지 않아요. 여기 있는 것은 완전히 사라져요. 다른 사람들은 모두 그대로 가지고 있어요.
+g_e2d0a5	삭제
+g_ebad8b	‘{}’ 삭제할까요?
+g_4290bd	이 가족에는 나 혼자예요. 모든 앨범과 사진이 완전히 사라져요.
+g_fb1b7f	이 가족은 여기에서 바로 사라져요. 내 사진은 다른 사람들에게 남아요.
+g_9d1b6c	 사진 1장은 아직 이 기기에만 있어요. 백그라운드에서 다른 사람들에게 계속 전송돼요.
+g_3c1c72	 사진 {}장은 아직 이 기기에만 있어요. 백그라운드에서 다른 사람들에게 계속 전송돼요.
+g_3cfda5	‘{}’에서 나갈까요?
+g_fc6e4a	나가기
+g_18623d	새 대표 관리자
+g_708fae	모두에게서 ‘{}’ 삭제할까요?
+g_0232a7	이 가족은 여기에서 바로 사라져요. 다른 사람들의 기기에서는 30일 후 모든 앨범과 사진이 삭제돼요. 그전까지는 취소할 수 있어요.
+g_9cd26b	내 이름
+g_52d0db	이름과 사진
+g_11a676	완료
+g_19f6e7	가족 또는 그룹 이름
+g_cc036a	관리자 해제
+g_0da0b3	{}님에게 대표 관리자를 넘길까요?
+g_62139f	{}님만 다시 돌려줄 수 있어요. 나는 관리자로 남아요.
+g_e54e55	넘기기
+g_9f0276	대표 관리자 넘기기…
+g_f60d9e	관리자로 지정
+g_9861b6	{}님을 내보낼까요?
+g_c538ca	{}님에게 이미 도착한 것은 남지만 새 항목은 받지 않아요.
+g_c3812f	내보내기
+g_708d25	내보내기…
+g_5af3f8	{} 관리
+g_d31e23	텍스트로 복사
+g_dd69a6	다른 기기의 Leporello로 스캔하세요. 초대는 한 사람용이며, 그 후에 내가 확인해요.
+g_af4ea0	초대
+g_a4c64c	초대를 복사했어요
+g_870a17	가족의 새 사진 받기
+g_fc70e2	가족 만들기
+g_248911	더 이상 유효하지 않은 초대
+g_d5ba5f	이미 사용했거나 너무 오래됐어요. ‘{}’에 새 초대를 요청하세요.
+g_50f2ec	조금만 더
+g_9c3452	다른 내 기기에서 이 기기를 확인하세요.
+g_4f90bd	‘{}’의 관리자가 아직 나를 확인해야 해요.
+g_6d0d18	내 사진 선택
+g_41ce87	사진 삭제
+g_7cbf9c	이 사진은 읽을 수 없어요.
+g_46b4bf	초대 코드를 스캔하거나, 코드 사진을 열거나, 텍스트로 붙여넣으세요.
+g_69cd7e	사진 열기
+g_10969f	카메라로 스캔
+g_8b561c	{}님이 ‘{}’에 초대했어요.
+g_bd1b93	이 사진에는 코드가 없어요.
+g_1227db	아직 관리자가 나를 확인해야 해요.
+g_a9b719	{}님이 내 글을 수정했어요
+g_eb25bd	글 수정
+g_71988c	글
+g_40c842	{}님의 변경 사항
+g_4d2c53	내 글 되돌리기
+g_fa6730	좋아요
+g_a45446	‘{0}’은(는) {1}일 후 모두에게서 삭제돼요. 남기고 싶은 것은 저장하세요.
+g_39aa38	더 이상 유효하지 않은 초대
+g_ce5603	확인 대기 중
+g_5f784e	삭제 중
+g_7a2ddf	나가는 중
+g_19fba0	새 소식
+g_7fb8c3	{}일 후 모두에게서 삭제돼요.
+g_31b0ad	다른 사람들이 알게 되고 모든 사진을 받을 때까지 백그라운드에서 계속돼요. 그 후 여기의 모든 것이 저절로 삭제돼요.
+g_964725	다른 사람들이 모든 사진을 받을 때까지 백그라운드에서 계속돼요. 그중 {}장은 아직 다른 누구에게도 없어서 지금 삭제하면 사라져요.
+g_7d9eb7	닫기
+g_51cc46	지금 여기에서 삭제
+g_4acc2d	가족 유지
+g_974283	요청을 취소할까요?
+g_afc7f9	그러면 ‘{}’에 참여하지 않게 돼요.
+g_164546	요청 취소
+g_05248f	{}님이 참여하고 싶어 해요
+g_4909e4	{}/{}개 추가됨
+g_37096c	새 사진 1장
+g_c350df	새 사진 {}장
+g_54cadb	로그인할 때 시작(_L)
+g_aee09a	키보드 단축키(_K)
+g_7827e2	Leporello 정보(_A)
+g_8e6e1e	끝내기(_Q)
+g_5153a5	Leporello를 시작할 수 없어요
+g_5e3147	사진
+g_57bca6	앨범
+g_bd2d67	가족
+g_65f172	앨범, 월 또는 사람
+g_e5f307	새 앨범(_N)…
+g_424810	사진 추가
+g_d47d7c	더보기
+g_35f989	기본 메뉴
+g_49c266	검색
+g_e23e04	가족
+g_410763	데이터 제한: 원본은 다른 네트워크를 기다려요
+g_2fa9c5	그래도 불러오기
+g_6ee8f7	이제 로그인한 뒤에도 Leporello가 사진을 받아요
+g_c461db	전체 화면
+g_59cdaa	키보드 단축키
+g_b3eb37	끝내기

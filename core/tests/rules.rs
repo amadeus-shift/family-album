@@ -422,3 +422,15 @@ fn everybody_has_only_their_own_face() {
     log.fact(PAPA, 40, Fact::Face { picture: vec![] });
     assert_eq!(face(&log.see(100), PAPA), None);
 }
+
+#[test]
+fn who_never_got_the_key_makes_a_new_one() {
+    let mut log = Log::three();
+    log.fact(MAMA, 30, Fact::RemoveDevice { device: MAMA, keys: rekey(9, &[]) });
+    log.fact(LINA, 31, Fact::NewKey(rekey(8, &[MAMA, PAPA, LINA])));
+    assert_eq!(log.see(100).key, FIRST, "nobody needs one");
+    log.fact(MAMA, 40, Fact::Remove { person: PAPA, keys: rekey(1, &[MAMA]) });
+    assert_eq!(log.see(100).lacking(), vec![(LINA, [1; 8])]);
+    log.fact(LINA, 50, Fact::NewKey(rekey(2, &[MAMA, LINA])));
+    assert_eq!(log.see(100).key, [2; 8]);
+}

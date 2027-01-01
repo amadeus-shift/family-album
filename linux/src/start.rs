@@ -86,6 +86,7 @@ impl Portrait {
         let button = |icon: &str, tip: String, at: gtk::Align| {
             let button = gtk::Button::builder().icon_name(icon).tooltip_text(tip).halign(gtk::Align::End).valign(at).build();
             button.add_css_class("circular");
+            button.add_css_class("portrait");
             button
         };
         let choose = button("document-edit-symbolic", tr("Bild von dir wählen", "Choose a Picture of Yourself"), gtk::Align::End);

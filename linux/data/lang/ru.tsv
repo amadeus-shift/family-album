@@ -1,0 +1,158 @@
+Code of the invitation	Код приглашения
+The camera does not work right now. Open a picture of the code instead.	Камера сейчас не работает. Откройте вместо этого изображение кода.
+Hold the code on the phone in front of the camera. If you only see a bright spot, dim it with the slider below it.	Поднесите код на телефоне к камере. Если видно только яркое пятно, приглушите его ползунком под ним.
+Scan Code	Сканировать код
+Leporello is running already without a window.	Leporello уже работает без окна.
+The original has not arrived completely yet.	Оригинал ещё не пришёл полностью.
+This format cannot be read here.	Этот формат здесь не читается.
+%-d %B %Y	%-d %B %Y
+Still Empty	Пока пусто
+Drag pictures or videos here or open them with the plus.	Перетащите сюда фото или видео либо откройте их кнопкой «плюс».
+No Results Found	Ничего не найдено
+Search for an album, a month or a person.	Ищите альбом, месяц или человека.
+%A, %-d %B %Y	%A, %-d %B %Y
+Video	Видео
+Photo	Фото
+Text for the Album	Текст для альбома
+Write Text	Написать текст
+No Comments Yet	Комментариев пока нет
+Write a Comment	Написать комментарий
+Send	Отправить
+Cannot Be Shown Here	Здесь нельзя показать
+The original is here and can be saved.	Оригинал здесь, его можно сохранить.
+Previous Picture	Предыдущий снимок
+Next Picture	Следующий снимок
+Save Original	Сохранить оригинал
+Comments	Комментарии
+Original saved	Оригинал сохранён
+No Albums Yet	Альбомов пока нет
+picture	снимок
+pictures	снимков
+Add Pictures to This Album	Добавить снимки в этот альбом
+New Album	Новый альбом
+Create	Создать
+Name	Название
+Your photos, only on your devices.	Ваши фото только на ваших устройствах.
+Delete for Everybody	Удалить для всех
+Invite	Пригласить
+Start	Создать
+Join	Присоединиться
+Rename Family	Переименовать семью
+Want to Join	Хочет присоединиться
+Your new device?	Ваше новое устройство?
+Invited by {}	Приглашение от: {}
+Head Admin	Главный админ
+Exchanging pictures	Обмен снимками
+Has everything	Всё получено
+1 picture to go	Остался 1 снимок
+{} pictures to go	Осталось снимков: {}
+you	вы
+Online	В сети
+Further Family or Group	Другая семья или группа
+With its own people and albums	Со своими людьми и альбомами
+Delete “{}” from This Device	Удалить «{}» с этого устройства
+Delete “{}”	Удалить «{}»
+Leave “{}”	Выйти из «{}»
+Add “{}”?	Добавить «{}»?
+It will belong to you and see everything. Confirm only if you are adding a device yourself right now.	Это устройство станет вашим и будет видеть всё. Подтверждайте, только если сами сейчас добавляете устройство.
+Let {} In?	Впустить {}?
+Invited by {1}. {0} will then see all photos of “{2}”.	Приглашение от: {1}. {0} сможет видеть все фото семьи «{2}».
+Later	Позже
+Decline	Отклонить
+Add	Добавить
+Let In	Впустить
+Cancel	Отмена
+Delete “{}” from This Device?	Удалить «{}» с этого устройства?
+You are no longer in this family. What is here will be gone for good. The others keep everything.	Вы больше не в этой семье. То, что здесь есть, исчезнет навсегда. У других всё останется.
+Delete	Удалить
+Delete “{}”?	Удалить «{}»?
+You are alone in this family. All albums and pictures in it will be gone for good.	В этой семье только вы. Все альбомы и снимки в ней исчезнут навсегда.
+The family disappears from here at once. Your pictures stay with the others.	Семья сразу исчезнет отсюда. Ваши снимки останутся у других.
+ 1 picture is only on this device so far. It still goes to the others in the background.	1 снимок пока только на этом устройстве. Он ещё отправится остальным в фоне.
+ {} pictures are only on this device so far. They still go to the others in the background.	Снимков пока только на этом устройстве: {}. Они ещё отправятся остальным в фоне.
+Leave “{}”?	Выйти из «{}»?
+Leave	Выйти
+New Head Admin	Новый главный админ
+Delete “{}” for Everybody?	Удалить «{}» для всех?
+The family disappears from here at once. On the devices of the others, all albums and pictures are deleted in 30 days. You can take it back until then.	Семья сразу исчезнет отсюда. На устройствах остальных все альбомы и снимки удалятся через 30 дней. До этого можно отменить.
+Your Name	Ваше имя
+Name and Picture	Имя и фото
+Done	Готово
+Name of the Family or Group	Название семьи или группы
+No Longer Admin	Снять роль админа
+Hand the Head Role to {}?	Передать роль главного: {}?
+Only {} can give it back to you. You stay an admin.	Вернуть её вам сможет только {}. Вы останетесь админом.
+Hand Over	Передать
+Hand Over Head Role…	Передать роль главного…
+Make Admin	Сделать админом
+Remove {}?	Удалить {}?
+{} keeps what has arrived already but gets nothing new.	{} сохранит уже полученное, но нового не получит.
+Remove	Удалить
+Remove…	Удалить…
+Manage {}	Управление: {}
+Copy as Text	Копировать как текст
+Scan it with Leporello on the other device. The invitation is for one person, and you confirm them afterwards.	Отсканируйте это с помощью Leporello на другом устройстве. Приглашение на одного человека, потом вы его подтверждаете.
+Invitation	Приглашение
+Invitation copied	Приглашение скопировано
+Receive new pictures of the family	Получать новые снимки семьи
+Start a Family	Создать семью
+Invitation No Longer Valid	Приглашение больше не действует
+It was already used or is too old. Ask in “{}” for a new one.	Оно уже использовано или устарело. Попросите новое в «{}».
+Almost There	Почти готово
+Confirm this device on your other one.	Подтвердите это устройство на другом.
+An admin of “{}” still has to confirm you.	Админ семьи «{}» ещё должен вас подтвердить.
+Choose a Picture of Yourself	Выберите своё фото
+Remove Picture	Убрать фото
+This picture cannot be read.	Это изображение не читается.
+Scan the code of the invitation, open a picture of it or paste it as text.	Отсканируйте код приглашения, откройте его изображение или вставьте как текст.
+Open Picture	Открыть изображение
+Scan with the Camera	Сканировать камерой
+{} invites you to “{}”.	{} приглашает вас в «{}».
+There is no code in this picture.	На этом изображении нет кода.
+An admin still has to confirm you.	Админ ещё должен вас подтвердить.
+{} changed your text	{}: правки в вашем тексте
+Edit Text	Изменить текст
+Text	Текст
+Changes by {}	Изменения от: {}
+Restore My Text	Вернуть мой текст
+Fine	Хорошо
+“{0}” will be deleted for everybody in {1} days. Save what you want to keep.	«{0}» будет удалено для всех через {1} дн. Сохраните то, что хотите оставить.
+invitation no longer valid	приглашение больше не действует
+waits for confirmation	ждёт подтверждения
+being deleted	удаляется
+being left	идёт выход
+news	новости
+Gone for everybody in {} days.	Исчезнет для всех через {} дн.
+It goes on in the background until the others know and have all pictures. Then everything here deletes itself.	Это идёт в фоне, пока остальные не узнают и не получат все снимки. Потом всё здесь удалится само.
+It goes on in the background until the others have all pictures. Nobody else has {} of them yet, they would be lost now.	Это идёт в фоне, пока остальные не получат все снимки. Снимков, которых ещё ни у кого нет: {}. Сейчас они были бы потеряны.
+Close	Закрыть
+Delete from Here Now	Удалить отсюда сейчас
+Keep the Family	Оставить семью
+Withdraw the Request?	Отозвать запрос?
+You will then not join “{}”.	Тогда вы не присоединитесь к «{}».
+Withdraw	Отозвать
+{} wants to join	{} хочет присоединиться
+{} of {} added	Добавлено {} из {}
+1 new picture	1 новый снимок
+{} new pictures	Новых снимков: {}
+Start at _Login	Запускать при _входе
+_Keyboard Shortcuts	_Комбинации клавиш
+_About Leporello	_О Leporello
+_Quit	_Выйти
+Leporello Cannot Start	Не удаётся запустить Leporello
+Photos	Фото
+Albums	Альбомы
+Family	Семья
+Album, month or person	Альбом, месяц или человек
+_New Album…	_Новый альбом…
+Add Pictures	Добавить снимки
+More	Ещё
+Main Menu	Главное меню
+Search	Поиск
+Families	Семьи
+Limited data: originals wait for another network	Лимитное подключение: оригиналы ждут другой сети
+Load Anyway	Всё равно загрузить
+From now on, Leporello also receives pictures after you log in	Теперь Leporello будет получать снимки и после входа в систему
+Fullscreen	Во весь экран
+Keyboard Shortcuts	Комбинации клавиш
+Quit	Выйти

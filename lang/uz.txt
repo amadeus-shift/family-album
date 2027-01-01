@@ -1,0 +1,496 @@
+photos	Suratlar
+albums	Albomlar
+family	Oila
+trip	Sayohat
+trip_end	Oxiri: %1$s
+open	Ochish
+close	Yopish
+photo_on	Surat, %1$s
+video_on	Video, %1$s
+range	%1$s – %2$s
+back	Orqaga
+info	Maʼlumot
+loading	Asl nusxa yuklanmoqda
+taken	Olingan
+added_by	Qoʻshgan
+album	Albom
+no_album	Yoʻq
+size	Hajmi
+invite	Taklif qilish
+invitation	Taklifnoma
+scan	Boshqa telefon bilan skanerlang.
+then_you	Keyin siz tasdiqlaysiz.
+then_admin	Keyin administrator tasdiqlaydi.
+qr	Taklifnomaning QR kodi
+wants_in	%1$s qoʻshilmoqchi
+invited_by	%1$s taklif qilgan
+sees_all	Shunda %1$s oilaning barcha suratlarini koʻradi.
+admin_decides	Administrator hali %1$s foydalanuvchisini tasdiqlashi kerak.
+let_in	%1$s — tasdiqlash
+confirm	Tasdiqlash
+decline	Rad etish
+you	%1$s (siz)
+admin	Administrator
+founded	Oilani tuzgan
+complete	Hammasi bor
+just_joined	Oilaga yangi qoʻshilgan
+make_admin	Administrator qilish
+make_admin_what	Hamma uchun tasdiqlashi va oʻchirishi mumkin
+no_admin	Endi administrator emas
+no_admin_what	Oilada qoladi
+remove	Oiladan chiqarish
+remove_what	Endi yangi hech narsa olmaydi
+remove_ask	%1$s chiqarilsinmi?
+remove_why	%1$s olingan suratlarni saqlab qoladi, lekin yangilarini olmaydi.
+remove_yes	Chiqarish
+cancel	Bekor qilish
+no_lock	Telefoningizda ekran qulfi yoʻq
+no_lock_why	Usiz telefoningizni qoʻliga olgan har kim odamlarni oilaga kirita oladi.
+set_lock	Qulf oʻrnatish
+app_line	Suratlaringiz faqat oʻz qurilmalaringizda.
+found	Oila tuzish
+join	Qoʻshilish
+preparing	Tayyorlanmoqda · %1$d / %2$d MB
+no_internet	Internet yoʻq
+no_internet_why	Sozlash uchun bir marta internet kerak. Keyin hammasi oʻzi davom etadi.
+volla_ask	Volla Cloud’ga ulanilsinmi?
+volla_why	U bu telefonda allaqachon ishlayapti. Bu xotira va batareyani tejaydi.
+volla_yes	Ulanish
+volla_no	Volla Cloud’siz
+your_name	Ismingiz
+your_family	Oila yoki guruh nomi
+name_face	Ism va rasm
+choose_face	Oʻz rasmingizni tanlang
+remove_face	Rasmni olib tashlash
+face_unreadable	Bu rasmni oʻqib boʻlmaydi.
+name_hint	Boshqalar sizni shunday koʻradi, masalan: Oyi yoki Lola.
+scan_hint	Boshqa odamning kodini ramka ichida tuting.
+scan_wrong	Bu Leporello taklifnomasi emas.
+camera_why	Kodni skanerlash uchun ilovaga kamera kerak.
+camera_allow	Kameraga ruxsat berish
+invitation_from	%1$s taklif qilmoqda
+pictures_label	Rasmlar
+needs	Albomga kerak
+free	Bu telefondagi boʻsh joy
+soon	Oz qoldi
+coming	Rasmlar asta-sekin keladi, eng tezi Wi-Fi orqali.
+too_little	%1$s yetishmayapti. Joy boʻshaguncha yangi asl nusxalar kutadi.
+be_there	Men ham bor
+almost	Oz qoldi
+almost_why	“%1$s” administratori sizni hali tasdiqlashi kerak. Ilovani yopishingiz mumkin.
+spent	Taklifnoma endi yaroqsiz
+spent_why	U ishlatilgan yoki juda eski. “%1$s” ichidan yangisini soʻrang.
+scan_new	Yangisini skanerlash
+dismiss	Yashirish
+select	Tanlash
+into_album	Albomga
+share	Ulashish
+delete	Oʻchirish
+delete_why	Ular oiladagi hamma uchun yoʻqoladi. Buni qaytarib boʻlmaydi.
+new_album	Yangi albom
+new_album_what	Sayohat yoki voqea
+album_name	Albom nomi
+create_album	Albom yaratish
+fits_date	Sanaga mos
+last_used	Oxirgi ishlatilgan
+only_timeline	Faqat vaqt tasmasida
+only_timeline_what	Hech qaysi albomda emas
+no_albums	Hozircha albom yoʻq
+no_albums_why	Rasm qoʻshing va “Yangi albom”ni tanlang.
+fetch_ask	“%1$s” qaytarilsinmi?
+fetch_why	Buning uchun telefonda %1$s kerak.
+fetch	Yuklab olish
+not_here	Bu telefonda yoʻq · %1$s
+empty	Hozircha boʻsh
+write_text	Matn yozish
+edit_text	Matnni tahrirlash
+text_changed	%1$s matningizni oʻzgartirdi
+look	Koʻrish
+look_changes	Oʻzgarishlarni koʻrib chiqing
+done	Tayyor
+more	Yana
+rename	Nomini oʻzgartirish
+delete_album_ask	“%1$s” hamma uchun oʻchirilsinmi?
+export	Eksport qilish
+export_what	Chop etish yoki saqlash uchun
+drop	Bu telefondan olib tashlash
+drop_what	%1$s boʻshatadi
+drop_ask	Bu telefondan olib tashlansinmi?
+drop_why	Bu %1$s joy boʻshatadi. “%2$s” oilada qoladi va uni qaytarib olishingiz mumkin.
+only_admin	Faqat administrator uchun
+search	Qidirish
+search_hint	Albom, oy yoki odam
+remove_filter	Filtrni olib tashlash
+videos	Videolar
+people	Odamlar
+years	Yillar
+kind	Turi
+nothing_found	Hech narsa topilmadi
+p_new_comments.one	Yangi izoh
+p_new_comments.other	%d ta yangi izoh
+new_pictures	Yangiliklar
+settings	Sozlamalar
+your_devices	Qurilmalaringiz
+background	Fonda qabul qilish
+background_what	Telefon yoqilgandan keyin ham
+mobile_data	Mobil internetdan foydalanish
+mobile_data_what	Aks holda fonda faqat Wi-Fi orqali
+storage	Xotira
+used_free	%1$s band · %2$s boʻsh
+bin	Savatcha
+notices	Bildirishnomalar
+in_android	Android’da sozlash
+about	Leporello haqida
+version	%1$s versiyasi · Litsenziyalar
+leave_yes	Chiqish
+storage_used	albom bu telefonda egallagan joy
+storage_free	%1$s boʻsh
+by_album	Albomlar boʻyicha
+loose	Albomsiz %1$d
+storage_hint	Albomni telefondan olib tashlash uchun bosing. U oilada qoladi.
+this_device	Shu qurilma
+other_device	Boshqa qurilma
+since	Qoʻshilgan sana: %1$s
+add_device	Qurilma qoʻshish
+device_hint	Boshqa qurilmangiz uchun. Kod 10 daqiqa amal qiladi.
+sign_out_ask	Bu qurilma uzilsinmi?
+sign_out_why	U endi yangi hech narsa olmaydi. Hammasi bu yerga yetib kelgandan keyingina uzing.
+sign_out	Uzish
+bin_empty	Savatcha boʻsh.
+bin_hint	Albomni qaytarish uchun bosing.
+bin_hint_member	Albomni administrator qaytarishi mumkin.
+restore_ask	“%1$s” tiklansinmi?
+restore_why	Uni hamma yana koʻradi.
+restore	Tiklash
+about_text	Rasmlar shifrlangan holda faqat oilangiz qurilmalarida saqlanadi. Hisob ham, bulut ham, reklama ham yoʻq.
+built_with	Nimalar yordamida yaratilgan
+changes	Oʻzgarishlar
+by	muallif: %1$s
+fine	Yaxshi
+my_text_back	Matnimni qaytarish
+book	Fotokitob (PDF)
+book_what	Chop etishga tayyor sahifalar
+originals	Asl nusxalar
+originals_what	Barcha surat va videolar bitta jildda
+not_encrypted	Eksport qilingan fayllar endi shifrlanmagan.
+exporting	Eksport qilinmoqda. Ilovani yopmang.
+exported	Eksport qilindi
+export_failed	Amalga oshmadi. Joy yetarlimi?
+save_pdf	PDF saqlash
+comments_in_book	Izohlar: %1$d / %2$d
+which_comments	Kitobga qaysi izohlar kirsin?
+comments	Izohlar
+no_comments	Hozircha yoʻq. Birinchi boʻlib yozing.
+write_comment	Izoh yozish
+send	Yuborish
+delete_comment	Izoh oʻchirilsinmi?
+today	bugun
+yesterday	kecha
+play	Ijro etish
+pause	Pauza
+other_album	Boshqa albom
+as_cover	Muqova qilish
+cannot_show	Bu telefon asl nusxani koʻrsata olmaydi. Uni ulashishingiz yoki eksport qilishingiz mumkin.
+empty_title	Hozircha boʻsh
+empty_why	Birinchi rasmlarni qoʻshing yoki oilani taklif qiling.
+add_pictures	Rasm qoʻshish
+removed_title	Siz endi “%1$s” ichida emassiz
+removed_why	Bu yerda borlari qoladi. Yangi hech narsa kelmaydi.
+added	Qoʻshildi
+almost_full	Xotira deyarli toʻla
+almost_full_why	Yangi rasmlar kutmoqda. Joy boʻshatish uchun albomlarni telefondan olib tashlang.
+no_net	Tarmoq yoʻq
+no_net_why	Aloqa tiklanishi bilan yangi rasmlar yuboriladi.
+joined	Oilaga yangi qoʻshilgan: %1$s
+new_device	%1$s yangi qurilma qoʻshdi
+new_device_why	Shubhali tuyulsa, soʻrab koʻring.
+was_removed	%1$s %2$s foydalanuvchisini chiqardi
+and	%1$s va %2$s
+make_trip	Buni sayohat qilamizmi?
+head	Bosh administrator
+takeover	Rolni olish soʻraldi
+take_over	Bosh administrator boʻlish
+take_back	Soʻrovni qaytarib olish
+may_take_over	Administrator sifatida bosh administrator rolini soʻrashingiz mumkin.
+head_away	%1$s %2$d kundan beri koʻrinmayapti
+hand_over	Bosh administrator rolini topshirish
+hand_over_what	Siz administrator boʻlib qolasiz
+stay_head	Toʻxtatish, men qolaman
+back_again	Qaytib keldingiz
+let_take_over	%1$s rolni olsin
+notice_confirm	%1$s taklif qilgan. Tasdiqlash uchun bosing.
+notice_takeover	%1$s buni soʻradi. Koʻrish uchun bosing.
+p_pictures.one	%1$d ta rasm
+p_pictures.other	%1$d ta rasm
+p_on_the_way.one	%1$d ta rasm yoʻlda
+p_on_the_way.other	%1$d ta rasm yoʻlda
+p_away.one	%1$d kun koʻrinmadi
+p_away.other	%1$d kun koʻrinmadi
+p_move.one	%1$d ta rasmni koʻchirish
+p_move.other	%1$d ta rasmni koʻchirish
+p_add.one	%1$d ta rasm qoʻshish
+p_add.other	%1$d ta rasm qoʻshish
+p_delete_ask.one	%1$d ta rasm hamma uchun oʻchirilsinmi?
+p_delete_ask.other	%1$d ta rasm hamma uchun oʻchirilsinmi?
+p_delete_album_why.one	%1$d ta rasm hamma uchun yoʻqoladi. Administratorlar albomni 30 kun ichida qaytarishi mumkin.
+p_delete_album_why.other	%1$d ta rasm hamma uchun yoʻqoladi. Administratorlar albomni 30 kun ichida qaytarishi mumkin.
+p_devices.one	%1$d ta qurilma
+p_devices.other	%1$d ta qurilma
+p_gone_in.one	%1$d kundan keyin butunlay oʻchadi
+p_gone_in.other	%1$d kundan keyin butunlay oʻchadi
+p_pages.one	%1$d bet · A4 · kunma-kun
+p_pages.other	%1$d bet · A4 · kunma-kun
+p_adding.one	Qoʻshilmoqda
+p_adding.other	%2$d tadan %1$d tasi qoʻshildi
+p_not_added.one	%1$d ta fayl qoʻshilmadi
+p_not_added.other	%1$d ta fayl qoʻshilmadi
+p_pictures_from.one	%2$s yuborgan %1$d ta rasm
+p_pictures_from.other	%2$s yuborgan %1$d ta rasm
+p_takeover_why.one	%3$s toʻxtatmasa, %1$s %2$d kundan keyin bosh administrator boʻladi.
+p_takeover_why.other	%3$s toʻxtatmasa, %1$s %2$d kundan keyin bosh administrator boʻladi.
+p_back_again_why.one	%1$s bosh administrator boʻlishni soʻradi. Rad etmasangiz, bu %2$d kundan keyin sodir boʻladi.
+p_back_again_why.other	%1$s bosh administrator boʻlishni soʻradi. Rad etmasangiz, bu %2$d kundan keyin sodir boʻladi.
+p_albums.one	%1$d ta albom
+p_albums.other	%1$d ta albom
+further	Boshqa oila yoki guruh
+found_further	Oila yoki guruh tuzish
+found_new	Tuzish
+found_new_what	Oʻz odamlari va albomlari bilan
+join_what	Taklifnomani skanerlash
+families	Oilalaringiz va guruhlaringiz
+waits	Tasdiqlanishini kutmoqda
+not_in	Siz endi u yerda emassiz
+shown_now	Hozir koʻrsatilmoqda
+withdraw_ask	Soʻrov qaytarib olinsinmi?
+withdraw_why	Unda “%1$s” guruhiga qoʻshilmaysiz.
+withdraw	Qaytarib olish
+let_in_now	Endi siz “%1$s” ichidasiz
+look_there	Koʻrish uchun bosing
+seen_by	Buni “%1$s” ichidagi hamma koʻra oladi.
+p_people.one	%d kishi
+p_people.other	%d kishi
+auto_update	Avtomatik yangilash
+auto_update_what	Yangi versiyalar Wi-Fi orqali keladi
+new_version	Yangi versiya %1$s
+update_now	Yangilash uchun bosing
+update_allow	Android bir marta ruxsat soʻraydi
+updating	Yangilanmoqda
+update_failed	Yangilab boʻlmadi
+try_again	Qayta urinish uchun bosing
+syncs_with	%1$s bilan sinxronlanmoqda
+sync	Sinxronlash
+pictures_of	%2$d ta rasmdan %1$d tasi
+arrived_at	Yetib bordi: %1$d / %2$d
+has_it	Bor
+not_yet	Yoʻlda
+reply	Javob berish
+edit_comment	Tahrirlash
+edited	tahrirlangan
+reply_to	%1$s uchun javob
+react	%1$s reaksiyasini bildirish
+to_gallery	Galereyaga saqlash
+in_gallery	Galereyaga saqlandi
+saving	Galereyaga: %1$d / %2$d
+p_not_in_gallery.one	Bitta rasm hali toʻliq kelmagan
+p_not_in_gallery.other	%d ta rasm hali toʻliq kelmagan
+arriving	Rasmlar kelmoqda
+leave	“%1$s”dan chiqish
+leave_ask	“%1$s”dan chiqasizmi?
+leave_why	Oila bu yerdan darhol yoʻqoladi. Rasmlaringiz boshqalarda qoladi.
+delete_all	Hamma uchun oʻchirish
+delete_all_what	Rasmlarni saqlash uchun hammada 30 kun bor
+delete_all_ask	“%1$s” hamma uchun oʻchirilsinmi?
+delete_all_why	Oila bu yerdan darhol yoʻqoladi. Boshqalarning telefonlarida barcha albom va rasmlar 30 kundan keyin oʻchadi. Ungacha bekor qilishingiz mumkin.
+delete_only	“%1$s”ni oʻchirish
+delete_only_ask	“%1$s” oʻchirilsinmi?
+leave_alone	Bu oilada yolgʻiz oʻzingizsiz. Uning barcha albom va rasmlari butunlay oʻchadi.
+delete_here	Bu telefondan oʻchirish
+delete_here_ask	“%1$s” bu telefondan oʻchirilsinmi?
+delete_here_why	Siz endi bu oilada emassiz. Bu yerdagilar butunlay oʻchadi. Boshqalarda hammasi qoladi.
+delete_yes	Oʻchirish
+heir	Kim bosh administrator boʻladi?
+heir_why	Hozircha siz. Kimdir “%1$s”ni davom ettirishi kerak.
+leave_heir	%1$s bosh administrator boʻladi.
+leaving	Chiqilmoqda
+leaving_why	Boshqalar bilib, barcha rasmlarni olguncha bu fonda davom etadi. Keyin bu yerdagi hammasi oʻzi oʻchadi.
+ending	Oʻchirilmoqda
+delete_now	Bu yerdan hozir oʻchirish
+stay	Oilani qoldirish
+rename_family	Oila nomini oʻzgartirish
+has_left	%1$s oiladan chiqdi
+ends_title	“%1$s” oʻchirilmoqda
+ends_soon	Qoldirmoqchi boʻlganingizni saqlab oling.
+p_leave_only.one	%d ta rasm hozircha faqat bu telefonda. U fonda baribir boshqalarga yuboriladi.
+p_leave_only.other	%d ta rasm hozircha faqat bu telefonda. Ular fonda baribir boshqalarga yuboriladi.
+p_ends_in.one	%d kundan keyin hamma uchun yoʻqoladi.
+p_ends_in.other	%d kundan keyin hamma uchun yoʻqoladi.
+p_now_loses.one	%d ta rasm yoʻqolib ketardi, chunki u hali hech kimda yoʻq.
+p_now_loses.other	%d ta rasm yoʻqolib ketardi, chunki ular hali hech kimda yoʻq.
+support	Leporello’ni qoʻllab-quvvatlash
+support_what	Kichik xayriya
+support_why	Leporello bepul, reklamasiz va maʼlumotlarni sotmaydi. Kichik xayriya uning davom etishiga yordam beradi.
+copy	Nusxalash
+copied	Nusxalandi
+as_text	Matn sifatida ulashish
+brightness	Yorqinlik
+own_in	“%1$s” qoʻshilsinmi?
+own_in_why	U sizga tegishli boʻladi va hammasini koʻradi. Faqat hozir oʻzingiz qurilma qoʻshayotgan boʻlsangiz tasdiqlang.
+almost_own	Bu qurilmani boshqa qurilmangizda tasdiqlang. Ilovani yopishingiz mumkin.
+g_f54abc	Taklifnoma kodi
+g_491957	Kamera hozir ishlamayapti. Oʻrniga kodning rasmini oching.
+g_6b38ed	Telefondagi kodni kamera oldida tuting. Faqat yorqin dogʻ koʻrinsa, pastdagi slayder bilan xiralashtiring.
+g_308e60	Kodni skanerlash
+g_4dacae	Leporello oynasiz ishlab turibdi.
+g_fdf8a1	Asl nusxa hali toʻliq kelmagan.
+g_a3eae5	Bu formatni bu yerda oʻqib boʻlmaydi.
+g_71e27a	%Y-yil %-d-%B
+g_df99e8	Hozircha boʻsh
+g_fcb48f	Rasm yoki videolarni bu yerga sudrab keling yoki plyus orqali oching.
+g_4cadb0	Hech narsa topilmadi
+g_c4b86f	Albom, oy yoki odamni qidiring.
+g_3a54aa	%A, %Y-yil %-d-%B
+g_d534be	Video
+g_d84eeb	Surat
+g_c550bf	Albom uchun matn
+g_13e71f	Matn yozish
+g_ce27a4	Hozircha izoh yoʻq
+g_b9509b	Izoh yozish
+g_f6f468	Yuborish
+g_ee0eaa	Bu yerda koʻrsatib boʻlmaydi
+g_4b5cfc	Asl nusxa shu yerda, uni saqlash mumkin.
+g_ad260c	Oldingi rasm
+g_d885cc	Keyingi rasm
+g_61a1e4	Asl nusxani saqlash
+g_355f79	Izohlar
+g_7fd909	Asl nusxa saqlandi
+g_efb503	Hozircha albom yoʻq
+g_2cea27	rasm
+g_752f50	rasm
+g_9cb87b	Bu albomga rasm qoʻshish
+g_243092	Yangi albom
+g_475949	Yaratish
+g_dcd1d5	Nomi
+g_94c70a	Suratlaringiz faqat oʻz qurilmalaringizda.
+g_1c2686	Hamma uchun oʻchirish
+g_1fd9ae	Taklif qilish
+g_e4bb9f	Tuzish
+g_fd30fe	Qoʻshilish
+g_f1c553	Oila nomini oʻzgartirish
+g_b14bf1	Qoʻshilmoqchi boʻlganlar
+g_e6b752	Yangi qurilmangizmi?
+g_340ad7	{} taklif qilgan
+g_55cc67	Bosh administrator
+g_0ad460	Rasm almashinuvi
+g_baf223	Hammasi bor
+g_d0bde7	1 ta rasm qoldi
+g_1456c4	{} ta rasm qoldi
+g_bb0347	siz
+g_0d21bd	Onlayn
+g_47cefe	Boshqa oila yoki guruh
+g_ce0640	Oʻz odamlari va albomlari bilan
+g_ce1211	“{}”ni bu qurilmadan oʻchirish
+g_6ce372	“{}”ni oʻchirish
+g_15bcab	“{}”dan chiqish
+g_347443	“{}” qoʻshilsinmi?
+g_bdd482	U sizga tegishli boʻladi va hammasini koʻradi. Faqat hozir oʻzingiz qurilma qoʻshayotgan boʻlsangiz tasdiqlang.
+g_0d8010	{} kiritilsinmi?
+g_90ec61	{1} taklif qilgan. Shunda {0} “{2}” guruhining barcha suratlarini koʻradi.
+g_73b6e4	Keyinroq
+g_a2d285	Rad etish
+g_9fd728	Qoʻshish
+g_967e07	Kiritish
+g_19766e	Bekor qilish
+g_a3ec52	“{}” bu qurilmadan oʻchirilsinmi?
+g_0f78dc	Siz endi bu oilada emassiz. Bu yerdagilar butunlay oʻchadi. Boshqalarda hammasi qoladi.
+g_e2d0a5	Oʻchirish
+g_ebad8b	“{}” oʻchirilsinmi?
+g_4290bd	Bu oilada yolgʻiz oʻzingizsiz. Uning barcha albom va rasmlari butunlay oʻchadi.
+g_fb1b7f	Oila bu yerdan darhol yoʻqoladi. Rasmlaringiz boshqalarda qoladi.
+g_9d1b6c	 1 ta rasm hozircha faqat bu qurilmada. U fonda baribir boshqalarga yuboriladi.
+g_3c1c72	 {} ta rasm hozircha faqat bu qurilmada. Ular fonda baribir boshqalarga yuboriladi.
+g_3cfda5	“{}”dan chiqasizmi?
+g_fc6e4a	Chiqish
+g_18623d	Yangi bosh administrator
+g_708fae	“{}” hamma uchun oʻchirilsinmi?
+g_0232a7	Oila bu yerdan darhol yoʻqoladi. Boshqalarning qurilmalarida barcha albom va rasmlar 30 kundan keyin oʻchadi. Ungacha bekor qilishingiz mumkin.
+g_9cd26b	Ismingiz
+g_52d0db	Ism va rasm
+g_11a676	Tayyor
+g_19f6e7	Oila yoki guruh nomi
+g_cc036a	Endi administrator emas
+g_0da0b3	Bosh administrator roli {} foydalanuvchisiga topshirilsinmi?
+g_62139f	Uni sizga faqat {} qaytara oladi. Siz administrator boʻlib qolasiz.
+g_e54e55	Topshirish
+g_9f0276	Bosh administrator rolini topshirish…
+g_f60d9e	Administrator qilish
+g_9861b6	{} chiqarilsinmi?
+g_c538ca	{} kelganlarini saqlab qoladi, lekin yangi hech narsa olmaydi.
+g_c3812f	Chiqarish
+g_708d25	Chiqarish…
+g_5af3f8	Boshqarish: {}
+g_d31e23	Matn sifatida nusxalash
+g_dd69a6	Uni boshqa qurilmada Leporello bilan skanerlang. Taklifnoma bir kishi uchun, keyin uni siz tasdiqlaysiz.
+g_af4ea0	Taklifnoma
+g_a4c64c	Taklifnoma nusxalandi
+g_870a17	Oilaning yangi rasmlarini qabul qilish
+g_fc70e2	Oila tuzish
+g_248911	Taklifnoma endi yaroqsiz
+g_d5ba5f	U ishlatilgan yoki juda eski. “{}” ichidan yangisini soʻrang.
+g_50f2ec	Oz qoldi
+g_9c3452	Bu qurilmani boshqa qurilmangizda tasdiqlang.
+g_4f90bd	“{}” administratori sizni hali tasdiqlashi kerak.
+g_6d0d18	Oʻz rasmingizni tanlang
+g_41ce87	Rasmni olib tashlash
+g_7cbf9c	Bu rasmni oʻqib boʻlmaydi.
+g_46b4bf	Taklifnoma kodini skanerlang, uning rasmini oching yoki matn sifatida qoʻying.
+g_69cd7e	Rasmni ochish
+g_10969f	Kamera bilan skanerlash
+g_8b561c	{} sizni “{}” guruhiga taklif qilmoqda.
+g_bd1b93	Bu rasmda kod yoʻq.
+g_1227db	Administrator sizni hali tasdiqlashi kerak.
+g_a9b719	{} matningizni oʻzgartirdi
+g_eb25bd	Matnni tahrirlash
+g_71988c	Matn
+g_40c842	Oʻzgarishlar muallifi: {}
+g_4d2c53	Matnimni tiklash
+g_fa6730	Mayli
+g_a45446	“{0}” {1} kundan keyin hamma uchun oʻchiriladi. Qoldirmoqchi boʻlganingizni saqlab oling.
+g_39aa38	taklifnoma endi yaroqsiz
+g_ce5603	tasdiqlanishini kutmoqda
+g_5f784e	oʻchirilmoqda
+g_7a2ddf	chiqilmoqda
+g_19fba0	yangilik
+g_7fb8c3	{} kundan keyin hamma uchun yoʻqoladi.
+g_31b0ad	Boshqalar bilib, barcha rasmlarni olguncha bu fonda davom etadi. Keyin bu yerdagi hammasi oʻzi oʻchadi.
+g_964725	Boshqalar barcha rasmlarni olguncha bu fonda davom etadi. {} ta rasm hali hech kimda yoʻq, hozir ular yoʻqolib ketardi.
+g_7d9eb7	Yopish
+g_51cc46	Bu yerdan hozir oʻchirish
+g_4acc2d	Oilani qoldirish
+g_974283	Soʻrov qaytarib olinsinmi?
+g_afc7f9	Unda “{}” guruhiga qoʻshilmaysiz.
+g_164546	Qaytarib olish
+g_05248f	{} qoʻshilmoqchi
+g_4909e4	{} / {} qoʻshildi
+g_37096c	1 ta yangi rasm
+g_c350df	{} ta yangi rasm
+g_54cadb	Tizimga _kirganda ishga tushirish
+g_aee09a	_Tezkor tugmalar
+g_7827e2	Leporello _haqida
+g_8e6e1e	_Chiqish
+g_5153a5	Leporello ishga tushmayapti
+g_5e3147	Suratlar
+g_57bca6	Albomlar
+g_bd2d67	Oila
+g_65f172	Albom, oy yoki odam
+g_e5f307	_Yangi albom…
+g_424810	Rasm qoʻshish
+g_d47d7c	Yana
+g_35f989	Asosiy menyu
+g_49c266	Qidirish
+g_e23e04	Oilalar
+g_410763	Cheklangan trafik: asl nusxalar boshqa tarmoqni kutmoqda
+g_2fa9c5	Baribir yuklash
+g_6ee8f7	Bundan buyon Leporello tizimga kirganingizdan keyin ham rasmlarni qabul qiladi
+g_c461db	Toʻliq ekran
+g_59cdaa	Tezkor tugmalar
+g_b3eb37	Chiqish

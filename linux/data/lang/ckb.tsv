@@ -1,0 +1,158 @@
+Code of the invitation	کۆدی بانگهێشتنامە
+The camera does not work right now. Open a picture of the code instead.	کامێراکە ئێستا کار ناکات. لەبری ئەوە وێنەی کۆدەکە بکەرەوە.
+Hold the code on the phone in front of the camera. If you only see a bright spot, dim it with the slider below it.	کۆدی سەر مۆبایلەکە لەبەردەم کامێراکە ڕابگرە. ئەگەر تەنها پەڵەیەکی ڕووناک دەبینیت، بە سڵایدەرەکەی خوارەوە ڕووناکییەکە کەم بکەرەوە.
+Scan Code	کۆد سکان بکە
+Leporello is running already without a window.	Leporello پێشتر بەبێ پەنجەرە کاردەکات.
+The original has not arrived completely yet.	ڕەسەنەکە هێشتا بە تەواوی نەگەیشتووە.
+This format cannot be read here.	ئەم جۆرە لێرە ناخوێندرێتەوە.
+%-d %B %Y	%-d %B %Y
+Still Empty	هێشتا بەتاڵە
+Drag pictures or videos here or open them with the plus.	وێنە یان ڤیدیۆ ڕابکێشە بۆ ئێرە یان بە نیشانەی زیادکردن بیانکەرەوە.
+No Results Found	هیچ ئەنجامێک نەدۆزرایەوە
+Search for an album, a month or a person.	بگەڕێ بۆ ئەلبووم، مانگ یان کەسێک.
+%A, %-d %B %Y	%A، %-d %B %Y
+Video	ڤیدیۆ
+Photo	وێنە
+Text for the Album	دەقی ئەلبووم
+Write Text	دەق بنووسە
+No Comments Yet	هێشتا لێدوان نییە
+Write a Comment	لێدوانێک بنووسە
+Send	ناردن
+Cannot Be Shown Here	لێرە پیشان نادرێت
+The original is here and can be saved.	ڕەسەنەکە لێرەیە و دەتوانرێت پاشەکەوت بکرێت.
+Previous Picture	وێنەی پێشوو
+Next Picture	وێنەی دواتر
+Save Original	ڕەسەنەکە پاشەکەوت بکە
+Comments	لێدوانەکان
+Original saved	ڕەسەنەکە پاشەکەوت کرا
+No Albums Yet	هێشتا ئەلبووم نییە
+picture	وێنە
+pictures	وێنە
+Add Pictures to This Album	وێنە بۆ ئەم ئەلبوومە زیاد بکە
+New Album	ئەلبوومی نوێ
+Create	دروستکردن
+Name	ناو
+Your photos, only on your devices.	وێنەکانت، تەنها لەسەر ئامێرەکانی خۆت.
+Delete for Everybody	بۆ هەمووان بیسڕەوە
+Invite	بانگهێشت بکە
+Start	دروستکردن
+Join	بەشداربوون
+Rename Family	ناوی خێزان بگۆڕە
+Want to Join	دەیانەوێت بێنە ناو
+Your new device?	ئامێرە نوێیەکەتە؟
+Invited by {}	بانگهێشتکراو لەلایەن {}
+Head Admin	سەرۆکی بەڕێوەبەران
+Exchanging pictures	وێنە ئاڵوگۆڕ دەکرێت
+Has everything	هەموو شتێکی هەیە
+1 picture to go	1 وێنە ماوە
+{} pictures to go	{} وێنە ماوە
+you	تۆ
+Online	سەرهێڵ
+Further Family or Group	خێزان یان گروپێکی تر
+With its own people and albums	بە کەس و ئەلبوومی خۆیەوە
+Delete “{}” from This Device	«{}» لەم ئامێرە بسڕەوە
+Delete “{}”	«{}» بسڕەوە
+Leave “{}”	«{}» بەجێبهێڵە
+Add “{}”?	«{}» زیاد بکرێت؟
+It will belong to you and see everything. Confirm only if you are adding a device yourself right now.	دەبێتە هی تۆ و هەموو شتێک دەبینێت. تەنها کاتێک پشتڕاستی بکەرەوە کە ئێستا خۆت ئامێرێک زیاد دەکەیت.
+Let {} In?	{} بهێنرێتە ناو؟
+Invited by {1}. {0} will then see all photos of “{2}”.	بانگهێشتکراو لەلایەن {1}. دواتر {0} هەموو وێنەکانی «{2}» دەبینێت.
+Later	دواتر
+Decline	ڕەتکردنەوە
+Add	زیادکردن
+Let In	بیهێنە ناو
+Cancel	هەڵوەشاندنەوە
+Delete “{}” from This Device?	«{}» لەم ئامێرە بسڕێتەوە؟
+You are no longer in this family. What is here will be gone for good. The others keep everything.	چیتر لەم خێزانەدا نیت. ئەوەی لێرەیە بۆ هەمیشە دەفەوتێت. ئەوانی تر هەموو شتێک دەهێڵنەوە.
+Delete	سڕینەوە
+Delete “{}”?	«{}» بسڕێتەوە؟
+You are alone in this family. All albums and pictures in it will be gone for good.	تۆ لەم خێزانەدا بەتەنیایت. هەموو ئەلبووم و وێنەکانی ناوی بۆ هەمیشە دەفەوتێن.
+The family disappears from here at once. Your pictures stay with the others.	خێزانەکە یەکسەر لێرە نامێنێت. وێنەکانت لای ئەوانی تر دەمێننەوە.
+ 1 picture is only on this device so far. It still goes to the others in the background.	1 وێنە تا ئێستا تەنها لەم ئامێرەیە. لە پاشبنەمادا هەر دەگاتە ئەوانی تر.
+ {} pictures are only on this device so far. They still go to the others in the background.	{} وێنە تا ئێستا تەنها لەم ئامێرەن. لە پاشبنەمادا هەر دەگەنە ئەوانی تر.
+Leave “{}”?	«{}» بەجێدەهێڵیت؟
+Leave	بەجێهێشتن
+New Head Admin	سەرۆکی نوێی بەڕێوەبەران
+Delete “{}” for Everybody?	«{}» بۆ هەمووان بسڕێتەوە؟
+The family disappears from here at once. On the devices of the others, all albums and pictures are deleted in 30 days. You can take it back until then.	خێزانەکە یەکسەر لێرە نامێنێت. لەسەر ئامێری ئەوانی تر، هەموو ئەلبووم و وێنەکان دوای ٣٠ ڕۆژ دەسڕێنەوە. تا ئەو کاتە دەتوانیت پاشگەز ببیتەوە.
+Your Name	ناوت
+Name and Picture	ناو و وێنە
+Done	تەواو
+Name of the Family or Group	ناوی خێزان یان گروپ
+No Longer Admin	چیتر بەڕێوەبەر نییە
+Hand the Head Role to {}?	ڕۆڵی سەرۆک بدرێتە {}؟
+Only {} can give it back to you. You stay an admin.	تەنها {} دەتوانێت بیداتەوە بە تۆ. تۆ بە بەڕێوەبەری دەمێنیتەوە.
+Hand Over	پێدان
+Hand Over Head Role…	ڕۆڵی سەرۆک بدە دەست کەسێک…
+Make Admin	بیکە بە بەڕێوەبەر
+Remove {}?	{} لاببرێت؟
+{} keeps what has arrived already but gets nothing new.	{} ئەوەی پێی گەیشتووە دەیهێڵێتەوە، بەڵام هیچی نوێی پێناگات.
+Remove	لابردن
+Remove…	لابردن…
+Manage {}	{} بەڕێوەببە
+Copy as Text	وەک دەق لەبەری بگرەوە
+Scan it with Leporello on the other device. The invitation is for one person, and you confirm them afterwards.	لەسەر ئامێرەکەی تر بە Leporello سکانی بکە. بانگهێشتنامەکە بۆ یەک کەسە، پاشان تۆ پشتڕاستی دەکەیتەوە.
+Invitation	بانگهێشتنامە
+Invitation copied	بانگهێشتنامە لەبەرگیرایەوە
+Receive new pictures of the family	وێنە نوێیەکانی خێزان وەربگرە
+Start a Family	خێزانێک دروست بکە
+Invitation No Longer Valid	بانگهێشتنامەکە چیتر کارا نییە
+It was already used or is too old. Ask in “{}” for a new one.	پێشتر بەکارهێنراوە یان زۆر کۆنە. لە «{}» داوای یەکێکی نوێ بکە.
+Almost There	خەریکە تەواو دەبێت
+Confirm this device on your other one.	ئەم ئامێرە لەسەر ئەوەی ترت پشتڕاست بکەرەوە.
+An admin of “{}” still has to confirm you.	هێشتا دەبێت بەڕێوەبەرێکی «{}» پشتڕاستت بکاتەوە.
+Choose a Picture of Yourself	وێنەیەکی خۆت هەڵبژێرە
+Remove Picture	لابردنی وێنە
+This picture cannot be read.	ئەم وێنەیە ناخوێندرێتەوە.
+Scan the code of the invitation, open a picture of it or paste it as text.	کۆدی بانگهێشتنامەکە سکان بکە، وێنەیەکی بکەرەوە یان وەک دەق بیلکێنە.
+Open Picture	وێنە بکەرەوە
+Scan with the Camera	بە کامێرا سکان بکە
+{} invites you to “{}”.	{} بانگهێشتت دەکات بۆ «{}».
+There is no code in this picture.	لەم وێنەیەدا کۆد نییە.
+An admin still has to confirm you.	هێشتا دەبێت بەڕێوەبەرێک پشتڕاستت بکاتەوە.
+{} changed your text	{} دەقەکەتی گۆڕی
+Edit Text	دەق دەستکاری بکە
+Text	دەق
+Changes by {}	گۆڕانکارییەکانی {}
+Restore My Text	دەقەکەم بگەڕێنەرەوە
+Fine	باشە
+“{0}” will be deleted for everybody in {1} days. Save what you want to keep.	«{0}» دوای {1} ڕۆژ بۆ هەمووان دەسڕێتەوە. ئەوەی دەتەوێت بمێنێت پاشەکەوتی بکە.
+invitation no longer valid	بانگهێشتنامەکە چیتر کارا نییە
+waits for confirmation	چاوەڕێی پشتڕاستکردنەوەیە
+being deleted	دەسڕێتەوە
+being left	بەجێدەهێڵرێت
+news	هەواڵ
+Gone for everybody in {} days.	دوای {} ڕۆژ بۆ هەمووان نامێنێت.
+It goes on in the background until the others know and have all pictures. Then everything here deletes itself.	لە پاشبنەمادا بەردەوام دەبێت تا ئەوانی تر ئاگادار دەبن و هەموو وێنەکانیان پێدەگات. پاشان هەموو شتێکی لێرە خۆی دەسڕێتەوە.
+It goes on in the background until the others have all pictures. Nobody else has {} of them yet, they would be lost now.	لە پاشبنەمادا بەردەوام دەبێت تا ئەوانی تر هەموو وێنەکانیان پێدەگات. {} دانەیان هێشتا لای هیچ کەسێکی تر نین، ئێستا دەفەوتان.
+Close	داخستن
+Delete from Here Now	ئێستا لێرە بیسڕەوە
+Keep the Family	خێزانەکە بهێڵەرەوە
+Withdraw the Request?	داواکارییەکە بکێشرێتەوە؟
+You will then not join “{}”.	ئەوکاتە ناچیتە ناو «{}».
+Withdraw	کشاندنەوە
+{} wants to join	{} دەیەوێت بێتە ناو
+{} of {} added	{} لە {} زیادکرا
+1 new picture	1 وێنەی نوێ
+{} new pictures	{} وێنەی نوێ
+Start at _Login	لەکاتی _چوونەژوورەوە دەستپێبکە
+_Keyboard Shortcuts	_قەدبڕەکانی تەختەکلیل
+_About Leporello	_دەربارەی Leporello
+_Quit	_دەرچوون
+Leporello Cannot Start	Leporello ناتوانێت دەستپێبکات
+Photos	وێنەکان
+Albums	ئەلبوومەکان
+Family	خێزان
+Album, month or person	ئەلبووم، مانگ یان کەس
+_New Album…	_ئەلبوومی نوێ…
+Add Pictures	وێنە زیاد بکە
+More	زیاتر
+Main Menu	پێڕستی سەرەکی
+Search	گەڕان
+Families	خێزانەکان
+Limited data: originals wait for another network	داتای سنووردار: ڕەسەنەکان چاوەڕێی تۆڕێکی تر دەکەن
+Load Anyway	هەر باریبکە
+From now on, Leporello also receives pictures after you log in	لەمەودوا Leporello دوای چوونەژوورەوەت وێنەش وەردەگرێت
+Fullscreen	پڕ بە شاشە
+Keyboard Shortcuts	قەدبڕەکانی تەختەکلیل
+Quit	دەرچوون

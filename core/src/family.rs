@@ -318,6 +318,12 @@ impl Family {
         self.removals.get(person).is_some_and(|(by, _)| by == person)
     }
 
+    /// Who becomes head if nobody was named: an admin if there is one, and who has been here longest.
+    pub fn next_head(&self) -> Option<PersonId> {
+        let others = self.people.values().filter(|p| p.removed.is_none() && p.role != Role::Head);
+        others.min_by_key(|p| (p.role != Role::Admin, p.since, p.id)).map(|p| p.id)
+    }
+
     /// Who spoke with this key in an album network at that time.
     pub fn speaker(&self, seat: &Agent, time: i64) -> Option<PersonId> {
         let device = self.devices.get(self.seats.get(seat)?)?;
@@ -522,9 +528,10 @@ impl Family {
                     self.rekey(keys, false, device);
                 }
             }
-            // Several may notice at once; the first one counts.
+            // Several may notice at once; the first one counts. Whoever never got the key could
+            // not say anything any more and may make one, too.
             Fact::NewKey(keys) => {
-                let needed = self.needs_new_key();
+                let needed = self.needs_new_key() || self.devices.get(&device).is_some_and(|d| !d.has_keys.contains(&self.key));
                 self.rekey(keys, needed, device);
                 if needed {
                     self.doubt(me, keys);

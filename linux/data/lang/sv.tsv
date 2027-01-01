@@ -1,0 +1,158 @@
+Code of the invitation	Inbjudans kod
+The camera does not work right now. Open a picture of the code instead.	Kameran fungerar inte just nu. Öppna en bild av koden i stället.
+Hold the code on the phone in front of the camera. If you only see a bright spot, dim it with the slider below it.	Håll koden på telefonen framför kameran. Syns bara en ljus fläck, dämpa med reglaget nedanför.
+Scan Code	Skanna kod
+Leporello is running already without a window.	Leporello körs redan utan fönster.
+The original has not arrived completely yet.	Originalet har inte kommit helt än.
+This format cannot be read here.	Det här formatet kan inte läsas här.
+%-d %B %Y	%-d %B %Y
+Still Empty	Tomt än
+Drag pictures or videos here or open them with the plus.	Dra bilder eller videor hit eller öppna dem med plusknappen.
+No Results Found	Inga resultat
+Search for an album, a month or a person.	Sök efter ett album, en månad eller en person.
+%A, %-d %B %Y	%A %-d %B %Y
+Video	Video
+Photo	Foto
+Text for the Album	Text till albumet
+Write Text	Skriv text
+No Comments Yet	Inga kommentarer än
+Write a Comment	Skriv en kommentar
+Send	Skicka
+Cannot Be Shown Here	Kan inte visas här
+The original is here and can be saved.	Originalet finns här och kan sparas.
+Previous Picture	Föregående bild
+Next Picture	Nästa bild
+Save Original	Spara original
+Comments	Kommentarer
+Original saved	Originalet sparat
+No Albums Yet	Inga album än
+picture	bild
+pictures	bilder
+Add Pictures to This Album	Lägg till bilder i albumet
+New Album	Nytt album
+Create	Skapa
+Name	Namn
+Your photos, only on your devices.	Dina foton, bara på era enheter.
+Delete for Everybody	Radera för alla
+Invite	Bjud in
+Start	Starta
+Join	Gå med
+Rename Family	Byt namn på familjen
+Want to Join	Vill gå med
+Your new device?	Din nya enhet?
+Invited by {}	Inbjuden av {}
+Head Admin	Huvudadministratör
+Exchanging pictures	Utbyter bilder
+Has everything	Har allt
+1 picture to go	1 bild kvar
+{} pictures to go	{} bilder kvar
+you	du
+Online	Online
+Further Family or Group	Ytterligare familj eller grupp
+With its own people and albums	Med egna personer och album
+Delete “{}” from This Device	Radera ”{}” från den här enheten
+Delete “{}”	Radera ”{}”
+Leave “{}”	Lämna ”{}”
+Add “{}”?	Lägga till ”{}”?
+It will belong to you and see everything. Confirm only if you are adding a device yourself right now.	Den kommer att tillhöra dig och se allt. Bekräfta bara om du själv lägger till en enhet just nu.
+Let {} In?	Släppa in {}?
+Invited by {1}. {0} will then see all photos of “{2}”.	Inbjuden av {1}. {0} kommer då att se alla foton i ”{2}”.
+Later	Senare
+Decline	Avböj
+Add	Lägg till
+Let In	Släpp in
+Cancel	Avbryt
+Delete “{}” from This Device?	Radera ”{}” från den här enheten?
+You are no longer in this family. What is here will be gone for good. The others keep everything.	Du är inte längre med i familjen. Det som finns här försvinner för gott. De andra behåller allt.
+Delete	Radera
+Delete “{}”?	Radera ”{}”?
+You are alone in this family. All albums and pictures in it will be gone for good.	Du är ensam i den här familjen. Alla album och bilder i den försvinner för gott.
+The family disappears from here at once. Your pictures stay with the others.	Familjen försvinner härifrån direkt. Dina bilder finns kvar hos de andra.
+ 1 picture is only on this device so far. It still goes to the others in the background.	1 bild finns hittills bara på den här enheten. Den skickas ändå till de andra i bakgrunden.
+ {} pictures are only on this device so far. They still go to the others in the background.	{} bilder finns hittills bara på den här enheten. De skickas ändå till de andra i bakgrunden.
+Leave “{}”?	Lämna ”{}”?
+Leave	Lämna
+New Head Admin	Ny huvudadministratör
+Delete “{}” for Everybody?	Radera ”{}” för alla?
+The family disappears from here at once. On the devices of the others, all albums and pictures are deleted in 30 days. You can take it back until then.	Familjen försvinner härifrån direkt. På de andras enheter raderas alla album och bilder om 30 dagar. Fram till dess kan du ångra dig.
+Your Name	Ditt namn
+Name and Picture	Namn och bild
+Done	Klar
+Name of the Family or Group	Namn på familjen eller gruppen
+No Longer Admin	Inte längre administratör
+Hand the Head Role to {}?	Lämna över huvudrollen till {}?
+Only {} can give it back to you. You stay an admin.	Bara {} kan ge tillbaka den till dig. Du är fortfarande administratör.
+Hand Over	Lämna över
+Hand Over Head Role…	Lämna över huvudrollen…
+Make Admin	Gör till administratör
+Remove {}?	Ta bort {}?
+{} keeps what has arrived already but gets nothing new.	{} behåller det som redan kommit fram men får inget nytt.
+Remove	Ta bort
+Remove…	Ta bort…
+Manage {}	Hantera {}
+Copy as Text	Kopiera som text
+Scan it with Leporello on the other device. The invitation is for one person, and you confirm them afterwards.	Skanna den med Leporello på den andra enheten. Inbjudan är för en person, och sedan bekräftar du den personen.
+Invitation	Inbjudan
+Invitation copied	Inbjudan kopierad
+Receive new pictures of the family	Ta emot familjens nya bilder
+Start a Family	Starta en familj
+Invitation No Longer Valid	Inbjudan gäller inte längre
+It was already used or is too old. Ask in “{}” for a new one.	Den har redan använts eller är för gammal. Be om en ny i ”{}”.
+Almost There	Snart klart
+Confirm this device on your other one.	Bekräfta den här enheten på din andra.
+An admin of “{}” still has to confirm you.	En administratör för ”{}” måste fortfarande bekräfta dig.
+Choose a Picture of Yourself	Välj en bild på dig själv
+Remove Picture	Ta bort bilden
+This picture cannot be read.	Den här bilden kan inte läsas.
+Scan the code of the invitation, open a picture of it or paste it as text.	Skanna inbjudans kod, öppna en bild av den eller klistra in den som text.
+Open Picture	Öppna bild
+Scan with the Camera	Skanna med kameran
+{} invites you to “{}”.	{} bjuder in dig till ”{}”.
+There is no code in this picture.	Det finns ingen kod i den här bilden.
+An admin still has to confirm you.	En administratör måste fortfarande bekräfta dig.
+{} changed your text	{} har ändrat din text
+Edit Text	Redigera text
+Text	Text
+Changes by {}	Ändringar av {}
+Restore My Text	Återställ min text
+Fine	Bra
+“{0}” will be deleted for everybody in {1} days. Save what you want to keep.	”{0}” raderas för alla om {1} dagar. Spara det du vill behålla.
+invitation no longer valid	inbjudan gäller inte längre
+waits for confirmation	väntar på bekräftelse
+being deleted	raderas
+being left	lämnas
+news	nytt
+Gone for everybody in {} days.	Borta för alla om {} dagar.
+It goes on in the background until the others know and have all pictures. Then everything here deletes itself.	Det fortsätter i bakgrunden tills de andra vet om det och har alla bilder. Sedan raderas allt här av sig självt.
+It goes on in the background until the others have all pictures. Nobody else has {} of them yet, they would be lost now.	Det fortsätter i bakgrunden tills de andra har alla bilder. Ingen annan har {} av dem än, de skulle gå förlorade nu.
+Close	Stäng
+Delete from Here Now	Radera härifrån nu
+Keep the Family	Behåll familjen
+Withdraw the Request?	Dra tillbaka begäran?
+You will then not join “{}”.	Då går du inte med i ”{}”.
+Withdraw	Dra tillbaka
+{} wants to join	{} vill gå med
+{} of {} added	{} av {} tillagda
+1 new picture	1 ny bild
+{} new pictures	{} nya bilder
+Start at _Login	Starta vid _inloggning
+_Keyboard Shortcuts	_Tangentbordsgenvägar
+_About Leporello	_Om Leporello
+_Quit	_Avsluta
+Leporello Cannot Start	Leporello kan inte starta
+Photos	Foton
+Albums	Album
+Family	Familj
+Album, month or person	Album, månad eller person
+_New Album…	_Nytt album…
+Add Pictures	Lägg till bilder
+More	Mer
+Main Menu	Huvudmeny
+Search	Sök
+Families	Familjer
+Limited data: originals wait for another network	Begränsad data: original väntar på ett annat nätverk
+Load Anyway	Läs in ändå
+From now on, Leporello also receives pictures after you log in	Från och med nu tar Leporello även emot bilder när du har loggat in
+Fullscreen	Helskärm
+Keyboard Shortcuts	Tangentbordsgenvägar
+Quit	Avsluta

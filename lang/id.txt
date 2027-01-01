@@ -1,0 +1,474 @@
+photos	Foto
+albums	Album
+family	Keluarga
+trip	Perjalanan
+trip_end	Akhir %1$s
+open	Buka
+close	Tutup
+photo_on	Foto, %1$s
+video_on	Video, %1$s
+range	%1$s sampai %2$s
+back	Kembali
+info	Info
+loading	Memuat file asli
+taken	Diambil
+added_by	Ditambahkan oleh
+album	Album
+no_album	Tidak ada
+size	Ukuran
+invite	Undang
+invitation	Undangan
+scan	Pindai dengan ponsel lain.
+then_you	Lalu kamu mengonfirmasi.
+then_admin	Lalu seorang admin mengonfirmasi.
+qr	Kode QR undangan
+wants_in	%1$s ingin bergabung
+invited_by	Diundang oleh %1$s
+sees_all	%1$s nanti bisa melihat semua foto keluarga.
+admin_decides	Seorang admin masih harus mengonfirmasi %1$s.
+let_in	Konfirmasi %1$s
+confirm	Konfirmasi
+decline	Tolak
+you	%1$s (kamu)
+admin	Admin
+founded	Membuat keluarga ini
+complete	Sudah punya semua
+just_joined	Baru di keluarga
+make_admin	Jadikan admin
+make_admin_what	Boleh mengonfirmasi dan menghapus untuk semua
+no_admin	Bukan admin lagi
+no_admin_what	Tetap di keluarga
+remove	Keluarkan dari keluarga
+remove_what	Tidak menerima hal baru lagi
+remove_ask	Keluarkan %1$s?
+remove_why	%1$s tetap menyimpan foto yang sudah diterima, tetapi tidak mendapat yang baru.
+remove_yes	Keluarkan
+cancel	Batal
+no_lock	Ponselmu tidak punya kunci layar
+no_lock_why	Tanpa itu, siapa pun yang memegang ponselmu bisa memasukkan orang ke keluarga.
+set_lock	Atur kunci layar
+app_line	Fotomu, hanya di perangkatmu.
+found	Buat keluarga
+join	Gabung
+preparing	Menyiapkan · %1$d dari %2$d MB
+no_internet	Tidak ada internet
+no_internet_why	Penyiapan butuh internet sekali saja. Setelah itu lanjut sendiri.
+volla_ask	Hubungkan ke Volla Cloud?
+volla_why	Sudah berjalan di ponsel ini. Itu menghemat penyimpanan dan baterai.
+volla_yes	Hubungkan
+volla_no	Tanpa Volla Cloud
+your_name	Namamu
+your_family	Nama keluarga atau grup
+name_face	Nama dan foto
+choose_face	Pilih foto dirimu
+remove_face	Hapus foto
+face_unreadable	Foto ini tidak bisa dibaca.
+name_hint	Begitulah orang lain melihatmu, misalnya Ibu atau Lina.
+scan_hint	Arahkan bingkai ke kode orang lain itu.
+scan_wrong	Itu bukan undangan Leporello.
+camera_why	Untuk memindai kode, aplikasi perlu kamera.
+camera_allow	Izinkan kamera
+invitation_from	Undangan dari %1$s
+pictures_label	Foto
+needs	Album butuh
+free	Kosong di ponsel ini
+soon	Sebentar lagi
+coming	Foto datang sedikit demi sedikit, paling cepat lewat Wi-Fi.
+too_little	Kurang %1$s. Selama belum ada ruang, file asli baru menunggu.
+be_there	Aku ikut
+almost	Sebentar lagi
+almost_why	Seorang admin “%1$s” masih harus mengonfirmasimu. Kamu boleh menutup aplikasi.
+spent	Undangan tidak berlaku lagi
+spent_why	Sudah dipakai atau terlalu lama. Minta yang baru di “%1$s”.
+scan_new	Pindai yang baru
+dismiss	Abaikan
+select	Pilih
+into_album	Ke album
+share	Bagikan
+delete	Hapus
+delete_why	Akan hilang bagi semua orang di keluarga. Ini tidak bisa dibatalkan.
+new_album	Album baru
+new_album_what	Perjalanan atau acara
+album_name	Nama album
+create_album	Buat album
+fits_date	Cocok dengan tanggal
+last_used	Terakhir dipakai
+only_timeline	Hanya linimasa
+only_timeline_what	Tidak di album mana pun
+no_albums	Belum ada album
+no_albums_why	Tambahkan foto lalu pilih “Album baru”.
+fetch_ask	Ambil kembali “%1$s”?
+fetch_why	Perlu %1$s di ponsel ini.
+fetch	Ambil
+not_here	Tidak di ponsel ini · %1$s
+empty	Masih kosong
+write_text	Tulis teks
+edit_text	Edit teks
+text_changed	%1$s mengubah teksmu
+look	Lihat
+look_changes	Lihat perubahannya
+done	Selesai
+more	Lainnya
+rename	Ganti nama
+delete_album_ask	Hapus “%1$s” untuk semua?
+export	Ekspor
+export_what	Untuk dicetak atau disimpan
+drop	Lepas dari ponsel ini
+drop_what	Mengosongkan %1$s
+drop_ask	Lepas dari ponsel ini?
+drop_why	Ini mengosongkan %1$s. Keluarga tetap menyimpan “%2$s”, dan kamu bisa mengambilnya lagi.
+only_admin	Hanya untuk admin
+search	Cari
+search_hint	Album, bulan, atau orang
+remove_filter	Hapus filter
+videos	Video
+people	Orang
+years	Tahun
+kind	Jenis
+nothing_found	Tidak ditemukan
+p_new_comments.other	%d komentar baru
+new_pictures	Baru di sini
+settings	Setelan
+your_devices	Perangkatmu
+background	Terima di latar belakang
+background_what	Juga setelah ponsel dinyalakan
+mobile_data	Gunakan data seluler
+mobile_data_what	Jika tidak, hanya Wi-Fi di latar belakang
+storage	Penyimpanan
+used_free	%1$s terpakai · %2$s kosong
+bin	Sampah
+notices	Notifikasi
+in_android	Atur di Android
+about	Tentang Leporello
+version	Versi %1$s · Lisensi
+leave_yes	Keluar
+storage_used	dipakai album di ponsel ini
+storage_free	%1$s kosong
+by_album	Per album
+loose	Tanpa album %1$d
+storage_hint	Ketuk untuk melepas album dari ponsel ini. Keluarga tetap menyimpannya.
+this_device	Perangkat ini
+other_device	Perangkat lain
+since	Sejak: %1$s
+add_device	Tambah perangkat
+device_hint	Untuk perangkatmu yang lain. Kode berlaku 10 menit.
+sign_out_ask	Keluarkan perangkat ini?
+sign_out_why	Ia tidak akan menerima hal baru lagi. Keluarkan hanya setelah semuanya sampai di sini.
+sign_out	Keluarkan
+bin_empty	Sampah kosong.
+bin_hint	Ketuk untuk mengembalikan album.
+bin_hint_member	Admin bisa mengembalikan album.
+restore_ask	Kembalikan “%1$s”?
+restore_why	Semua orang akan melihatnya lagi.
+restore	Kembalikan
+about_text	Foto disimpan terenkripsi, hanya di perangkat keluargamu. Tanpa akun, tanpa cloud, tanpa iklan.
+built_with	Dibuat dengan
+changes	Perubahan
+by	oleh %1$s
+fine	Sudah bagus
+my_text_back	Kembalikan teksku
+book	Buku foto (PDF)
+book_what	Halaman siap cetak
+originals	File asli
+originals_what	Semua foto dan video dalam satu folder
+not_encrypted	File yang diekspor tidak lagi terenkripsi.
+exporting	Mengekspor. Biarkan aplikasi terbuka.
+exported	Diekspor
+export_failed	Tidak berhasil. Apakah ruangnya cukup?
+save_pdf	Simpan PDF
+comments_in_book	Komentar: %1$d dari %2$d
+which_comments	Komentar mana yang masuk ke buku?
+comments	Komentar
+no_comments	Belum ada. Tulis yang pertama.
+write_comment	Tulis komentar
+send	Kirim
+delete_comment	Hapus komentar?
+today	hari ini
+yesterday	kemarin
+play	Putar
+pause	Jeda
+other_album	Album lain
+as_cover	Jadikan sampul
+cannot_show	Ponsel ini tidak bisa menampilkan file asli. Kamu bisa membagikan atau mengekspornya.
+empty_title	Masih kosong
+empty_why	Tambahkan foto pertama atau ajak keluarga.
+add_pictures	Tambah foto
+removed_title	Kamu tidak lagi di “%1$s”
+removed_why	Yang ada di sini tetap ada. Tidak ada yang baru datang.
+added	Ditambahkan
+almost_full	Penyimpanan hampir penuh
+almost_full_why	Foto baru menunggu. Lepas album dari ponsel untuk memberi ruang.
+no_net	Tidak ada jaringan
+no_net_why	Foto baru terkirim begitu kamu tersambung lagi.
+joined	Baru di keluarga: %1$s
+new_device	%1$s punya perangkat baru
+new_device_why	Kalau terasa janggal, tanyakan.
+was_removed	%1$s mengeluarkan %2$s
+and	%1$s dan %2$s
+make_trip	Jadikan perjalanan?
+head	Admin utama
+takeover	Ada permintaan pengambilalihan
+take_over	Jadi admin utama
+take_back	Tarik permintaan
+may_take_over	Sebagai admin, kamu bisa meminta peran utama.
+head_away	%1$s sudah pergi selama %2$d hari
+hand_over	Serahkan peran utama
+hand_over_what	Kamu tetap admin
+stay_head	Hentikan, aku tetap
+back_again	Kamu sudah kembali
+let_take_over	Biarkan %1$s mengambil alih
+notice_confirm	Diundang oleh %1$s. Ketuk untuk mengonfirmasi.
+notice_takeover	%1$s memintanya. Ketuk untuk melihat.
+p_pictures.other	%1$d foto
+p_on_the_way.other	%1$d foto sedang dikirim
+p_away.other	Tidak terlihat selama %1$d hari
+p_move.other	Pindahkan %1$d foto
+p_add.other	Tambahkan %1$d foto
+p_delete_ask.other	Hapus %1$d foto untuk semua?
+p_delete_album_why.other	%1$d foto hilang untuk semua orang. Admin bisa mengembalikan album selama 30 hari.
+p_devices.other	%1$d perangkat
+p_gone_in.other	Hilang selamanya dalam %1$d hari
+p_pages.other	%1$d halaman · A4 · hari demi hari
+p_adding.other	Ditambahkan %1$d dari %2$d
+p_not_added.other	%1$d file tidak berhasil
+p_pictures_from.other	%1$d foto dari %2$s
+p_takeover_why.other	%1$s menjadi admin utama dalam %2$d hari kecuali %3$s menghentikannya.
+p_back_again_why.other	%1$s meminta jadi admin utama. Tanpa penolakanmu, ini terjadi dalam %2$d hari.
+p_albums.other	%1$d album
+further	Keluarga atau grup lain
+found_further	Buat keluarga atau grup
+found_new	Buat
+found_new_what	Dengan orang dan album sendiri
+join_what	Pindai undangan
+families	Keluarga dan grupmu
+waits	Menunggu konfirmasi
+not_in	Kamu tidak lagi di dalamnya
+shown_now	Sedang ditampilkan
+withdraw_ask	Tarik permintaan?
+withdraw_why	Kamu jadi tidak akan bergabung dengan “%1$s”.
+withdraw	Tarik
+let_in_now	Sekarang kamu ada di “%1$s”
+look_there	Ketuk untuk melihat
+seen_by	Semua orang di “%1$s” bisa melihat ini.
+p_people.other	%d orang
+auto_update	Perbarui otomatis
+auto_update_what	Versi baru datang lewat Wi-Fi
+new_version	Versi baru %1$s
+update_now	Ketuk untuk memperbarui
+update_allow	Android meminta izin satu kali
+updating	Memperbarui
+update_failed	Pembaruan tidak berhasil
+try_again	Ketuk untuk mencoba lagi
+syncs_with	Menyinkronkan dengan %1$s
+sync	Sinkronkan
+pictures_of	%1$d dari %2$d foto
+arrived_at	Sampai di %1$d dari %2$d
+has_it	Sudah punya
+not_yet	Dalam perjalanan
+reply	Balas
+edit_comment	Edit
+edited	diedit
+reply_to	Balas %1$s
+react	Beri reaksi %1$s
+to_gallery	Simpan ke galeri
+in_gallery	Tersimpan di galeri
+saving	%1$d dari %2$d ke galeri
+p_not_in_gallery.other	%d foto belum sampai sepenuhnya
+arriving	Foto sedang datang
+leave	Keluar dari “%1$s”
+leave_ask	Keluar dari “%1$s”?
+leave_why	Keluarga langsung hilang dari sini. Fotomu tetap ada pada yang lain.
+delete_all	Hapus untuk semua
+delete_all_what	Semua orang punya 30 hari untuk menyimpan foto
+delete_all_ask	Hapus “%1$s” untuk semua?
+delete_all_why	Keluarga langsung hilang dari sini. Di ponsel orang lain, semua album dan foto dihapus dalam 30 hari. Sampai saat itu kamu bisa membatalkannya.
+delete_only	Hapus “%1$s”
+delete_only_ask	Hapus “%1$s”?
+leave_alone	Kamu sendirian di keluarga ini. Semua album dan foto di dalamnya akan hilang selamanya.
+delete_here	Hapus dari ponsel ini
+delete_here_ask	Hapus “%1$s” dari ponsel ini?
+delete_here_why	Kamu tidak lagi di keluarga ini. Yang ada di sini akan hilang selamanya. Yang lain tetap menyimpan semuanya.
+delete_yes	Hapus
+heir	Siapa yang jadi admin utama?
+heir_why	Sejauh ini kamu. Harus ada yang meneruskan “%1$s”.
+leave_heir	%1$s menjadi admin utama.
+leaving	Sedang ditinggalkan
+leaving_why	Ini berlanjut di latar belakang sampai yang lain tahu dan punya semua foto. Lalu semua di sini terhapus sendiri.
+ending	Sedang dihapus
+delete_now	Hapus dari sini sekarang
+stay	Pertahankan keluarga
+rename_family	Ganti nama keluarga
+has_left	%1$s keluar dari keluarga
+ends_title	“%1$s” sedang dihapus
+ends_soon	Simpan yang ingin kamu pertahankan.
+p_leave_only.other	%d foto sejauh ini hanya ada di ponsel ini. Foto itu tetap dikirim ke yang lain di latar belakang.
+p_ends_in.other	Hilang untuk semua dalam %d hari.
+p_now_loses.other	%d foto akan hilang karena belum ada orang lain yang memilikinya.
+support	Dukung Leporello
+support_what	Donasi kecil
+support_why	Leporello gratis, tanpa iklan, dan tanpa menjual data. Donasi kecil membantunya terus berjalan.
+copy	Salin
+copied	Disalin
+as_text	Bagikan sebagai teks
+brightness	Kecerahan
+own_in	Tambahkan “%1$s”?
+own_in_why	Perangkat ini akan menjadi milikmu dan melihat semuanya. Konfirmasi hanya jika kamu sendiri sedang menambahkan perangkat sekarang.
+almost_own	Konfirmasi perangkat ini di perangkatmu yang lain. Kamu boleh menutup aplikasi.
+g_f54abc	Kode undangan
+g_491957	Kamera tidak berfungsi saat ini. Buka saja gambar kodenya.
+g_6b38ed	Dekatkan kode di ponsel ke depan kamera. Jika hanya terlihat titik terang, redupkan dengan penggeser di bawahnya.
+g_308e60	Pindai Kode
+g_4dacae	Leporello sudah berjalan tanpa jendela.
+g_fdf8a1	File asli belum sampai sepenuhnya.
+g_a3eae5	Format ini tidak bisa dibaca di sini.
+g_71e27a	%-d %B %Y
+g_df99e8	Masih Kosong
+g_fcb48f	Seret foto atau video ke sini, atau buka dengan tombol plus.
+g_4cadb0	Tidak Ada Hasil
+g_c4b86f	Cari album, bulan, atau orang.
+g_3a54aa	%A, %-d %B %Y
+g_d534be	Video
+g_d84eeb	Foto
+g_c550bf	Teks untuk Album
+g_13e71f	Tulis Teks
+g_ce27a4	Belum Ada Komentar
+g_b9509b	Tulis Komentar
+g_f6f468	Kirim
+g_ee0eaa	Tidak Bisa Ditampilkan di Sini
+g_4b5cfc	File asli ada di sini dan bisa disimpan.
+g_ad260c	Foto Sebelumnya
+g_d885cc	Foto Berikutnya
+g_61a1e4	Simpan File Asli
+g_355f79	Komentar
+g_7fd909	File asli disimpan
+g_efb503	Belum Ada Album
+g_2cea27	foto
+g_752f50	foto
+g_9cb87b	Tambah Foto ke Album Ini
+g_243092	Album Baru
+g_475949	Buat
+g_dcd1d5	Nama
+g_94c70a	Fotomu, hanya di perangkatmu.
+g_1c2686	Hapus untuk Semua
+g_1fd9ae	Undang
+g_e4bb9f	Buat
+g_fd30fe	Gabung
+g_f1c553	Ganti Nama Keluarga
+g_b14bf1	Ingin Bergabung
+g_e6b752	Perangkat barumu?
+g_340ad7	Diundang oleh {}
+g_55cc67	Admin Utama
+g_0ad460	Bertukar foto
+g_baf223	Sudah punya semua
+g_d0bde7	1 foto lagi
+g_1456c4	{} foto lagi
+g_bb0347	kamu
+g_0d21bd	Daring
+g_47cefe	Keluarga atau Grup Lain
+g_ce0640	Dengan orang dan album sendiri
+g_ce1211	Hapus “{}” dari Perangkat Ini
+g_6ce372	Hapus “{}”
+g_15bcab	Keluar dari “{}”
+g_347443	Tambahkan “{}”?
+g_bdd482	Perangkat ini akan menjadi milikmu dan melihat semuanya. Konfirmasi hanya jika kamu sendiri sedang menambahkan perangkat sekarang.
+g_0d8010	Izinkan {} Masuk?
+g_90ec61	Diundang oleh {1}. {0} nanti bisa melihat semua foto “{2}”.
+g_73b6e4	Nanti
+g_a2d285	Tolak
+g_9fd728	Tambah
+g_967e07	Izinkan Masuk
+g_19766e	Batal
+g_a3ec52	Hapus “{}” dari Perangkat Ini?
+g_0f78dc	Kamu tidak lagi di keluarga ini. Yang ada di sini akan hilang selamanya. Yang lain tetap menyimpan semuanya.
+g_e2d0a5	Hapus
+g_ebad8b	Hapus “{}”?
+g_4290bd	Kamu sendirian di keluarga ini. Semua album dan foto di dalamnya akan hilang selamanya.
+g_fb1b7f	Keluarga langsung hilang dari sini. Fotomu tetap ada pada yang lain.
+g_9d1b6c	 1 foto sejauh ini hanya ada di perangkat ini. Foto itu tetap dikirim ke yang lain di latar belakang.
+g_3c1c72	 {} foto sejauh ini hanya ada di perangkat ini. Foto itu tetap dikirim ke yang lain di latar belakang.
+g_3cfda5	Keluar dari “{}”?
+g_fc6e4a	Keluar
+g_18623d	Admin Utama Baru
+g_708fae	Hapus “{}” untuk Semua?
+g_0232a7	Keluarga langsung hilang dari sini. Di perangkat orang lain, semua album dan foto dihapus dalam 30 hari. Sampai saat itu kamu bisa membatalkannya.
+g_9cd26b	Namamu
+g_52d0db	Nama dan Foto
+g_11a676	Selesai
+g_19f6e7	Nama Keluarga atau Grup
+g_cc036a	Bukan Admin Lagi
+g_0da0b3	Serahkan Peran Utama kepada {}?
+g_62139f	Hanya {} yang bisa mengembalikannya kepadamu. Kamu tetap admin.
+g_e54e55	Serahkan
+g_9f0276	Serahkan Peran Utama…
+g_f60d9e	Jadikan Admin
+g_9861b6	Keluarkan {}?
+g_c538ca	{} tetap menyimpan yang sudah diterima, tetapi tidak mendapat yang baru.
+g_c3812f	Keluarkan
+g_708d25	Keluarkan…
+g_5af3f8	Kelola {}
+g_d31e23	Salin sebagai Teks
+g_dd69a6	Pindai dengan Leporello di perangkat lain. Undangan ini untuk satu orang, dan kamu mengonfirmasinya setelahnya.
+g_af4ea0	Undangan
+g_a4c64c	Undangan disalin
+g_870a17	Terima foto baru keluarga
+g_fc70e2	Buat Keluarga
+g_248911	Undangan Tidak Berlaku Lagi
+g_d5ba5f	Sudah dipakai atau terlalu lama. Minta yang baru di “{}”.
+g_50f2ec	Sebentar Lagi
+g_9c3452	Konfirmasi perangkat ini di perangkatmu yang lain.
+g_4f90bd	Seorang admin “{}” masih harus mengonfirmasimu.
+g_6d0d18	Pilih Foto Dirimu
+g_41ce87	Hapus Foto
+g_7cbf9c	Foto ini tidak bisa dibaca.
+g_46b4bf	Pindai kode undangan, buka gambarnya, atau tempel sebagai teks.
+g_69cd7e	Buka Gambar
+g_10969f	Pindai dengan Kamera
+g_8b561c	{} mengundangmu ke “{}”.
+g_bd1b93	Tidak ada kode di gambar ini.
+g_1227db	Seorang admin masih harus mengonfirmasimu.
+g_a9b719	{} mengubah teksmu
+g_eb25bd	Edit Teks
+g_71988c	Teks
+g_40c842	Perubahan oleh {}
+g_4d2c53	Pulihkan Teksku
+g_fa6730	Oke
+g_a45446	“{0}” akan dihapus untuk semua dalam {1} hari. Simpan yang ingin kamu pertahankan.
+g_39aa38	undangan tidak berlaku lagi
+g_ce5603	menunggu konfirmasi
+g_5f784e	sedang dihapus
+g_7a2ddf	sedang ditinggalkan
+g_19fba0	kabar baru
+g_7fb8c3	Hilang untuk semua dalam {} hari.
+g_31b0ad	Ini berlanjut di latar belakang sampai yang lain tahu dan punya semua foto. Lalu semua di sini terhapus sendiri.
+g_964725	Ini berlanjut di latar belakang sampai yang lain punya semua foto. Ada {} foto yang belum dimiliki orang lain, itu akan hilang jika dihapus sekarang.
+g_7d9eb7	Tutup
+g_51cc46	Hapus dari Sini Sekarang
+g_4acc2d	Pertahankan Keluarga
+g_974283	Tarik Permintaan?
+g_afc7f9	Kamu jadi tidak akan bergabung dengan “{}”.
+g_164546	Tarik
+g_05248f	{} ingin bergabung
+g_4909e4	{} dari {} ditambahkan
+g_37096c	1 foto baru
+g_c350df	{} foto baru
+g_54cadb	Mulai saat _Masuk
+g_aee09a	_Pintasan Papan Ketik
+g_7827e2	_Tentang Leporello
+g_8e6e1e	_Keluar
+g_5153a5	Leporello Tidak Bisa Dimulai
+g_5e3147	Foto
+g_57bca6	Album
+g_bd2d67	Keluarga
+g_65f172	Album, bulan, atau orang
+g_e5f307	Album _Baru…
+g_424810	Tambah Foto
+g_d47d7c	Lainnya
+g_35f989	Menu Utama
+g_49c266	Cari
+g_e23e04	Keluarga
+g_410763	Data terbatas: file asli menunggu jaringan lain
+g_2fa9c5	Tetap Muat
+g_6ee8f7	Mulai sekarang, Leporello juga menerima foto setelah kamu masuk
+g_c461db	Layar penuh
+g_59cdaa	Pintasan Papan Ketik
+g_b3eb37	Keluar

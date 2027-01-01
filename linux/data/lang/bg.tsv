@@ -1,0 +1,158 @@
+Code of the invitation	Код на поканата
+The camera does not work right now. Open a picture of the code instead.	Камерата не работи в момента. Вместо това отворете изображение на кода.
+Hold the code on the phone in front of the camera. If you only see a bright spot, dim it with the slider below it.	Дръжте кода на телефона пред камерата. Ако виждате само светло петно, намалете яркостта с плъзгача под него.
+Scan Code	Сканиране на код
+Leporello is running already without a window.	Leporello вече работи без прозорец.
+The original has not arrived completely yet.	Оригиналът още не е пристигнал изцяло.
+This format cannot be read here.	Този формат не може да се прочете тук.
+%-d %B %Y	%-d %B %Y
+Still Empty	Все още празно
+Drag pictures or videos here or open them with the plus.	Плъзнете тук снимки или видеа или ги отворете с плюса.
+No Results Found	Няма резултати
+Search for an album, a month or a person.	Търсете албум, месец или човек.
+%A, %-d %B %Y	%A, %-d %B %Y
+Video	Видео
+Photo	Снимка
+Text for the Album	Текст за албума
+Write Text	Написване на текст
+No Comments Yet	Още няма коментари
+Write a Comment	Напишете коментар
+Send	Изпращане
+Cannot Be Shown Here	Не може да се покаже тук
+The original is here and can be saved.	Оригиналът е тук и може да се запази.
+Previous Picture	Предишна снимка
+Next Picture	Следваща снимка
+Save Original	Запазване на оригинала
+Comments	Коментари
+Original saved	Оригиналът е запазен
+No Albums Yet	Още няма албуми
+picture	снимка
+pictures	снимки
+Add Pictures to This Album	Добавяне на снимки в този албум
+New Album	Нов албум
+Create	Създаване
+Name	Име
+Your photos, only on your devices.	Вашите снимки, само на вашите устройства.
+Delete for Everybody	Изтриване за всички
+Invite	Поканване
+Start	Създаване
+Join	Присъединяване
+Rename Family	Преименуване на семейството
+Want to Join	Иска да се присъедини
+Your new device?	Вашето ново устройство?
+Invited by {}	Покана от {}
+Head Admin	Главен администратор
+Exchanging pictures	Обмен на снимки
+Has everything	Има всичко
+1 picture to go	Остава 1 снимка
+{} pictures to go	Остават {} снимки
+you	вие
+Online	На линия
+Further Family or Group	Друго семейство или група
+With its own people and albums	Със свои хора и албуми
+Delete “{}” from This Device	Изтриване на „{}“ от това устройство
+Delete “{}”	Изтриване на „{}“
+Leave “{}”	Напускане на „{}“
+Add “{}”?	Добавяне на „{}“?
+It will belong to you and see everything. Confirm only if you are adding a device yourself right now.	Ще бъде ваше и ще вижда всичко. Потвърдете само ако вие добавяте устройство в момента.
+Let {} In?	Да влезе ли {}?
+Invited by {1}. {0} will then see all photos of “{2}”.	Покана от {1}. {0} ще вижда всички снимки на „{2}“.
+Later	По-късно
+Decline	Отхвърляне
+Add	Добавяне
+Let In	Пускане
+Cancel	Отказ
+Delete “{}” from This Device?	Да се изтрие ли „{}“ от това устройство?
+You are no longer in this family. What is here will be gone for good. The others keep everything.	Вече не сте в това семейство. Каквото е тук, ще изчезне завинаги. Другите запазват всичко.
+Delete	Изтриване
+Delete “{}”?	Да се изтрие ли „{}“?
+You are alone in this family. All albums and pictures in it will be gone for good.	Сами сте в това семейство. Всички албуми и снимки в него ще изчезнат завинаги.
+The family disappears from here at once. Your pictures stay with the others.	Семейството веднага изчезва оттук. Вашите снимки остават при другите.
+ 1 picture is only on this device so far. It still goes to the others in the background.	1 снимка засега е само на това устройство. Тя пак ще стигне до другите във фонов режим.
+ {} pictures are only on this device so far. They still go to the others in the background.	{} снимки засега са само на това устройство. Те пак ще стигнат до другите във фонов режим.
+Leave “{}”?	Да напуснете ли „{}“?
+Leave	Напускане
+New Head Admin	Нов главен администратор
+Delete “{}” for Everybody?	Да се изтрие ли „{}“ за всички?
+The family disappears from here at once. On the devices of the others, all albums and pictures are deleted in 30 days. You can take it back until then.	Семейството веднага изчезва оттук. На устройствата на другите всички албуми и снимки се изтриват след 30 дни. Дотогава можете да го отмените.
+Your Name	Вашето име
+Name and Picture	Име и снимка
+Done	Готово
+Name of the Family or Group	Име на семейството или групата
+No Longer Admin	Без администраторски права
+Hand the Head Role to {}?	Да предадете ли главната роля на {}?
+Only {} can give it back to you. You stay an admin.	Само {} може да ви я върне. Оставате администратор.
+Hand Over	Предаване
+Hand Over Head Role…	Предаване на главната роля…
+Make Admin	Направи администратор
+Remove {}?	Да се премахне ли {}?
+{} keeps what has arrived already but gets nothing new.	{} запазва вече полученото, но не получава нищо ново.
+Remove	Премахване
+Remove…	Премахване…
+Manage {}	Управление на {}
+Copy as Text	Копиране като текст
+Scan it with Leporello on the other device. The invitation is for one person, and you confirm them afterwards.	Сканирайте го с Leporello на другото устройство. Поканата е за един човек и след това го потвърждавате.
+Invitation	Покана
+Invitation copied	Поканата е копирана
+Receive new pictures of the family	Получаване на новите снимки на семейството
+Start a Family	Създаване на семейство
+Invitation No Longer Valid	Поканата вече не е валидна
+It was already used or is too old. Ask in “{}” for a new one.	Вече е използвана или е твърде стара. Поискайте нова в „{}“.
+Almost There	Почти готово
+Confirm this device on your other one.	Потвърдете това устройство на другото си.
+An admin of “{}” still has to confirm you.	Администратор на „{}“ трябва още да ви потвърди.
+Choose a Picture of Yourself	Изберете своя снимка
+Remove Picture	Премахване на снимката
+This picture cannot be read.	Тази снимка не може да се прочете.
+Scan the code of the invitation, open a picture of it or paste it as text.	Сканирайте кода на поканата, отворете негово изображение или го поставете като текст.
+Open Picture	Отваряне на изображение
+Scan with the Camera	Сканиране с камерата
+{} invites you to “{}”.	{} ви кани в „{}“.
+There is no code in this picture.	В това изображение няма код.
+An admin still has to confirm you.	Администратор трябва още да ви потвърди.
+{} changed your text	{} промени вашия текст
+Edit Text	Редактиране на текста
+Text	Текст
+Changes by {}	Промени от {}
+Restore My Text	Връщане на моя текст
+Fine	Добре
+“{0}” will be deleted for everybody in {1} days. Save what you want to keep.	„{0}“ ще бъде изтрито за всички след {1} дни. Запазете каквото искате да остане.
+invitation no longer valid	поканата вече не е валидна
+waits for confirmation	чака потвърждение
+being deleted	изтрива се
+being left	напускане
+news	новини
+Gone for everybody in {} days.	Изчезва за всички след {} дни.
+It goes on in the background until the others know and have all pictures. Then everything here deletes itself.	Продължава във фонов режим, докато другите узнаят и получат всички снимки. После всичко тук се изтрива само.
+It goes on in the background until the others have all pictures. Nobody else has {} of them yet, they would be lost now.	Продължава във фонов режим, докато другите получат всички снимки. {} от тях още никой друг няма – сега биха се загубили.
+Close	Затваряне
+Delete from Here Now	Изтриване оттук сега
+Keep the Family	Запазване на семейството
+Withdraw the Request?	Да се оттегли ли заявката?
+You will then not join “{}”.	Тогава няма да се присъедините към „{}“.
+Withdraw	Оттегляне
+{} wants to join	{} иска да се присъедини
+{} of {} added	Добавени {} от {}
+1 new picture	1 нова снимка
+{} new pictures	{} нови снимки
+Start at _Login	Стартиране при _влизане
+_Keyboard Shortcuts	_Клавишни комбинации
+_About Leporello	_Относно Leporello
+_Quit	_Спиране
+Leporello Cannot Start	Leporello не може да се стартира
+Photos	Снимки
+Albums	Албуми
+Family	Семейство
+Album, month or person	Албум, месец или човек
+_New Album…	_Нов албум…
+Add Pictures	Добавяне на снимки
+More	Още
+Main Menu	Главно меню
+Search	Търсене
+Families	Семейства
+Limited data: originals wait for another network	Ограничени данни: оригиналите чакат друга мрежа
+Load Anyway	Зареждане въпреки това
+From now on, Leporello also receives pictures after you log in	Отсега Leporello получава снимки и след като влезете в системата
+Fullscreen	Цял екран
+Keyboard Shortcuts	Клавишни комбинации
+Quit	Спиране

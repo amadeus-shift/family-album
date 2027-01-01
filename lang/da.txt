@@ -1,0 +1,496 @@
+photos	Billeder
+albums	Album
+family	Familie
+trip	Rejse
+trip_end	Slut på %1$s
+open	Åbn
+close	Luk
+photo_on	Foto, %1$s
+video_on	Video, %1$s
+range	%1$s til %2$s
+back	Tilbage
+info	Info
+loading	Henter original
+taken	Taget
+added_by	Tilføjet af
+album	Album
+no_album	Intet
+size	Størrelse
+invite	Inviter
+invitation	Invitation
+scan	Scan med den anden telefon.
+then_you	Derefter bekræfter du.
+then_admin	Derefter bekræfter en administrator.
+qr	Invitationens QR-kode
+wants_in	%1$s vil være med
+invited_by	Inviteret af %1$s
+sees_all	%1$s kan så se alle familiens billeder.
+admin_decides	En administrator skal stadig bekræfte %1$s.
+let_in	Bekræft %1$s
+confirm	Bekræft
+decline	Afvis
+you	%1$s (dig)
+admin	Administrator
+founded	Startede familien
+complete	Har det hele
+just_joined	Ny i familien
+make_admin	Gør til administrator
+make_admin_what	Må bekræfte og slette for alle
+no_admin	Ikke længere administrator
+no_admin_what	Bliver i familien
+remove	Fjern fra familien
+remove_what	Får ikke noget nyt
+remove_ask	Fjern %1$s?
+remove_why	%1$s beholder de billeder, der allerede er modtaget, men får ikke noget nyt.
+remove_yes	Fjern
+cancel	Annuller
+no_lock	Din telefon har ingen skærmlås
+no_lock_why	Uden den kan enhver med din telefon i hånden lukke folk ind i familien.
+set_lock	Opsæt en lås
+app_line	Dine billeder, kun på jeres enheder.
+found	Start en familie
+join	Vær med
+preparing	Klargør · %1$d af %2$d MB
+no_internet	Intet internet
+no_internet_why	Klargøringen kræver internet én gang. Derefter fortsætter den af sig selv.
+volla_ask	Forbind til Volla Cloud?
+volla_why	Den kører allerede på denne telefon. Det sparer lagerplads og batteri.
+volla_yes	Forbind
+volla_no	Uden Volla Cloud
+your_name	Dit navn
+your_family	Navn på familien eller gruppen
+name_face	Navn og billede
+choose_face	Vælg et billede af dig selv
+remove_face	Fjern billedet
+face_unreadable	Billedet kan ikke læses.
+name_hint	Sådan ser de andre dig, f.eks. Mor eller Lina.
+scan_hint	Hold den andens kode inden for rammen.
+scan_wrong	Det er ikke en invitation til Leporello.
+camera_why	Appen skal bruge kameraet for at scanne koden.
+camera_allow	Tillad kamera
+invitation_from	Invitation fra %1$s
+pictures_label	Billeder
+needs	Albummet kræver
+free	Ledigt på telefonen
+soon	Næsten klar
+coming	Billederne kommer lidt efter lidt, hurtigst via wi-fi.
+too_little	Der mangler %1$s. Indtil der er plads, venter nye originaler.
+be_there	Jeg er med
+almost	Næsten klar
+almost_why	En administrator i “%1$s” skal stadig bekræfte dig. Du kan lukke appen.
+spent	Invitationen gælder ikke længere
+spent_why	Den er allerede brugt eller for gammel. Bed om en ny i “%1$s”.
+scan_new	Scan en ny
+dismiss	Luk
+select	Vælg
+into_album	Til album
+share	Del
+delete	Slet
+delete_why	De forsvinder for alle i familien. Det kan ikke fortrydes.
+new_album	Nyt album
+new_album_what	Rejse eller anledning
+album_name	Albummets navn
+create_album	Opret album
+fits_date	Passer til datoen
+last_used	Brugt senest
+only_timeline	Kun tidslinjen
+only_timeline_what	Ikke i noget album
+no_albums	Ingen album endnu
+no_albums_why	Tilføj billeder, og vælg “Nyt album”.
+fetch_ask	Hent “%1$s” tilbage?
+fetch_why	Det kræver %1$s på telefonen.
+fetch	Hent
+not_here	Ikke på denne telefon · %1$s
+empty	Stadig tomt
+write_text	Skriv en tekst
+edit_text	Rediger tekst
+text_changed	%1$s har ændret din tekst
+look	Se
+look_changes	Se ændringerne
+done	Færdig
+more	Mere
+rename	Omdøb
+delete_album_ask	Slet “%1$s” for alle?
+export	Eksportér
+export_what	Til print eller til at gemme
+drop	Fjern fra denne telefon
+drop_what	Frigør %1$s
+drop_ask	Fjern fra denne telefon?
+drop_why	Det frigør %1$s. Familien beholder “%2$s”, og du kan hente det igen.
+only_admin	Kun som administrator
+search	Søg
+search_hint	Album, måned eller person
+remove_filter	Fjern filter
+videos	Videoer
+people	Personer
+years	År
+kind	Type
+nothing_found	Intet fundet
+p_new_comments.one	Ny kommentar
+p_new_comments.other	%d nye kommentarer
+new_pictures	Nyt
+settings	Indstillinger
+your_devices	Dine enheder
+background	Modtag i baggrunden
+background_what	Også efter at telefonen er tændt
+mobile_data	Brug mobildata
+mobile_data_what	Ellers kun via wi-fi i baggrunden
+storage	Lagerplads
+used_free	%1$s brugt · %2$s ledig
+bin	Papirkurv
+notices	Notifikationer
+in_android	Indstilles i Android
+about	Om Leporello
+version	Version %1$s · Licenser
+leave_yes	Forlad
+storage_used	bruges af albummet på denne telefon
+storage_free	%1$s ledig
+by_album	Efter album
+loose	Uden album %1$d
+storage_hint	Tryk for at fjerne et album fra denne telefon. Familien beholder det.
+this_device	Denne enhed
+other_device	En anden enhed
+since	Siden: %1$s
+add_device	Tilføj enhed
+device_hint	Til din anden enhed. Koden gælder i 10 minutter.
+sign_out_ask	Log denne enhed ud?
+sign_out_why	Den får ikke noget nyt. Log den først ud, når alt er kommet frem her.
+sign_out	Log ud
+bin_empty	Papirkurven er tom.
+bin_hint	Tryk for at hente et album tilbage.
+bin_hint_member	En administrator kan hente et album tilbage.
+restore_ask	Hent “%1$s” tilbage?
+restore_why	Alle kan se det igen.
+restore	Gendan
+about_text	Billederne gemmes krypteret, kun på din families enheder. Ingen konto, ingen sky, ingen reklamer.
+built_with	Bygget med
+changes	Ændringer
+by	af %1$s
+fine	Ser godt ud
+my_text_back	Gendan min tekst
+book	Fotobog (PDF)
+book_what	Sider klar til print
+originals	Originaler
+originals_what	Alle billeder og videoer i en mappe
+not_encrypted	Eksporterede filer er ikke længere krypteret.
+exporting	Eksporterer. Hold appen åben.
+exported	Eksporteret
+export_failed	Det lykkedes ikke. Er der plads nok?
+save_pdf	Gem PDF
+comments_in_book	Kommentarer: %1$d af %2$d
+which_comments	Hvilke kommentarer skal med i bogen?
+comments	Kommentarer
+no_comments	Ingen endnu. Skriv den første.
+write_comment	Skriv en kommentar
+send	Send
+delete_comment	Slet kommentaren?
+today	i dag
+yesterday	i går
+play	Afspil
+pause	Pause
+other_album	Andet album
+as_cover	Brug som forside
+cannot_show	Telefonen kan ikke vise originalen. Du kan dele eller eksportere den.
+empty_title	Stadig tomt
+empty_why	Tilføj de første billeder, eller få familien med.
+add_pictures	Tilføj billeder
+removed_title	Du er ikke længere med i “%1$s”
+removed_why	Det, der er her, bliver. Der kommer ikke noget nyt.
+added	Tilføjet
+almost_full	Lagerpladsen er næsten fuld
+almost_full_why	Nye billeder venter. Fjern album fra telefonen for at få plads.
+no_net	Intet netværk
+no_net_why	Nye billeder sendes, så snart du har forbindelse igen.
+joined	Ny i familien: %1$s
+new_device	%1$s har en ny enhed
+new_device_why	Spørg, hvis det virker forkert.
+was_removed	%1$s har fjernet %2$s
+and	%1$s og %2$s
+make_trip	Skal det være en rejse?
+head	Hovedadministrator
+takeover	Overtagelse ønsket
+take_over	Bliv hovedadministrator
+take_back	Træk anmodningen tilbage
+may_take_over	Som administrator kan du bede om hovedrollen.
+head_away	%1$s har været væk i %2$d dage
+hand_over	Giv hovedrollen videre
+hand_over_what	Du er stadig administrator
+stay_head	Stop, jeg bliver
+back_again	Du er tilbage
+let_take_over	Lad %1$s tage over
+notice_confirm	Inviteret af %1$s. Tryk for at bekræfte.
+notice_takeover	%1$s har bedt om det. Tryk for at se.
+p_pictures.one	%1$d billede
+p_pictures.other	%1$d billeder
+p_on_the_way.one	%1$d billede på vej
+p_on_the_way.other	%1$d billeder på vej
+p_away.one	Ikke set i %1$d dag
+p_away.other	Ikke set i %1$d dage
+p_move.one	Flyt %1$d billede
+p_move.other	Flyt %1$d billeder
+p_add.one	Tilføj %1$d billede
+p_add.other	Tilføj %1$d billeder
+p_delete_ask.one	Slet %1$d billede for alle?
+p_delete_ask.other	Slet %1$d billeder for alle?
+p_delete_album_why.one	%1$d billede forsvinder for alle. Administratorer kan hente albummet tilbage i 30 dage.
+p_delete_album_why.other	%1$d billeder forsvinder for alle. Administratorer kan hente albummet tilbage i 30 dage.
+p_devices.one	%1$d enhed
+p_devices.other	%1$d enheder
+p_gone_in.one	Væk for altid om %1$d dag
+p_gone_in.other	Væk for altid om %1$d dage
+p_pages.one	%1$d side · A4 · dag for dag
+p_pages.other	%1$d sider · A4 · dag for dag
+p_adding.one	Tilføjer
+p_adding.other	Tilføjet %1$d af %2$d
+p_not_added.one	%1$d fil lykkedes ikke
+p_not_added.other	%1$d filer lykkedes ikke
+p_pictures_from.one	%1$d billede fra %2$s
+p_pictures_from.other	%1$d billeder fra %2$s
+p_takeover_why.one	%1$s bliver hovedadministrator om %2$d dag, medmindre %3$s stopper det.
+p_takeover_why.other	%1$s bliver hovedadministrator om %2$d dage, medmindre %3$s stopper det.
+p_back_again_why.one	%1$s har bedt om at blive hovedadministrator. Siger du ikke nej, sker det om %2$d dag.
+p_back_again_why.other	%1$s har bedt om at blive hovedadministrator. Siger du ikke nej, sker det om %2$d dage.
+p_albums.one	%1$d album
+p_albums.other	%1$d album
+further	En anden familie eller gruppe
+found_further	Start en familie eller gruppe
+found_new	Start
+found_new_what	Med egne folk og album
+join_what	Scan en invitation
+families	Dine familier og grupper
+waits	Venter på bekræftelse
+not_in	Du er ikke længere med
+shown_now	Vises nu
+withdraw_ask	Træk anmodningen tilbage?
+withdraw_why	Så kommer du ikke med i “%1$s”.
+withdraw	Træk tilbage
+let_in_now	Nu er du med i “%1$s”
+look_there	Tryk for at se
+seen_by	Alle i “%1$s” kan se dette.
+p_people.one	%d person
+p_people.other	%d personer
+auto_update	Opdater automatisk
+auto_update_what	Nye versioner kommer via wi-fi
+new_version	Ny version %1$s
+update_now	Tryk for at opdatere
+update_allow	Android beder om tilladelse én gang
+updating	Opdaterer
+update_failed	Opdateringen lykkedes ikke
+try_again	Tryk for at prøve igen
+syncs_with	Synkroniserer med %1$s
+sync	Synkroniser
+pictures_of	%1$d af %2$d billeder
+arrived_at	Fremme hos %1$d af %2$d
+has_it	Har den
+not_yet	På vej
+reply	Svar
+edit_comment	Rediger
+edited	redigeret
+reply_to	Svar %1$s
+react	Reager med %1$s
+to_gallery	Gem i galleriet
+in_gallery	Gemt i galleriet
+saving	%1$d af %2$d til galleriet
+p_not_in_gallery.one	Et billede er ikke kommet helt frem endnu
+p_not_in_gallery.other	%d billeder er ikke kommet helt frem endnu
+arriving	Der kommer billeder
+leave	Forlad “%1$s”
+leave_ask	Forlad “%1$s”?
+leave_why	Familien forsvinder herfra med det samme. Dine billeder bliver hos de andre.
+delete_all	Slet for alle
+delete_all_what	Alle får 30 dage til at gemme billeder
+delete_all_ask	Slet “%1$s” for alle?
+delete_all_why	Familien forsvinder herfra med det samme. På de andres telefoner slettes alle album og billeder om 30 dage. Indtil da kan du fortryde.
+delete_only	Slet “%1$s”
+delete_only_ask	Slet “%1$s”?
+leave_alone	Du er alene i denne familie. Alle dens album og billeder forsvinder for altid.
+delete_here	Slet fra denne telefon
+delete_here_ask	Slet “%1$s” fra denne telefon?
+delete_here_why	Du er ikke længere med i familien. Det, der er her, forsvinder for altid. De andre beholder det hele.
+delete_yes	Slet
+heir	Hvem skal være hovedadministrator?
+heir_why	Indtil nu er det dig. Nogen skal føre “%1$s” videre.
+leave_heir	%1$s bliver hovedadministrator.
+leaving	Forlades
+leaving_why	Det fortsætter i baggrunden, indtil de andre ved det og har alle billeder. Derefter slettes alt her af sig selv.
+ending	Slettes
+delete_now	Slet herfra nu
+stay	Behold familien
+rename_family	Omdøb familien
+has_left	%1$s har forladt familien
+ends_title	“%1$s” bliver slettet
+ends_soon	Gem det, du vil beholde.
+p_leave_only.one	%d billede findes indtil videre kun på denne telefon. Det sendes stadig til de andre i baggrunden.
+p_leave_only.other	%d billeder findes indtil videre kun på denne telefon. De sendes stadig til de andre i baggrunden.
+p_ends_in.one	Væk for alle om %d dag.
+p_ends_in.other	Væk for alle om %d dage.
+p_now_loses.one	%d billede ville gå tabt, for ingen andre har det endnu.
+p_now_loses.other	%d billeder ville gå tabt, for ingen andre har dem endnu.
+support	Støt Leporello
+support_what	Et lille bidrag
+support_why	Leporello er gratis, uden reklamer og uden salg af data. Et lille bidrag hjælper den videre.
+copy	Kopiér
+copied	Kopieret
+as_text	Del som tekst
+brightness	Lysstyrke
+own_in	Tilføj “%1$s”?
+own_in_why	Den kommer til at tilhøre dig og se alt. Bekræft kun, hvis du selv er ved at tilføje en enhed.
+almost_own	Bekræft denne enhed på din anden. Du kan lukke appen.
+g_f54abc	Invitationens kode
+g_491957	Kameraet virker ikke lige nu. Åbn et billede af koden i stedet.
+g_6b38ed	Hold koden på telefonen foran kameraet. Ser du kun en lys plet, så dæmp den med skyderen nedenunder.
+g_308e60	Scan kode
+g_4dacae	Leporello kører allerede uden vindue.
+g_fdf8a1	Originalen er ikke kommet helt frem endnu.
+g_a3eae5	Formatet kan ikke læses her.
+g_71e27a	%-d. %B %Y
+g_df99e8	Stadig tomt
+g_fcb48f	Træk billeder eller videoer herhen, eller åbn dem med plusknappen.
+g_4cadb0	Ingen resultater
+g_c4b86f	Søg efter et album, en måned eller en person.
+g_3a54aa	%A den %-d. %B %Y
+g_d534be	Video
+g_d84eeb	Foto
+g_c550bf	Tekst til albummet
+g_13e71f	Skriv tekst
+g_ce27a4	Ingen kommentarer endnu
+g_b9509b	Skriv en kommentar
+g_f6f468	Send
+g_ee0eaa	Kan ikke vises her
+g_4b5cfc	Originalen er her og kan gemmes.
+g_ad260c	Forrige billede
+g_d885cc	Næste billede
+g_61a1e4	Gem original
+g_355f79	Kommentarer
+g_7fd909	Original gemt
+g_efb503	Ingen album endnu
+g_2cea27	billede
+g_752f50	billeder
+g_9cb87b	Føj billeder til albummet
+g_243092	Nyt album
+g_475949	Opret
+g_dcd1d5	Navn
+g_94c70a	Dine billeder, kun på jeres enheder.
+g_1c2686	Slet for alle
+g_1fd9ae	Inviter
+g_e4bb9f	Start
+g_fd30fe	Vær med
+g_f1c553	Omdøb familie
+g_b14bf1	Vil være med
+g_e6b752	Din nye enhed?
+g_340ad7	Inviteret af {}
+g_55cc67	Hovedadministrator
+g_0ad460	Udveksler billeder
+g_baf223	Har det hele
+g_d0bde7	1 billede tilbage
+g_1456c4	{} billeder tilbage
+g_bb0347	dig
+g_0d21bd	Online
+g_47cefe	Endnu en familie eller gruppe
+g_ce0640	Med egne folk og album
+g_ce1211	Slet “{}” fra denne enhed
+g_6ce372	Slet “{}”
+g_15bcab	Forlad “{}”
+g_347443	Tilføj “{}”?
+g_bdd482	Den kommer til at tilhøre dig og se alt. Bekræft kun, hvis du selv er ved at tilføje en enhed.
+g_0d8010	Luk {} ind?
+g_90ec61	Inviteret af {1}. {0} kan så se alle billeder i “{2}”.
+g_73b6e4	Senere
+g_a2d285	Afvis
+g_9fd728	Tilføj
+g_967e07	Luk ind
+g_19766e	Annuller
+g_a3ec52	Slet “{}” fra denne enhed?
+g_0f78dc	Du er ikke længere med i familien. Det, der er her, forsvinder for altid. De andre beholder det hele.
+g_e2d0a5	Slet
+g_ebad8b	Slet “{}”?
+g_4290bd	Du er alene i denne familie. Alle dens album og billeder forsvinder for altid.
+g_fb1b7f	Familien forsvinder herfra med det samme. Dine billeder bliver hos de andre.
+g_9d1b6c	 1 billede findes indtil videre kun på denne enhed. Det sendes stadig til de andre i baggrunden.
+g_3c1c72	 {} billeder findes indtil videre kun på denne enhed. De sendes stadig til de andre i baggrunden.
+g_3cfda5	Forlad “{}”?
+g_fc6e4a	Forlad
+g_18623d	Ny hovedadministrator
+g_708fae	Slet “{}” for alle?
+g_0232a7	Familien forsvinder herfra med det samme. På de andres enheder slettes alle album og billeder om 30 dage. Indtil da kan du fortryde.
+g_9cd26b	Dit navn
+g_52d0db	Navn og billede
+g_11a676	Færdig
+g_19f6e7	Navn på familien eller gruppen
+g_cc036a	Ikke længere administrator
+g_0da0b3	Giv hovedrollen til {}?
+g_62139f	Kun {} kan give den tilbage til dig. Du er stadig administrator.
+g_e54e55	Giv videre
+g_9f0276	Giv hovedrollen videre…
+g_f60d9e	Gør til administrator
+g_9861b6	Fjern {}?
+g_c538ca	{} beholder det, der allerede er kommet frem, men får ikke noget nyt.
+g_c3812f	Fjern
+g_708d25	Fjern…
+g_5af3f8	Administrer {}
+g_d31e23	Kopiér som tekst
+g_dd69a6	Scan den med Leporello på den anden enhed. Invitationen er til én person, og bagefter bekræfter du vedkommende.
+g_af4ea0	Invitation
+g_a4c64c	Invitation kopieret
+g_870a17	Modtag familiens nye billeder
+g_fc70e2	Start en familie
+g_248911	Invitationen gælder ikke længere
+g_d5ba5f	Den er allerede brugt eller for gammel. Bed om en ny i “{}”.
+g_50f2ec	Næsten klar
+g_9c3452	Bekræft denne enhed på din anden.
+g_4f90bd	En administrator i “{}” skal stadig bekræfte dig.
+g_6d0d18	Vælg et billede af dig selv
+g_41ce87	Fjern billedet
+g_7cbf9c	Billedet kan ikke læses.
+g_46b4bf	Scan invitationens kode, åbn et billede af den, eller indsæt den som tekst.
+g_69cd7e	Åbn billede
+g_10969f	Scan med kameraet
+g_8b561c	{} inviterer dig til “{}”.
+g_bd1b93	Der er ingen kode på dette billede.
+g_1227db	En administrator skal stadig bekræfte dig.
+g_a9b719	{} har ændret din tekst
+g_eb25bd	Rediger tekst
+g_71988c	Tekst
+g_40c842	Ændringer af {}
+g_4d2c53	Gendan min tekst
+g_fa6730	Fint
+g_a45446	“{0}” slettes for alle om {1} dage. Gem det, du vil beholde.
+g_39aa38	invitationen gælder ikke længere
+g_ce5603	venter på bekræftelse
+g_5f784e	slettes
+g_7a2ddf	forlades
+g_19fba0	nyt
+g_7fb8c3	Væk for alle om {} dage.
+g_31b0ad	Det fortsætter i baggrunden, indtil de andre ved det og har alle billeder. Derefter slettes alt her af sig selv.
+g_964725	Det fortsætter i baggrunden, indtil de andre har alle billeder. Ingen andre har {} af dem endnu, de ville gå tabt nu.
+g_7d9eb7	Luk
+g_51cc46	Slet herfra nu
+g_4acc2d	Behold familien
+g_974283	Træk anmodningen tilbage?
+g_afc7f9	Så kommer du ikke med i “{}”.
+g_164546	Træk tilbage
+g_05248f	{} vil være med
+g_4909e4	{} af {} tilføjet
+g_37096c	1 nyt billede
+g_c350df	{} nye billeder
+g_54cadb	Start ved _login
+g_aee09a	_Tastaturgenveje
+g_7827e2	_Om Leporello
+g_8e6e1e	_Afslut
+g_5153a5	Leporello kan ikke starte
+g_5e3147	Billeder
+g_57bca6	Album
+g_bd2d67	Familie
+g_65f172	Album, måned eller person
+g_e5f307	_Nyt album…
+g_424810	Tilføj billeder
+g_d47d7c	Mere
+g_35f989	Hovedmenu
+g_49c266	Søg
+g_e23e04	Familier
+g_410763	Begrænset data: originaler venter på et andet netværk
+g_2fa9c5	Hent alligevel
+g_6ee8f7	Fra nu af modtager Leporello også billeder, når du er logget ind
+g_c461db	Fuld skærm
+g_59cdaa	Tastaturgenveje
+g_b3eb37	Afslut

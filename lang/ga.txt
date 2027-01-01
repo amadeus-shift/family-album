@@ -1,0 +1,562 @@
+photos	Grianghraif
+albums	Albaim
+family	Teaghlach
+trip	Turas
+trip_end	Deireadh %1$s
+open	Oscail
+close	Dún
+photo_on	Grianghraf, %1$s
+video_on	Físeán, %1$s
+range	%1$s go %2$s
+back	Siar
+info	Eolas
+loading	An bunchomhad á lódáil
+taken	Tógtha
+added_by	Curtha leis ag
+album	Albam
+no_album	Ceann ar bith
+size	Méid
+invite	Tabhair cuireadh
+invitation	Cuireadh
+scan	Scan leis an bhfón eile.
+then_you	Ansin deimhníonn tusa.
+then_admin	Ansin deimhníonn riarthóir.
+qr	Cód QR an chuiridh
+wants_in	Tá %1$s ag iarraidh páirt a ghlacadh
+invited_by	Cuireadh ó %1$s
+sees_all	Feicfidh %1$s grianghraif uile an teaghlaigh ansin.
+admin_decides	Caithfidh riarthóir %1$s a dheimhniú fós.
+let_in	Deimhnigh %1$s
+confirm	Deimhnigh
+decline	Diúltaigh
+you	%1$s (tusa)
+admin	Riarthóir
+founded	Bhunaigh an teaghlach
+complete	Tá gach rud aige/aici
+just_joined	Nua sa teaghlach
+make_admin	Déan riarthóir de/di
+make_admin_what	Is féidir deimhniú agus scriosadh do chách
+no_admin	Ní riarthóir a thuilleadh
+no_admin_what	Fanann sa teaghlach
+remove	Bain as an teaghlach
+remove_what	Ní bhfaighidh aon rud nua a thuilleadh
+remove_ask	Bain %1$s amach?
+remove_why	Coinníonn %1$s na grianghraif a fuarthas cheana ach ní bhfaighidh aon rud nua.
+remove_yes	Bain
+cancel	Cealaigh
+no_lock	Níl glas scáileáin ar d'fhón
+no_lock_why	Gan é, d'fhéadfadh aon duine a bhfuil d'fhón ina láimh daoine a ligean isteach sa teaghlach.
+set_lock	Socraigh glas
+app_line	Do ghrianghraif, ar bhur ngléasanna amháin.
+found	Bunaigh teaghlach
+join	Glac páirt
+preparing	Á shocrú · %1$d de %2$d MB
+no_internet	Gan idirlíon
+no_internet_why	Tá an t-idirlíon ag teastáil uair amháin don socrú. Leanann sé ar aghaidh leis féin ina dhiaidh sin.
+volla_ask	Ceangail le Volla Cloud?
+volla_why	Tá sé ag rith ar an bhfón seo cheana. Sábhálann sé sin stóras agus ceallraí.
+volla_yes	Ceangail
+volla_no	Gan Volla Cloud
+your_name	D'ainm
+your_family	Ainm an teaghlaigh nó an ghrúpa
+name_face	Ainm agus pictiúr
+choose_face	Roghnaigh pictiúr díot féin
+remove_face	Bain an pictiúr
+face_unreadable	Ní féidir an pictiúr seo a léamh.
+name_hint	Sin mar a fheicfidh na daoine eile thú, mar shampla Mamaí nó Lina.
+scan_hint	Coinnigh cód an duine eile sa fhráma.
+scan_wrong	Ní cuireadh Leporello é sin.
+camera_why	Chun an cód a scanadh, tá an ceamara ag teastáil ón aip.
+camera_allow	Ceadaigh an ceamara
+invitation_from	Cuireadh ó %1$s
+pictures_label	Pictiúir
+needs	Teastaíonn ón albam
+free	Saor ar an bhfón seo
+soon	Beagnach réidh
+coming	Tagann na pictiúir de réir a chéile, is tapúla ar Wi-Fi.
+too_little	Tá %1$s in easnamh. Go dtí go mbeidh spás ann, fanfaidh bunchomhaid nua.
+be_there	Táim istigh
+almost	Beagnach ann
+almost_why	Caithfidh riarthóir de chuid “%1$s” tú a dheimhniú fós. Is féidir leat an aip a dhúnadh.
+spent	Níl an cuireadh bailí a thuilleadh
+spent_why	Úsáideadh cheana é nó tá sé róshean. Iarr ceann nua in “%1$s”.
+scan_new	Scan ceann nua
+dismiss	Ruaig
+select	Roghnaigh
+into_album	Isteach in albam
+share	Comhroinn
+delete	Scrios
+delete_why	Imeoidh siad do gach duine sa teaghlach. Ní féidir é seo a chealú.
+new_album	Albam nua
+new_album_what	Turas nó ócáid
+album_name	Ainm an albaim
+create_album	Cruthaigh albam
+fits_date	Oireann don dáta
+last_used	Úsáidte go deireanach
+only_timeline	Amlíne amháin
+only_timeline_what	Gan a bheith in aon albam
+no_albums	Níl aon albam ann fós
+no_albums_why	Cuir pictiúir leis agus roghnaigh “Albam nua”.
+fetch_ask	Faigh “%1$s” ar ais?
+fetch_why	Teastaíonn %1$s ar an bhfón seo.
+fetch	Faigh
+not_here	Ní ar an bhfón seo · %1$s
+empty	Folamh fós
+write_text	Scríobh téacs
+edit_text	Cuir an téacs in eagar
+text_changed	D'athraigh %1$s do théacs
+look	Féach
+look_changes	Féach ar na hathruithe
+done	Déanta
+more	Tuilleadh
+rename	Athainmnigh
+delete_album_ask	Scrios “%1$s” do chách?
+export	Easpórtáil
+export_what	Le priontáil nó le coinneáil
+drop	Bain den fhón seo
+drop_what	Saorann %1$s
+drop_ask	Bain den fhón seo?
+drop_why	Saorfaidh sé seo %1$s. Coinníonn an teaghlach “%2$s”, agus is féidir leat é a fháil ar ais.
+only_admin	Mar riarthóir amháin
+search	Cuardaigh
+search_hint	Albam, mí nó duine
+remove_filter	Bain an scagaire
+videos	Físeáin
+people	Daoine
+years	Blianta
+kind	Cineál
+nothing_found	Níor aimsíodh aon rud
+p_new_comments.one	Trácht nua
+p_new_comments.two	%d thrácht nua
+p_new_comments.few	%d thrácht nua
+p_new_comments.many	%d dtrácht nua
+p_new_comments.other	%d trácht nua
+new_pictures	Nua anseo
+settings	Socruithe
+your_devices	Do ghléasanna
+background	Faigh sa chúlra
+background_what	Fiú tar éis an fón a chur ar siúl
+mobile_data	Úsáid sonraí soghluaiste
+mobile_data_what	Seachas sin, Wi-Fi amháin sa chúlra
+storage	Stóras
+used_free	%1$s in úsáid · %2$s saor
+bin	Bruscar
+notices	Fógraí
+in_android	Socraigh in Android
+about	Maidir le Leporello
+version	Leagan %1$s · Ceadúnais
+leave_yes	Fág
+storage_used	in úsáid ag an albam ar an bhfón seo
+storage_free	%1$s saor
+by_album	De réir albaim
+loose	Gan albam %1$d
+storage_hint	Tapáil chun albam a bhaint den fhón seo. Coinníonn an teaghlach é.
+this_device	An gléas seo
+other_device	Gléas eile
+since	Ó: %1$s
+add_device	Cuir gléas leis
+device_hint	Do do ghléas eile. Tá an cód bailí ar feadh 10 nóiméad.
+sign_out_ask	Sínigh an gléas seo amach?
+sign_out_why	Ní bhfaighidh sé aon rud nua a thuilleadh. Ná sínigh amach é go dtí go mbeidh gach rud tagtha anseo.
+sign_out	Sínigh amach
+bin_empty	Tá an bruscar folamh.
+bin_hint	Tapáil chun albam a thabhairt ar ais.
+bin_hint_member	Is féidir le riarthóir albam a thabhairt ar ais.
+restore_ask	Tabhair “%1$s” ar ais?
+restore_why	Feicfidh gach duine arís é.
+restore	Tabhair ar ais
+about_text	Stóráiltear na pictiúir criptithe, ar ghléasanna do theaghlaigh amháin. Gan chuntas, gan néal, gan fógraí.
+built_with	Tógtha le
+changes	Athruithe
+by	le %1$s
+fine	Tá cuma mhaith air
+my_text_back	Tabhair mo théacs ar ais
+book	Leabhar grianghraf (PDF)
+book_what	Leathanaigh réidh le priontáil
+originals	Bunchomhaid
+originals_what	Gach grianghraf agus físeán i bhfillteán
+not_encrypted	Níl na comhaid easpórtáilte criptithe a thuilleadh.
+exporting	Á easpórtáil. Coinnigh an aip oscailte.
+exported	Easpórtáilte
+export_failed	Níor éirigh leis. An bhfuil go leor spáis ann?
+save_pdf	Sábháil PDF
+comments_in_book	Tráchtanna: %1$d as %2$d
+which_comments	Cé na tráchtanna a rachaidh sa leabhar?
+comments	Tráchtanna
+no_comments	Níl ceann ar bith fós. Scríobh an chéad cheann.
+write_comment	Scríobh trácht
+send	Seol
+delete_comment	Scrios an trácht?
+today	inniu
+yesterday	inné
+play	Seinn
+pause	Cuir ar sos
+other_album	Albam eile
+as_cover	Úsáid mar chlúdach
+cannot_show	Ní féidir leis an bhfón seo an bunchomhad a thaispeáint. Is féidir leat é a chomhroinnt nó a easpórtáil.
+empty_title	Folamh fós
+empty_why	Cuir na chéad phictiúir leis nó tabhair an teaghlach isteach.
+add_pictures	Cuir pictiúir leis
+removed_title	Níl tú in “%1$s” a thuilleadh
+removed_why	Fanann a bhfuil anseo. Ní thiocfaidh aon rud nua.
+added	Curtha leis
+almost_full	Stóras beagnach lán
+almost_full_why	Tá pictiúir nua ag fanacht. Bain albaim den fhón chun spás a dhéanamh.
+no_net	Gan líonra
+no_net_why	Seolfar pictiúir nua chomh luath agus a bheidh tú ceangailte arís.
+joined	Nua sa teaghlach: %1$s
+new_device	Tá gléas nua ag %1$s
+new_device_why	Má tá cuma mhícheart air sin, fiafraigh.
+was_removed	Bhain %1$s %2$s amach
+and	%1$s agus %2$s
+make_trip	Déan turas de?
+head	Príomhriarthóir
+takeover	Iarradh an ról a ghlacadh
+take_over	Bí i do phríomhriarthóir
+take_back	Tarraing siar an iarraidh
+may_take_over	Mar riarthóir is féidir leat an príomhról a iarraidh.
+head_away	Tá %1$s imithe le %2$d lá
+hand_over	Tabhair an príomhról ar aghaidh
+hand_over_what	Fanann tú i do riarthóir
+stay_head	Stop é, táim ag fanacht
+back_again	Tá tú ar ais
+let_take_over	Lig do %1$s teacht i gcomharbacht
+notice_confirm	Cuireadh ó %1$s. Tapáil chun deimhniú.
+notice_takeover	D'iarr %1$s é. Tapáil chun féachaint.
+p_pictures.one	%1$d phictiúr
+p_pictures.two	%1$d phictiúr
+p_pictures.few	%1$d phictiúr
+p_pictures.many	%1$d bpictiúr
+p_pictures.other	%1$d pictiúr
+p_on_the_way.one	%1$d phictiúr ar an mbealach
+p_on_the_way.two	%1$d phictiúr ar an mbealach
+p_on_the_way.few	%1$d phictiúr ar an mbealach
+p_on_the_way.many	%1$d bpictiúr ar an mbealach
+p_on_the_way.other	%1$d pictiúr ar an mbealach
+p_away.one	Ní fhacthas le %1$d lá
+p_away.two	Ní fhacthas le %1$d lá
+p_away.few	Ní fhacthas le %1$d lá
+p_away.many	Ní fhacthas le %1$d lá
+p_away.other	Ní fhacthas le %1$d lá
+p_move.one	Bog %1$d phictiúr
+p_move.two	Bog %1$d phictiúr
+p_move.few	Bog %1$d phictiúr
+p_move.many	Bog %1$d bpictiúr
+p_move.other	Bog %1$d pictiúr
+p_add.one	Cuir %1$d phictiúr leis
+p_add.two	Cuir %1$d phictiúr leis
+p_add.few	Cuir %1$d phictiúr leis
+p_add.many	Cuir %1$d bpictiúr leis
+p_add.other	Cuir %1$d pictiúr leis
+p_delete_ask.one	Scrios %1$d phictiúr do chách?
+p_delete_ask.two	Scrios %1$d phictiúr do chách?
+p_delete_ask.few	Scrios %1$d phictiúr do chách?
+p_delete_ask.many	Scrios %1$d bpictiúr do chách?
+p_delete_ask.other	Scrios %1$d pictiúr do chách?
+p_delete_album_why.one	Imeoidh %1$d phictiúr do chách. Is féidir le riarthóirí an t-albam a thabhairt ar ais ar feadh 30 lá.
+p_delete_album_why.two	Imeoidh %1$d phictiúr do chách. Is féidir le riarthóirí an t-albam a thabhairt ar ais ar feadh 30 lá.
+p_delete_album_why.few	Imeoidh %1$d phictiúr do chách. Is féidir le riarthóirí an t-albam a thabhairt ar ais ar feadh 30 lá.
+p_delete_album_why.many	Imeoidh %1$d bpictiúr do chách. Is féidir le riarthóirí an t-albam a thabhairt ar ais ar feadh 30 lá.
+p_delete_album_why.other	Imeoidh %1$d pictiúr do chách. Is féidir le riarthóirí an t-albam a thabhairt ar ais ar feadh 30 lá.
+p_devices.one	%1$d ghléas
+p_devices.two	%1$d ghléas
+p_devices.few	%1$d ghléas
+p_devices.many	%1$d ngléas
+p_devices.other	%1$d gléas
+p_gone_in.one	Imithe go deo i gceann %1$d lá
+p_gone_in.two	Imithe go deo i gceann %1$d lá
+p_gone_in.few	Imithe go deo i gceann %1$d lá
+p_gone_in.many	Imithe go deo i gceann %1$d lá
+p_gone_in.other	Imithe go deo i gceann %1$d lá
+p_pages.one	%1$d leathanach · A4 · lá ar lá
+p_pages.two	%1$d leathanach · A4 · lá ar lá
+p_pages.few	%1$d leathanach · A4 · lá ar lá
+p_pages.many	%1$d leathanach · A4 · lá ar lá
+p_pages.other	%1$d leathanach · A4 · lá ar lá
+p_adding.one	Á chur leis
+p_adding.two	%1$d as %2$d curtha leis
+p_adding.few	%1$d as %2$d curtha leis
+p_adding.many	%1$d as %2$d curtha leis
+p_adding.other	%1$d as %2$d curtha leis
+p_not_added.one	Níor éirigh le %1$d chomhad
+p_not_added.two	Níor éirigh le %1$d chomhad
+p_not_added.few	Níor éirigh le %1$d chomhad
+p_not_added.many	Níor éirigh le %1$d gcomhad
+p_not_added.other	Níor éirigh le %1$d comhad
+p_pictures_from.one	%1$d phictiúr ó %2$s
+p_pictures_from.two	%1$d phictiúr ó %2$s
+p_pictures_from.few	%1$d phictiúr ó %2$s
+p_pictures_from.many	%1$d bpictiúr ó %2$s
+p_pictures_from.other	%1$d pictiúr ó %2$s
+p_takeover_why.one	Beidh %1$s ina phríomhriarthóir i gceann %2$d lá mura stopann %3$s é.
+p_takeover_why.two	Beidh %1$s ina phríomhriarthóir i gceann %2$d lá mura stopann %3$s é.
+p_takeover_why.few	Beidh %1$s ina phríomhriarthóir i gceann %2$d lá mura stopann %3$s é.
+p_takeover_why.many	Beidh %1$s ina phríomhriarthóir i gceann %2$d lá mura stopann %3$s é.
+p_takeover_why.other	Beidh %1$s ina phríomhriarthóir i gceann %2$d lá mura stopann %3$s é.
+p_back_again_why.one	D'iarr %1$s a bheith ina phríomhriarthóir. Mura ndiúltaíonn tú, tarlóidh sé i gceann %2$d lá.
+p_back_again_why.two	D'iarr %1$s a bheith ina phríomhriarthóir. Mura ndiúltaíonn tú, tarlóidh sé i gceann %2$d lá.
+p_back_again_why.few	D'iarr %1$s a bheith ina phríomhriarthóir. Mura ndiúltaíonn tú, tarlóidh sé i gceann %2$d lá.
+p_back_again_why.many	D'iarr %1$s a bheith ina phríomhriarthóir. Mura ndiúltaíonn tú, tarlóidh sé i gceann %2$d lá.
+p_back_again_why.other	D'iarr %1$s a bheith ina phríomhriarthóir. Mura ndiúltaíonn tú, tarlóidh sé i gceann %2$d lá.
+p_albums.one	%1$d albam
+p_albums.two	%1$d albam
+p_albums.few	%1$d albam
+p_albums.many	%1$d n-albam
+p_albums.other	%1$d albam
+further	Teaghlach nó grúpa eile
+found_further	Bunaigh teaghlach nó grúpa
+found_new	Bunaigh
+found_new_what	Lena dhaoine agus a albaim féin
+join_what	Scan cuireadh
+families	Do theaghlaigh agus do ghrúpaí
+waits	Ag fanacht le deimhniú
+not_in	Níl tú ann a thuilleadh
+shown_now	Á thaispeáint anois
+withdraw_ask	Tarraing siar an iarraidh?
+withdraw_why	Ní ghlacfaidh tú páirt in “%1$s” ansin.
+withdraw	Tarraing siar
+let_in_now	Tá tú in “%1$s” anois
+look_there	Tapáil chun féachaint
+seen_by	Is féidir le gach duine in “%1$s” é seo a fheiceáil.
+p_people.one	%d duine
+p_people.two	%d dhuine
+p_people.few	%d dhuine
+p_people.many	%d nduine
+p_people.other	%d duine
+auto_update	Nuashonraigh go huathoibríoch
+auto_update_what	Tagann leaganacha nua thar Wi-Fi
+new_version	Leagan nua %1$s
+update_now	Tapáil chun nuashonrú
+update_allow	Iarrann Android cead uair amháin
+updating	Á nuashonrú
+update_failed	Níor éirigh leis an nuashonrú
+try_again	Tapáil chun triail eile a bhaint
+syncs_with	Ag sioncronú le %1$s
+sync	Sioncronaigh
+pictures_of	%1$d as %2$d pictiúr
+arrived_at	Tagtha chuig %1$d as %2$d
+has_it	Tá sé aige/aici
+not_yet	Ar an mbealach
+reply	Freagair
+edit_comment	Eagar
+edited	curtha in eagar
+reply_to	Freagair %1$s
+react	Freagair le %1$s
+to_gallery	Sábháil sa ghailearaí
+in_gallery	Sábháilte sa ghailearaí
+saving	%1$d as %2$d isteach sa ghailearaí
+p_not_in_gallery.one	Níl pictiúr amháin anseo go hiomlán fós
+p_not_in_gallery.two	Níl %d phictiúr anseo go hiomlán fós
+p_not_in_gallery.few	Níl %d phictiúr anseo go hiomlán fós
+p_not_in_gallery.many	Níl %d bpictiúr anseo go hiomlán fós
+p_not_in_gallery.other	Níl %d pictiúr anseo go hiomlán fós
+arriving	Tá pictiúir ag teacht
+leave	Fág “%1$s”
+leave_ask	Fág “%1$s”?
+leave_why	Imíonn an teaghlach as seo láithreach. Fanann do phictiúir ag na daoine eile.
+delete_all	Scrios do chách
+delete_all_what	Faigheann gach duine 30 lá chun pictiúir a shábháil
+delete_all_ask	Scrios “%1$s” do chách?
+delete_all_why	Imíonn an teaghlach as seo láithreach. Ar fhóin na ndaoine eile, scriosfar na halbaim agus na pictiúir go léir i gceann 30 lá. Is féidir leat é a chealú go dtí sin.
+delete_only	Scrios “%1$s”
+delete_only_ask	Scrios “%1$s”?
+leave_alone	Tá tú i d'aonar sa teaghlach seo. Beidh gach albam agus pictiúr ann imithe go deo.
+delete_here	Scrios den fhón seo
+delete_here_ask	Scrios “%1$s” den fhón seo?
+delete_here_why	Níl tú sa teaghlach seo a thuilleadh. Beidh a bhfuil anseo imithe go deo. Coinníonn na daoine eile gach rud.
+delete_yes	Scrios
+heir	Cé a bheidh ina phríomhriarthóir?
+heir_why	Go dtí seo is tusa é. Caithfidh duine éigin “%1$s” a thabhairt ar aghaidh.
+leave_heir	Beidh %1$s ina phríomhriarthóir.
+leaving	Á fhágáil
+leaving_why	Leanann sé ar aghaidh sa chúlra go dtí go mbeidh a fhios ag na daoine eile agus go mbeidh na pictiúir go léir acu. Ansin scriosann gach rud anseo é féin.
+ending	Á scriosadh
+delete_now	Scrios as seo anois
+stay	Coinnigh an teaghlach
+rename_family	Athainmnigh an teaghlach
+has_left	D'fhág %1$s an teaghlach
+ends_title	Tá “%1$s” á scriosadh
+ends_soon	Sábháil a bhfuil uait a choinneáil.
+p_leave_only.one	Níl %d phictiúr ach ar an bhfón seo go fóill. Téann sé chuig na daoine eile fós sa chúlra.
+p_leave_only.two	Níl %d phictiúr ach ar an bhfón seo go fóill. Téann siad chuig na daoine eile fós sa chúlra.
+p_leave_only.few	Níl %d phictiúr ach ar an bhfón seo go fóill. Téann siad chuig na daoine eile fós sa chúlra.
+p_leave_only.many	Níl %d bpictiúr ach ar an bhfón seo go fóill. Téann siad chuig na daoine eile fós sa chúlra.
+p_leave_only.other	Níl %d pictiúr ach ar an bhfón seo go fóill. Téann siad chuig na daoine eile fós sa chúlra.
+p_ends_in.one	Imithe do chách i gceann %d lá.
+p_ends_in.two	Imithe do chách i gceann %d lá.
+p_ends_in.few	Imithe do chách i gceann %d lá.
+p_ends_in.many	Imithe do chách i gceann %d lá.
+p_ends_in.other	Imithe do chách i gceann %d lá.
+p_now_loses.one	Chaillfí %d phictiúr, mar níl sé ag aon duine eile fós.
+p_now_loses.two	Chaillfí %d phictiúr, mar níl siad ag aon duine eile fós.
+p_now_loses.few	Chaillfí %d phictiúr, mar níl siad ag aon duine eile fós.
+p_now_loses.many	Chaillfí %d bpictiúr, mar níl siad ag aon duine eile fós.
+p_now_loses.other	Chaillfí %d pictiúr, mar níl siad ag aon duine eile fós.
+support	Tacaigh le Leporello
+support_what	Síntiús beag
+support_why	Tá Leporello saor in aisce, gan fógraí agus gan sonraí a dhíol. Cabhraíonn síntiús beag leis leanúint ar aghaidh.
+copy	Cóipeáil
+copied	Cóipeáilte
+as_text	Comhroinn mar théacs
+brightness	Gile
+own_in	Cuir “%1$s” leis?
+own_in_why	Is leatsa a bheidh sé agus feicfidh sé gach rud. Ná deimhnigh ach má tá tú féin ag cur gléis leis faoi láthair.
+almost_own	Deimhnigh an gléas seo ar do cheann eile. Is féidir leat an aip a dhúnadh.
+g_f54abc	Cód an chuiridh
+g_491957	Níl an ceamara ag obair faoi láthair. Oscail pictiúr den chód ina ionad.
+g_6b38ed	Coinnigh an cód ar an bhfón os comhair an cheamara. Mura bhfeiceann tú ach spota geal, maolaigh é leis an sleamhnán faoi.
+g_308e60	Scan an cód
+g_4dacae	Tá Leporello ag rith cheana féin gan fuinneog.
+g_fdf8a1	Níl an bunchomhad tagtha go hiomlán fós.
+g_a3eae5	Ní féidir an fhormáid seo a léamh anseo.
+g_71e27a	%-d %B %Y
+g_df99e8	Folamh fós
+g_fcb48f	Tarraing pictiúir nó físeáin anseo nó oscail iad leis an gcomhartha suimithe.
+g_4cadb0	Níor aimsíodh torthaí
+g_c4b86f	Cuardaigh albam, mí nó duine.
+g_3a54aa	%A, %-d %B %Y
+g_d534be	Físeán
+g_d84eeb	Grianghraf
+g_c550bf	Téacs don albam
+g_13e71f	Scríobh téacs
+g_ce27a4	Níl aon trácht ann fós
+g_b9509b	Scríobh trácht
+g_f6f468	Seol
+g_ee0eaa	Ní féidir é a thaispeáint anseo
+g_4b5cfc	Tá an bunchomhad anseo agus is féidir é a shábháil.
+g_ad260c	An pictiúr roimhe
+g_d885cc	An chéad phictiúr eile
+g_61a1e4	Sábháil an bunchomhad
+g_355f79	Tráchtanna
+g_7fd909	Sábháladh an bunchomhad
+g_efb503	Níl aon albam ann fós
+g_2cea27	pictiúr
+g_752f50	pictiúir
+g_9cb87b	Cuir pictiúir leis an albam seo
+g_243092	Albam nua
+g_475949	Cruthaigh
+g_dcd1d5	Ainm
+g_94c70a	Do ghrianghraif, ar bhur ngléasanna amháin.
+g_1c2686	Scrios do chách
+g_1fd9ae	Tabhair cuireadh
+g_e4bb9f	Bunaigh
+g_fd30fe	Glac páirt
+g_f1c553	Athainmnigh an teaghlach
+g_b14bf1	Ag iarraidh páirt a ghlacadh
+g_e6b752	Do ghléas nua?
+g_340ad7	Cuireadh ó {}
+g_55cc67	Príomhriarthóir
+g_0ad460	Pictiúir á malartú
+g_baf223	Tá gach rud aige/aici
+g_d0bde7	1 phictiúr le teacht
+g_1456c4	{} pictiúr le teacht
+g_bb0347	tusa
+g_0d21bd	Ar líne
+g_47cefe	Teaghlach nó grúpa eile
+g_ce0640	Lena dhaoine agus a albaim féin
+g_ce1211	Scrios “{}” den ghléas seo
+g_6ce372	Scrios “{}”
+g_15bcab	Fág “{}”
+g_347443	Cuir “{}” leis?
+g_bdd482	Is leatsa a bheidh sé agus feicfidh sé gach rud. Ná deimhnigh ach má tá tú féin ag cur gléis leis faoi láthair.
+g_0d8010	Lig {} isteach?
+g_90ec61	Cuireadh ó {1}. Feicfidh {0} grianghraif uile “{2}” ansin.
+g_73b6e4	Níos déanaí
+g_a2d285	Diúltaigh
+g_9fd728	Cuir leis
+g_967e07	Lig isteach
+g_19766e	Cealaigh
+g_a3ec52	Scrios “{}” den ghléas seo?
+g_0f78dc	Níl tú sa teaghlach seo a thuilleadh. Beidh a bhfuil anseo imithe go deo. Coinníonn na daoine eile gach rud.
+g_e2d0a5	Scrios
+g_ebad8b	Scrios “{}”?
+g_4290bd	Tá tú i d'aonar sa teaghlach seo. Beidh gach albam agus pictiúr ann imithe go deo.
+g_fb1b7f	Imíonn an teaghlach as seo láithreach. Fanann do phictiúir ag na daoine eile.
+g_9d1b6c	 Níl 1 phictiúr ach ar an ngléas seo go fóill. Téann sé chuig na daoine eile fós sa chúlra.
+g_3c1c72	 Níl {} pictiúr ach ar an ngléas seo go fóill. Téann siad chuig na daoine eile fós sa chúlra.
+g_3cfda5	Fág “{}”?
+g_fc6e4a	Fág
+g_18623d	Príomhriarthóir nua
+g_708fae	Scrios “{}” do chách?
+g_0232a7	Imíonn an teaghlach as seo láithreach. Ar ghléasanna na ndaoine eile, scriosfar na halbaim agus na pictiúir go léir i gceann 30 lá. Is féidir leat é a chealú go dtí sin.
+g_9cd26b	D'ainm
+g_52d0db	Ainm agus pictiúr
+g_11a676	Déanta
+g_19f6e7	Ainm an teaghlaigh nó an ghrúpa
+g_cc036a	Ní riarthóir a thuilleadh
+g_0da0b3	Tabhair an príomhról do {}?
+g_62139f	Ní féidir ach le {} é a thabhairt ar ais duit. Fanann tú i do riarthóir.
+g_e54e55	Tabhair ar aghaidh
+g_9f0276	Tabhair an príomhról ar aghaidh…
+g_f60d9e	Déan riarthóir de/di
+g_9861b6	Bain {} amach?
+g_c538ca	Coinníonn {} a bhfuil tagtha cheana ach ní bhfaighidh aon rud nua.
+g_c3812f	Bain
+g_708d25	Bain…
+g_5af3f8	Bainistigh {}
+g_d31e23	Cóipeáil mar théacs
+g_dd69a6	Scan é le Leporello ar an ngléas eile. Do dhuine amháin atá an cuireadh, agus deimhníonn tú é ina dhiaidh sin.
+g_af4ea0	Cuireadh
+g_a4c64c	Cóipeáladh an cuireadh
+g_870a17	Faigh pictiúir nua an teaghlaigh
+g_fc70e2	Bunaigh teaghlach
+g_248911	Níl an cuireadh bailí a thuilleadh
+g_d5ba5f	Úsáideadh cheana é nó tá sé róshean. Iarr ceann nua in “{}”.
+g_50f2ec	Beagnach ann
+g_9c3452	Deimhnigh an gléas seo ar do cheann eile.
+g_4f90bd	Caithfidh riarthóir de chuid “{}” tú a dheimhniú fós.
+g_6d0d18	Roghnaigh pictiúr díot féin
+g_41ce87	Bain an pictiúr
+g_7cbf9c	Ní féidir an pictiúr seo a léamh.
+g_46b4bf	Scan cód an chuiridh, oscail pictiúr de nó greamaigh mar théacs é.
+g_69cd7e	Oscail pictiúr
+g_10969f	Scan leis an gceamara
+g_8b561c	Tá {} ag tabhairt cuireadh duit chuig “{}”.
+g_bd1b93	Níl aon chód sa phictiúr seo.
+g_1227db	Caithfidh riarthóir tú a dheimhniú fós.
+g_a9b719	D'athraigh {} do théacs
+g_eb25bd	Cuir an téacs in eagar
+g_71988c	Téacs
+g_40c842	Athruithe le {}
+g_4d2c53	Cuir mo théacs ar ais
+g_fa6730	Ceart go leor
+g_a45446	Scriosfar “{0}” do chách i gceann {1} lá. Sábháil a bhfuil uait a choinneáil.
+g_39aa38	níl an cuireadh bailí a thuilleadh
+g_ce5603	ag fanacht le deimhniú
+g_5f784e	á scriosadh
+g_7a2ddf	á fhágáil
+g_19fba0	nuacht
+g_7fb8c3	Imithe do chách i gceann {} lá.
+g_31b0ad	Leanann sé ar aghaidh sa chúlra go dtí go mbeidh a fhios ag na daoine eile agus go mbeidh na pictiúir go léir acu. Ansin scriosann gach rud anseo é féin.
+g_964725	Leanann sé ar aghaidh sa chúlra go dtí go mbeidh na pictiúir go léir ag na daoine eile. Níl {} díobh ag aon duine eile fós, chaillfí anois iad.
+g_7d9eb7	Dún
+g_51cc46	Scrios as seo anois
+g_4acc2d	Coinnigh an teaghlach
+g_974283	Tarraing siar an iarraidh?
+g_afc7f9	Ní ghlacfaidh tú páirt in “{}” ansin.
+g_164546	Tarraing siar
+g_05248f	Tá {} ag iarraidh páirt a ghlacadh
+g_4909e4	{} as {} curtha leis
+g_37096c	1 phictiúr nua
+g_c350df	{} pictiúr nua
+g_54cadb	Tosaigh ag _logáil isteach
+g_aee09a	_Aicearraí méarchláir
+g_7827e2	_Maidir le Leporello
+g_8e6e1e	_Scoir
+g_5153a5	Ní féidir Leporello a thosú
+g_5e3147	Grianghraif
+g_57bca6	Albaim
+g_bd2d67	Teaghlach
+g_65f172	Albam, mí nó duine
+g_e5f307	Albam _nua…
+g_424810	Cuir pictiúir leis
+g_d47d7c	Tuilleadh
+g_35f989	Príomhroghchlár
+g_49c266	Cuardaigh
+g_e23e04	Teaghlaigh
+g_410763	Sonraí teoranta: tá bunchomhaid ag fanacht le líonra eile
+g_2fa9c5	Lódáil mar sin féin
+g_6ee8f7	As seo amach, gheobhaidh Leporello pictiúir freisin tar éis duit logáil isteach
+g_c461db	Lánscáileán
+g_59cdaa	Aicearraí méarchláir
+g_b3eb37	Scoir

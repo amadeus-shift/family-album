@@ -1,0 +1,158 @@
+Code of the invitation	邀請碼
+The camera does not work right now. Open a picture of the code instead.	相機而家用唔到。可以改為開啟個碼嘅圖片。
+Hold the code on the phone in front of the camera. If you only see a bright spot, dim it with the slider below it.	將手機上嘅碼對住相機。如果只見到一點反光，用下面嘅滑桿調暗。
+Scan Code	掃描 QR 碼
+Leporello is running already without a window.	Leporello 已經喺冇視窗嘅狀態下運行緊。
+The original has not arrived completely yet.	原檔仲未完全傳到。
+This format cannot be read here.	呢度讀唔到呢種格式。
+%-d %B %Y	%Y年%-m月%-d日
+Still Empty	仲係空嘅
+Drag pictures or videos here or open them with the plus.	將相或者影片拖入嚟，或者用加號開啟。
+No Results Found	搵唔到結果
+Search for an album, a month or a person.	搜尋相簿、月份或者人。
+%A, %-d %B %Y	%Y年%-m月%-d日 %A
+Video	影片
+Photo	相片
+Text for the Album	相簿嘅文字
+Write Text	寫文字
+No Comments Yet	仲未有留言
+Write a Comment	寫留言
+Send	傳送
+Cannot Be Shown Here	呢度顯示唔到
+The original is here and can be saved.	原檔喺度，可以儲存。
+Previous Picture	上一張
+Next Picture	下一張
+Save Original	儲存原檔
+Comments	留言
+Original saved	原檔已儲存
+No Albums Yet	仲未有相簿
+picture	張相
+pictures	張相
+Add Pictures to This Album	加相入呢本相簿
+New Album	新相簿
+Create	建立
+Name	名稱
+Your photos, only on your devices.	你嘅相，只喺你啲裝置度。
+Delete for Everybody	幫大家刪除
+Invite	邀請
+Start	開始
+Join	加入
+Rename Family	改家庭名
+Want to Join	想加入
+Your new device?	係你部新裝置？
+Invited by {}	{}邀請
+Head Admin	總管理員
+Exchanging pictures	交換緊相
+Has everything	齊晒
+1 picture to go	仲有 1 張相
+{} pictures to go	仲有 {} 張相
+you	你
+Online	在線
+Further Family or Group	另一個家庭或群組
+With its own people and albums	有自己嘅成員同相簿
+Delete “{}” from This Device	由呢部裝置刪除「{}」
+Delete “{}”	刪除「{}」
+Leave “{}”	退出「{}」
+Add “{}”?	加入「{}」？
+It will belong to you and see everything. Confirm only if you are adding a device yourself right now.	佢會屬於你，睇到所有嘢。如果而家係你自己加緊裝置，先至好確認。
+Let {} In?	畀{}入嚟？
+Invited by {1}. {0} will then see all photos of “{2}”.	{1}邀請嘅。之後{0}就會睇到「{2}」所有相。
+Later	遲啲先
+Decline	拒絕
+Add	加入
+Let In	畀佢入
+Cancel	取消
+Delete “{}” from This Device?	由呢部裝置刪除「{}」？
+You are no longer in this family. What is here will be gone for good. The others keep everything.	你已經唔喺呢個家庭。呢度有嘅嘢會永久消失。其他人仲保留晒。
+Delete	刪除
+Delete “{}”?	刪除「{}」？
+You are alone in this family. All albums and pictures in it will be gone for good.	呢個家庭得你一個。入面所有相簿同相會永久消失。
+The family disappears from here at once. Your pictures stay with the others.	呢個家庭會即刻喺呢度消失。你嘅相仲喺其他人度。
+ 1 picture is only on this device so far. It still goes to the others in the background.	有 1 張相暫時只喺呢部裝置。佢會繼續喺背景傳畀其他人。
+ {} pictures are only on this device so far. They still go to the others in the background.	有 {} 張相暫時只喺呢部裝置。佢哋會繼續喺背景傳畀其他人。
+Leave “{}”?	退出「{}」？
+Leave	退出
+New Head Admin	新嘅總管理員
+Delete “{}” for Everybody?	幫大家刪除「{}」？
+The family disappears from here at once. On the devices of the others, all albums and pictures are deleted in 30 days. You can take it back until then.	呢個家庭會即刻喺呢度消失。其他人裝置上嘅所有相簿同相，30日後會刪除。喺嗰之前你可以取消。
+Your Name	你個名
+Name and Picture	名同相
+Done	完成
+Name of the Family or Group	屋企或者群組嘅名
+No Longer Admin	取消管理員
+Hand the Head Role to {}?	將總管理員移交畀{}？
+Only {} can give it back to you. You stay an admin.	只有{}可以交返畀你。你仍然係管理員。
+Hand Over	移交
+Hand Over Head Role…	移交總管理員…
+Make Admin	設為管理員
+Remove {}?	移除{}？
+{} keeps what has arrived already but gets nothing new.	{}會保留已經收到嘅嘢，但唔會再收到新嘢。
+Remove	移除
+Remove…	移除…
+Manage {}	管理{}
+Copy as Text	複製為文字
+Scan it with Leporello on the other device. The invitation is for one person, and you confirm them afterwards.	喺另一部裝置用 Leporello 掃描。一個邀請畀一個人用，之後要你確認。
+Invitation	邀請
+Invitation copied	已複製邀請
+Receive new pictures of the family	接收屋企人嘅新相
+Start a Family	開個家庭
+Invitation No Longer Valid	邀請已經失效
+It was already used or is too old. Ask in “{}” for a new one.	佢已經用過或者太舊。喺「{}」度問人要個新嘅。
+Almost There	就快得喇
+Confirm this device on your other one.	喺你另一部裝置度確認呢部。
+An admin of “{}” still has to confirm you.	仲要「{}」嘅管理員確認你。
+Choose a Picture of Yourself	揀一張自己嘅相
+Remove Picture	移除相片
+This picture cannot be read.	讀唔到呢張相。
+Scan the code of the invitation, open a picture of it or paste it as text.	掃描邀請嘅碼、開啟個碼嘅圖片，或者貼上文字。
+Open Picture	開啟圖片
+Scan with the Camera	用相機掃描
+{} invites you to “{}”.	{}邀請你加入「{}」。
+There is no code in this picture.	呢張圖冇 QR 碼。
+An admin still has to confirm you.	仲要管理員確認你。
+{} changed your text	{}改咗你段文字
+Edit Text	改文字
+Text	文字
+Changes by {}	{}嘅改動
+Restore My Text	還原我段文字
+Fine	好
+“{0}” will be deleted for everybody in {1} days. Save what you want to keep.	「{0}」會喺 {1} 日後幫大家刪除。想留低嘅嘢快啲儲低。
+invitation no longer valid	邀請已經失效
+waits for confirmation	等緊確認
+being deleted	刪除緊
+being left	退出緊
+news	有新嘢
+Gone for everybody in {} days.	{} 日後喺大家嗰度消失。
+It goes on in the background until the others know and have all pictures. Then everything here deletes itself.	會喺背景繼續，直到其他人知道晒同收齊啲相。之後呢度嘅嘢會自己刪除。
+It goes on in the background until the others have all pictures. Nobody else has {} of them yet, they would be lost now.	會喺背景繼續，直到其他人收齊啲相。仲有 {} 張其他人未有，而家刪就會冇咗。
+Close	閂
+Delete from Here Now	而家就由呢度刪除
+Keep the Family	保留個家庭
+Withdraw the Request?	撤回申請？
+You will then not join “{}”.	咁你就唔會加入「{}」。
+Withdraw	撤回
+{} wants to join	{}想加入
+{} of {} added	已加 {}／{}
+1 new picture	1 張新相
+{} new pictures	{} 張新相
+Start at _Login	登入時啟動（_L）
+_Keyboard Shortcuts	鍵盤快捷鍵（_K）
+_About Leporello	關於 Leporello（_A）
+_Quit	結束（_Q）
+Leporello Cannot Start	Leporello 開唔到
+Photos	相片
+Albums	相簿
+Family	屋企人
+Album, month or person	相簿、月份或者人
+_New Album…	新相簿…（_N）
+Add Pictures	加相
+More	更多
+Main Menu	主選單
+Search	搜尋
+Families	家庭
+Limited data: originals wait for another network	流量有限：原檔等緊其他網絡
+Load Anyway	照樣載入
+From now on, Leporello also receives pictures after you log in	由而家起，你登入之後 Leporello 都會接收相片
+Fullscreen	全螢幕
+Keyboard Shortcuts	鍵盤快捷鍵
+Quit	結束

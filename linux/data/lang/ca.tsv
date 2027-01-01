@@ -1,0 +1,158 @@
+Code of the invitation	Codi de la invitació
+The camera does not work right now. Open a picture of the code instead.	Ara la càmera no funciona. Obre una imatge del codi.
+Hold the code on the phone in front of the camera. If you only see a bright spot, dim it with the slider below it.	Posa el codi del telèfon davant de la càmera. Si només veus una taca brillant, abaixa’n la llum amb el control lliscant de sota.
+Scan Code	Escaneja el codi
+Leporello is running already without a window.	El Leporello ja s’està executant sense finestra.
+The original has not arrived completely yet.	L’original encara no ha arribat del tot.
+This format cannot be read here.	Aquest format no es pot llegir aquí.
+%-d %B %Y	%-d %B de %Y
+Still Empty	Encara buit
+Drag pictures or videos here or open them with the plus.	Arrossega fotos o vídeos aquí o obre’ls amb el botó més.
+No Results Found	No s’ha trobat cap resultat
+Search for an album, a month or a person.	Cerca un àlbum, un mes o una persona.
+%A, %-d %B %Y	%A, %-d %B de %Y
+Video	Vídeo
+Photo	Foto
+Text for the Album	Text per a l’àlbum
+Write Text	Escriu un text
+No Comments Yet	Encara no hi ha comentaris
+Write a Comment	Escriu un comentari
+Send	Envia
+Cannot Be Shown Here	No es pot mostrar aquí
+The original is here and can be saved.	L’original és aquí i es pot desar.
+Previous Picture	Foto anterior
+Next Picture	Foto següent
+Save Original	Desa l’original
+Comments	Comentaris
+Original saved	Original desat
+No Albums Yet	Encara no hi ha àlbums
+picture	foto
+pictures	fotos
+Add Pictures to This Album	Afegeix fotos a aquest àlbum
+New Album	Àlbum nou
+Create	Crea
+Name	Nom
+Your photos, only on your devices.	Les teves fotos, només als teus dispositius.
+Delete for Everybody	Suprimeix per a tothom
+Invite	Convida
+Start	Crea
+Join	Uneix-t’hi
+Rename Family	Canvia el nom de la família
+Want to Join	Volen unir-s’hi
+Your new device?	El teu dispositiu nou?
+Invited by {}	Convidat per {}
+Head Admin	Administrador principal
+Exchanging pictures	S’estan intercanviant fotos
+Has everything	Ho té tot
+1 picture to go	Falta 1 foto
+{} pictures to go	Falten {} fotos
+you	tu
+Online	En línia
+Further Family or Group	Una altra família o grup
+With its own people and albums	Amb la seva gent i els seus àlbums
+Delete “{}” from This Device	Suprimeix «{}» d’aquest dispositiu
+Delete “{}”	Suprimeix «{}»
+Leave “{}”	Surt de «{}»
+Add “{}”?	Vols afegir «{}»?
+It will belong to you and see everything. Confirm only if you are adding a device yourself right now.	Serà teu i ho veurà tot. Confirma només si ara mateix estàs afegint un dispositiu.
+Let {} In?	Vols deixar entrar {}?
+Invited by {1}. {0} will then see all photos of “{2}”.	Convidat per {1}. {0} podrà veure totes les fotos de «{2}».
+Later	Més tard
+Decline	Rebutja
+Add	Afegeix
+Let In	Deixa entrar
+Cancel	Cancel·la
+Delete “{}” from This Device?	Vols suprimir «{}» d’aquest dispositiu?
+You are no longer in this family. What is here will be gone for good. The others keep everything.	Ja no ets en aquesta família. El que hi ha aquí es perdrà per sempre. Els altres ho conserven tot.
+Delete	Suprimeix
+Delete “{}”?	Vols suprimir «{}»?
+You are alone in this family. All albums and pictures in it will be gone for good.	Estàs sol en aquesta família. Tots els àlbums i fotos que hi ha es perdran per sempre.
+The family disappears from here at once. Your pictures stay with the others.	La família desapareix d’aquí de seguida. Les teves fotos es queden amb els altres.
+ 1 picture is only on this device so far. It still goes to the others in the background.	1 foto només és en aquest dispositiu de moment. Encara s’enviarà als altres en segon pla.
+ {} pictures are only on this device so far. They still go to the others in the background.	{} fotos només són en aquest dispositiu de moment. Encara s’enviaran als altres en segon pla.
+Leave “{}”?	Vols sortir de «{}»?
+Leave	Surt
+New Head Admin	Nou administrador principal
+Delete “{}” for Everybody?	Vols suprimir «{}» per a tothom?
+The family disappears from here at once. On the devices of the others, all albums and pictures are deleted in 30 days. You can take it back until then.	La família desapareix d’aquí de seguida. Als dispositius dels altres, tots els àlbums i fotos se suprimiran d’aquí a 30 dies. Fins aleshores ho pots desfer.
+Your Name	El teu nom
+Name and Picture	Nom i foto
+Done	Fet
+Name of the Family or Group	Nom de la família o del grup
+No Longer Admin	Ja no és administrador
+Hand the Head Role to {}?	Vols traspassar el càrrec principal a {}?
+Only {} can give it back to you. You stay an admin.	Només {} te’l pot tornar. Continues sent administrador.
+Hand Over	Traspassa
+Hand Over Head Role…	Traspassa el càrrec principal…
+Make Admin	Fes administrador
+Remove {}?	Vols treure {}?
+{} keeps what has arrived already but gets nothing new.	{} conserva el que ja ha arribat, però no rebrà res de nou.
+Remove	Treu
+Remove…	Treu…
+Manage {}	Gestiona {}
+Copy as Text	Copia com a text
+Scan it with Leporello on the other device. The invitation is for one person, and you confirm them afterwards.	Escaneja-ho amb el Leporello a l’altre dispositiu. La invitació és per a una persona, i després la confirmes.
+Invitation	Invitació
+Invitation copied	Invitació copiada
+Receive new pictures of the family	Rep les fotos noves de la família
+Start a Family	Crea una família
+Invitation No Longer Valid	La invitació ja no és vàlida
+It was already used or is too old. Ask in “{}” for a new one.	Ja s’ha fet servir o és massa antiga. Demana’n una de nova a «{}».
+Almost There	Gairebé a punt
+Confirm this device on your other one.	Confirma aquest dispositiu a l’altre.
+An admin of “{}” still has to confirm you.	Un administrador de «{}» encara t’ha de confirmar.
+Choose a Picture of Yourself	Tria una foto teva
+Remove Picture	Elimina la foto
+This picture cannot be read.	No es pot llegir aquesta foto.
+Scan the code of the invitation, open a picture of it or paste it as text.	Escaneja el codi de la invitació, obre’n una imatge o enganxa’l com a text.
+Open Picture	Obre una imatge
+Scan with the Camera	Escaneja amb la càmera
+{} invites you to “{}”.	{} et convida a «{}».
+There is no code in this picture.	No hi ha cap codi en aquesta imatge.
+An admin still has to confirm you.	Un administrador encara t’ha de confirmar.
+{} changed your text	{} ha canviat el teu text
+Edit Text	Edita el text
+Text	Text
+Changes by {}	Canvis de {}
+Restore My Text	Restaura el meu text
+Fine	D’acord
+“{0}” will be deleted for everybody in {1} days. Save what you want to keep.	«{0}» se suprimirà per a tothom d’aquí a {1} dies. Desa el que vulguis conservar.
+invitation no longer valid	invitació no vàlida
+waits for confirmation	pendent de confirmació
+being deleted	s’està suprimint
+being left	s’està sortint
+news	novetats
+Gone for everybody in {} days.	Desapareix per a tothom d’aquí a {} dies.
+It goes on in the background until the others know and have all pictures. Then everything here deletes itself.	Continua en segon pla fins que els altres ho sàpiguen i tinguin totes les fotos. Després, tot el d’aquí s’esborra sol.
+It goes on in the background until the others have all pictures. Nobody else has {} of them yet, they would be lost now.	Continua en segon pla fins que els altres tinguin totes les fotos. N’hi ha {} que ningú més no té encara; ara es perdrien.
+Close	Tanca
+Delete from Here Now	Suprimeix d’aquí ara
+Keep the Family	Conserva la família
+Withdraw the Request?	Vols retirar la sol·licitud?
+You will then not join “{}”.	Aleshores no t’uniràs a «{}».
+Withdraw	Retira
+{} wants to join	{} vol unir-s’hi
+{} of {} added	{} de {} afegits
+1 new picture	1 foto nova
+{} new pictures	{} fotos noves
+Start at _Login	Inicia en entrar a la _sessió
+_Keyboard Shortcuts	_Dreceres de teclat
+_About Leporello	_Quant al Leporello
+_Quit	_Surt
+Leporello Cannot Start	El Leporello no es pot iniciar
+Photos	Fotos
+Albums	Àlbums
+Family	Família
+Album, month or person	Àlbum, mes o persona
+_New Album…	Àlbum _nou…
+Add Pictures	Afegeix fotos
+More	Més
+Main Menu	Menú principal
+Search	Cerca
+Families	Famílies
+Limited data: originals wait for another network	Dades limitades: els originals esperen una altra xarxa
+Load Anyway	Carrega igualment
+From now on, Leporello also receives pictures after you log in	A partir d’ara, el Leporello també rep fotos després d’iniciar la sessió
+Fullscreen	Pantalla completa
+Keyboard Shortcuts	Dreceres de teclat
+Quit	Surt

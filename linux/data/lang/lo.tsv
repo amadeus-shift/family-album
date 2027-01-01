@@ -1,0 +1,158 @@
+Code of the invitation	ລະຫັດຂອງຄຳເຊີນ
+The camera does not work right now. Open a picture of the code instead.	ກ້ອງໃຊ້ບໍ່ໄດ້ຕອນນີ້. ເປີດຮູບຂອງລະຫັດແທນ.
+Hold the code on the phone in front of the camera. If you only see a bright spot, dim it with the slider below it.	ຖືລະຫັດໃນໂທລະສັບໄວ້ໜ້າກ້ອງ. ຖ້າເຫັນແຕ່ຈຸດສະຫວ່າງ ໃຫ້ຫຼຸດແສງດ້ວຍແຖບເລື່ອນຂ້າງລຸ່ມ.
+Scan Code	ສະແກນລະຫັດ
+Leporello is running already without a window.	Leporello ກຳລັງເຮັດວຽກຢູ່ແລ້ວໂດຍບໍ່ມີໜ້າຕ່າງ.
+The original has not arrived completely yet.	ຕົ້ນສະບັບຍັງມາບໍ່ຄົບ.
+This format cannot be read here.	ອ່ານຮູບແບບນີ້ທີ່ນີ້ບໍ່ໄດ້.
+%-d %B %Y	%-d %B %Y
+Still Empty	ຍັງວ່າງເປົ່າ
+Drag pictures or videos here or open them with the plus.	ລາກຮູບ ຫຼື ວິດີໂອມາທີ່ນີ້ ຫຼື ເປີດດ້ວຍປຸ່ມບວກ.
+No Results Found	ບໍ່ພົບຜົນລັບ
+Search for an album, a month or a person.	ຊອກຫາອະລະບໍ້າ, ເດືອນ ຫຼື ຄົນ.
+%A, %-d %B %Y	%A, %-d %B %Y
+Video	ວິດີໂອ
+Photo	ຮູບຖ່າຍ
+Text for the Album	ຂໍ້ຄວາມສຳລັບອະລະບໍ້າ
+Write Text	ຂຽນຂໍ້ຄວາມ
+No Comments Yet	ຍັງບໍ່ມີຄຳເຫັນ
+Write a Comment	ຂຽນຄຳເຫັນ
+Send	ສົ່ງ
+Cannot Be Shown Here	ສະແດງທີ່ນີ້ບໍ່ໄດ້
+The original is here and can be saved.	ຕົ້ນສະບັບຢູ່ທີ່ນີ້ ແລະ ບັນທຶກໄດ້.
+Previous Picture	ຮູບກ່ອນໜ້າ
+Next Picture	ຮູບຕໍ່ໄປ
+Save Original	ບັນທຶກຕົ້ນສະບັບ
+Comments	ຄຳເຫັນ
+Original saved	ບັນທຶກຕົ້ນສະບັບແລ້ວ
+No Albums Yet	ຍັງບໍ່ມີອະລະບໍ້າ
+picture	ຮູບ
+pictures	ຮູບ
+Add Pictures to This Album	ເພີ່ມຮູບໃສ່ອະລະບໍ້ານີ້
+New Album	ອະລະບໍ້າໃໝ່
+Create	ສ້າງ
+Name	ຊື່
+Your photos, only on your devices.	ຮູບຂອງເຈົ້າ ຢູ່ໃນອຸປະກອນຂອງເຈົ້າເທົ່ານັ້ນ.
+Delete for Everybody	ລຶບໃຫ້ທຸກຄົນ
+Invite	ເຊີນ
+Start	ສ້າງ
+Join	ເຂົ້າຮ່ວມ
+Rename Family	ປ່ຽນຊື່ຄອບຄົວ
+Want to Join	ຢາກເຂົ້າຮ່ວມ
+Your new device?	ອຸປະກອນໃໝ່ຂອງເຈົ້າບໍ?
+Invited by {}	ເຊີນໂດຍ {}
+Head Admin	ຫົວໜ້າແອດມິນ
+Exchanging pictures	ກຳລັງແລກປ່ຽນຮູບ
+Has everything	ມີຄົບແລ້ວ
+1 picture to go	ເຫຼືອອີກ 1 ຮູບ
+{} pictures to go	ເຫຼືອອີກ {} ຮູບ
+you	ເຈົ້າ
+Online	ອອນລາຍ
+Further Family or Group	ຄອບຄົວ ຫຼື ກຸ່ມອື່ນ
+With its own people and albums	ມີຄົນ ແລະ ອະລະບໍ້າຂອງຕົນເອງ
+Delete “{}” from This Device	ລຶບ “{}” ອອກຈາກອຸປະກອນນີ້
+Delete “{}”	ລຶບ “{}”
+Leave “{}”	ອອກຈາກ “{}”
+Add “{}”?	ເພີ່ມ “{}” ບໍ?
+It will belong to you and see everything. Confirm only if you are adding a device yourself right now.	ມັນຈະເປັນຂອງເຈົ້າ ແລະ ເຫັນທຸກຢ່າງ. ຢືນຢັນສະເພາະເມື່ອເຈົ້າກຳລັງເພີ່ມອຸປະກອນເອງຢູ່ຕອນນີ້.
+Let {} In?	ໃຫ້ {} ເຂົ້າບໍ?
+Invited by {1}. {0} will then see all photos of “{2}”.	ເຊີນໂດຍ {1}. ຈາກນັ້ນ {0} ຈະເຫັນຮູບທັງໝົດຂອງ “{2}”.
+Later	ພາຍຫຼັງ
+Decline	ປະຕິເສດ
+Add	ເພີ່ມ
+Let In	ໃຫ້ເຂົ້າ
+Cancel	ຍົກເລີກ
+Delete “{}” from This Device?	ລຶບ “{}” ອອກຈາກອຸປະກອນນີ້ບໍ?
+You are no longer in this family. What is here will be gone for good. The others keep everything.	ເຈົ້າບໍ່ໄດ້ຢູ່ໃນຄອບຄົວນີ້ແລ້ວ. ສິ່ງທີ່ຢູ່ນີ້ຈະຫາຍຖາວອນ. ຄົນອື່ນຍັງມີທຸກຢ່າງ.
+Delete	ລຶບ
+Delete “{}”?	ລຶບ “{}” ບໍ?
+You are alone in this family. All albums and pictures in it will be gone for good.	ໃນຄອບຄົວນີ້ມີແຕ່ເຈົ້າຄົນດຽວ. ອະລະບໍ້າ ແລະ ຮູບທັງໝົດຈະຫາຍຖາວອນ.
+The family disappears from here at once. Your pictures stay with the others.	ຄອບຄົວຈະຫາຍໄປຈາກທີ່ນີ້ທັນທີ. ຮູບຂອງເຈົ້າຍັງຢູ່ກັບຄົນອື່ນ.
+ 1 picture is only on this device so far. It still goes to the others in the background.	1 ຮູບຍັງຢູ່ໃນອຸປະກອນນີ້ເທົ່ານັ້ນ. ມັນຈະສົ່ງຕໍ່ຫາຄົນອື່ນໃນພື້ນຫຼັງ.
+ {} pictures are only on this device so far. They still go to the others in the background.	{} ຮູບຍັງຢູ່ໃນອຸປະກອນນີ້ເທົ່ານັ້ນ. ມັນຈະສົ່ງຕໍ່ຫາຄົນອື່ນໃນພື້ນຫຼັງ.
+Leave “{}”?	ອອກຈາກ “{}” ບໍ?
+Leave	ອອກ
+New Head Admin	ຫົວໜ້າແອດມິນໃໝ່
+Delete “{}” for Everybody?	ລຶບ “{}” ໃຫ້ທຸກຄົນບໍ?
+The family disappears from here at once. On the devices of the others, all albums and pictures are deleted in 30 days. You can take it back until then.	ຄອບຄົວຈະຫາຍໄປຈາກທີ່ນີ້ທັນທີ. ໃນອຸປະກອນຂອງຄົນອື່ນ ອະລະບໍ້າ ແລະ ຮູບທັງໝົດຈະຖືກລຶບໃນ 30 ມື້. ເຈົ້າຖອນຄືນໄດ້ຈົນຮອດຕອນນັ້ນ.
+Your Name	ຊື່ຂອງເຈົ້າ
+Name and Picture	ຊື່ ແລະ ຮູບ
+Done	ແລ້ວໆ
+Name of the Family or Group	ຊື່ຄອບຄົວ ຫຼື ກຸ່ມ
+No Longer Admin	ຖອດຈາກແອດມິນ
+Hand the Head Role to {}?	ມອບຕຳແໜ່ງຫົວໜ້າໃຫ້ {} ບໍ?
+Only {} can give it back to you. You stay an admin.	ມີແຕ່ {} ທີ່ມອບຄືນໃຫ້ເຈົ້າໄດ້. ເຈົ້າຍັງເປັນແອດມິນ.
+Hand Over	ມອບ
+Hand Over Head Role…	ມອບຕຳແໜ່ງຫົວໜ້າ…
+Make Admin	ຕັ້ງເປັນແອດມິນ
+Remove {}?	ເອົາ {} ອອກບໍ?
+{} keeps what has arrived already but gets nothing new.	{} ຍັງເກັບສິ່ງທີ່ມາຮອດແລ້ວ ແຕ່ຈະບໍ່ໄດ້ຮັບຫຍັງໃໝ່.
+Remove	ເອົາອອກ
+Remove…	ເອົາອອກ…
+Manage {}	ຈັດການ {}
+Copy as Text	ສຳເນົາເປັນຂໍ້ຄວາມ
+Scan it with Leporello on the other device. The invitation is for one person, and you confirm them afterwards.	ສະແກນດ້ວຍ Leporello ໃນອຸປະກອນອີກເຄື່ອງ. ຄຳເຊີນນີ້ສຳລັບຄົນດຽວ ແລະ ຈາກນັ້ນເຈົ້າຕ້ອງຢືນຢັນ.
+Invitation	ຄຳເຊີນ
+Invitation copied	ສຳເນົາຄຳເຊີນແລ້ວ
+Receive new pictures of the family	ຮັບຮູບໃໝ່ຂອງຄອບຄົວ
+Start a Family	ສ້າງຄອບຄົວ
+Invitation No Longer Valid	ຄຳເຊີນໃຊ້ບໍ່ໄດ້ແລ້ວ
+It was already used or is too old. Ask in “{}” for a new one.	ມັນຖືກໃຊ້ແລ້ວ ຫຼື ເກົ່າເກີນໄປ. ຂໍອັນໃໝ່ໃນ “{}”.
+Almost There	ໃກ້ແລ້ວ
+Confirm this device on your other one.	ຢືນຢັນໃນອຸປະກອນອີກເຄື່ອງຂອງເຈົ້າ.
+An admin of “{}” still has to confirm you.	ແອດມິນຂອງ “{}” ຍັງຕ້ອງຢືນຢັນເຈົ້າ.
+Choose a Picture of Yourself	ເລືອກຮູບຂອງເຈົ້າ
+Remove Picture	ເອົາຮູບອອກ
+This picture cannot be read.	ອ່ານຮູບນີ້ບໍ່ໄດ້.
+Scan the code of the invitation, open a picture of it or paste it as text.	ສະແກນລະຫັດຂອງຄຳເຊີນ, ເປີດຮູບຂອງມັນ ຫຼື ວາງເປັນຂໍ້ຄວາມ.
+Open Picture	ເປີດຮູບ
+Scan with the Camera	ສະແກນດ້ວຍກ້ອງ
+{} invites you to “{}”.	{} ເຊີນເຈົ້າເຂົ້າ “{}”.
+There is no code in this picture.	ບໍ່ມີລະຫັດໃນຮູບນີ້.
+An admin still has to confirm you.	ແອດມິນຍັງຕ້ອງຢືນຢັນເຈົ້າ.
+{} changed your text	{} ໄດ້ປ່ຽນຂໍ້ຄວາມຂອງເຈົ້າ
+Edit Text	ແກ້ໄຂຂໍ້ຄວາມ
+Text	ຂໍ້ຄວາມ
+Changes by {}	ການປ່ຽນແປງໂດຍ {}
+Restore My Text	ກູ້ຂໍ້ຄວາມຂອງຂ້ອຍ
+Fine	ໂອເຄ
+“{0}” will be deleted for everybody in {1} days. Save what you want to keep.	“{0}” ຈະຖືກລຶບໃຫ້ທຸກຄົນໃນ {1} ມື້. ບັນທຶກສິ່ງທີ່ເຈົ້າຢາກເກັບໄວ້.
+invitation no longer valid	ຄຳເຊີນໃຊ້ບໍ່ໄດ້ແລ້ວ
+waits for confirmation	ລໍຖ້າການຢືນຢັນ
+being deleted	ກຳລັງລຶບ
+being left	ກຳລັງອອກ
+news	ໃໝ່
+Gone for everybody in {} days.	ຈະຫາຍໄປຈາກທຸກຄົນໃນ {} ມື້.
+It goes on in the background until the others know and have all pictures. Then everything here deletes itself.	ມັນດຳເນີນຕໍ່ໃນພື້ນຫຼັງ ຈົນຄົນອື່ນຮູ້ ແລະ ມີຮູບຄົບ. ຈາກນັ້ນທຸກຢ່າງທີ່ນີ້ຈະລຶບເອງ.
+It goes on in the background until the others have all pictures. Nobody else has {} of them yet, they would be lost now.	ມັນດຳເນີນຕໍ່ໃນພື້ນຫຼັງ ຈົນຄົນອື່ນມີຮູບຄົບ. ມີ {} ຮູບທີ່ຍັງບໍ່ມີຄົນອື່ນມີ ຖ້າລຶບຕອນນີ້ຈະສູນເສຍ.
+Close	ປິດ
+Delete from Here Now	ລຶບຈາກທີ່ນີ້ດຽວນີ້
+Keep the Family	ເກັບຄອບຄົວໄວ້
+Withdraw the Request?	ຖອນຄຳຂໍບໍ?
+You will then not join “{}”.	ເຈົ້າຈະບໍ່ໄດ້ເຂົ້າ “{}”.
+Withdraw	ຖອນ
+{} wants to join	{} ຢາກເຂົ້າຮ່ວມ
+{} of {} added	ເພີ່ມແລ້ວ {} ໃນ {}
+1 new picture	1 ຮູບໃໝ່
+{} new pictures	{} ຮູບໃໝ່
+Start at _Login	ເລີ່ມເມື່ອເຂົ້າສູ່ລະບົບ (_L)
+_Keyboard Shortcuts	ປຸ່ມລັດແປ້ນພິມ (_K)
+_About Leporello	ກ່ຽວກັບ Leporello (_A)
+_Quit	ອອກຈາກໂປຣແກຣມ (_Q)
+Leporello Cannot Start	Leporello ເລີ່ມບໍ່ໄດ້
+Photos	ຮູບຖ່າຍ
+Albums	ອະລະບໍ້າ
+Family	ຄອບຄົວ
+Album, month or person	ອະລະບໍ້າ, ເດືອນ ຫຼື ຄົນ
+_New Album…	ອະລະບໍ້າໃໝ່… (_N)
+Add Pictures	ເພີ່ມຮູບ
+More	ເພີ່ມເຕີມ
+Main Menu	ເມນູຫຼັກ
+Search	ຊອກຫາ
+Families	ຄອບຄົວ
+Limited data: originals wait for another network	ຂໍ້ມູນຈຳກັດ: ຕົ້ນສະບັບລໍຖ້າເຄືອຂ່າຍອື່ນ
+Load Anyway	ໂຫຼດເລີຍ
+From now on, Leporello also receives pictures after you log in	ນັບແຕ່ນີ້ໄປ Leporello ຈະຮັບຮູບຫຼັງຈາກເຈົ້າເຂົ້າສູ່ລະບົບນຳ
+Fullscreen	ເຕັມຈໍ
+Keyboard Shortcuts	ປຸ່ມລັດແປ້ນພິມ
+Quit	ອອກຈາກໂປຣແກຣມ

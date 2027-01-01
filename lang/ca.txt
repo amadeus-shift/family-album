@@ -1,0 +1,518 @@
+photos	Fotos
+albums	Àlbums
+family	Família
+trip	Viatge
+trip_end	Final de %1$s
+open	Obre
+close	Tanca
+photo_on	Foto, %1$s
+video_on	Vídeo, %1$s
+range	De %1$s a %2$s
+back	Enrere
+info	Informació
+loading	S’està carregant l’original
+taken	Feta
+added_by	Afegida per
+album	Àlbum
+no_album	Cap
+size	Mida
+invite	Convida
+invitation	Invitació
+scan	Escaneja-ho amb l’altre telèfon.
+then_you	Després ho confirmes.
+then_admin	Després ho confirma un administrador.
+qr	Codi QR de la invitació
+wants_in	%1$s vol unir-s’hi
+invited_by	Convidat per %1$s
+sees_all	%1$s podrà veure totes les fotos de la família.
+admin_decides	Un administrador encara ha de confirmar %1$s.
+let_in	Confirma %1$s
+confirm	Confirma
+decline	Rebutja
+you	%1$s (tu)
+admin	Administrador
+founded	Va crear la família
+complete	Ho té tot
+just_joined	Nou a la família
+make_admin	Fes administrador
+make_admin_what	Pot confirmar i suprimir per a tothom
+no_admin	Ja no és administrador
+no_admin_what	Es queda a la família
+remove	Treu de la família
+remove_what	Ja no rep res de nou
+remove_ask	Vols treure %1$s?
+remove_why	%1$s conserva les fotos que ja ha rebut, però no en rebrà de noves.
+remove_yes	Treu
+cancel	Cancel·la
+no_lock	El telèfon no té bloqueig de pantalla
+no_lock_why	Sense bloqueig, qualsevol que tingui el teu telèfon podria deixar entrar gent a la família.
+set_lock	Configura un bloqueig
+app_line	Les teves fotos, només als teus dispositius.
+found	Crea una família
+join	Uneix-t’hi
+preparing	S’està configurant · %1$d de %2$d MB
+no_internet	Sense internet
+no_internet_why	Per configurar-ho cal internet una vegada. Després continua sol.
+volla_ask	Vols connectar amb Volla Cloud?
+volla_why	Ja s’executa en aquest telèfon. Això estalvia espai i bateria.
+volla_yes	Connecta
+volla_no	Sense Volla Cloud
+your_name	El teu nom
+your_family	Nom de la família o del grup
+name_face	Nom i foto
+choose_face	Tria una foto teva
+remove_face	Elimina la foto
+face_unreadable	No es pot llegir aquesta foto.
+name_hint	Així és com et veuen els altres, per exemple Mama o Lina.
+scan_hint	Posa el codi de l’altra persona dins del marc.
+scan_wrong	Això no és una invitació del Leporello.
+camera_why	Per escanejar el codi, l’aplicació necessita la càmera.
+camera_allow	Permet la càmera
+invitation_from	Invitació de %1$s
+pictures_label	Fotos
+needs	L’àlbum necessita
+free	Lliure en aquest telèfon
+soon	Gairebé a punt
+coming	Les fotos arriben a poc a poc, més de pressa amb Wi-Fi.
+too_little	Falten %1$s. Fins que no hi hagi espai, els originals nous esperaran.
+be_there	M’hi apunto
+almost	Gairebé a punt
+almost_why	Un administrador de «%1$s» encara t’ha de confirmar. Pots tancar l’aplicació.
+spent	La invitació ja no és vàlida
+spent_why	Ja s’ha fet servir o és massa antiga. Demana’n una de nova a «%1$s».
+scan_new	Escaneja’n una de nova
+dismiss	Descarta
+select	Selecciona
+into_album	A l’àlbum
+share	Comparteix
+delete	Suprimeix
+delete_why	Desapareixen per a tota la família. No es pot desfer.
+new_album	Àlbum nou
+new_album_what	Viatge o ocasió
+album_name	Nom de l’àlbum
+create_album	Crea l’àlbum
+fits_date	Coincideix la data
+last_used	Últim utilitzat
+only_timeline	Només a la cronologia
+only_timeline_what	En cap àlbum
+no_albums	Encara no hi ha àlbums
+no_albums_why	Afegeix fotos i tria «Àlbum nou».
+fetch_ask	Vols recuperar «%1$s»?
+fetch_why	Necessita %1$s en aquest telèfon.
+fetch	Recupera
+not_here	No és en aquest telèfon · %1$s
+empty	Encara buit
+write_text	Escriu un text
+edit_text	Edita el text
+text_changed	%1$s ha canviat el teu text
+look	Mira
+look_changes	Fes una ullada als canvis
+done	Fet
+more	Més
+rename	Canvia el nom
+delete_album_ask	Vols suprimir «%1$s» per a tothom?
+export	Exporta
+export_what	Per imprimir o per guardar
+drop	Treu d’aquest telèfon
+drop_what	Allibera %1$s
+drop_ask	Vols treure’l d’aquest telèfon?
+drop_why	Això allibera %1$s. La família conserva «%2$s» i el pots recuperar.
+only_admin	Només com a administrador
+search	Cerca
+search_hint	Àlbum, mes o persona
+remove_filter	Elimina el filtre
+videos	Vídeos
+people	Persones
+years	Anys
+kind	Tipus
+nothing_found	No s’ha trobat res
+p_new_comments.one	Comentari nou
+p_new_comments.many	%d comentaris nous
+p_new_comments.other	%d comentaris nous
+new_pictures	Novetats
+settings	Configuració
+your_devices	Els teus dispositius
+background	Rep en segon pla
+background_what	També després d’engegar el telèfon
+mobile_data	Fes servir dades mòbils
+mobile_data_what	Si no, en segon pla només amb Wi-Fi
+storage	Emmagatzematge
+used_free	%1$s utilitzats · %2$s lliures
+bin	Paperera
+notices	Notificacions
+in_android	Es configura a l’Android
+about	Quant al Leporello
+version	Versió %1$s · Llicències
+leave_yes	Surt
+storage_used	ocupats per l’àlbum en aquest telèfon
+storage_free	%1$s lliures
+by_album	Per àlbum
+loose	Sense àlbum %1$d
+storage_hint	Toca per treure un àlbum d’aquest telèfon. La família el conserva.
+this_device	Aquest dispositiu
+other_device	Un altre dispositiu
+since	Des de: %1$s
+add_device	Afegeix un dispositiu
+device_hint	Per a l’altre dispositiu teu. El codi val 10 minuts.
+sign_out_ask	Vols tancar la sessió d’aquest dispositiu?
+sign_out_why	Ja no rebrà res de nou. Tanca-hi la sessió només quan tot hagi arribat aquí.
+sign_out	Tanca la sessió
+bin_empty	La paperera és buida.
+bin_hint	Toca per recuperar un àlbum.
+bin_hint_member	Un administrador pot recuperar un àlbum.
+restore_ask	Vols recuperar «%1$s»?
+restore_why	Tothom el tornarà a veure.
+restore	Recupera
+about_text	Les fotos es desen xifrades, només als dispositius de la teva família. Sense compte, sense núvol, sense anuncis.
+built_with	Fet amb
+changes	Canvis
+by	de %1$s
+fine	Està bé
+my_text_back	Recupera el meu text
+book	Fotollibre (PDF)
+book_what	Pàgines a punt per imprimir
+originals	Originals
+originals_what	Totes les fotos i vídeos en una carpeta
+not_encrypted	Els fitxers exportats ja no estan xifrats.
+exporting	S’està exportant. Deixa l’aplicació oberta.
+exported	Exportat
+export_failed	No ha funcionat. Hi ha prou espai?
+save_pdf	Desa el PDF
+comments_in_book	Comentaris: %1$d de %2$d
+which_comments	Quins comentaris van al llibre?
+comments	Comentaris
+no_comments	Encara no n’hi ha. Escriu el primer.
+write_comment	Escriu un comentari
+send	Envia
+delete_comment	Vols suprimir el comentari?
+today	avui
+yesterday	ahir
+play	Reprodueix
+pause	Posa en pausa
+other_album	Un altre àlbum
+as_cover	Fes-la portada
+cannot_show	Aquest telèfon no pot mostrar l’original. El pots compartir o exportar.
+empty_title	Encara buit
+empty_why	Afegeix les primeres fotos o convida la família.
+add_pictures	Afegeix fotos
+removed_title	Ja no ets a «%1$s»
+removed_why	El que hi ha aquí es queda. No arriba res de nou.
+added	Afegit
+almost_full	Espai gairebé ple
+almost_full_why	Les fotos noves esperen. Treu àlbums del telèfon per fer lloc.
+no_net	Sense xarxa
+no_net_why	Les fotos noves s’enviaran quan tornis a tenir connexió.
+joined	Nou a la família: %1$s
+new_device	%1$s té un dispositiu nou
+new_device_why	Si et sembla estrany, pregunta-ho.
+was_removed	%1$s ha tret %2$s
+and	%1$s i %2$s
+make_trip	En fem un viatge?
+head	Administrador principal
+takeover	S’ha demanat el relleu
+take_over	Fes-te administrador principal
+take_back	Retira la sol·licitud
+may_take_over	Com a administrador, pots demanar el càrrec principal.
+head_away	%1$s fa %2$d dies que no hi és
+hand_over	Traspassa el càrrec principal
+hand_over_what	Continues sent administrador
+stay_head	Atura-ho, em quedo
+back_again	Has tornat
+let_take_over	Deixa que %1$s prengui el relleu
+notice_confirm	Convidat per %1$s. Toca per confirmar.
+notice_takeover	%1$s ho ha demanat. Toca per mirar-ho.
+p_pictures.one	%1$d foto
+p_pictures.many	%1$d fotos
+p_pictures.other	%1$d fotos
+p_on_the_way.one	%1$d foto en camí
+p_on_the_way.many	%1$d fotos en camí
+p_on_the_way.other	%1$d fotos en camí
+p_away.one	No s’ha vist des de fa %1$d dia
+p_away.many	No s’ha vist des de fa %1$d dies
+p_away.other	No s’ha vist des de fa %1$d dies
+p_move.one	Mou %1$d foto
+p_move.many	Mou %1$d fotos
+p_move.other	Mou %1$d fotos
+p_add.one	Afegeix %1$d foto
+p_add.many	Afegeix %1$d fotos
+p_add.other	Afegeix %1$d fotos
+p_delete_ask.one	Vols suprimir %1$d foto per a tothom?
+p_delete_ask.many	Vols suprimir %1$d fotos per a tothom?
+p_delete_ask.other	Vols suprimir %1$d fotos per a tothom?
+p_delete_album_why.one	%1$d foto desapareix per a tothom. Els administradors poden recuperar l’àlbum durant 30 dies.
+p_delete_album_why.many	%1$d fotos desapareixen per a tothom. Els administradors poden recuperar l’àlbum durant 30 dies.
+p_delete_album_why.other	%1$d fotos desapareixen per a tothom. Els administradors poden recuperar l’àlbum durant 30 dies.
+p_devices.one	%1$d dispositiu
+p_devices.many	%1$d dispositius
+p_devices.other	%1$d dispositius
+p_gone_in.one	Desapareix del tot d’aquí a %1$d dia
+p_gone_in.many	Desapareix del tot d’aquí a %1$d dies
+p_gone_in.other	Desapareix del tot d’aquí a %1$d dies
+p_pages.one	%1$d pàgina · A4 · dia a dia
+p_pages.many	%1$d pàgines · A4 · dia a dia
+p_pages.other	%1$d pàgines · A4 · dia a dia
+p_adding.one	S’està afegint
+p_adding.many	Afegits %1$d de %2$d
+p_adding.other	Afegits %1$d de %2$d
+p_not_added.one	%1$d fitxer no ha funcionat
+p_not_added.many	%1$d fitxers no han funcionat
+p_not_added.other	%1$d fitxers no han funcionat
+p_pictures_from.one	%1$d foto de %2$s
+p_pictures_from.many	%1$d fotos de %2$s
+p_pictures_from.other	%1$d fotos de %2$s
+p_takeover_why.one	%1$s passarà a ser administrador principal d’aquí a %2$d dia si %3$s no ho atura.
+p_takeover_why.many	%1$s passarà a ser administrador principal d’aquí a %2$d dies si %3$s no ho atura.
+p_takeover_why.other	%1$s passarà a ser administrador principal d’aquí a %2$d dies si %3$s no ho atura.
+p_back_again_why.one	%1$s ha demanat ser administrador principal. Si no t’hi negues, passarà d’aquí a %2$d dia.
+p_back_again_why.many	%1$s ha demanat ser administrador principal. Si no t’hi negues, passarà d’aquí a %2$d dies.
+p_back_again_why.other	%1$s ha demanat ser administrador principal. Si no t’hi negues, passarà d’aquí a %2$d dies.
+p_albums.one	%1$d àlbum
+p_albums.many	%1$d àlbums
+p_albums.other	%1$d àlbums
+further	Una altra família o grup
+found_further	Crea una família o un grup
+found_new	Crea
+found_new_what	Amb la seva gent i els seus àlbums
+join_what	Escaneja una invitació
+families	Les teves famílies i grups
+waits	Pendent de confirmació
+not_in	Ja no en formes part
+shown_now	Es mostra ara
+withdraw_ask	Vols retirar la sol·licitud?
+withdraw_why	Aleshores no t’uniràs a «%1$s».
+withdraw	Retira
+let_in_now	Ara ja ets a «%1$s»
+look_there	Toca per fer-hi una ullada
+seen_by	Tothom a «%1$s» pot veure-ho.
+p_people.one	%d persona
+p_people.many	%d persones
+p_people.other	%d persones
+auto_update	Actualitza automàticament
+auto_update_what	Les versions noves arriben per Wi-Fi
+new_version	Versió nova %1$s
+update_now	Toca per actualitzar
+update_allow	L’Android demana permís una vegada
+updating	S’està actualitzant
+update_failed	L’actualització no ha funcionat
+try_again	Toca per tornar-ho a provar
+syncs_with	S’està sincronitzant amb %1$s
+sync	Sincronitza
+pictures_of	%1$d de %2$d fotos
+arrived_at	Ha arribat a %1$d de %2$d
+has_it	Ja ho té
+not_yet	En camí
+reply	Respon
+edit_comment	Edita
+edited	editat
+reply_to	Respon a %1$s
+react	Reacciona amb %1$s
+to_gallery	Desa a la galeria
+in_gallery	S’ha desat a la galeria
+saving	%1$d de %2$d a la galeria
+p_not_in_gallery.one	Una foto encara no ha arribat del tot
+p_not_in_gallery.many	%d fotos encara no han arribat del tot
+p_not_in_gallery.other	%d fotos encara no han arribat del tot
+arriving	Estan arribant fotos
+leave	Surt de «%1$s»
+leave_ask	Vols sortir de «%1$s»?
+leave_why	La família desapareix d’aquí de seguida. Les teves fotos es queden amb els altres.
+delete_all	Suprimeix per a tothom
+delete_all_what	Tothom té 30 dies per desar les fotos
+delete_all_ask	Vols suprimir «%1$s» per a tothom?
+delete_all_why	La família desapareix d’aquí de seguida. Als telèfons dels altres, tots els àlbums i fotos se suprimiran d’aquí a 30 dies. Fins aleshores ho pots desfer.
+delete_only	Suprimeix «%1$s»
+delete_only_ask	Vols suprimir «%1$s»?
+leave_alone	Estàs sol en aquesta família. Tots els àlbums i fotos que hi ha es perdran per sempre.
+delete_here	Suprimeix d’aquest telèfon
+delete_here_ask	Vols suprimir «%1$s» d’aquest telèfon?
+delete_here_why	Ja no ets en aquesta família. El que hi ha aquí es perdrà per sempre. Els altres ho conserven tot.
+delete_yes	Suprimeix
+heir	Qui serà l’administrador principal?
+heir_why	Fins ara ets tu. Algú ha de continuar amb «%1$s».
+leave_heir	%1$s passa a ser administrador principal.
+leaving	S’està sortint
+leaving_why	Continua en segon pla fins que els altres ho sàpiguen i tinguin totes les fotos. Després, tot el d’aquí s’esborra sol.
+ending	S’està suprimint
+delete_now	Suprimeix d’aquí ara
+stay	Conserva la família
+rename_family	Canvia el nom de la família
+has_left	%1$s ha sortit de la família
+ends_title	S’està suprimint «%1$s»
+ends_soon	Desa el que vulguis conservar.
+p_leave_only.one	%d foto només és en aquest telèfon de moment. Encara s’enviarà als altres en segon pla.
+p_leave_only.many	%d fotos només són en aquest telèfon de moment. Encara s’enviaran als altres en segon pla.
+p_leave_only.other	%d fotos només són en aquest telèfon de moment. Encara s’enviaran als altres en segon pla.
+p_ends_in.one	Desapareix per a tothom d’aquí a %d dia.
+p_ends_in.many	Desapareix per a tothom d’aquí a %d dies.
+p_ends_in.other	Desapareix per a tothom d’aquí a %d dies.
+p_now_loses.one	%d foto es perdria, perquè ningú més no la té encara.
+p_now_loses.many	%d fotos es perdrien, perquè ningú més no les té encara.
+p_now_loses.other	%d fotos es perdrien, perquè ningú més no les té encara.
+support	Dona suport al Leporello
+support_what	Un petit donatiu
+support_why	El Leporello és gratuït, sense anuncis i sense vendre dades. Un petit donatiu l’ajuda a continuar.
+copy	Copia
+copied	Copiat
+as_text	Comparteix com a text
+brightness	Brillantor
+own_in	Vols afegir «%1$s»?
+own_in_why	Serà teu i ho veurà tot. Confirma només si ara mateix estàs afegint un dispositiu.
+almost_own	Confirma aquest dispositiu a l’altre. Pots tancar l’aplicació.
+g_f54abc	Codi de la invitació
+g_491957	Ara la càmera no funciona. Obre una imatge del codi.
+g_6b38ed	Posa el codi del telèfon davant de la càmera. Si només veus una taca brillant, abaixa’n la llum amb el control lliscant de sota.
+g_308e60	Escaneja el codi
+g_4dacae	El Leporello ja s’està executant sense finestra.
+g_fdf8a1	L’original encara no ha arribat del tot.
+g_a3eae5	Aquest format no es pot llegir aquí.
+g_71e27a	%-d %B de %Y
+g_df99e8	Encara buit
+g_fcb48f	Arrossega fotos o vídeos aquí o obre’ls amb el botó més.
+g_4cadb0	No s’ha trobat cap resultat
+g_c4b86f	Cerca un àlbum, un mes o una persona.
+g_3a54aa	%A, %-d %B de %Y
+g_d534be	Vídeo
+g_d84eeb	Foto
+g_c550bf	Text per a l’àlbum
+g_13e71f	Escriu un text
+g_ce27a4	Encara no hi ha comentaris
+g_b9509b	Escriu un comentari
+g_f6f468	Envia
+g_ee0eaa	No es pot mostrar aquí
+g_4b5cfc	L’original és aquí i es pot desar.
+g_ad260c	Foto anterior
+g_d885cc	Foto següent
+g_61a1e4	Desa l’original
+g_355f79	Comentaris
+g_7fd909	Original desat
+g_efb503	Encara no hi ha àlbums
+g_2cea27	foto
+g_752f50	fotos
+g_9cb87b	Afegeix fotos a aquest àlbum
+g_243092	Àlbum nou
+g_475949	Crea
+g_dcd1d5	Nom
+g_94c70a	Les teves fotos, només als teus dispositius.
+g_1c2686	Suprimeix per a tothom
+g_1fd9ae	Convida
+g_e4bb9f	Crea
+g_fd30fe	Uneix-t’hi
+g_f1c553	Canvia el nom de la família
+g_b14bf1	Volen unir-s’hi
+g_e6b752	El teu dispositiu nou?
+g_340ad7	Convidat per {}
+g_55cc67	Administrador principal
+g_0ad460	S’estan intercanviant fotos
+g_baf223	Ho té tot
+g_d0bde7	Falta 1 foto
+g_1456c4	Falten {} fotos
+g_bb0347	tu
+g_0d21bd	En línia
+g_47cefe	Una altra família o grup
+g_ce0640	Amb la seva gent i els seus àlbums
+g_ce1211	Suprimeix «{}» d’aquest dispositiu
+g_6ce372	Suprimeix «{}»
+g_15bcab	Surt de «{}»
+g_347443	Vols afegir «{}»?
+g_bdd482	Serà teu i ho veurà tot. Confirma només si ara mateix estàs afegint un dispositiu.
+g_0d8010	Vols deixar entrar {}?
+g_90ec61	Convidat per {1}. {0} podrà veure totes les fotos de «{2}».
+g_73b6e4	Més tard
+g_a2d285	Rebutja
+g_9fd728	Afegeix
+g_967e07	Deixa entrar
+g_19766e	Cancel·la
+g_a3ec52	Vols suprimir «{}» d’aquest dispositiu?
+g_0f78dc	Ja no ets en aquesta família. El que hi ha aquí es perdrà per sempre. Els altres ho conserven tot.
+g_e2d0a5	Suprimeix
+g_ebad8b	Vols suprimir «{}»?
+g_4290bd	Estàs sol en aquesta família. Tots els àlbums i fotos que hi ha es perdran per sempre.
+g_fb1b7f	La família desapareix d’aquí de seguida. Les teves fotos es queden amb els altres.
+g_9d1b6c	 1 foto només és en aquest dispositiu de moment. Encara s’enviarà als altres en segon pla.
+g_3c1c72	 {} fotos només són en aquest dispositiu de moment. Encara s’enviaran als altres en segon pla.
+g_3cfda5	Vols sortir de «{}»?
+g_fc6e4a	Surt
+g_18623d	Nou administrador principal
+g_708fae	Vols suprimir «{}» per a tothom?
+g_0232a7	La família desapareix d’aquí de seguida. Als dispositius dels altres, tots els àlbums i fotos se suprimiran d’aquí a 30 dies. Fins aleshores ho pots desfer.
+g_9cd26b	El teu nom
+g_52d0db	Nom i foto
+g_11a676	Fet
+g_19f6e7	Nom de la família o del grup
+g_cc036a	Ja no és administrador
+g_0da0b3	Vols traspassar el càrrec principal a {}?
+g_62139f	Només {} te’l pot tornar. Continues sent administrador.
+g_e54e55	Traspassa
+g_9f0276	Traspassa el càrrec principal…
+g_f60d9e	Fes administrador
+g_9861b6	Vols treure {}?
+g_c538ca	{} conserva el que ja ha arribat, però no rebrà res de nou.
+g_c3812f	Treu
+g_708d25	Treu…
+g_5af3f8	Gestiona {}
+g_d31e23	Copia com a text
+g_dd69a6	Escaneja-ho amb el Leporello a l’altre dispositiu. La invitació és per a una persona, i després la confirmes.
+g_af4ea0	Invitació
+g_a4c64c	Invitació copiada
+g_870a17	Rep les fotos noves de la família
+g_fc70e2	Crea una família
+g_248911	La invitació ja no és vàlida
+g_d5ba5f	Ja s’ha fet servir o és massa antiga. Demana’n una de nova a «{}».
+g_50f2ec	Gairebé a punt
+g_9c3452	Confirma aquest dispositiu a l’altre.
+g_4f90bd	Un administrador de «{}» encara t’ha de confirmar.
+g_6d0d18	Tria una foto teva
+g_41ce87	Elimina la foto
+g_7cbf9c	No es pot llegir aquesta foto.
+g_46b4bf	Escaneja el codi de la invitació, obre’n una imatge o enganxa’l com a text.
+g_69cd7e	Obre una imatge
+g_10969f	Escaneja amb la càmera
+g_8b561c	{} et convida a «{}».
+g_bd1b93	No hi ha cap codi en aquesta imatge.
+g_1227db	Un administrador encara t’ha de confirmar.
+g_a9b719	{} ha canviat el teu text
+g_eb25bd	Edita el text
+g_71988c	Text
+g_40c842	Canvis de {}
+g_4d2c53	Restaura el meu text
+g_fa6730	D’acord
+g_a45446	«{0}» se suprimirà per a tothom d’aquí a {1} dies. Desa el que vulguis conservar.
+g_39aa38	invitació no vàlida
+g_ce5603	pendent de confirmació
+g_5f784e	s’està suprimint
+g_7a2ddf	s’està sortint
+g_19fba0	novetats
+g_7fb8c3	Desapareix per a tothom d’aquí a {} dies.
+g_31b0ad	Continua en segon pla fins que els altres ho sàpiguen i tinguin totes les fotos. Després, tot el d’aquí s’esborra sol.
+g_964725	Continua en segon pla fins que els altres tinguin totes les fotos. N’hi ha {} que ningú més no té encara; ara es perdrien.
+g_7d9eb7	Tanca
+g_51cc46	Suprimeix d’aquí ara
+g_4acc2d	Conserva la família
+g_974283	Vols retirar la sol·licitud?
+g_afc7f9	Aleshores no t’uniràs a «{}».
+g_164546	Retira
+g_05248f	{} vol unir-s’hi
+g_4909e4	{} de {} afegits
+g_37096c	1 foto nova
+g_c350df	{} fotos noves
+g_54cadb	Inicia en entrar a la _sessió
+g_aee09a	_Dreceres de teclat
+g_7827e2	_Quant al Leporello
+g_8e6e1e	_Surt
+g_5153a5	El Leporello no es pot iniciar
+g_5e3147	Fotos
+g_57bca6	Àlbums
+g_bd2d67	Família
+g_65f172	Àlbum, mes o persona
+g_e5f307	Àlbum _nou…
+g_424810	Afegeix fotos
+g_d47d7c	Més
+g_35f989	Menú principal
+g_49c266	Cerca
+g_e23e04	Famílies
+g_410763	Dades limitades: els originals esperen una altra xarxa
+g_2fa9c5	Carrega igualment
+g_6ee8f7	A partir d’ara, el Leporello també rep fotos després d’iniciar la sessió
+g_c461db	Pantalla completa
+g_59cdaa	Dreceres de teclat
+g_b3eb37	Surt

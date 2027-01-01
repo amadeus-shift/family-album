@@ -1,0 +1,518 @@
+photos	Fotografii
+albums	Albume
+family	Familie
+trip	Călătorie
+trip_end	Sfârșitul: %1$s
+open	Deschide
+close	Închide
+photo_on	Fotografie, %1$s
+video_on	Videoclip, %1$s
+range	%1$s – %2$s
+back	Înapoi
+info	Informații
+loading	Se încarcă originalul
+taken	Făcută
+added_by	Adăugată de
+album	Album
+no_album	Niciunul
+size	Mărime
+invite	Invită
+invitation	Invitație
+scan	Scanează cu celălalt telefon.
+then_you	Apoi confirmi tu.
+then_admin	Apoi confirmă un administrator.
+qr	Codul QR al invitației
+wants_in	%1$s vrea să se alăture
+invited_by	Invitație de la %1$s
+sees_all	%1$s va vedea toate fotografiile familiei.
+admin_decides	Un administrator mai trebuie să confirme: %1$s.
+let_in	Confirmă: %1$s
+confirm	Confirmă
+decline	Refuză
+you	%1$s (tu)
+admin	Administrator
+founded	A întemeiat familia
+complete	Are tot
+just_joined	De curând în familie
+make_admin	Fă administrator
+make_admin_what	Poate confirma și șterge pentru toți
+no_admin	Nu mai e administrator
+no_admin_what	Rămâne în familie
+remove	Elimină din familie
+remove_what	Nu mai primește nimic nou
+remove_ask	Elimini pe %1$s?
+remove_why	%1$s păstrează fotografiile primite, dar nu mai primește altele.
+remove_yes	Elimină
+cancel	Anulează
+no_lock	Telefonul tău nu are blocare a ecranului
+no_lock_why	Fără ea, oricine are telefonul tău poate primi oameni în familie.
+set_lock	Setează blocarea
+app_line	Fotografiile tale, doar pe dispozitivele tale.
+found	Creează o familie
+join	Alătură-te
+preparing	Se pregătește · %1$d din %2$d MB
+no_internet	Fără internet
+no_internet_why	Configurarea are nevoie de internet o singură dată. Apoi continuă singură.
+volla_ask	Conectezi Volla Cloud?
+volla_why	Rulează deja pe acest telefon. Economisește spațiu și baterie.
+volla_yes	Conectează
+volla_no	Fără Volla Cloud
+your_name	Numele tău
+your_family	Numele familiei sau grupului
+name_face	Nume și poză
+choose_face	Alege o poză cu tine
+remove_face	Elimină poza
+face_unreadable	Această imagine nu poate fi citită.
+name_hint	Așa te văd ceilalți, de exemplu Mama sau Lina.
+scan_hint	Ține codul celeilalte persoane în cadru.
+scan_wrong	Aceasta nu este o invitație Leporello.
+camera_why	Pentru a scana codul, aplicația are nevoie de cameră.
+camera_allow	Permite camera
+invitation_from	Invitație de la %1$s
+pictures_label	Poze
+needs	Albumul are nevoie de
+free	Liber pe acest telefon
+soon	Aproape gata
+coming	Pozele sosesc puțin câte puțin, cel mai repede prin Wi-Fi.
+too_little	Lipsesc %1$s. Până se face loc, originalele noi așteaptă.
+be_there	Vin și eu
+almost	Aproape gata
+almost_why	Un administrator din „%1$s” mai trebuie să te confirme. Poți închide aplicația.
+spent	Invitația nu mai e valabilă
+spent_why	A fost deja folosită sau e prea veche. Cere una nouă în „%1$s”.
+scan_new	Scanează una nouă
+dismiss	Închide
+select	Selectează
+into_album	În album
+share	Distribuie
+delete	Șterge
+delete_why	Dispar pentru toți din familie. Acest lucru nu poate fi anulat.
+new_album	Album nou
+new_album_what	Călătorie sau ocazie
+album_name	Numele albumului
+create_album	Creează album
+fits_date	Se potrivește cu data
+last_used	Folosit ultima dată
+only_timeline	Doar cronologie
+only_timeline_what	În niciun album
+no_albums	Niciun album încă
+no_albums_why	Adaugă poze și alege „Album nou”.
+fetch_ask	Aduci înapoi „%1$s”?
+fetch_why	E nevoie de %1$s pe acest telefon.
+fetch	Adu înapoi
+not_here	Nu e pe acest telefon · %1$s
+empty	Încă gol
+write_text	Scrie un text
+edit_text	Editează textul
+text_changed	%1$s ți-a modificat textul
+look	Vezi
+look_changes	Aruncă o privire la modificări
+done	Gata
+more	Mai multe
+rename	Redenumește
+delete_album_ask	Ștergi „%1$s” pentru toți?
+export	Exportă
+export_what	Pentru tipărit sau păstrat
+drop	Scoate de pe telefon
+drop_what	Eliberează %1$s
+drop_ask	Scoți de pe acest telefon?
+drop_why	Se eliberează %1$s. Familia păstrează „%2$s” și îl poți aduce înapoi.
+only_admin	Doar ca administrator
+search	Caută
+search_hint	Album, lună sau persoană
+remove_filter	Elimină filtrul
+videos	Videoclipuri
+people	Persoane
+years	Ani
+kind	Tip
+nothing_found	Nu s-a găsit nimic
+p_new_comments.one	Comentariu nou
+p_new_comments.few	%d comentarii noi
+p_new_comments.other	%d de comentarii noi
+new_pictures	Noutăți
+settings	Setări
+your_devices	Dispozitivele tale
+background	Primește în fundal
+background_what	Și după pornirea telefonului
+mobile_data	Folosește date mobile
+mobile_data_what	Altfel, în fundal doar prin Wi-Fi
+storage	Spațiu de stocare
+used_free	%1$s folosit · %2$s liber
+bin	Coș de gunoi
+notices	Notificări
+in_android	Se setează în Android
+about	Despre Leporello
+version	Versiunea %1$s · Licențe
+leave_yes	Ieși
+storage_used	folosit de album pe acest telefon
+storage_free	%1$s liber
+by_album	Pe albume
+loose	Fără album %1$d
+storage_hint	Atinge pentru a scoate un album de pe telefon. Familia îl păstrează.
+this_device	Acest dispozitiv
+other_device	Alt dispozitiv
+since	Din %1$s
+add_device	Adaugă dispozitiv
+device_hint	Pentru celălalt dispozitiv al tău. Codul e valabil 10 minute.
+sign_out_ask	Deconectezi acest dispozitiv?
+sign_out_why	Nu va mai primi nimic nou. Deconectează-l doar după ce a sosit tot aici.
+sign_out	Deconectează
+bin_empty	Coșul de gunoi este gol.
+bin_hint	Atinge pentru a aduce un album înapoi.
+bin_hint_member	Un administrator poate aduce un album înapoi.
+restore_ask	Aduci înapoi „%1$s”?
+restore_why	Toți îl vor vedea din nou.
+restore	Adu înapoi
+about_text	Pozele sunt stocate criptat, doar pe dispozitivele familiei tale. Fără cont, fără cloud, fără reclame.
+built_with	Realizat cu
+changes	Modificări
+by	de %1$s
+fine	Arată bine
+my_text_back	Adu înapoi textul meu
+book	Carte foto (PDF)
+book_what	Pagini gata de tipărit
+originals	Originale
+originals_what	Toate fotografiile și videoclipurile într-un dosar
+not_encrypted	Fișierele exportate nu mai sunt criptate.
+exporting	Se exportă. Lasă aplicația deschisă.
+exported	Exportat
+export_failed	Nu a mers. Este destul spațiu?
+save_pdf	Salvează PDF
+comments_in_book	Comentarii: %1$d din %2$d
+which_comments	Ce comentarii intră în carte?
+comments	Comentarii
+no_comments	Niciunul încă. Scrie primul.
+write_comment	Scrie un comentariu
+send	Trimite
+delete_comment	Ștergi comentariul?
+today	azi
+yesterday	ieri
+play	Redă
+pause	Pauză
+other_album	Alt album
+as_cover	Folosește drept copertă
+cannot_show	Acest telefon nu poate afișa originalul. Îl poți distribui sau exporta.
+empty_title	Încă gol
+empty_why	Adaugă primele poze sau invită familia.
+add_pictures	Adaugă poze
+removed_title	Nu mai faci parte din „%1$s”
+removed_why	Ce e aici rămâne. Nu mai sosește nimic nou.
+added	Adăugat
+almost_full	Spațiu aproape plin
+almost_full_why	Pozele noi așteaptă. Scoate albume de pe telefon pentru a face loc.
+no_net	Fără rețea
+no_net_why	Pozele noi pleacă imediat ce ai din nou conexiune.
+joined	Nou în familie: %1$s
+new_device	%1$s are un dispozitiv nou
+new_device_why	Dacă pare ciudat, întreabă.
+was_removed	%1$s a eliminat pe %2$s
+and	%1$s și %2$s
+make_trip	Faci din asta o călătorie?
+head	Administrator principal
+takeover	Preluare cerută
+take_over	Devino administrator principal
+take_back	Retrage cererea
+may_take_over	Ca administrator poți cere rolul principal.
+head_away	%1$s lipsește de %2$d zile
+hand_over	Predă rolul principal
+hand_over_what	Rămâi administrator
+stay_head	Oprește, eu rămân
+back_again	Te-ai întors
+let_take_over	Lasă pe %1$s să preia
+notice_confirm	Invitație de la %1$s. Atinge pentru a confirma.
+notice_takeover	%1$s a cerut asta. Atinge pentru a vedea.
+p_pictures.one	%1$d poză
+p_pictures.few	%1$d poze
+p_pictures.other	%1$d de poze
+p_on_the_way.one	%1$d poză pe drum
+p_on_the_way.few	%1$d poze pe drum
+p_on_the_way.other	%1$d de poze pe drum
+p_away.one	Nevăzut de %1$d zi
+p_away.few	Nevăzut de %1$d zile
+p_away.other	Nevăzut de %1$d de zile
+p_move.one	Mută %1$d poză
+p_move.few	Mută %1$d poze
+p_move.other	Mută %1$d de poze
+p_add.one	Adaugă %1$d poză
+p_add.few	Adaugă %1$d poze
+p_add.other	Adaugă %1$d de poze
+p_delete_ask.one	Ștergi %1$d poză pentru toți?
+p_delete_ask.few	Ștergi %1$d poze pentru toți?
+p_delete_ask.other	Ștergi %1$d de poze pentru toți?
+p_delete_album_why.one	%1$d poză dispare pentru toți. Administratorii pot aduce albumul înapoi timp de 30 de zile.
+p_delete_album_why.few	%1$d poze dispar pentru toți. Administratorii pot aduce albumul înapoi timp de 30 de zile.
+p_delete_album_why.other	%1$d de poze dispar pentru toți. Administratorii pot aduce albumul înapoi timp de 30 de zile.
+p_devices.one	%1$d dispozitiv
+p_devices.few	%1$d dispozitive
+p_devices.other	%1$d de dispozitive
+p_gone_in.one	Dispare definitiv peste %1$d zi
+p_gone_in.few	Dispare definitiv peste %1$d zile
+p_gone_in.other	Dispare definitiv peste %1$d de zile
+p_pages.one	%1$d pagină · A4 · zi cu zi
+p_pages.few	%1$d pagini · A4 · zi cu zi
+p_pages.other	%1$d de pagini · A4 · zi cu zi
+p_adding.one	Se adaugă
+p_adding.few	Adăugate %1$d din %2$d
+p_adding.other	Adăugate %1$d din %2$d
+p_not_added.one	%1$d fișier nu a mers
+p_not_added.few	%1$d fișiere nu au mers
+p_not_added.other	%1$d de fișiere nu au mers
+p_pictures_from.one	%1$d poză de la %2$s
+p_pictures_from.few	%1$d poze de la %2$s
+p_pictures_from.other	%1$d de poze de la %2$s
+p_takeover_why.one	%1$s devine administrator principal peste %2$d zi, dacă %3$s nu oprește asta.
+p_takeover_why.few	%1$s devine administrator principal peste %2$d zile, dacă %3$s nu oprește asta.
+p_takeover_why.other	%1$s devine administrator principal peste %2$d de zile, dacă %3$s nu oprește asta.
+p_back_again_why.one	%1$s a cerut să devină administrator principal. Fără un „nu” de la tine, se întâmplă peste %2$d zi.
+p_back_again_why.few	%1$s a cerut să devină administrator principal. Fără un „nu” de la tine, se întâmplă peste %2$d zile.
+p_back_again_why.other	%1$s a cerut să devină administrator principal. Fără un „nu” de la tine, se întâmplă peste %2$d de zile.
+p_albums.one	%1$d album
+p_albums.few	%1$d albume
+p_albums.other	%1$d de albume
+further	Altă familie sau grup
+found_further	Creează o familie sau un grup
+found_new	Creează
+found_new_what	Cu oamenii și albumele lor
+join_what	Scanează o invitație
+families	Familiile și grupurile tale
+waits	Așteaptă confirmarea
+not_in	Nu mai faci parte
+shown_now	Afișată acum
+withdraw_ask	Retragi cererea?
+withdraw_why	Atunci nu te vei alătura la „%1$s”.
+withdraw	Retrage
+let_in_now	Acum ești în „%1$s”
+look_there	Atinge pentru a vedea
+seen_by	Toți din „%1$s” pot vedea asta.
+p_people.one	%d persoană
+p_people.few	%d persoane
+p_people.other	%d de persoane
+auto_update	Actualizare automată
+auto_update_what	Versiunile noi vin prin Wi-Fi
+new_version	Versiune nouă %1$s
+update_now	Atinge pentru actualizare
+update_allow	Android cere permisiunea o dată
+updating	Se actualizează
+update_failed	Actualizarea nu a reușit
+try_again	Atinge pentru a încerca din nou
+syncs_with	Se sincronizează cu %1$s
+sync	Sincronizare
+pictures_of	%1$d din %2$d poze
+arrived_at	Ajunse: %1$d din %2$d
+has_it	O are
+not_yet	Pe drum
+reply	Răspunde
+edit_comment	Editează
+edited	editat
+reply_to	Răspuns pentru %1$s
+react	Reacționează cu %1$s
+to_gallery	Salvează în galerie
+in_gallery	Salvat în galerie
+saving	%1$d din %2$d în galerie
+p_not_in_gallery.one	O poză nu a sosit încă în întregime
+p_not_in_gallery.few	%d poze nu au sosit încă în întregime
+p_not_in_gallery.other	%d de poze nu au sosit încă în întregime
+arriving	Sosesc poze
+leave	Ieși din „%1$s”
+leave_ask	Ieși din „%1$s”?
+leave_why	Familia dispare imediat de aici. Pozele tale rămân la ceilalți.
+delete_all	Șterge pentru toți
+delete_all_what	Toți au 30 de zile să salveze poze
+delete_all_ask	Ștergi „%1$s” pentru toți?
+delete_all_why	Familia dispare imediat de aici. Pe telefoanele celorlalți, toate albumele și pozele se șterg în 30 de zile. Poți anula până atunci.
+delete_only	Șterge „%1$s”
+delete_only_ask	Ștergi „%1$s”?
+leave_alone	Ești singur în această familie. Toate albumele și pozele din ea dispar definitiv.
+delete_here	Șterge de pe telefon
+delete_here_ask	Ștergi „%1$s” de pe acest telefon?
+delete_here_why	Nu mai faci parte din această familie. Ce e aici dispare definitiv. Ceilalți păstrează tot.
+delete_yes	Șterge
+heir	Cine devine administrator principal?
+heir_why	Până acum ești tu. Cineva trebuie să ducă „%1$s” mai departe.
+leave_heir	%1$s devine administrator principal.
+leaving	Se iese
+leaving_why	Continuă în fundal până când ceilalți află și au toate pozele. Apoi totul de aici se șterge singur.
+ending	Se șterge
+delete_now	Șterge de aici acum
+stay	Păstrează familia
+rename_family	Redenumește familia
+has_left	%1$s a ieșit din familie
+ends_title	„%1$s” se șterge
+ends_soon	Salvează ce vrei să păstrezi.
+p_leave_only.one	%d poză e deocamdată doar pe acest telefon. Ajunge totuși la ceilalți, în fundal.
+p_leave_only.few	%d poze sunt deocamdată doar pe acest telefon. Ajung totuși la ceilalți, în fundal.
+p_leave_only.other	%d de poze sunt deocamdată doar pe acest telefon. Ajung totuși la ceilalți, în fundal.
+p_ends_in.one	Dispare pentru toți peste %d zi.
+p_ends_in.few	Dispare pentru toți peste %d zile.
+p_ends_in.other	Dispare pentru toți peste %d de zile.
+p_now_loses.one	%d poză s-ar pierde, fiindcă nimeni altcineva nu o are încă.
+p_now_loses.few	%d poze s-ar pierde, fiindcă nimeni altcineva nu le are încă.
+p_now_loses.other	%d de poze s-ar pierde, fiindcă nimeni altcineva nu le are încă.
+support	Susține Leporello
+support_what	O mică donație
+support_why	Leporello e gratuit, fără reclame și fără vânzare de date. O mică donație îl ajută să meargă mai departe.
+copy	Copiază
+copied	Copiat
+as_text	Distribuie ca text
+brightness	Luminozitate
+own_in	Adaugi „%1$s”?
+own_in_why	Va fi al tău și va vedea tot. Confirmă doar dacă tu adaugi un dispozitiv chiar acum.
+almost_own	Confirmă acest dispozitiv pe celălalt. Poți închide aplicația.
+g_f54abc	Codul invitației
+g_491957	Camera nu funcționează acum. Deschide în schimb o imagine a codului.
+g_6b38ed	Ține codul de pe telefon în fața camerei. Dacă vezi doar o pată luminoasă, micșorează-i luminozitatea cu glisorul de sub el.
+g_308e60	Scanează codul
+g_4dacae	Leporello rulează deja fără fereastră.
+g_fdf8a1	Originalul nu a sosit încă în întregime.
+g_a3eae5	Acest format nu poate fi citit aici.
+g_71e27a	%-d %B %Y
+g_df99e8	Încă gol
+g_fcb48f	Trage aici poze sau videoclipuri ori deschide-le cu butonul plus.
+g_4cadb0	Niciun rezultat
+g_c4b86f	Caută un album, o lună sau o persoană.
+g_3a54aa	%A, %-d %B %Y
+g_d534be	Videoclip
+g_d84eeb	Fotografie
+g_c550bf	Text pentru album
+g_13e71f	Scrie text
+g_ce27a4	Niciun comentariu încă
+g_b9509b	Scrie un comentariu
+g_f6f468	Trimite
+g_ee0eaa	Nu poate fi afișat aici
+g_4b5cfc	Originalul este aici și poate fi salvat.
+g_ad260c	Poza anterioară
+g_d885cc	Poza următoare
+g_61a1e4	Salvează originalul
+g_355f79	Comentarii
+g_7fd909	Original salvat
+g_efb503	Niciun album încă
+g_2cea27	poză
+g_752f50	poze
+g_9cb87b	Adaugă poze în acest album
+g_243092	Album nou
+g_475949	Creează
+g_dcd1d5	Nume
+g_94c70a	Fotografiile tale, doar pe dispozitivele tale.
+g_1c2686	Șterge pentru toți
+g_1fd9ae	Invită
+g_e4bb9f	Creează
+g_fd30fe	Alătură-te
+g_f1c553	Redenumește familia
+g_b14bf1	Vor să se alăture
+g_e6b752	Noul tău dispozitiv?
+g_340ad7	Invitație de la {}
+g_55cc67	Administrator principal
+g_0ad460	Schimb de poze
+g_baf223	Are tot
+g_d0bde7	Încă 1 poză
+g_1456c4	Poze rămase: {}
+g_bb0347	tu
+g_0d21bd	Online
+g_47cefe	Altă familie sau grup
+g_ce0640	Cu oamenii și albumele lor
+g_ce1211	Șterge „{}” de pe acest dispozitiv
+g_6ce372	Șterge „{}”
+g_15bcab	Ieși din „{}”
+g_347443	Adaugi „{}”?
+g_bdd482	Va fi al tău și va vedea tot. Confirmă doar dacă tu adaugi un dispozitiv chiar acum.
+g_0d8010	Primești pe {}?
+g_90ec61	Invitație de la {1}. {0} va vedea toate fotografiile din „{2}”.
+g_73b6e4	Mai târziu
+g_a2d285	Refuză
+g_9fd728	Adaugă
+g_967e07	Primește
+g_19766e	Anulează
+g_a3ec52	Ștergi „{}” de pe acest dispozitiv?
+g_0f78dc	Nu mai faci parte din această familie. Ce e aici dispare definitiv. Ceilalți păstrează tot.
+g_e2d0a5	Șterge
+g_ebad8b	Ștergi „{}”?
+g_4290bd	Ești singur în această familie. Toate albumele și pozele din ea dispar definitiv.
+g_fb1b7f	Familia dispare imediat de aici. Pozele tale rămân la ceilalți.
+g_9d1b6c	1 poză e deocamdată doar pe acest dispozitiv. Ajunge totuși la ceilalți, în fundal.
+g_3c1c72	Poze aflate deocamdată doar pe acest dispozitiv: {}. Ajung totuși la ceilalți, în fundal.
+g_3cfda5	Ieși din „{}”?
+g_fc6e4a	Ieși
+g_18623d	Administrator principal nou
+g_708fae	Ștergi „{}” pentru toți?
+g_0232a7	Familia dispare imediat de aici. Pe dispozitivele celorlalți, toate albumele și pozele se șterg în 30 de zile. Poți anula până atunci.
+g_9cd26b	Numele tău
+g_52d0db	Nume și poză
+g_11a676	Gata
+g_19f6e7	Numele familiei sau grupului
+g_cc036a	Nu mai e administrator
+g_0da0b3	Predai rolul principal către {}?
+g_62139f	Doar {} ți-l poate da înapoi. Rămâi administrator.
+g_e54e55	Predă
+g_9f0276	Predă rolul principal…
+g_f60d9e	Fă administrator
+g_9861b6	Elimini pe {}?
+g_c538ca	{} păstrează ce a sosit deja, dar nu mai primește nimic nou.
+g_c3812f	Elimină
+g_708d25	Elimină…
+g_5af3f8	Gestionează {}
+g_d31e23	Copiază ca text
+g_dd69a6	Scanează-l cu Leporello pe celălalt dispozitiv. Invitația e pentru o singură persoană, pe care o confirmi apoi.
+g_af4ea0	Invitație
+g_a4c64c	Invitație copiată
+g_870a17	Primește pozele noi ale familiei
+g_fc70e2	Creează o familie
+g_248911	Invitația nu mai e valabilă
+g_d5ba5f	A fost deja folosită sau e prea veche. Cere una nouă în „{}”.
+g_50f2ec	Aproape gata
+g_9c3452	Confirmă acest dispozitiv pe celălalt.
+g_4f90bd	Un administrator din „{}” mai trebuie să te confirme.
+g_6d0d18	Alege o poză cu tine
+g_41ce87	Elimină poza
+g_7cbf9c	Această imagine nu poate fi citită.
+g_46b4bf	Scanează codul invitației, deschide o imagine a lui sau lipește-l ca text.
+g_69cd7e	Deschide imaginea
+g_10969f	Scanează cu camera
+g_8b561c	{} te invită în „{}”.
+g_bd1b93	Nu există niciun cod în această imagine.
+g_1227db	Un administrator mai trebuie să te confirme.
+g_a9b719	{} ți-a modificat textul
+g_eb25bd	Editează textul
+g_71988c	Text
+g_40c842	Modificări de {}
+g_4d2c53	Restaurează textul meu
+g_fa6730	Bine
+g_a45446	„{0}” va fi șters pentru toți în {1} zile. Salvează ce vrei să păstrezi.
+g_39aa38	invitația nu mai e valabilă
+g_ce5603	așteaptă confirmarea
+g_5f784e	se șterge
+g_7a2ddf	se iese
+g_19fba0	noutăți
+g_7fb8c3	Dispare pentru toți peste {} zile.
+g_31b0ad	Continuă în fundal până când ceilalți află și au toate pozele. Apoi totul de aici se șterge singur.
+g_964725	Continuă în fundal până când ceilalți au toate pozele. Poze pe care nimeni altcineva nu le are încă: {}. Acum s-ar pierde.
+g_7d9eb7	Închide
+g_51cc46	Șterge de aici acum
+g_4acc2d	Păstrează familia
+g_974283	Retragi cererea?
+g_afc7f9	Atunci nu te vei alătura la „{}”.
+g_164546	Retrage
+g_05248f	{} vrea să se alăture
+g_4909e4	{} din {} adăugate
+g_37096c	1 poză nouă
+g_c350df	Poze noi: {}
+g_54cadb	Pornește la _autentificare
+g_aee09a	_Scurtături de tastatură
+g_7827e2	_Despre Leporello
+g_8e6e1e	_Ieșire
+g_5153a5	Leporello nu poate porni
+g_5e3147	Fotografii
+g_57bca6	Albume
+g_bd2d67	Familie
+g_65f172	Album, lună sau persoană
+g_e5f307	Album _nou…
+g_424810	Adaugă poze
+g_d47d7c	Mai multe
+g_35f989	Meniu principal
+g_49c266	Caută
+g_e23e04	Familii
+g_410763	Date limitate: originalele așteaptă altă rețea
+g_2fa9c5	Încarcă oricum
+g_6ee8f7	De acum, Leporello primește poze și după ce te autentifici
+g_c461db	Ecran complet
+g_59cdaa	Scurtături de tastatură
+g_b3eb37	Ieșire

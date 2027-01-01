@@ -1,0 +1,158 @@
+Code of the invitation	招待コード
+The camera does not work right now. Open a picture of the code instead.	今はカメラが使えません。代わりにコードの画像を開いてください。
+Hold the code on the phone in front of the camera. If you only see a bright spot, dim it with the slider below it.	スマホのコードをカメラの前にかざしてください。明るい点しか見えない場合は、下のスライダーで暗くしてください。
+Scan Code	コードを読み取る
+Leporello is running already without a window.	Leporelloはウィンドウなしですでに実行中です。
+The original has not arrived completely yet.	オリジナルはまだ届ききっていません。
+This format cannot be read here.	この形式はここでは読み込めません。
+%-d %B %Y	%Y年%-m月%-d日
+Still Empty	まだ空です
+Drag pictures or videos here or open them with the plus.	写真や動画をここにドラッグするか、プラスボタンから開いてください。
+No Results Found	結果がありません
+Search for an album, a month or a person.	アルバム、月、人を検索できます。
+%A, %-d %B %Y	%Y年%-m月%-d日 %A
+Video	動画
+Photo	写真
+Text for the Album	アルバムの文章
+Write Text	文章を書く
+No Comments Yet	コメントはまだありません
+Write a Comment	コメントを書く
+Send	送信
+Cannot Be Shown Here	ここでは表示できません
+The original is here and can be saved.	オリジナルはここにあり、保存できます。
+Previous Picture	前の写真
+Next Picture	次の写真
+Save Original	オリジナルを保存
+Comments	コメント
+Original saved	オリジナルを保存しました
+No Albums Yet	アルバムはまだありません
+picture	枚の写真
+pictures	枚の写真
+Add Pictures to This Album	このアルバムに写真を追加
+New Album	新しいアルバム
+Create	作成
+Name	名前
+Your photos, only on your devices.	写真は、あなたの端末だけに。
+Delete for Everybody	全員分削除
+Invite	招待
+Start	作る
+Join	参加
+Rename Family	家族の名前を変更
+Want to Join	参加希望
+Your new device?	あなたの新しい端末ですか？
+Invited by {}	{}さんからの招待
+Head Admin	代表管理者
+Exchanging pictures	写真をやり取りしています
+Has everything	すべて受け取り済み
+1 picture to go	残り写真1枚
+{} pictures to go	残り写真{}枚
+you	自分
+Online	オンライン
+Further Family or Group	別の家族やグループ
+With its own people and albums	専用のメンバーとアルバム
+Delete “{}” from This Device	この端末から「{}」を削除
+Delete “{}”	「{}」を削除
+Leave “{}”	「{}」を退出
+Add “{}”?	「{}」を追加しますか？
+It will belong to you and see everything. Confirm only if you are adding a device yourself right now.	この端末はあなたのものになり、すべてを見られます。今、自分で端末を追加している場合だけ承認してください。
+Let {} In?	{}さんを参加させますか？
+Invited by {1}. {0} will then see all photos of “{2}”.	{1}さんからの招待です。承認すると、{0}さんは「{2}」の写真をすべて見られます。
+Later	あとで
+Decline	断る
+Add	追加
+Let In	参加させる
+Cancel	キャンセル
+Delete “{}” from This Device?	この端末から「{}」を削除しますか？
+You are no longer in this family. What is here will be gone for good. The others keep everything.	あなたはもうこの家族のメンバーではありません。ここにあるものは完全に消えます。ほかの人の分はすべて残ります。
+Delete	削除
+Delete “{}”?	「{}」を削除しますか？
+You are alone in this family. All albums and pictures in it will be gone for good.	この家族にはあなたしかいません。アルバムと写真はすべて完全に消えます。
+The family disappears from here at once. Your pictures stay with the others.	この家族はすぐにここから消えます。あなたの写真はほかの人に残ります。
+ 1 picture is only on this device so far. It still goes to the others in the background.	写真1枚はまだこの端末にしかありません。バックグラウンドでほかの人に送られます。
+ {} pictures are only on this device so far. They still go to the others in the background.	写真{}枚はまだこの端末にしかありません。バックグラウンドでほかの人に送られます。
+Leave “{}”?	「{}」を退出しますか？
+Leave	退出
+New Head Admin	新しい代表管理者
+Delete “{}” for Everybody?	「{}」を全員分削除しますか？
+The family disappears from here at once. On the devices of the others, all albums and pictures are deleted in 30 days. You can take it back until then.	この家族はすぐにここから消えます。ほかの人の端末では、30日後にすべてのアルバムと写真が削除されます。それまでは取り消せます。
+Your Name	あなたの名前
+Name and Picture	名前と写真
+Done	完了
+Name of the Family or Group	家族またはグループの名前
+No Longer Admin	管理者から外す
+Hand the Head Role to {}?	{}さんに代表管理者を引き継ぎますか？
+Only {} can give it back to you. You stay an admin.	あなたに戻せるのは{}さんだけです。あなたは管理者のままです。
+Hand Over	引き継ぐ
+Hand Over Head Role…	代表管理者を引き継ぐ…
+Make Admin	管理者にする
+Remove {}?	{}さんを外しますか？
+{} keeps what has arrived already but gets nothing new.	{}さんに届いたものは残りますが、新しいものは届きません。
+Remove	外す
+Remove…	外す…
+Manage {}	{}を管理
+Copy as Text	テキストとしてコピー
+Scan it with Leporello on the other device. The invitation is for one person, and you confirm them afterwards.	もう一方の端末のLeporelloで読み取ってください。招待は1人用で、そのあとあなたが承認します。
+Invitation	招待
+Invitation copied	招待をコピーしました
+Receive new pictures of the family	家族の新しい写真を受信
+Start a Family	家族を作る
+Invitation No Longer Valid	招待は無効です
+It was already used or is too old. Ask in “{}” for a new one.	使用済みか期限切れです。「{}」に新しい招待を頼んでください。
+Almost There	あと少しです
+Confirm this device on your other one.	もう一方の端末でこの端末を承認してください。
+An admin of “{}” still has to confirm you.	「{}」の管理者による承認がまだ必要です。
+Choose a Picture of Yourself	自分の写真を選ぶ
+Remove Picture	写真を削除
+This picture cannot be read.	この画像は読み込めません。
+Scan the code of the invitation, open a picture of it or paste it as text.	招待コードを読み取るか、コードの画像を開くか、テキストとして貼り付けてください。
+Open Picture	画像を開く
+Scan with the Camera	カメラで読み取る
+{} invites you to “{}”.	{}さんが「{}」に招待しています。
+There is no code in this picture.	この画像にはコードがありません。
+An admin still has to confirm you.	まだ管理者による承認が必要です。
+{} changed your text	{}さんがあなたの文章を変更しました
+Edit Text	文章を編集
+Text	文章
+Changes by {}	{}さんの変更
+Restore My Text	自分の文章に戻す
+Fine	OK
+“{0}” will be deleted for everybody in {1} days. Save what you want to keep.	「{0}」は{1}日後に全員分削除されます。残したいものは保存してください。
+invitation no longer valid	招待は無効です
+waits for confirmation	承認待ち
+being deleted	削除中
+being left	退出処理中
+news	新着
+Gone for everybody in {} days.	{}日後に全員分削除されます。
+It goes on in the background until the others know and have all pictures. Then everything here deletes itself.	ほかの人に伝わり、全部の写真が届くまでバックグラウンドで続けます。そのあと、ここのデータは自動で削除されます。
+It goes on in the background until the others have all pictures. Nobody else has {} of them yet, they would be lost now.	ほかの人に全部の写真が届くまでバックグラウンドで続けます。そのうち{}枚はまだほかの誰も持っておらず、今削除すると失われます。
+Close	閉じる
+Delete from Here Now	今すぐここから削除
+Keep the Family	家族を残す
+Withdraw the Request?	リクエストを取り下げますか？
+You will then not join “{}”.	取り下げると「{}」には参加しません。
+Withdraw	取り下げる
+{} wants to join	{}さんが参加を希望しています
+{} of {} added	{}/{}件を追加しました
+1 new picture	新しい写真1枚
+{} new pictures	新しい写真{}枚
+Start at _Login	ログイン時に起動(_L)
+_Keyboard Shortcuts	キーボードショートカット(_K)
+_About Leporello	Leporelloについて(_A)
+_Quit	終了(_Q)
+Leporello Cannot Start	Leporelloを起動できません
+Photos	写真
+Albums	アルバム
+Family	家族
+Album, month or person	アルバム、月、人
+_New Album…	新しいアルバム(_N)…
+Add Pictures	写真を追加
+More	もっと見る
+Main Menu	メインメニュー
+Search	検索
+Families	家族
+Limited data: originals wait for another network	データ制限中：オリジナルは別のネットワークを待っています
+Load Anyway	それでも読み込む
+From now on, Leporello also receives pictures after you log in	今後、Leporelloはログイン後にも写真を受信します
+Fullscreen	全画面表示
+Keyboard Shortcuts	キーボードショートカット
+Quit	終了

@@ -1,0 +1,158 @@
+Code of the invitation	Саҡырыу коды
+The camera does not work right now. Open a picture of the code instead.	Камера хәҙер эшләмәй. Уның урынына код һүрәтен ас.
+Hold the code on the phone in front of the camera. If you only see a bright spot, dim it with the slider below it.	Телефондағы кодты камера алдында тот. Яҡты тап ҡына күрһәң, аҫтағы шыуҙырғыс менән яҡтылыҡты кәмет.
+Scan Code	Кодты сканерлау
+Leporello is running already without a window.	Leporello тәҙрәһеҙ эшләп тора инде.
+The original has not arrived completely yet.	Оригинал әле тулыһынса килмәгән.
+This format cannot be read here.	Был форматты бында уҡып булмай.
+%-d %B %Y	%-d %B %Y
+Still Empty	Әлегә буш
+Drag pictures or videos here or open them with the plus.	Һүрәт йәки видеоларҙы бында һөйрәп килтер йәки плюс менән ас.
+No Results Found	Һөҙөмтәләр табылманы
+Search for an album, a month or a person.	Альбом, ай йәки кеше эҙлә.
+%A, %-d %B %Y	%A, %-d %B %Y
+Video	Видео
+Photo	Фото
+Text for the Album	Альбом өсөн текст
+Write Text	Текст яҙыу
+No Comments Yet	Әлегә фекерҙәр юҡ
+Write a Comment	Фекер яҙыу
+Send	Ебәреү
+Cannot Be Shown Here	Бында күрһәтеп булмай
+The original is here and can be saved.	Оригинал бында, уны һаҡлап була.
+Previous Picture	Алдағы һүрәт
+Next Picture	Киләһе һүрәт
+Save Original	Оригиналды һаҡлау
+Comments	Фекерҙәр
+Original saved	Оригинал һаҡланды
+No Albums Yet	Әлегә альбомдар юҡ
+picture	һүрәт
+pictures	һүрәт
+Add Pictures to This Album	Был альбомға һүрәттәр өҫтәү
+New Album	Яңы альбом
+Create	Булдырыу
+Name	Исем
+Your photos, only on your devices.	Фотоларың тик һинең ҡоролмаларыңда ғына.
+Delete for Everybody	Һәр кем өсөн юйыу
+Invite	Саҡырыу
+Start	Төҙөү
+Join	Ҡушылыу
+Rename Family	Ғаилә исемен үҙгәртеү
+Want to Join	Ҡушылырға теләйҙәр
+Your new device?	Һинең яңы ҡоролмаңмы?
+Invited by {}	Саҡырыусы: {}
+Head Admin	Баш идарәсе
+Exchanging pictures	Һүрәттәр алмашына
+Has everything	Бөтәһе лә бар
+1 picture to go	Тағы 1 һүрәт ҡалды
+{} pictures to go	Тағы {} һүрәт ҡалды
+you	һин
+Online	Онлайн
+Further Family or Group	Башҡа ғаилә йәки төркөм
+With its own people and albums	Үҙ кешеләре һәм альбомдары менән
+Delete “{}” from This Device	“{}” был ҡоролманан юйыу
+Delete “{}”	“{}” юйыу
+Leave “{}”	“{}” төркөмөнән сығыу
+Add “{}”?	“{}” өҫтәлһенме?
+It will belong to you and see everything. Confirm only if you are adding a device yourself right now.	Ул һинеке буласаҡ һәм бөтәһен дә күрәсәк. Хәҙер үҙең ҡоролма өҫтәһәң генә раҫла.
+Let {} In?	{} индерелһенме?
+Invited by {1}. {0} will then see all photos of “{2}”.	Саҡырыусы: {1}. Шунан һуң {0} “{2}” төркөмөнөң бөтә фотоларын күрәсәк.
+Later	Һуңыраҡ
+Decline	Кире ҡағыу
+Add	Өҫтәү
+Let In	Индереү
+Cancel	Баш тартыу
+Delete “{}” from This Device?	“{}” был ҡоролманан юйылһынмы?
+You are no longer in this family. What is here will be gone for good. The others keep everything.	Һин инде был ғаиләлә түгел. Бында булғаны бөтөнләйгә юҡҡа сығасаҡ. Башҡалар бөтәһен дә һаҡлай.
+Delete	Юйыу
+Delete “{}”?	“{}” юйылһынмы?
+You are alone in this family. All albums and pictures in it will be gone for good.	Был ғаиләлә һин яңғыҙ. Ундағы бөтә альбом һәм һүрәттәр бөтөнләйгә юҡҡа сығасаҡ.
+The family disappears from here at once. Your pictures stay with the others.	Ғаилә бынан шунда уҡ юҡҡа сыға. Һинең һүрәттәр башҡаларҙа ҡала.
+ 1 picture is only on this device so far. It still goes to the others in the background.	1 һүрәт әлегә был ҡоролмала ғына. Ул фонда башҡаларға ебәреләсәк.
+ {} pictures are only on this device so far. They still go to the others in the background.	{} һүрәт әлегә был ҡоролмала ғына. Улар фонда башҡаларға ебәреләсәк.
+Leave “{}”?	“{}” төркөмөнән сығырғамы?
+Leave	Сығыу
+New Head Admin	Яңы баш идарәсе
+Delete “{}” for Everybody?	“{}” һәр кем өсөн юйылһынмы?
+The family disappears from here at once. On the devices of the others, all albums and pictures are deleted in 30 days. You can take it back until then.	Ғаилә бынан шунда уҡ юҡҡа сыға. Башҡаларҙың ҡоролмаларында бөтә альбом һәм һүрәттәр 30 көндән юйыла. Шуға тиклем кире ҡайтара алаһың.
+Your Name	Исемең
+Name and Picture	Исем һәм һүрәт
+Done	Әҙер
+Name of the Family or Group	Ғаилә йәки төркөм исеме
+No Longer Admin	Идарәселектән алыу
+Hand the Head Role to {}?	Баш вазифа {} исемле ағзаға тапшырылһынмы?
+Only {} can give it back to you. You stay an admin.	Уны һиңә тик {} ғына кире ҡайтара ала. Һин идарәсе булып ҡалаһың.
+Hand Over	Тапшырыу
+Hand Over Head Role…	Баш вазифаны тапшырыу…
+Make Admin	Идарәсе итеү
+Remove {}?	{} сығарылһынмы?
+{} keeps what has arrived already but gets nothing new.	{} килгәнен һаҡлай, әммә яңыларын алмай.
+Remove	Сығарыу
+Remove…	Сығарыу…
+Manage {}	{} менән идара итеү
+Copy as Text	Текст булараҡ күсереп алыу
+Scan it with Leporello on the other device. The invitation is for one person, and you confirm them afterwards.	Икенсе ҡоролмала Leporello менән сканерла. Саҡырыу бер кешегә, аҙаҡ һин уны раҫлайһың.
+Invitation	Саҡырыу
+Invitation copied	Саҡырыу күсереп алынды
+Receive new pictures of the family	Ғаиләнең яңы һүрәттәрен алыу
+Start a Family	Ғаилә төҙөү
+Invitation No Longer Valid	Саҡырыу инде ғәмәлдә түгел
+It was already used or is too old. Ask in “{}” for a new one.	Ул инде ҡулланылған йәки артыҡ иҫке. “{}” төркөмөнән яңыһын һора.
+Almost There	Аҙ ҡалды
+Confirm this device on your other one.	Был ҡоролманы икенсеһендә раҫла.
+An admin of “{}” still has to confirm you.	“{}” идарәсеһе әле һине раҫларға тейеш.
+Choose a Picture of Yourself	Үҙ һүрәтеңде һайла
+Remove Picture	Һүрәтте алыу
+This picture cannot be read.	Был һүрәтте уҡып булмай.
+Scan the code of the invitation, open a picture of it or paste it as text.	Саҡырыу кодын сканерла, уның һүрәтен ас йәки текст итеп ҡуй.
+Open Picture	Һүрәт асыу
+Scan with the Camera	Камера менән сканерлау
+{} invites you to “{}”.	{} һине “{}” төркөмөнә саҡыра.
+There is no code in this picture.	Был һүрәттә код юҡ.
+An admin still has to confirm you.	Идарәсе әле һине раҫларға тейеш.
+{} changed your text	{} һинең текстыңды үҙгәртте
+Edit Text	Текстты үҙгәртеү
+Text	Текст
+Changes by {}	{} тарафынан үҙгәрештәр
+Restore My Text	Минең текстты тергеҙеү
+Fine	Ярай
+“{0}” will be deleted for everybody in {1} days. Save what you want to keep.	“{0}” {1} көндән һәр кем өсөн юйыласаҡ. Ҡалдырырға теләгәнеңде һаҡлап ҡуй.
+invitation no longer valid	саҡырыу инде ғәмәлдә түгел
+waits for confirmation	раҫлауҙы көтә
+being deleted	юйыла
+being left	сығыла
+news	яңылыҡ
+Gone for everybody in {} days.	{} көндән һәр кем өсөн юҡҡа сыға.
+It goes on in the background until the others know and have all pictures. Then everything here deletes itself.	Башҡалар хәбәр алып, бөтә һүрәттәрҙе алғансы фонда дауам итә. Аҙаҡ бындағы бөтәһе лә үҙе юйыла.
+It goes on in the background until the others have all pictures. Nobody else has {} of them yet, they would be lost now.	Башҡалар бөтә һүрәттәрҙе алғансы фонда дауам итә. Уларҙың {} данаһы әле башҡа бер кемдә лә юҡ, хәҙер юғалыр ине.
+Close	Ябыу
+Delete from Here Now	Бынан хәҙер юйыу
+Keep the Family	Ғаиләне ҡалдырыу
+Withdraw the Request?	Үтенес кире алынһынмы?
+You will then not join “{}”.	Ул саҡта һин “{}” төркөмөнә ҡушылмайһың.
+Withdraw	Кире алыу
+{} wants to join	{} ҡушылырға теләй
+{} of {} added	{} / {} өҫтәлде
+1 new picture	1 яңы һүрәт
+{} new pictures	{} яңы һүрәт
+Start at _Login	_Ингәндә эшләтеп ебәреү
+_Keyboard Shortcuts	_Клавиатура төймәләре
+_About Leporello	Leporello _тураһында
+_Quit	_Сығыу
+Leporello Cannot Start	Leporello эшләй башлай алмай
+Photos	Фотолар
+Albums	Альбомдар
+Family	Ғаилә
+Album, month or person	Альбом, ай йәки кеше
+_New Album…	_Яңы альбом…
+Add Pictures	Һүрәттәр өҫтәү
+More	Тағы
+Main Menu	Төп меню
+Search	Эҙләү
+Families	Ғаиләләр
+Limited data: originals wait for another network	Сикле интернет: оригиналдар башҡа селтәрҙе көтә
+Load Anyway	Барыбер тейәү
+From now on, Leporello also receives pictures after you log in	Бынан һуң Leporello системаға ингәнеңдән һуң да һүрәттәр ала
+Fullscreen	Тулы экран
+Keyboard Shortcuts	Клавиатура төймәләре
+Quit	Сығыу

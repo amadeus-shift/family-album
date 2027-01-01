@@ -1,0 +1,474 @@
+photos	相片
+albums	相簿
+family	屋企人
+trip	旅行
+trip_end	%1$s完
+open	開啟
+close	閂
+photo_on	相片，%1$s
+video_on	影片，%1$s
+range	%1$s至%2$s
+back	返回
+info	資料
+loading	載入緊原檔
+taken	影相時間
+added_by	加入者
+album	相簿
+no_album	冇
+size	大小
+invite	邀請
+invitation	邀請
+scan	用另一部手機掃描。
+then_you	之後由你確認。
+then_admin	之後由管理員確認。
+qr	邀請嘅 QR 碼
+wants_in	%1$s想加入
+invited_by	%1$s邀請
+sees_all	之後%1$s就會睇到屋企人所有相。
+admin_decides	仲要管理員確認%1$s。
+let_in	確認%1$s
+confirm	確認
+decline	拒絕
+you	%1$s（你）
+admin	管理員
+founded	開呢個家庭嘅人
+complete	齊晒
+just_joined	啱啱加入屋企
+make_admin	設為管理員
+make_admin_what	可以幫大家確認同刪除
+no_admin	取消管理員
+no_admin_what	仍然留喺屋企
+remove	由屋企移除
+remove_what	唔會再收到新嘢
+remove_ask	移除%1$s？
+remove_why	%1$s會保留已經收到嘅相，但唔會再收到新嘢。
+remove_yes	移除
+cancel	取消
+no_lock	你部手機冇螢幕鎖
+no_lock_why	冇鎖嘅話，任何人拎住你部手機都可以放人入屋企。
+set_lock	設定螢幕鎖
+app_line	你嘅相，只喺你啲裝置度。
+found	開個家庭
+join	加入
+preparing	設定緊 · %1$d／%2$d MB
+no_internet	冇上網
+no_internet_why	設定要上一次網，之後會自己繼續。
+volla_ask	連接 Volla Cloud？
+volla_why	呢部手機已經開緊佢。可以慳儲存空間同電。
+volla_yes	連接
+volla_no	唔用 Volla Cloud
+your_name	你個名
+your_family	屋企或者群組嘅名
+name_face	名同相
+choose_face	揀一張自己嘅相
+remove_face	移除相片
+face_unreadable	讀唔到呢張相。
+name_hint	其他人會咁樣見到你，例如「阿媽」或者「Lina」。
+scan_hint	將對方嘅碼放喺框入面。
+scan_wrong	呢個唔係 Leporello 嘅邀請。
+camera_why	要掃描個碼，App 要用相機。
+camera_allow	允許用相機
+invitation_from	%1$s嘅邀請
+pictures_label	相片
+needs	本相簿需要
+free	呢部手機仲有
+soon	就快得喇
+coming	啲相會逐啲逐啲嚟，用 Wi-Fi 最快。
+too_little	仲差%1$s。未有位之前，新嘅原檔要等住先。
+be_there	我加入
+almost	就快得喇
+almost_why	仲要「%1$s」嘅管理員確認你。你可以閂咗個 App。
+spent	邀請已經失效
+spent_why	佢已經用過或者太舊。喺「%1$s」度問人要個新嘅。
+scan_new	掃個新嘅
+dismiss	唔使理
+select	選取
+into_album	放入相簿
+share	分享
+delete	刪除
+delete_why	屋企所有人嗰度都會消失。做咗就冇得還原。
+new_album	新相簿
+new_album_what	旅行或者場合
+album_name	相簿名
+create_album	建立相簿
+fits_date	啱日子
+last_used	上次用過
+only_timeline	淨係時間軸
+only_timeline_what	唔放入任何相簿
+no_albums	仲未有相簿
+no_albums_why	加啲相，然後揀「新相簿」。
+fetch_ask	攞返「%1$s」？
+fetch_why	呢部手機要有%1$s空間。
+fetch	攞返
+not_here	唔喺呢部手機 · %1$s
+empty	仲係空嘅
+write_text	寫段文字
+edit_text	改文字
+text_changed	%1$s改咗你段文字
+look	睇下
+look_changes	睇下改咗啲乜
+done	完成
+more	更多
+rename	改名
+delete_album_ask	幫大家刪除「%1$s」？
+export	匯出
+export_what	用嚟印或者保存
+drop	由呢部手機拎走
+drop_what	騰出%1$s
+drop_ask	由呢部手機拎走？
+drop_why	會騰出%1$s。屋企人仲留住「%2$s」，你可以隨時攞返。
+only_admin	只限管理員
+search	搜尋
+search_hint	相簿、月份或者人
+remove_filter	移除篩選
+videos	影片
+people	人物
+years	年份
+kind	類型
+nothing_found	搵唔到嘢
+p_new_comments.other	%d 個新留言
+new_pictures	有新嘢
+settings	設定
+your_devices	你嘅裝置
+background	喺背景接收
+background_what	手機重新開機之後都得
+mobile_data	用流動數據
+mobile_data_what	否則背景只用 Wi-Fi
+storage	儲存空間
+used_free	已用%1$s · 剩返%2$s
+bin	垃圾桶
+notices	通知
+in_android	喺 Android 設定
+about	關於 Leporello
+version	版本 %1$s · 授權條款
+leave_yes	退出
+storage_used	呢部手機上相簿用咗嘅空間
+storage_free	剩返%1$s
+by_album	按相簿
+loose	冇相簿 %1$d
+storage_hint	撳一下將相簿由呢部手機拎走。屋企人仲留住。
+this_device	呢部裝置
+other_device	另一部裝置
+since	由%1$s起
+add_device	加裝置
+device_hint	畀你另一部裝置用。個碼10分鐘內有效。
+sign_out_ask	登出呢部裝置？
+sign_out_why	佢唔會再收到新嘢。等所有嘢都到咗呢度先好登出佢。
+sign_out	登出
+bin_empty	垃圾桶係空嘅。
+bin_hint	撳一下攞返本相簿。
+bin_hint_member	管理員可以攞返相簿。
+restore_ask	攞返「%1$s」？
+restore_why	大家會再次睇到佢。
+restore	還原
+about_text	啲相加密儲存，只喺你屋企人嘅裝置度。冇帳戶、冇雲端、冇廣告。
+built_with	使用咗
+changes	改動
+by	由%1$s改
+fine	OK喎
+my_text_back	還原我段文字
+book	相片書（PDF）
+book_what	排好版，可以印
+originals	原檔
+originals_what	所有相同影片放喺一個資料夾
+not_encrypted	匯出嘅檔案唔會再加密。
+exporting	匯出緊。唔好閂個 App。
+exported	已匯出
+export_failed	唔成功。夠唔夠位呀？
+save_pdf	儲存 PDF
+comments_in_book	留言：%1$d／%2$d
+which_comments	邊啲留言要放入本書？
+comments	留言
+no_comments	仲未有。寫第一個啦。
+write_comment	寫留言
+send	傳送
+delete_comment	刪除留言？
+today	今日
+yesterday	琴日
+play	播放
+pause	暫停
+other_album	其他相簿
+as_cover	用做封面
+cannot_show	呢部手機顯示唔到原檔。你可以分享或者匯出。
+empty_title	仲係空嘅
+empty_why	加第一批相，或者邀請屋企人加入。
+add_pictures	加相
+removed_title	你已經唔喺「%1$s」
+removed_why	呢度有嘅嘢會留低。唔會再有新嘢嚟。
+added	已加入
+almost_full	儲存空間就快滿
+almost_full_why	新相要等住先。由手機拎走啲相簿騰位啦。
+no_net	冇網絡
+no_net_why	一連返上網，新相就會傳出去。
+joined	屋企嚟咗新人：%1$s
+new_device	%1$s有部新裝置
+new_device_why	如果覺得唔對路，問一問啦。
+was_removed	%1$s移除咗%2$s
+and	%1$s同%2$s
+make_trip	當係一次旅行？
+head	總管理員
+takeover	有人申請接手
+take_over	做總管理員
+take_back	撤回申請
+may_take_over	你係管理員，可以申請做總管理員。
+head_away	%1$s已經%2$d日冇出現
+hand_over	移交總管理員
+hand_over_what	你仍然係管理員
+stay_head	停手，我仲喺度
+back_again	你返嚟喇
+let_take_over	畀%1$s接手
+notice_confirm	%1$s邀請嘅。撳一下確認。
+notice_takeover	%1$s提出咗申請。撳一下睇。
+p_pictures.other	%1$d 張相
+p_on_the_way.other	%1$d 張相嚟緊
+p_away.other	%1$d 日冇見
+p_move.other	移動 %1$d 張相
+p_add.other	加 %1$d 張相
+p_delete_ask.other	幫大家刪除 %1$d 張相？
+p_delete_album_why.other	%1$d 張相會喺大家嗰度消失。管理員喺30日內可以攞返本相簿。
+p_devices.other	%1$d 部裝置
+p_gone_in.other	%1$d 日後永久刪除
+p_pages.other	%1$d 頁 · A4 · 逐日排列
+p_adding.other	已加 %1$d／%2$d
+p_not_added.other	%1$d 個檔案唔得
+p_pictures_from.other	%2$s嘅 %1$d 張相
+p_takeover_why.other	如果%3$s唔阻止，%2$d 日後%1$s就會做總管理員。
+p_back_again_why.other	%1$s申請做總管理員。如果你唔反對，%2$d 日後就會生效。
+p_albums.other	%1$d 本相簿
+further	另一個家庭或群組
+found_further	開個家庭或群組
+found_new	開
+found_new_what	有自己嘅成員同相簿
+join_what	掃描邀請
+families	你嘅家庭同群組
+waits	等緊確認
+not_in	你已經唔喺入面
+shown_now	而家顯示緊
+withdraw_ask	撤回申請？
+withdraw_why	咁你就唔會加入「%1$s」。
+withdraw	撤回
+let_in_now	你而家加入咗「%1$s」
+look_there	撳一下去睇
+seen_by	「%1$s」入面所有人都睇到。
+p_people.other	%d 個人
+auto_update	自動更新
+auto_update_what	新版本會經 Wi-Fi 下載
+new_version	新版本 %1$s
+update_now	撳一下更新
+update_allow	Android 會問一次權限
+updating	更新緊
+update_failed	更新唔成功
+try_again	撳一下再試
+syncs_with	同%1$s同步緊
+sync	同步
+pictures_of	%1$d／%2$d 張相
+arrived_at	已送到 %1$d／%2$d 人
+has_it	收到咗
+not_yet	傳送緊
+reply	回覆
+edit_comment	編輯
+edited	改過
+reply_to	回覆%1$s
+react	用%1$s回應
+to_gallery	儲存到圖庫
+in_gallery	已儲存到圖庫
+saving	儲存緊到圖庫 %1$d／%2$d
+p_not_in_gallery.other	%d 張相仲未完全傳到
+arriving	相嚟緊喇
+leave	退出「%1$s」
+leave_ask	退出「%1$s」？
+leave_why	呢個家庭會即刻喺呢度消失。你嘅相仲喺其他人度。
+delete_all	幫大家刪除
+delete_all_what	大家有30日時間儲低啲相
+delete_all_ask	幫大家刪除「%1$s」？
+delete_all_why	呢個家庭會即刻喺呢度消失。其他人手機上嘅所有相簿同相，30日後會刪除。喺嗰之前你可以取消。
+delete_only	刪除「%1$s」
+delete_only_ask	刪除「%1$s」？
+leave_alone	呢個家庭得你一個。入面所有相簿同相會永久消失。
+delete_here	由呢部手機刪除
+delete_here_ask	由呢部手機刪除「%1$s」？
+delete_here_why	你已經唔喺呢個家庭。呢度有嘅嘢會永久消失。其他人仲保留晒。
+delete_yes	刪除
+heir	邊個做總管理員？
+heir_why	目前係你。要有人繼續打理「%1$s」。
+leave_heir	%1$s會做總管理員。
+leaving	退出緊
+leaving_why	會喺背景繼續，直到其他人知道晒同收齊啲相。之後呢度嘅嘢會自己刪除。
+ending	刪除緊
+delete_now	而家就由呢度刪除
+stay	保留個家庭
+rename_family	改家庭名
+has_left	%1$s退出咗屋企
+ends_title	「%1$s」刪除緊
+ends_soon	想留低嘅嘢快啲儲低。
+p_leave_only.other	有 %d 張相暫時只喺呢部手機。佢哋會繼續喺背景傳畀其他人。
+p_ends_in.other	%d 日後喺大家嗰度消失。
+p_now_loses.other	%d 張相會冇咗，因為其他人仲未有。
+support	支持 Leporello
+support_what	小小捐款
+support_why	Leporello 免費、冇廣告、唔賣資料。小小捐款就可以幫佢繼續落去。
+copy	複製
+copied	已複製
+as_text	以文字分享
+brightness	亮度
+own_in	加入「%1$s」？
+own_in_why	佢會屬於你，睇到所有嘢。如果而家係你自己加緊裝置，先至好確認。
+almost_own	喺你另一部裝置度確認呢部。你可以閂咗個 App。
+g_f54abc	邀請碼
+g_491957	相機而家用唔到。可以改為開啟個碼嘅圖片。
+g_6b38ed	將手機上嘅碼對住相機。如果只見到一點反光，用下面嘅滑桿調暗。
+g_308e60	掃描 QR 碼
+g_4dacae	Leporello 已經喺冇視窗嘅狀態下運行緊。
+g_fdf8a1	原檔仲未完全傳到。
+g_a3eae5	呢度讀唔到呢種格式。
+g_71e27a	%Y年%-m月%-d日
+g_df99e8	仲係空嘅
+g_fcb48f	將相或者影片拖入嚟，或者用加號開啟。
+g_4cadb0	搵唔到結果
+g_c4b86f	搜尋相簿、月份或者人。
+g_3a54aa	%Y年%-m月%-d日 %A
+g_d534be	影片
+g_d84eeb	相片
+g_c550bf	相簿嘅文字
+g_13e71f	寫文字
+g_ce27a4	仲未有留言
+g_b9509b	寫留言
+g_f6f468	傳送
+g_ee0eaa	呢度顯示唔到
+g_4b5cfc	原檔喺度，可以儲存。
+g_ad260c	上一張
+g_d885cc	下一張
+g_61a1e4	儲存原檔
+g_355f79	留言
+g_7fd909	原檔已儲存
+g_efb503	仲未有相簿
+g_2cea27	張相
+g_752f50	張相
+g_9cb87b	加相入呢本相簿
+g_243092	新相簿
+g_475949	建立
+g_dcd1d5	名稱
+g_94c70a	你嘅相，只喺你啲裝置度。
+g_1c2686	幫大家刪除
+g_1fd9ae	邀請
+g_e4bb9f	開始
+g_fd30fe	加入
+g_f1c553	改家庭名
+g_b14bf1	想加入
+g_e6b752	係你部新裝置？
+g_340ad7	{}邀請
+g_55cc67	總管理員
+g_0ad460	交換緊相
+g_baf223	齊晒
+g_d0bde7	仲有 1 張相
+g_1456c4	仲有 {} 張相
+g_bb0347	你
+g_0d21bd	在線
+g_47cefe	另一個家庭或群組
+g_ce0640	有自己嘅成員同相簿
+g_ce1211	由呢部裝置刪除「{}」
+g_6ce372	刪除「{}」
+g_15bcab	退出「{}」
+g_347443	加入「{}」？
+g_bdd482	佢會屬於你，睇到所有嘢。如果而家係你自己加緊裝置，先至好確認。
+g_0d8010	畀{}入嚟？
+g_90ec61	{1}邀請嘅。之後{0}就會睇到「{2}」所有相。
+g_73b6e4	遲啲先
+g_a2d285	拒絕
+g_9fd728	加入
+g_967e07	畀佢入
+g_19766e	取消
+g_a3ec52	由呢部裝置刪除「{}」？
+g_0f78dc	你已經唔喺呢個家庭。呢度有嘅嘢會永久消失。其他人仲保留晒。
+g_e2d0a5	刪除
+g_ebad8b	刪除「{}」？
+g_4290bd	呢個家庭得你一個。入面所有相簿同相會永久消失。
+g_fb1b7f	呢個家庭會即刻喺呢度消失。你嘅相仲喺其他人度。
+g_9d1b6c	 有 1 張相暫時只喺呢部裝置。佢會繼續喺背景傳畀其他人。
+g_3c1c72	 有 {} 張相暫時只喺呢部裝置。佢哋會繼續喺背景傳畀其他人。
+g_3cfda5	退出「{}」？
+g_fc6e4a	退出
+g_18623d	新嘅總管理員
+g_708fae	幫大家刪除「{}」？
+g_0232a7	呢個家庭會即刻喺呢度消失。其他人裝置上嘅所有相簿同相，30日後會刪除。喺嗰之前你可以取消。
+g_9cd26b	你個名
+g_52d0db	名同相
+g_11a676	完成
+g_19f6e7	屋企或者群組嘅名
+g_cc036a	取消管理員
+g_0da0b3	將總管理員移交畀{}？
+g_62139f	只有{}可以交返畀你。你仍然係管理員。
+g_e54e55	移交
+g_9f0276	移交總管理員…
+g_f60d9e	設為管理員
+g_9861b6	移除{}？
+g_c538ca	{}會保留已經收到嘅嘢，但唔會再收到新嘢。
+g_c3812f	移除
+g_708d25	移除…
+g_5af3f8	管理{}
+g_d31e23	複製為文字
+g_dd69a6	喺另一部裝置用 Leporello 掃描。一個邀請畀一個人用，之後要你確認。
+g_af4ea0	邀請
+g_a4c64c	已複製邀請
+g_870a17	接收屋企人嘅新相
+g_fc70e2	開個家庭
+g_248911	邀請已經失效
+g_d5ba5f	佢已經用過或者太舊。喺「{}」度問人要個新嘅。
+g_50f2ec	就快得喇
+g_9c3452	喺你另一部裝置度確認呢部。
+g_4f90bd	仲要「{}」嘅管理員確認你。
+g_6d0d18	揀一張自己嘅相
+g_41ce87	移除相片
+g_7cbf9c	讀唔到呢張相。
+g_46b4bf	掃描邀請嘅碼、開啟個碼嘅圖片，或者貼上文字。
+g_69cd7e	開啟圖片
+g_10969f	用相機掃描
+g_8b561c	{}邀請你加入「{}」。
+g_bd1b93	呢張圖冇 QR 碼。
+g_1227db	仲要管理員確認你。
+g_a9b719	{}改咗你段文字
+g_eb25bd	改文字
+g_71988c	文字
+g_40c842	{}嘅改動
+g_4d2c53	還原我段文字
+g_fa6730	好
+g_a45446	「{0}」會喺 {1} 日後幫大家刪除。想留低嘅嘢快啲儲低。
+g_39aa38	邀請已經失效
+g_ce5603	等緊確認
+g_5f784e	刪除緊
+g_7a2ddf	退出緊
+g_19fba0	有新嘢
+g_7fb8c3	{} 日後喺大家嗰度消失。
+g_31b0ad	會喺背景繼續，直到其他人知道晒同收齊啲相。之後呢度嘅嘢會自己刪除。
+g_964725	會喺背景繼續，直到其他人收齊啲相。仲有 {} 張其他人未有，而家刪就會冇咗。
+g_7d9eb7	閂
+g_51cc46	而家就由呢度刪除
+g_4acc2d	保留個家庭
+g_974283	撤回申請？
+g_afc7f9	咁你就唔會加入「{}」。
+g_164546	撤回
+g_05248f	{}想加入
+g_4909e4	已加 {}／{}
+g_37096c	1 張新相
+g_c350df	{} 張新相
+g_54cadb	登入時啟動（_L）
+g_aee09a	鍵盤快捷鍵（_K）
+g_7827e2	關於 Leporello（_A）
+g_8e6e1e	結束（_Q）
+g_5153a5	Leporello 開唔到
+g_5e3147	相片
+g_57bca6	相簿
+g_bd2d67	屋企人
+g_65f172	相簿、月份或者人
+g_e5f307	新相簿…（_N）
+g_424810	加相
+g_d47d7c	更多
+g_35f989	主選單
+g_49c266	搜尋
+g_e23e04	家庭
+g_410763	流量有限：原檔等緊其他網絡
+g_2fa9c5	照樣載入
+g_6ee8f7	由而家起，你登入之後 Leporello 都會接收相片
+g_c461db	全螢幕
+g_59cdaa	鍵盤快捷鍵
+g_b3eb37	結束

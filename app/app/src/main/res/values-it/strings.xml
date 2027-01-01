@@ -157,7 +157,7 @@
     <string name="other_device">Altro dispositivo</string>
     <string name="since">Presente dal: %1$s</string>
     <string name="add_device">Aggiungi dispositivo</string>
-    <string name="device_hint">Installa Leporello sull\'altro tuo dispositivo, tocca «Partecipa» e scansiona questo codice. Solo per i tuoi dispositivi. Il codice vale 10 minuti, poi confermi il dispositivo qui.</string>
+    <string name="device_hint">Per il tuo altro dispositivo. Il codice vale 10 minuti.</string>
     <string name="sign_out_ask">Scollegare il dispositivo?</string>
     <string name="sign_out_why">Non riceverà più nulla di nuovo. Scollegalo solo quando qui c\'è tutto.</string>
     <string name="sign_out">Scollega</string>

@@ -1,0 +1,518 @@
+photos	Fotografije
+albums	Albumi
+family	Porodica
+trip	Putovanje
+trip_end	Kraj: %1$s
+open	Otvori
+close	Zatvori
+photo_on	Fotografija, %1$s
+video_on	Video, %1$s
+range	%1$s – %2$s
+back	Nazad
+info	Informacije
+loading	Učitavanje originala
+taken	Snimljeno
+added_by	Dodao/la
+album	Album
+no_album	Nijedan
+size	Veličina
+invite	Pozovi
+invitation	Pozivnica
+scan	Skeniraj drugim telefonom.
+then_you	Zatim potvrđuješ.
+then_admin	Zatim potvrđuje administrator.
+qr	QR kod pozivnice
+wants_in	%1$s želi da se pridruži
+invited_by	Pozivnica od: %1$s
+sees_all	%1$s će tada vidjeti sve fotografije porodice.
+admin_decides	Administrator još mora potvrditi: %1$s.
+let_in	Potvrdi: %1$s
+confirm	Potvrdi
+decline	Odbij
+you	%1$s (ti)
+admin	Administrator
+founded	Osnivanje porodice
+complete	Ima sve
+just_joined	Novo u porodici
+make_admin	Postavi za administratora
+make_admin_what	Smije potvrđivati i brisati za sve
+no_admin	Ukloni ulogu administratora
+no_admin_what	Ostaje u porodici
+remove	Ukloni iz porodice
+remove_what	Više ne dobija ništa novo
+remove_ask	Ukloniti: %1$s?
+remove_why	%1$s zadržava već primljene fotografije, ali ne dobija ništa novo.
+remove_yes	Ukloni
+cancel	Otkaži
+no_lock	Tvoj telefon nema zaključavanje ekrana
+no_lock_why	Bez njega svako s tvojim telefonom može pustiti ljude u porodicu.
+set_lock	Postavi zaključavanje
+app_line	Tvoje fotografije, samo na tvojim uređajima.
+found	Osnuj porodicu
+join	Pridruži se
+preparing	Priprema · %1$d od %2$d MB
+no_internet	Nema interneta
+no_internet_why	Za pripremu je jednom potreban internet. Zatim se sama nastavlja.
+volla_ask	Povezati s Volla Cloud?
+volla_why	Već radi na ovom telefonu. To štedi prostor i bateriju.
+volla_yes	Poveži
+volla_no	Bez Volla Cloud
+your_name	Tvoje ime
+your_family	Naziv porodice ili grupe
+name_face	Ime i slika
+choose_face	Odaberi svoju sliku
+remove_face	Ukloni sliku
+face_unreadable	Ovu sliku nije moguće pročitati.
+name_hint	Tako te vide ostali, npr. Mama ili Lina.
+scan_hint	Drži kod druge osobe u okviru.
+scan_wrong	To nije pozivnica za Leporello.
+camera_why	Za skeniranje koda aplikaciji treba kamera.
+camera_allow	Dozvoli kameru
+invitation_from	Pozivnica od: %1$s
+pictures_label	Slike
+needs	Albumu treba
+free	Slobodno na telefonu
+soon	Još malo
+coming	Slike stižu malo-pomalo, najbrže preko Wi-Fi mreže.
+too_little	Nedostaje %1$s. Dok nema mjesta, novi originali čekaju.
+be_there	Tu sam
+almost	Još malo
+almost_why	Administrator grupe „%1$s” još te mora potvrditi. Možeš zatvoriti aplikaciju.
+spent	Pozivnica više ne važi
+spent_why	Već je iskorištena ili je prestara. Zatraži novu u „%1$s”.
+scan_new	Skeniraj novu
+dismiss	Odbaci
+select	Odaberi
+into_album	U album
+share	Dijeli
+delete	Izbriši
+delete_why	Nestaju svima u porodici. Ovo se ne može poništiti.
+new_album	Novi album
+new_album_what	Putovanje ili prilika
+album_name	Naziv albuma
+create_album	Napravi album
+fits_date	Odgovara datumu
+last_used	Zadnji korišten
+only_timeline	Samo vremenska linija
+only_timeline_what	Ni u jednom albumu
+no_albums	Još nema albuma
+no_albums_why	Dodaj slike i odaberi „Novi album”.
+fetch_ask	Vratiti „%1$s”?
+fetch_why	Na ovom telefonu treba %1$s.
+fetch	Preuzmi
+not_here	Nije na ovom telefonu · %1$s
+empty	Još prazno
+write_text	Napiši tekst
+edit_text	Uredi tekst
+text_changed	%1$s – izmjena tvog teksta
+look	Pogledaj
+look_changes	Pogledaj izmjene
+done	Gotovo
+more	Više
+rename	Preimenuj
+delete_album_ask	Izbrisati „%1$s” za sve?
+export	Izvezi
+export_what	Za štampu ili uspomenu
+drop	Ukloni s ovog telefona
+drop_what	Oslobađa %1$s
+drop_ask	Ukloniti s ovog telefona?
+drop_why	Ovo oslobađa %1$s. Porodica zadržava „%2$s” i možeš ga vratiti.
+only_admin	Samo kao administrator
+search	Pretraži
+search_hint	Album, mjesec ili osoba
+remove_filter	Ukloni filter
+videos	Video snimci
+people	Osobe
+years	Godine
+kind	Vrsta
+nothing_found	Ništa nije pronađeno
+p_new_comments.one	%d novi komentar
+p_new_comments.few	%d nova komentara
+p_new_comments.other	%d novih komentara
+new_pictures	Novo
+settings	Postavke
+your_devices	Tvoji uređaji
+background	Primaj u pozadini
+background_what	I nakon uključivanja telefona
+mobile_data	Koristi mobilne podatke
+mobile_data_what	Inače u pozadini samo Wi-Fi
+storage	Pohrana
+used_free	Zauzeto %1$s · slobodno %2$s
+bin	Otpad
+notices	Obavještenja
+in_android	Podesi u Androidu
+about	O aplikaciji Leporello
+version	Verzija %1$s · Licence
+leave_yes	Napusti
+storage_used	zauzima album na ovom telefonu
+storage_free	%1$s slobodno
+by_album	Po albumima
+loose	Bez albuma %1$d
+storage_hint	Dodirni da ukloniš album s ovog telefona. Porodica ga zadržava.
+this_device	Ovaj uređaj
+other_device	Drugi uređaj
+since	Od: %1$s
+add_device	Dodaj uređaj
+device_hint	Za tvoj drugi uređaj. Kod važi 10 minuta.
+sign_out_ask	Odjaviti ovaj uređaj?
+sign_out_why	Više ne dobija ništa novo. Odjavi ga tek kad sve stigne ovamo.
+sign_out	Odjavi
+bin_empty	Otpad je prazan.
+bin_hint	Dodirni da vratiš album.
+bin_hint_member	Album može vratiti administrator.
+restore_ask	Vratiti „%1$s”?
+restore_why	Svi će ga opet vidjeti.
+restore	Vrati
+about_text	Slike su pohranjene šifrirano i samo na uređajima tvoje porodice. Bez računa, oblaka i reklama.
+built_with	Napravljeno pomoću
+changes	Izmjene
+by	autor: %1$s
+fine	Izgleda dobro
+my_text_back	Vrati moj tekst
+book	Foto-knjiga (PDF)
+book_what	Stranice spremne za štampu
+originals	Originali
+originals_what	Sve fotografije i video snimci u folderu
+not_encrypted	Izvezene datoteke više nisu šifrirane.
+exporting	Izvoz u toku. Ostavi aplikaciju otvorenu.
+exported	Izvezeno
+export_failed	Nije uspjelo. Ima li dovoljno mjesta?
+save_pdf	Sačuvaj PDF
+comments_in_book	Komentari: %1$d od %2$d
+which_comments	Koji komentari idu u knjigu?
+comments	Komentari
+no_comments	Još ih nema. Napiši prvi.
+write_comment	Napiši komentar
+send	Pošalji
+delete_comment	Izbrisati komentar?
+today	danas
+yesterday	jučer
+play	Reproduciraj
+pause	Pauziraj
+other_album	Drugi album
+as_cover	Postavi kao naslovnicu
+cannot_show	Ovaj telefon ne može prikazati original. Možeš ga podijeliti ili izvesti.
+empty_title	Još prazno
+empty_why	Dodaj prve slike ili pozovi porodicu.
+add_pictures	Dodaj slike
+removed_title	Više nisi u „%1$s”
+removed_why	Šta je ovdje, ostaje. Ništa novo ne stiže.
+added	Dodano
+almost_full	Pohrana je skoro puna
+almost_full_why	Nove slike čekaju. Ukloni albume s telefona da napraviš mjesta.
+no_net	Nema mreže
+no_net_why	Nove slike se šalju čim opet budeš na mreži.
+joined	Novo u porodici: %1$s
+new_device	%1$s ima novi uređaj
+new_device_why	Ako ti djeluje pogrešno, pitaj.
+was_removed	%1$s uklanja: %2$s
+and	%1$s i %2$s
+make_trip	Napraviti od toga putovanje?
+head	Glavni administrator
+takeover	Zatraženo preuzimanje
+take_over	Postani glavni administrator
+take_back	Povuci zahtjev
+may_take_over	Kao administrator možeš zatražiti glavnu ulogu.
+head_away	%1$s – odsustvo %2$d dana
+hand_over	Predaj glavnu ulogu
+hand_over_what	Ostaješ administrator
+stay_head	Zaustavi, ostajem
+back_again	Opet si tu
+let_take_over	Dozvoli preuzimanje: %1$s
+notice_confirm	Pozivnica od: %1$s. Dodirni za potvrdu.
+notice_takeover	Zahtjev od: %1$s. Dodirni za pregled.
+p_pictures.one	%1$d slika
+p_pictures.few	%1$d slike
+p_pictures.other	%1$d slika
+p_on_the_way.one	%1$d slika na putu
+p_on_the_way.few	%1$d slike na putu
+p_on_the_way.other	%1$d slika na putu
+p_away.one	Nije viđeno %1$d dan
+p_away.few	Nije viđeno %1$d dana
+p_away.other	Nije viđeno %1$d dana
+p_move.one	Premjesti %1$d sliku
+p_move.few	Premjesti %1$d slike
+p_move.other	Premjesti %1$d slika
+p_add.one	Dodaj %1$d sliku
+p_add.few	Dodaj %1$d slike
+p_add.other	Dodaj %1$d slika
+p_delete_ask.one	Izbrisati %1$d sliku za sve?
+p_delete_ask.few	Izbrisati %1$d slike za sve?
+p_delete_ask.other	Izbrisati %1$d slika za sve?
+p_delete_album_why.one	%1$d slika nestaje svima. Administratori mogu vratiti album 30 dana.
+p_delete_album_why.few	%1$d slike nestaju svima. Administratori mogu vratiti album 30 dana.
+p_delete_album_why.other	%1$d slika nestaje svima. Administratori mogu vratiti album 30 dana.
+p_devices.one	%1$d uređaj
+p_devices.few	%1$d uređaja
+p_devices.other	%1$d uređaja
+p_gone_in.one	Zauvijek nestaje za %1$d dan
+p_gone_in.few	Zauvijek nestaje za %1$d dana
+p_gone_in.other	Zauvijek nestaje za %1$d dana
+p_pages.one	%1$d stranica · A4 · dan po dan
+p_pages.few	%1$d stranice · A4 · dan po dan
+p_pages.other	%1$d stranica · A4 · dan po dan
+p_adding.one	Dodano %1$d od %2$d
+p_adding.few	Dodano %1$d od %2$d
+p_adding.other	Dodano %1$d od %2$d
+p_not_added.one	%1$d datoteka nije uspjela
+p_not_added.few	%1$d datoteke nisu uspjele
+p_not_added.other	%1$d datoteka nije uspjelo
+p_pictures_from.one	%1$d slika od: %2$s
+p_pictures_from.few	%1$d slike od: %2$s
+p_pictures_from.other	%1$d slika od: %2$s
+p_takeover_why.one	%1$s za %2$d dan postaje glavni administrator, osim ako %3$s to zaustavi.
+p_takeover_why.few	%1$s za %2$d dana postaje glavni administrator, osim ako %3$s to zaustavi.
+p_takeover_why.other	%1$s za %2$d dana postaje glavni administrator, osim ako %3$s to zaustavi.
+p_back_again_why.one	%1$s traži ulogu glavnog administratora. Bez tvog protivljenja to se dešava za %2$d dan.
+p_back_again_why.few	%1$s traži ulogu glavnog administratora. Bez tvog protivljenja to se dešava za %2$d dana.
+p_back_again_why.other	%1$s traži ulogu glavnog administratora. Bez tvog protivljenja to se dešava za %2$d dana.
+p_albums.one	%1$d album
+p_albums.few	%1$d albuma
+p_albums.other	%1$d albuma
+further	Još jedna porodica ili grupa
+found_further	Osnuj porodicu ili grupu
+found_new	Osnuj
+found_new_what	Sa svojim ljudima i albumima
+join_what	Skeniraj pozivnicu
+families	Tvoje porodice i grupe
+waits	Čeka potvrdu
+not_in	Više nisi u njoj
+shown_now	Trenutno prikazana
+withdraw_ask	Povući zahtjev?
+withdraw_why	Tada se nećeš pridružiti „%1$s”.
+withdraw	Povuci
+let_in_now	Sada si u „%1$s”
+look_there	Dodirni da pogledaš
+seen_by	Ovo vide svi u „%1$s”.
+p_people.one	%d osoba
+p_people.few	%d osobe
+p_people.other	%d osoba
+auto_update	Ažuriraj automatski
+auto_update_what	Nove verzije stižu preko Wi-Fi mreže
+new_version	Nova verzija %1$s
+update_now	Dodirni za ažuriranje
+update_allow	Android jednom traži dozvolu
+updating	Ažuriranje
+update_failed	Ažuriranje nije uspjelo
+try_again	Dodirni za novi pokušaj
+syncs_with	Sinhronizacija s: %1$s
+sync	Sinhroniziraj
+pictures_of	%1$d od %2$d slika
+arrived_at	Stiglo: %1$d od %2$d
+has_it	Već ima
+not_yet	Na putu
+reply	Odgovori
+edit_comment	Uredi
+edited	uređeno
+reply_to	Odgovori: %1$s
+react	Reaguj: %1$s
+to_gallery	Sačuvaj u galeriju
+in_gallery	Sačuvano u galeriju
+saving	%1$d od %2$d u galeriju
+p_not_in_gallery.one	%d slika još nije potpuno ovdje
+p_not_in_gallery.few	%d slike još nisu potpuno ovdje
+p_not_in_gallery.other	%d slika još nije potpuno ovdje
+arriving	Stižu slike
+leave	Napusti „%1$s”
+leave_ask	Napustiti „%1$s”?
+leave_why	Porodica odmah nestaje odavde. Tvoje slike ostaju kod ostalih.
+delete_all	Izbriši za sve
+delete_all_what	Svi imaju 30 dana da sačuvaju slike
+delete_all_ask	Izbrisati „%1$s” za sve?
+delete_all_why	Porodica odmah nestaje odavde. Na telefonima ostalih svi albumi i slike brišu se za 30 dana. Do tada to možeš povući.
+delete_only	Izbriši „%1$s”
+delete_only_ask	Izbrisati „%1$s”?
+leave_alone	U ovoj porodici nema nikoga osim tebe. Svi albumi i slike zauvijek će nestati.
+delete_here	Izbriši s ovog telefona
+delete_here_ask	Izbrisati „%1$s” s ovog telefona?
+delete_here_why	Više nisi u ovoj porodici. Šta je ovdje, zauvijek će nestati. Ostali zadržavaju sve.
+delete_yes	Izbriši
+heir	Ko će biti glavni administrator?
+heir_why	Zasad si to ti. Neko mora dalje voditi „%1$s”.
+leave_heir	%1$s postaje glavni administrator.
+leaving	Napuštanje u toku
+leaving_why	Nastavlja se u pozadini dok ostali ne saznaju i ne dobiju sve slike. Tada se sve ovdje samo izbriše.
+ending	Brisanje u toku
+delete_now	Izbriši odavde sada
+stay	Zadrži porodicu
+rename_family	Preimenuj porodicu
+has_left	%1$s više nije u porodici
+ends_title	„%1$s” se briše
+ends_soon	Sačuvaj ono što želiš zadržati.
+p_leave_only.one	%d slika je zasad samo na ovom telefonu. Još će u pozadini stići do ostalih.
+p_leave_only.few	%d slike su zasad samo na ovom telefonu. Još će u pozadini stići do ostalih.
+p_leave_only.other	%d slika je zasad samo na ovom telefonu. Još će u pozadini stići do ostalih.
+p_ends_in.one	Svima nestaje za %d dan.
+p_ends_in.few	Svima nestaje za %d dana.
+p_ends_in.other	Svima nestaje za %d dana.
+p_now_loses.one	%d slika bi se izgubila jer je još niko drugi nema.
+p_now_loses.few	%d slike bi se izgubile jer ih još niko drugi nema.
+p_now_loses.other	%d slika bi se izgubilo jer ih još niko drugi nema.
+support	Podrži Leporello
+support_what	Mala donacija
+support_why	Leporello je besplatan, bez reklama i bez prodaje podataka. Mala donacija mu pomaže da nastavi.
+copy	Kopiraj
+copied	Kopirano
+as_text	Dijeli kao tekst
+brightness	Osvjetljenje
+own_in	Dodati „%1$s”?
+own_in_why	Pripadat će tebi i vidjeti sve. Potvrdi samo ako upravo ti dodaješ uređaj.
+almost_own	Potvrdi ovaj uređaj na svom drugom. Možeš zatvoriti aplikaciju.
+g_f54abc	Kod pozivnice
+g_491957	Kamera trenutno ne radi. Umjesto toga otvori sliku koda.
+g_6b38ed	Drži kod na telefonu ispred kamere. Ako vidiš samo svijetlu mrlju, priguši ga klizačem ispod.
+g_308e60	Skeniraj kod
+g_4dacae	Leporello već radi bez prozora.
+g_fdf8a1	Original još nije potpuno stigao.
+g_a3eae5	Ovaj format ovdje nije moguće pročitati.
+g_71e27a	%-d. %B %Y.
+g_df99e8	Još prazno
+g_fcb48f	Prevuci slike ili video snimke ovamo ili ih otvori plusom.
+g_4cadb0	Nema rezultata
+g_c4b86f	Potraži album, mjesec ili osobu.
+g_3a54aa	%A, %-d. %B %Y.
+g_d534be	Video
+g_d84eeb	Fotografija
+g_c550bf	Tekst za album
+g_13e71f	Napiši tekst
+g_ce27a4	Još nema komentara
+g_b9509b	Napiši komentar
+g_f6f468	Pošalji
+g_ee0eaa	Ovdje se ne može prikazati
+g_4b5cfc	Original je ovdje i može se sačuvati.
+g_ad260c	Prethodna slika
+g_d885cc	Sljedeća slika
+g_61a1e4	Sačuvaj original
+g_355f79	Komentari
+g_7fd909	Original sačuvan
+g_efb503	Još nema albuma
+g_2cea27	slika
+g_752f50	slike
+g_9cb87b	Dodaj slike u ovaj album
+g_243092	Novi album
+g_475949	Napravi
+g_dcd1d5	Naziv
+g_94c70a	Tvoje fotografije, samo na tvojim uređajima.
+g_1c2686	Izbriši za sve
+g_1fd9ae	Pozovi
+g_e4bb9f	Osnuj
+g_fd30fe	Pridruži se
+g_f1c553	Preimenuj porodicu
+g_b14bf1	Žele da se pridruže
+g_e6b752	Tvoj novi uređaj?
+g_340ad7	Pozivnica od: {}
+g_55cc67	Glavni administrator
+g_0ad460	Razmjena slika
+g_baf223	Ima sve
+g_d0bde7	Još 1 slika
+g_1456c4	Preostale slike: {}
+g_bb0347	ti
+g_0d21bd	Na mreži
+g_47cefe	Još jedna porodica ili grupa
+g_ce0640	Sa svojim ljudima i albumima
+g_ce1211	Izbriši „{}” s ovog uređaja
+g_6ce372	Izbriši „{}”
+g_15bcab	Napusti „{}”
+g_347443	Dodati „{}”?
+g_bdd482	Pripadat će tebi i vidjeti sve. Potvrdi samo ako upravo ti dodaješ uređaj.
+g_0d8010	Pustiti unutra: {}?
+g_90ec61	Pozivnica od: {1}. {0} će tada vidjeti sve fotografije „{2}”.
+g_73b6e4	Kasnije
+g_a2d285	Odbij
+g_9fd728	Dodaj
+g_967e07	Pusti unutra
+g_19766e	Otkaži
+g_a3ec52	Izbrisati „{}” s ovog uređaja?
+g_0f78dc	Više nisi u ovoj porodici. Šta je ovdje, zauvijek će nestati. Ostali zadržavaju sve.
+g_e2d0a5	Izbriši
+g_ebad8b	Izbrisati „{}”?
+g_4290bd	U ovoj porodici nema nikoga osim tebe. Svi albumi i slike zauvijek će nestati.
+g_fb1b7f	Porodica odmah nestaje odavde. Tvoje slike ostaju kod ostalih.
+g_9d1b6c	 1 slika je zasad samo na ovom uređaju. Još će u pozadini stići do ostalih.
+g_3c1c72	 Slike samo na ovom uređaju: {}. Još će u pozadini stići do ostalih.
+g_3cfda5	Napustiti „{}”?
+g_fc6e4a	Napusti
+g_18623d	Novi glavni administrator
+g_708fae	Izbrisati „{}” za sve?
+g_0232a7	Porodica odmah nestaje odavde. Na uređajima ostalih svi albumi i slike brišu se za 30 dana. Do tada to možeš povući.
+g_9cd26b	Tvoje ime
+g_52d0db	Ime i slika
+g_11a676	Gotovo
+g_19f6e7	Naziv porodice ili grupe
+g_cc036a	Ukloni ulogu administratora
+g_0da0b3	Predati glavnu ulogu: {}?
+g_62139f	Samo {} može ti je vratiti. Ostaješ administrator.
+g_e54e55	Predaj
+g_9f0276	Predaj glavnu ulogu…
+g_f60d9e	Postavi za administratora
+g_9861b6	Ukloniti: {}?
+g_c538ca	{} zadržava ono što je već stiglo, ali ne dobija ništa novo.
+g_c3812f	Ukloni
+g_708d25	Ukloni…
+g_5af3f8	Upravljaj: {}
+g_d31e23	Kopiraj kao tekst
+g_dd69a6	Skeniraj ga aplikacijom Leporello na drugom uređaju. Pozivnica je za jednu osobu, koju zatim potvrđuješ.
+g_af4ea0	Pozivnica
+g_a4c64c	Pozivnica kopirana
+g_870a17	Primaj nove slike porodice
+g_fc70e2	Osnuj porodicu
+g_248911	Pozivnica više ne važi
+g_d5ba5f	Već je iskorištena ili je prestara. Zatraži novu u „{}”.
+g_50f2ec	Još malo
+g_9c3452	Potvrdi ovaj uređaj na svom drugom.
+g_4f90bd	Administrator grupe „{}” još te mora potvrditi.
+g_6d0d18	Odaberi svoju sliku
+g_41ce87	Ukloni sliku
+g_7cbf9c	Ovu sliku nije moguće pročitati.
+g_46b4bf	Skeniraj kod pozivnice, otvori njegovu sliku ili ga zalijepi kao tekst.
+g_69cd7e	Otvori sliku
+g_10969f	Skeniraj kamerom
+g_8b561c	{} te poziva u „{}”.
+g_bd1b93	Na ovoj slici nema koda.
+g_1227db	Administrator te još mora potvrditi.
+g_a9b719	{} – izmjena tvog teksta
+g_eb25bd	Uredi tekst
+g_71988c	Tekst
+g_40c842	Izmjene od: {}
+g_4d2c53	Vrati moj tekst
+g_fa6730	U redu
+g_a45446	„{0}” će se za {1} dana izbrisati za sve. Sačuvaj ono što želiš zadržati.
+g_39aa38	pozivnica više ne važi
+g_ce5603	čeka potvrdu
+g_5f784e	briše se
+g_7a2ddf	napuštanje u toku
+g_19fba0	novosti
+g_7fb8c3	Svima nestaje za {} dana.
+g_31b0ad	Nastavlja se u pozadini dok ostali ne saznaju i ne dobiju sve slike. Tada se sve ovdje samo izbriše.
+g_964725	Nastavlja se u pozadini dok ostali ne dobiju sve slike. Slike koje još niko drugi nema: {}. Sada bi se izgubile.
+g_7d9eb7	Zatvori
+g_51cc46	Izbriši odavde sada
+g_4acc2d	Zadrži porodicu
+g_974283	Povući zahtjev?
+g_afc7f9	Tada se nećeš pridružiti „{}”.
+g_164546	Povuci
+g_05248f	{} želi da se pridruži
+g_4909e4	Dodano {} od {}
+g_37096c	1 nova slika
+g_c350df	Nove slike: {}
+g_54cadb	Pokreni pri _prijavi
+g_aee09a	_Prečice na tastaturi
+g_7827e2	_O aplikaciji Leporello
+g_8e6e1e	_Izađi
+g_5153a5	Leporello se ne može pokrenuti
+g_5e3147	Fotografije
+g_57bca6	Albumi
+g_bd2d67	Porodica
+g_65f172	Album, mjesec ili osoba
+g_e5f307	_Novi album…
+g_424810	Dodaj slike
+g_d47d7c	Više
+g_35f989	Glavni meni
+g_49c266	Pretraži
+g_e23e04	Porodice
+g_410763	Ograničeni podaci: originali čekaju drugu mrežu
+g_2fa9c5	Ipak učitaj
+g_6ee8f7	Leporello sada prima slike i nakon tvoje prijave
+g_c461db	Cijeli ekran
+g_59cdaa	Prečice na tastaturi
+g_b3eb37	Izađi

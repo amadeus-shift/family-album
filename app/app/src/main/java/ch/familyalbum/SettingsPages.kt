@@ -37,6 +37,7 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
@@ -152,7 +153,9 @@ fun DevicesPage(family: Family, node: Node, onAdd: () -> Unit, back: () -> Unit)
             )
         }
     }
-    BigButton(adding, Modifier.padding(top = 20.dp)) { unlock(adding, onAdd) }
+    // Whoever is out cannot let anybody in.
+    val setup by node.setup.collectAsStateWithLifecycle()
+    if (setup !is Setup.Removed) BigButton(adding, Modifier.padding(top = 20.dp), onClick = onAdd)
     removing?.let { device ->
         Ask(signingOut, stringResource(R.string.sign_out_why), stringResource(R.string.sign_out), onNo = { removing = null }) {
             removing = null

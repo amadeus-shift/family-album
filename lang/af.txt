@@ -1,0 +1,496 @@
+photos	Foto's
+albums	Albums
+family	Familie
+trip	Reis
+trip_end	Einde van %1$s
+open	Maak oop
+close	Maak toe
+photo_on	Foto, %1$s
+video_on	Video, %1$s
+range	%1$s tot %2$s
+back	Terug
+info	Inligting
+loading	Laai tans oorspronklike
+taken	Geneem
+added_by	Bygevoeg deur
+album	Album
+no_album	Geen
+size	Grootte
+invite	Nooi
+invitation	Uitnodiging
+scan	Skandeer met die ander foon.
+then_you	Dan bevestig jy.
+then_admin	Dan bevestig ’n admin.
+qr	QR-kode van die uitnodiging
+wants_in	%1$s wil aansluit
+invited_by	Genooi deur %1$s
+sees_all	%1$s sal dan al die familie se foto's sien.
+admin_decides	’n Admin moet %1$s nog bevestig.
+let_in	Bevestig %1$s
+confirm	Bevestig
+decline	Wys af
+you	%1$s (jy)
+admin	Admin
+founded	Het die familie begin
+complete	Het alles
+just_joined	Nuut in die familie
+make_admin	Maak admin
+make_admin_what	Mag bevestig en vir almal uitvee
+no_admin	Nie meer admin nie
+no_admin_what	Bly in die familie
+remove	Verwyder uit die familie
+remove_what	Kry niks nuuts meer nie
+remove_ask	Verwyder %1$s?
+remove_why	%1$s hou die foto's wat reeds ontvang is, maar kry niks nuuts nie.
+remove_yes	Verwyder
+cancel	Kanselleer
+no_lock	Jou foon het geen skermslot nie
+no_lock_why	Daarsonder kan enigiemand wat jou foon vashou, mense in die familie inlaat.
+set_lock	Stel ’n slot op
+app_line	Jou foto's, net op julle toestelle.
+found	Begin ’n familie
+join	Sluit aan
+preparing	Stel tans op · %1$d van %2$d MB
+no_internet	Geen internet nie
+no_internet_why	Opstelling het een keer die internet nodig. Daarna gaan dit vanself voort.
+volla_ask	Koppel aan Volla Cloud?
+volla_why	Dit loop reeds op hierdie foon. Dit spaar berging en battery.
+volla_yes	Koppel
+volla_no	Sonder Volla Cloud
+your_name	Jou naam
+your_family	Naam van die familie of groep
+name_face	Naam en prentjie
+choose_face	Kies ’n foto van jouself
+remove_face	Verwyder prentjie
+face_unreadable	Hierdie prentjie kan nie gelees word nie.
+name_hint	So sien die ander jou, byvoorbeeld Mamma of Lina.
+scan_hint	Hou die ander persoon se kode in die raam.
+scan_wrong	Dit is nie ’n Leporello-uitnodiging nie.
+camera_why	Om die kode te skandeer, het die app die kamera nodig.
+camera_allow	Laat kamera toe
+invitation_from	Uitnodiging van %1$s
+pictures_label	Prente
+needs	Die album benodig
+free	Vry op hierdie foon
+soon	Amper daar
+coming	Die prente kom bietjie vir bietjie aan, vinnigste op Wi-Fi.
+too_little	%1$s kort. Nuwe oorspronklikes wag totdat daar plek is.
+be_there	Ek is in
+almost	Amper daar
+almost_why	’n Admin van “%1$s” moet jou nog bevestig. Jy kan die app toemaak.
+spent	Uitnodiging nie meer geldig nie
+spent_why	Dit is reeds gebruik of is te oud. Vra in “%1$s” vir ’n nuwe een.
+scan_new	Skandeer ’n nuwe een
+dismiss	Maak weg
+select	Kies
+into_album	In album
+share	Deel
+delete	Vee uit
+delete_why	Hulle verdwyn vir almal in die familie. Dit kan nie ontdoen word nie.
+new_album	Nuwe album
+new_album_what	Reis of geleentheid
+album_name	Naam van die album
+create_album	Skep album
+fits_date	Pas by die datum
+last_used	Laaste gebruik
+only_timeline	Net tydlyn
+only_timeline_what	In geen album nie
+no_albums	Nog geen albums nie
+no_albums_why	Voeg prente by en kies “Nuwe album”.
+fetch_ask	Kry “%1$s” terug?
+fetch_why	Dit benodig %1$s op hierdie foon.
+fetch	Gaan haal
+not_here	Nie op hierdie foon nie · %1$s
+empty	Nog leeg
+write_text	Skryf ’n teks
+edit_text	Wysig teks
+text_changed	%1$s het jou teks verander
+look	Kyk
+look_changes	Kyk na die veranderinge
+done	Klaar
+more	Meer
+rename	Hernoem
+delete_album_ask	Vee “%1$s” vir almal uit?
+export	Voer uit
+export_what	Om te druk of te hou
+drop	Haal van hierdie foon af
+drop_what	Maak %1$s vry
+drop_ask	Haal van hierdie foon af?
+drop_why	Dit maak %1$s vry. Die familie hou “%2$s”, en jy kan dit terugkry.
+only_admin	Net as admin
+search	Soek
+search_hint	Album, maand of persoon
+remove_filter	Verwyder filter
+videos	Video's
+people	Mense
+years	Jare
+kind	Soort
+nothing_found	Niks gevind nie
+p_new_comments.one	Nuwe opmerking
+p_new_comments.other	%d nuwe opmerkings
+new_pictures	Nuut hier
+settings	Instellings
+your_devices	Jou toestelle
+background	Ontvang in die agtergrond
+background_what	Ook nadat die foon aangeskakel is
+mobile_data	Gebruik mobiele data
+mobile_data_what	Anders net Wi-Fi in die agtergrond
+storage	Berging
+used_free	%1$s gebruik · %2$s vry
+bin	Asblik
+notices	Kennisgewings
+in_android	Stel in Android
+about	Oor Leporello
+version	Weergawe %1$s · Lisensies
+leave_yes	Verlaat
+storage_used	gebruik deur die album op hierdie foon
+storage_free	%1$s vry
+by_album	Volgens album
+loose	Sonder album %1$d
+storage_hint	Tik om ’n album van hierdie foon af te haal. Die familie hou dit.
+this_device	Hierdie toestel
+other_device	Nog ’n toestel
+since	Sedert: %1$s
+add_device	Voeg toestel by
+device_hint	Vir jou ander toestel. Die kode is 10 minute lank geldig.
+sign_out_ask	Meld hierdie toestel af?
+sign_out_why	Dit kry niks nuuts meer nie. Meld dit eers af wanneer alles hier aangekom het.
+sign_out	Meld af
+bin_empty	Die asblik is leeg.
+bin_hint	Tik om ’n album terug te bring.
+bin_hint_member	’n Admin kan ’n album terugbring.
+restore_ask	Bring “%1$s” terug?
+restore_why	Almal sal dit weer sien.
+restore	Bring terug
+about_text	Die prente word geënkripteer gestoor, net op julle familie se toestelle. Geen rekening, geen wolk, geen advertensies nie.
+built_with	Gebou met
+changes	Veranderinge
+by	deur %1$s
+fine	Lyk goed
+my_text_back	Bring my teks terug
+book	Fotoboek (PDF)
+book_what	Bladsye gereed om te druk
+originals	Oorspronklikes
+originals_what	Alle foto's en video's in ’n vouer
+not_encrypted	Uitgevoerde lêers is nie meer geënkripteer nie.
+exporting	Voer tans uit. Hou die app oop.
+exported	Uitgevoer
+export_failed	Dit het nie gewerk nie. Is daar genoeg plek?
+save_pdf	Stoor PDF
+comments_in_book	Opmerkings: %1$d van %2$d
+which_comments	Watter opmerkings moet in die boek kom?
+comments	Opmerkings
+no_comments	Nog geen. Skryf die eerste een.
+write_comment	Skryf ’n opmerking
+send	Stuur
+delete_comment	Vee opmerking uit?
+today	vandag
+yesterday	gister
+play	Speel
+pause	Onderbreek
+other_album	Ander album
+as_cover	Gebruik as voorblad
+cannot_show	Hierdie foon kan nie die oorspronklike wys nie. Jy kan dit deel of uitvoer.
+empty_title	Nog leeg
+empty_why	Voeg die eerste prente by of bring die familie in.
+add_pictures	Voeg prente by
+removed_title	Jy is nie meer in “%1$s” nie
+removed_why	Wat hier is, bly. Niks nuuts kom aan nie.
+added	Bygevoeg
+almost_full	Berging amper vol
+almost_full_why	Nuwe prente wag. Haal albums van die foon af om plek te maak.
+no_net	Geen netwerk nie
+no_net_why	Nuwe prente word gestuur sodra jy weer gekoppel is.
+joined	Nuut in die familie: %1$s
+new_device	%1$s het ’n nuwe toestel
+new_device_why	As dit verkeerd lyk, vra.
+was_removed	%1$s het %2$s verwyder
+and	%1$s en %2$s
+make_trip	Maak ’n reis daarvan?
+head	Hoofadmin
+takeover	Oorname aangevra
+take_over	Word hoofadmin
+take_back	Trek versoek terug
+may_take_over	As admin kan jy vir die hoofrol vra.
+head_away	%1$s is al %2$d dae weg
+hand_over	Gee die hoofrol oor
+hand_over_what	Jy bly ’n admin
+stay_head	Keer dit, ek bly
+back_again	Jy is terug
+let_take_over	Laat %1$s oorneem
+notice_confirm	Genooi deur %1$s. Tik om te bevestig.
+notice_takeover	%1$s het daarvoor gevra. Tik om te kyk.
+p_pictures.one	%1$d prent
+p_pictures.other	%1$d prente
+p_on_the_way.one	%1$d prent op pad
+p_on_the_way.other	%1$d prente op pad
+p_away.one	%1$d dag lank nie gesien nie
+p_away.other	%1$d dae lank nie gesien nie
+p_move.one	Skuif %1$d prent
+p_move.other	Skuif %1$d prente
+p_add.one	Voeg %1$d prent by
+p_add.other	Voeg %1$d prente by
+p_delete_ask.one	Vee %1$d prent vir almal uit?
+p_delete_ask.other	Vee %1$d prente vir almal uit?
+p_delete_album_why.one	%1$d prent verdwyn vir almal. Admins kan die album vir 30 dae terugbring.
+p_delete_album_why.other	%1$d prente verdwyn vir almal. Admins kan die album vir 30 dae terugbring.
+p_devices.one	%1$d toestel
+p_devices.other	%1$d toestelle
+p_gone_in.one	Oor %1$d dag vir goed weg
+p_gone_in.other	Oor %1$d dae vir goed weg
+p_pages.one	%1$d bladsy · A4 · dag vir dag
+p_pages.other	%1$d bladsye · A4 · dag vir dag
+p_adding.one	Voeg tans by
+p_adding.other	%1$d van %2$d bygevoeg
+p_not_added.one	%1$d lêer het nie gewerk nie
+p_not_added.other	%1$d lêers het nie gewerk nie
+p_pictures_from.one	%1$d prent van %2$s
+p_pictures_from.other	%1$d prente van %2$s
+p_takeover_why.one	%1$s word oor %2$d dag hoofadmin, tensy %3$s dit keer.
+p_takeover_why.other	%1$s word oor %2$d dae hoofadmin, tensy %3$s dit keer.
+p_back_again_why.one	%1$s het gevra om hoofadmin te word. Sonder jou nee gebeur dit oor %2$d dag.
+p_back_again_why.other	%1$s het gevra om hoofadmin te word. Sonder jou nee gebeur dit oor %2$d dae.
+p_albums.one	%1$d album
+p_albums.other	%1$d albums
+further	Nog ’n familie of groep
+found_further	Begin ’n familie of groep
+found_new	Begin
+found_new_what	Met sy eie mense en albums
+join_what	Skandeer ’n uitnodiging
+families	Jou families en groepe
+waits	Wag om bevestig te word
+not_in	Jy is nie meer daarin nie
+shown_now	Word nou gewys
+withdraw_ask	Trek die versoek terug?
+withdraw_why	Jy sal dan nie by “%1$s” aansluit nie.
+withdraw	Trek terug
+let_in_now	Jy is nou in “%1$s”
+look_there	Tik om te kyk
+seen_by	Almal in “%1$s” kan dit sien.
+p_people.one	%d persoon
+p_people.other	%d mense
+auto_update	Werk outomaties by
+auto_update_what	Nuwe weergawes kom oor Wi-Fi
+new_version	Nuwe weergawe %1$s
+update_now	Tik om by te werk
+update_allow	Android vra een keer toestemming
+updating	Werk tans by
+update_failed	Die bywerking het nie gewerk nie
+try_again	Tik om weer te probeer
+syncs_with	Sinkroniseer tans met %1$s
+sync	Sinkroniseer
+pictures_of	%1$d van %2$d prente
+arrived_at	Aangekom by %1$d van %2$d
+has_it	Het dit
+not_yet	Op pad
+reply	Antwoord
+edit_comment	Wysig
+edited	gewysig
+reply_to	Antwoord %1$s
+react	Reageer met %1$s
+to_gallery	Stoor in galery
+in_gallery	In die galery gestoor
+saving	%1$d van %2$d na die galery
+p_not_in_gallery.one	Een prent is nog nie heeltemal hier nie
+p_not_in_gallery.other	%d prente is nog nie heeltemal hier nie
+arriving	Prente kom aan
+leave	Verlaat “%1$s”
+leave_ask	Verlaat “%1$s”?
+leave_why	Die familie verdwyn dadelik hier. Jou prente bly by die ander.
+delete_all	Vee vir almal uit
+delete_all_what	Almal kry 30 dae om prente te stoor
+delete_all_ask	Vee “%1$s” vir almal uit?
+delete_all_why	Die familie verdwyn dadelik hier. Op die ander se fone word alle albums en prente oor 30 dae uitgevee. Tot dan kan jy dit terugtrek.
+delete_only	Vee “%1$s” uit
+delete_only_ask	Vee “%1$s” uit?
+leave_alone	Jy is alleen in hierdie familie. Alle albums en prente daarin sal vir goed weg wees.
+delete_here	Vee van hierdie foon uit
+delete_here_ask	Vee “%1$s” van hierdie foon uit?
+delete_here_why	Jy is nie meer in hierdie familie nie. Wat hier is, sal vir goed weg wees. Die ander hou alles.
+delete_yes	Vee uit
+heir	Wie word hoofadmin?
+heir_why	Tot nou is dit jy. Iemand moet met “%1$s” voortgaan.
+leave_heir	%1$s word hoofadmin.
+leaving	Word verlaat
+leaving_why	Dit gaan in die agtergrond voort totdat die ander weet en alle prente het. Dan vee alles hier homself uit.
+ending	Word uitgevee
+delete_now	Vee nou hier uit
+stay	Hou die familie
+rename_family	Hernoem die familie
+has_left	%1$s het die familie verlaat
+ends_title	“%1$s” word uitgevee
+ends_soon	Stoor wat jy wil hou.
+p_leave_only.one	%d prent is tot dusver net op hierdie foon. Dit gaan nog in die agtergrond na die ander.
+p_leave_only.other	%d prente is tot dusver net op hierdie foon. Hulle gaan nog in die agtergrond na die ander.
+p_ends_in.one	Oor %d dag vir almal weg.
+p_ends_in.other	Oor %d dae vir almal weg.
+p_now_loses.one	%d prent sal verlore gaan, want niemand anders het dit nog nie.
+p_now_loses.other	%d prente sal verlore gaan, want niemand anders het hulle nog nie.
+support	Ondersteun Leporello
+support_what	’n Klein skenking
+support_why	Leporello is gratis, sonder advertensies en sonder om data te verkoop. ’n Klein skenking help dit om voort te gaan.
+copy	Kopieer
+copied	Gekopieer
+as_text	Deel as teks
+brightness	Helderheid
+own_in	Voeg “%1$s” by?
+own_in_why	Dit sal aan jou behoort en alles sien. Bevestig net as jy nou self ’n toestel byvoeg.
+almost_own	Bevestig hierdie toestel op jou ander een. Jy kan die app toemaak.
+g_f54abc	Kode van die uitnodiging
+g_491957	Die kamera werk nie nou nie. Maak eerder ’n prent van die kode oop.
+g_6b38ed	Hou die kode op die foon voor die kamera. As jy net ’n helder kol sien, demp dit met die skuiwer daaronder.
+g_308e60	Skandeer kode
+g_4dacae	Leporello loop reeds sonder ’n venster.
+g_fdf8a1	Die oorspronklike het nog nie heeltemal aangekom nie.
+g_a3eae5	Hierdie formaat kan nie hier gelees word nie.
+g_71e27a	%-d %B %Y
+g_df99e8	Nog leeg
+g_fcb48f	Sleep prente of video's hierheen of maak hulle met die plus oop.
+g_4cadb0	Geen resultate gevind nie
+g_c4b86f	Soek vir ’n album, ’n maand of ’n persoon.
+g_3a54aa	%A, %-d %B %Y
+g_d534be	Video
+g_d84eeb	Foto
+g_c550bf	Teks vir die album
+g_13e71f	Skryf teks
+g_ce27a4	Nog geen opmerkings nie
+g_b9509b	Skryf ’n opmerking
+g_f6f468	Stuur
+g_ee0eaa	Kan nie hier gewys word nie
+g_4b5cfc	Die oorspronklike is hier en kan gestoor word.
+g_ad260c	Vorige prent
+g_d885cc	Volgende prent
+g_61a1e4	Stoor oorspronklike
+g_355f79	Opmerkings
+g_7fd909	Oorspronklike gestoor
+g_efb503	Nog geen albums nie
+g_2cea27	prent
+g_752f50	prente
+g_9cb87b	Voeg prente by hierdie album
+g_243092	Nuwe album
+g_475949	Skep
+g_dcd1d5	Naam
+g_94c70a	Jou foto's, net op julle toestelle.
+g_1c2686	Vee vir almal uit
+g_1fd9ae	Nooi
+g_e4bb9f	Begin
+g_fd30fe	Sluit aan
+g_f1c553	Hernoem familie
+g_b14bf1	Wil aansluit
+g_e6b752	Jou nuwe toestel?
+g_340ad7	Genooi deur {}
+g_55cc67	Hoofadmin
+g_0ad460	Ruil tans prente uit
+g_baf223	Het alles
+g_d0bde7	Nog 1 prent
+g_1456c4	Nog {} prente
+g_bb0347	jy
+g_0d21bd	Aanlyn
+g_47cefe	Nog ’n familie of groep
+g_ce0640	Met sy eie mense en albums
+g_ce1211	Vee “{}” van hierdie toestel uit
+g_6ce372	Vee “{}” uit
+g_15bcab	Verlaat “{}”
+g_347443	Voeg “{}” by?
+g_bdd482	Dit sal aan jou behoort en alles sien. Bevestig net as jy nou self ’n toestel byvoeg.
+g_0d8010	Laat {} in?
+g_90ec61	Genooi deur {1}. {0} sal dan al die foto's van “{2}” sien.
+g_73b6e4	Later
+g_a2d285	Wys af
+g_9fd728	Voeg by
+g_967e07	Laat in
+g_19766e	Kanselleer
+g_a3ec52	Vee “{}” van hierdie toestel uit?
+g_0f78dc	Jy is nie meer in hierdie familie nie. Wat hier is, sal vir goed weg wees. Die ander hou alles.
+g_e2d0a5	Vee uit
+g_ebad8b	Vee “{}” uit?
+g_4290bd	Jy is alleen in hierdie familie. Alle albums en prente daarin sal vir goed weg wees.
+g_fb1b7f	Die familie verdwyn dadelik hier. Jou prente bly by die ander.
+g_9d1b6c	 1 prent is tot dusver net op hierdie toestel. Dit gaan nog in die agtergrond na die ander.
+g_3c1c72	 {} prente is tot dusver net op hierdie toestel. Hulle gaan nog in die agtergrond na die ander.
+g_3cfda5	Verlaat “{}”?
+g_fc6e4a	Verlaat
+g_18623d	Nuwe hoofadmin
+g_708fae	Vee “{}” vir almal uit?
+g_0232a7	Die familie verdwyn dadelik hier. Op die ander se toestelle word alle albums en prente oor 30 dae uitgevee. Tot dan kan jy dit terugtrek.
+g_9cd26b	Jou naam
+g_52d0db	Naam en prentjie
+g_11a676	Klaar
+g_19f6e7	Naam van die familie of groep
+g_cc036a	Nie meer admin nie
+g_0da0b3	Gee die hoofrol aan {}?
+g_62139f	Net {} kan dit aan jou teruggee. Jy bly ’n admin.
+g_e54e55	Gee oor
+g_9f0276	Gee hoofrol oor…
+g_f60d9e	Maak admin
+g_9861b6	Verwyder {}?
+g_c538ca	{} hou wat reeds aangekom het, maar kry niks nuuts nie.
+g_c3812f	Verwyder
+g_708d25	Verwyder…
+g_5af3f8	Bestuur {}
+g_d31e23	Kopieer as teks
+g_dd69a6	Skandeer dit met Leporello op die ander toestel. Die uitnodiging is vir een persoon, en jy bevestig hulle daarna.
+g_af4ea0	Uitnodiging
+g_a4c64c	Uitnodiging gekopieer
+g_870a17	Ontvang nuwe prente van die familie
+g_fc70e2	Begin ’n familie
+g_248911	Uitnodiging nie meer geldig nie
+g_d5ba5f	Dit is reeds gebruik of is te oud. Vra in “{}” vir ’n nuwe een.
+g_50f2ec	Amper daar
+g_9c3452	Bevestig hierdie toestel op jou ander een.
+g_4f90bd	’n Admin van “{}” moet jou nog bevestig.
+g_6d0d18	Kies ’n foto van jouself
+g_41ce87	Verwyder prentjie
+g_7cbf9c	Hierdie prentjie kan nie gelees word nie.
+g_46b4bf	Skandeer die kode van die uitnodiging, maak ’n prent daarvan oop of plak dit as teks.
+g_69cd7e	Maak prent oop
+g_10969f	Skandeer met die kamera
+g_8b561c	{} nooi jou na “{}”.
+g_bd1b93	Daar is geen kode in hierdie prent nie.
+g_1227db	’n Admin moet jou nog bevestig.
+g_a9b719	{} het jou teks verander
+g_eb25bd	Wysig teks
+g_71988c	Teks
+g_40c842	Veranderinge deur {}
+g_4d2c53	Herstel my teks
+g_fa6730	Goed so
+g_a45446	“{0}” word oor {1} dae vir almal uitgevee. Stoor wat jy wil hou.
+g_39aa38	uitnodiging nie meer geldig nie
+g_ce5603	wag vir bevestiging
+g_5f784e	word uitgevee
+g_7a2ddf	word verlaat
+g_19fba0	nuus
+g_7fb8c3	Oor {} dae vir almal weg.
+g_31b0ad	Dit gaan in die agtergrond voort totdat die ander weet en alle prente het. Dan vee alles hier homself uit.
+g_964725	Dit gaan in die agtergrond voort totdat die ander alle prente het. Niemand anders het {} daarvan nog nie, hulle sou nou verlore gaan.
+g_7d9eb7	Maak toe
+g_51cc46	Vee nou hier uit
+g_4acc2d	Hou die familie
+g_974283	Trek die versoek terug?
+g_afc7f9	Jy sal dan nie by “{}” aansluit nie.
+g_164546	Trek terug
+g_05248f	{} wil aansluit
+g_4909e4	{} van {} bygevoeg
+g_37096c	1 nuwe prent
+g_c350df	{} nuwe prente
+g_54cadb	Begin by _aanmelding
+g_aee09a	_Sleutelbordkortpaaie
+g_7827e2	_Oor Leporello
+g_8e6e1e	_Sluit af
+g_5153a5	Leporello kan nie begin nie
+g_5e3147	Foto's
+g_57bca6	Albums
+g_bd2d67	Familie
+g_65f172	Album, maand of persoon
+g_e5f307	_Nuwe album…
+g_424810	Voeg prente by
+g_d47d7c	Meer
+g_35f989	Hoofkieslys
+g_49c266	Soek
+g_e23e04	Families
+g_410763	Beperkte data: oorspronklikes wag vir ’n ander netwerk
+g_2fa9c5	Laai tog
+g_6ee8f7	Van nou af ontvang Leporello ook prente nadat jy aangemeld het
+g_c461db	Volskerm
+g_59cdaa	Sleutelbordkortpaaie
+g_b3eb37	Sluit af

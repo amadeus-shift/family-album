@@ -1,0 +1,158 @@
+Code of the invitation	Урилгын код
+The camera does not work right now. Open a picture of the code instead.	Камер одоо ажиллахгүй байна. Оронд нь кодын зургийг нээнэ үү.
+Hold the code on the phone in front of the camera. If you only see a bright spot, dim it with the slider below it.	Утсан дээрх кодыг камерын өмнө барина уу. Зөвхөн тод толбо харагдвал доорх гулсуураар гэрлийг бууруулна уу.
+Scan Code	Код уншуулах
+Leporello is running already without a window.	Leporello цонхгүйгээр аль хэдийн ажиллаж байна.
+The original has not arrived completely yet.	Эх хувь хараахан бүрэн ирээгүй байна.
+This format cannot be read here.	Энэ форматыг энд унших боломжгүй.
+%-d %B %Y	%Y оны %B %-d
+Still Empty	Одоохондоо хоосон
+Drag pictures or videos here or open them with the plus.	Зураг эсвэл видеог энд чирч оруулах эсвэл нэмэх товчоор нээнэ үү.
+No Results Found	Үр дүн олдсонгүй
+Search for an album, a month or a person.	Цомог, сар эсвэл хүн хайна уу.
+%A, %-d %B %Y	%A, %Y оны %B %-d
+Video	Видео
+Photo	Зураг
+Text for the Album	Цомгийн бичвэр
+Write Text	Бичвэр бичих
+No Comments Yet	Сэтгэгдэл алга
+Write a Comment	Сэтгэгдэл бичих
+Send	Илгээх
+Cannot Be Shown Here	Энд харуулах боломжгүй
+The original is here and can be saved.	Эх хувь энд байгаа тул хадгалж болно.
+Previous Picture	Өмнөх зураг
+Next Picture	Дараагийн зураг
+Save Original	Эх хувийг хадгалах
+Comments	Сэтгэгдлүүд
+Original saved	Эх хувийг хадгаллаа
+No Albums Yet	Цомог алга
+picture	зураг
+pictures	зураг
+Add Pictures to This Album	Энэ цомогт зураг нэмэх
+New Album	Шинэ цомог
+Create	Үүсгэх
+Name	Нэр
+Your photos, only on your devices.	Таны зургууд зөвхөн таны төхөөрөмжүүдэд.
+Delete for Everybody	Бүгдэд устгах
+Invite	Урих
+Start	Үүсгэх
+Join	Нэгдэх
+Rename Family	Гэр бүлийн нэр өөрчлөх
+Want to Join	Нэгдэхийг хүсэж байна
+Your new device?	Таны шинэ төхөөрөмж үү?
+Invited by {}	Урьсан: {}
+Head Admin	Ерөнхий админ
+Exchanging pictures	Зураг солилцож байна
+Has everything	Бүгд бий
+1 picture to go	1 зураг үлдсэн
+{} pictures to go	{} зураг үлдсэн
+you	та
+Online	Онлайн
+Further Family or Group	Өөр гэр бүл эсвэл бүлэг
+With its own people and albums	Өөрийн хүмүүс, цомгуудтай
+Delete “{}” from This Device	“{}”-г энэ төхөөрөмжөөс устгах
+Delete “{}”	“{}”-г устгах
+Leave “{}”	“{}”-с гарах
+Add “{}”?	“{}” нэмэх үү?
+It will belong to you and see everything. Confirm only if you are adding a device yourself right now.	Энэ нь таных болж, бүх зүйлийг харна. Яг одоо өөрөө төхөөрөмж нэмж байгаа бол л батална уу.
+Let {} In?	{} оруулах уу?
+Invited by {1}. {0} will then see all photos of “{2}”.	Урьсан: {1}. Дараа нь {0} “{2}”-н бүх зургийг харах болно.
+Later	Дараа
+Decline	Татгалзах
+Add	Нэмэх
+Let In	Оруулах
+Cancel	Цуцлах
+Delete “{}” from This Device?	“{}”-г энэ төхөөрөмжөөс устгах уу?
+You are no longer in this family. What is here will be gone for good. The others keep everything.	Та энэ гэр бүлд байхаа больсон. Энд байгаа зүйл бүрмөсөн устана. Бусад нь бүгдийг хадгална.
+Delete	Устгах
+Delete “{}”?	“{}”-г устгах уу?
+You are alone in this family. All albums and pictures in it will be gone for good.	Та энэ гэр бүлд ганцаараа байна. Доторх бүх цомог, зураг бүрмөсөн устана.
+The family disappears from here at once. Your pictures stay with the others.	Гэр бүл эндээс шууд алга болно. Таны зургууд бусдад үлдэнэ.
+ 1 picture is only on this device so far. It still goes to the others in the background.	1 зураг одоогоор зөвхөн энэ төхөөрөмжид байна. Цаана нь бусдад илгээгдсээр байх болно.
+ {} pictures are only on this device so far. They still go to the others in the background.	{} зураг одоогоор зөвхөн энэ төхөөрөмжид байна. Цаана нь бусдад илгээгдсээр байх болно.
+Leave “{}”?	“{}”-с гарах уу?
+Leave	Гарах
+New Head Admin	Шинэ ерөнхий админ
+Delete “{}” for Everybody?	“{}”-г бүгдэд устгах уу?
+The family disappears from here at once. On the devices of the others, all albums and pictures are deleted in 30 days. You can take it back until then.	Гэр бүл эндээс шууд алга болно. Бусдын төхөөрөмжид бүх цомог, зураг 30 хоногийн дараа устана. Тэр хүртэл буцааж болно.
+Your Name	Таны нэр
+Name and Picture	Нэр ба зураг
+Done	Болсон
+Name of the Family or Group	Гэр бүл эсвэл бүлгийн нэр
+No Longer Admin	Админаас хасах
+Hand the Head Role to {}?	Ерөнхий эрхийг {}-д шилжүүлэх үү?
+Only {} can give it back to you. You stay an admin.	Зөвхөн {} танд буцааж өгч чадна. Та админ хэвээр үлдэнэ.
+Hand Over	Шилжүүлэх
+Hand Over Head Role…	Ерөнхий эрх шилжүүлэх…
+Make Admin	Админ болгох
+Remove {}?	{} хасах уу?
+{} keeps what has arrived already but gets nothing new.	{} аль хэдийн ирсэн зүйлээ хадгалах ч шинийг авахгүй.
+Remove	Хасах
+Remove…	Хасах…
+Manage {}	{} удирдах
+Copy as Text	Бичвэрээр хуулах
+Scan it with Leporello on the other device. The invitation is for one person, and you confirm them afterwards.	Нөгөө төхөөрөмж дээрээ Leporello-гоор уншуулна уу. Урилга нэг хүнд зориулагдсан, дараа нь та батална.
+Invitation	Урилга
+Invitation copied	Урилгыг хууллаа
+Receive new pictures of the family	Гэр бүлийн шинэ зургийг хүлээж авах
+Start a Family	Гэр бүл үүсгэх
+Invitation No Longer Valid	Урилга хүчингүй болсон
+It was already used or is too old. Ask in “{}” for a new one.	Аль хэдийн ашиглагдсан эсвэл хэт хуучирсан. “{}”-с шинийг гуйгаарай.
+Almost There	Бараг боллоо
+Confirm this device on your other one.	Энэ төхөөрөмжийг нөгөө дээрээ батална уу.
+An admin of “{}” still has to confirm you.	“{}”-н админ таныг батлах шаардлагатай хэвээр.
+Choose a Picture of Yourself	Өөрийн зургийг сонгоно уу
+Remove Picture	Зургийг хасах
+This picture cannot be read.	Энэ зургийг унших боломжгүй.
+Scan the code of the invitation, open a picture of it or paste it as text.	Урилгын кодыг уншуулах, зургийг нь нээх эсвэл бичвэрээр буулгана уу.
+Open Picture	Зураг нээх
+Scan with the Camera	Камераар уншуулах
+{} invites you to “{}”.	{} таныг “{}”-д урьж байна.
+There is no code in this picture.	Энэ зурагт код алга.
+An admin still has to confirm you.	Админ таныг батлах шаардлагатай хэвээр.
+{} changed your text	{} таны бичвэрийг өөрчилсөн
+Edit Text	Бичвэр засах
+Text	Бичвэр
+Changes by {}	{}-н хийсэн өөрчлөлт
+Restore My Text	Миний бичвэрийг сэргээх
+Fine	За
+“{0}” will be deleted for everybody in {1} days. Save what you want to keep.	“{0}” {1} хоногийн дараа бүгдэд устгагдана. Үлдээхийг хүссэнээ хадгална уу.
+invitation no longer valid	урилга хүчингүй болсон
+waits for confirmation	батлахыг хүлээж байна
+being deleted	устгагдаж байна
+being left	гарч байна
+news	мэдээ
+Gone for everybody in {} days.	{} хоногийн дараа бүгдэд алга болно.
+It goes on in the background until the others know and have all pictures. Then everything here deletes itself.	Бусад нь мэдэж, бүх зургийг авах хүртэл цаана нь үргэлжилнэ. Дараа нь энд байгаа бүх зүйл өөрөө устана.
+It goes on in the background until the others have all pictures. Nobody else has {} of them yet, they would be lost now.	Бусад нь бүх зургийг авах хүртэл цаана нь үргэлжилнэ. Тэдгээрийн {} нь өөр хэнд ч хараахан алга, одоо бол алдагдана.
+Close	Хаах
+Delete from Here Now	Эндээс одоо устгах
+Keep the Family	Гэр бүлийг үлдээх
+Withdraw the Request?	Хүсэлтийг буцаах уу?
+You will then not join “{}”.	Тэгвэл та “{}”-д нэгдэхгүй.
+Withdraw	Буцаах
+{} wants to join	{} нэгдэхийг хүсэж байна
+{} of {} added	{} / {} нэмсэн
+1 new picture	1 шинэ зураг
+{} new pictures	{} шинэ зураг
+Start at _Login	_Нэвтрэхэд эхлүүлэх
+_Keyboard Shortcuts	_Гарын товчлол
+_About Leporello	Leporello-гийн _тухай
+_Quit	_Гарах
+Leporello Cannot Start	Leporello эхэлж чадахгүй байна
+Photos	Зургууд
+Albums	Цомгууд
+Family	Гэр бүл
+Album, month or person	Цомог, сар эсвэл хүн
+_New Album…	_Шинэ цомог…
+Add Pictures	Зураг нэмэх
+More	Бусад
+Main Menu	Үндсэн цэс
+Search	Хайх
+Families	Гэр бүлүүд
+Limited data: originals wait for another network	Хязгаартай интернэт: эх хувиуд өөр сүлжээг хүлээнэ
+Load Anyway	Гэсэн ч ачаалах
+From now on, Leporello also receives pictures after you log in	Одооноос Leporello таныг нэвтэрсний дараа ч зураг хүлээж авна
+Fullscreen	Бүтэн дэлгэц
+Keyboard Shortcuts	Гарын товчлол
+Quit	Гарах

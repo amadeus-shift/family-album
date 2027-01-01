@@ -155,7 +155,7 @@ fun ChooseAlbum(
     }
     Sheet(if (naming) stringResource(R.string.new_album) else title, close) {
         if (naming) {
-            val create = { if (name.isNotBlank()) scope.launch { choose(node.newAlbum(name.trim())) } }
+            val create = { if (name.isNotBlank()) scope.launch { node.newAlbum(name.trim())?.let(::choose) } }
             NameField(name, stringResource(R.string.album_name), focused = true, onDone = { create() }) { name = it }
             if (days.isNotEmpty()) Text(range(days.min(), days.max()), Modifier.padding(16.dp, 4.dp), MaterialTheme.colorScheme.onSurfaceVariant)
             BigButton(stringResource(R.string.create_album), Modifier.padding(top = 12.dp), enabled = name.isNotBlank()) { create() }

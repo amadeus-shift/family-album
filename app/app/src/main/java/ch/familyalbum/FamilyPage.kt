@@ -107,7 +107,7 @@ fun FamilyPage(family: Family, node: Node, onSettings: () -> Unit, onFamilies: (
             }
             item("further") {
                 Column(Modifier.animateItem().padding(top = 13.dp), Arrangement.spacedBy(3.dp)) {
-                    val alone = family.members.size < 2
+                    val alone = family.members.size < 2 && family.devices.size < 2
                     val ending = family.self.role == Role.Founder && !alone && !out
                     val naming = family.canConfirm && !out
                     val count = 2 + listOf(ending, naming).count { it }
@@ -182,17 +182,19 @@ fun FamilyPage(family: Family, node: Node, onSettings: () -> Unit, onFamilies: (
 @Composable
 fun Leave(family: Family, here: Circle?, node: Node, close: () -> Unit) {
     val others = family.members.filter { it.id != family.me }
+    // Then only this one leaves, and the person stays.
+    val further = family.devices.size > 1
     val unlock = rememberUnlock()
     var heir by remember { mutableStateOf<Person?>(null) }
     val next = heir
     val title = stringResource(R.string.leave_ask, family.name)
     when {
         here?.removed == true -> Ask(stringResource(R.string.delete_here_ask, family.name), stringResource(R.string.delete_here_why), stringResource(R.string.delete_yes), onNo = close) { close(); node.forget(family.id) }
-        others.isEmpty() -> {
+        others.isEmpty() && !further -> {
             val sure = stringResource(R.string.delete_only_ask, family.name)
             Ask(sure, stringResource(R.string.leave_alone), stringResource(R.string.delete_yes), onNo = close) { close(); unlock(sure) { node.leave(family.id) } }
         }
-        family.self.role == Role.Founder && next == null -> Sheet(stringResource(R.string.heir), close) {
+        family.self.role == Role.Founder && next == null && !further -> Sheet(stringResource(R.string.heir), close) {
             Text(stringResource(R.string.heir_why, family.name), Modifier.padding(8.dp, 0.dp, 8.dp, 14.dp), MaterialTheme.colorScheme.onSurfaceVariant)
             val order = others.sortedBy { it.role != Role.Admin }
             order.forEachIndexed { i, person ->

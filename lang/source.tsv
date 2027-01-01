@@ -1,0 +1,496 @@
+photos	Photos
+albums	Albums
+family	Family
+trip	Trip
+trip_end	End of %1$s
+open	Open
+close	Close
+photo_on	Photo, %1$s
+video_on	Video, %1$s
+range	%1$s to %2$s
+back	Back
+info	Info
+loading	Loading original
+taken	Taken
+added_by	Added by
+album	Album
+no_album	None
+size	Size
+invite	Invite
+invitation	Invitation
+scan	Scan with the other phone.
+then_you	Then you confirm.
+then_admin	Then an admin confirms.
+qr	QR code of the invitation
+wants_in	%1$s wants to join
+invited_by	Invited by %1$s
+sees_all	%1$s will then see all photos of the family.
+admin_decides	An admin still has to confirm %1$s.
+let_in	Confirm %1$s
+confirm	Confirm
+decline	Decline
+you	%1$s (you)
+admin	Admin
+founded	Founded the family
+complete	Has everything
+just_joined	New in the family
+make_admin	Make admin
+make_admin_what	May confirm and delete for everyone
+no_admin	No longer admin
+no_admin_what	Stays in the family
+remove	Remove from the family
+remove_what	Gets nothing new any more
+remove_ask	Remove %1$s?
+remove_why	%1$s keeps the photos already received but gets nothing new.
+remove_yes	Remove
+cancel	Cancel
+no_lock	Your phone has no screen lock
+no_lock_why	Without it anyone holding your phone could let people into the family.
+set_lock	Set up a lock
+app_line	Your photos, only on your devices.
+found	Start a family
+join	Join
+preparing	Setting up · %1$d of %2$d MB
+no_internet	No internet
+no_internet_why	Setting up needs the internet once. It then continues by itself.
+volla_ask	Connect to Volla Cloud?
+volla_why	It already runs on this phone. That saves storage and battery.
+volla_yes	Connect
+volla_no	Without Volla Cloud
+your_name	Your name
+your_family	Name of the family or group
+name_face	Name and picture
+choose_face	Choose a picture of yourself
+remove_face	Remove picture
+face_unreadable	This picture cannot be read.
+name_hint	That is how the others see you, for example Mum or Lina.
+scan_hint	Hold the other person's code in the frame.
+scan_wrong	That is not an invitation of Leporello.
+camera_why	To scan the code, the app needs the camera.
+camera_allow	Allow camera
+invitation_from	Invitation from %1$s
+pictures_label	Pictures
+needs	The album needs
+free	Free on this phone
+soon	Almost there
+coming	The pictures arrive little by little, fastest on Wi-Fi.
+too_little	%1$s are missing. Until there is room, new originals wait.
+be_there	I'm in
+almost	Almost there
+almost_why	An admin of “%1$s” still has to confirm you. You can close the app.
+spent	Invitation no longer valid
+spent_why	It was already used or is too old. Ask in “%1$s” for a new one.
+scan_new	Scan a new one
+dismiss	Dismiss
+select	Select
+into_album	Into album
+share	Share
+delete	Delete
+delete_why	They disappear for everyone in the family. This cannot be undone.
+new_album	New album
+new_album_what	Trip or occasion
+album_name	Name of the album
+create_album	Create album
+fits_date	Fits the date
+last_used	Used last
+only_timeline	Only timeline
+only_timeline_what	Not in any album
+no_albums	No albums yet
+no_albums_why	Add pictures and choose “New album”.
+fetch_ask	Get “%1$s” back?
+fetch_why	It needs %1$s on this phone.
+fetch	Get it
+not_here	Not on this phone · %1$s
+empty	Still empty
+write_text	Write a text
+edit_text	Edit text
+text_changed	%1$s changed your text
+look	Look
+look_changes	Have a look at the changes
+done	Done
+more	More
+rename	Rename
+delete_album_ask	Delete “%1$s” for everyone?
+export	Export
+export_what	To print or to keep
+drop	Take off this phone
+drop_what	Frees %1$s
+drop_ask	Take off this phone?
+drop_why	This frees %1$s. The family keeps “%2$s”, and you can get it back.
+only_admin	Only as admin
+search	Search
+search_hint	Album, month or person
+remove_filter	Remove filter
+videos	Videos
+people	People
+years	Years
+kind	Kind
+nothing_found	Nothing found
+p_new_comments.one	New comment
+p_new_comments.other	%d new comments
+new_pictures	New here
+settings	Settings
+your_devices	Your devices
+background	Receive in the background
+background_what	Also after the phone was switched on
+mobile_data	Use mobile data
+mobile_data_what	Otherwise only Wi-Fi in the background
+storage	Storage
+used_free	%1$s used · %2$s free
+bin	Bin
+notices	Notifications
+in_android	Set in Android
+about	About Leporello
+version	Version %1$s · Licences
+leave_yes	Leave
+storage_used	used by the album on this phone
+storage_free	%1$s free
+by_album	By album
+loose	Without album %1$d
+storage_hint	Tap to take an album off this phone. The family keeps it.
+this_device	This device
+other_device	Another device
+since	Since: %1$s
+add_device	Add device
+device_hint	For your other device. The code is valid for 10 minutes.
+sign_out_ask	Sign this device out?
+sign_out_why	It gets nothing new any more. Only sign it out once everything has arrived here.
+sign_out	Sign out
+bin_empty	The bin is empty.
+bin_hint	Tap to bring an album back.
+bin_hint_member	An admin can bring an album back.
+restore_ask	Bring “%1$s” back?
+restore_why	Everyone will see it again.
+restore	Bring back
+about_text	The pictures are stored encrypted, only on the devices of your family. No account, no cloud, no ads.
+built_with	Built with
+changes	Changes
+by	by %1$s
+fine	Looks good
+my_text_back	Bring my text back
+book	Photo book (PDF)
+book_what	Pages ready to print
+originals	Originals
+originals_what	All photos and videos in a folder
+not_encrypted	Exported files are no longer encrypted.
+exporting	Exporting. Keep the app open.
+exported	Exported
+export_failed	That did not work. Is there enough space?
+save_pdf	Save PDF
+comments_in_book	Comments: %1$d of %2$d
+which_comments	Which comments go into the book?
+comments	Comments
+no_comments	None yet. Write the first one.
+write_comment	Write a comment
+send	Send
+delete_comment	Delete comment?
+today	today
+yesterday	yesterday
+play	Play
+pause	Pause
+other_album	Other album
+as_cover	Use as cover
+cannot_show	This phone cannot show the original. You can share or export it.
+empty_title	Still empty
+empty_why	Add the first pictures or bring in the family.
+add_pictures	Add pictures
+removed_title	You are no longer in “%1$s”
+removed_why	What is here stays. Nothing new arrives.
+added	Added
+almost_full	Storage almost full
+almost_full_why	New pictures wait. Take albums off the phone to make room.
+no_net	No network
+no_net_why	New pictures go out as soon as you are connected again.
+joined	New in the family: %1$s
+new_device	%1$s has a new device
+new_device_why	If that seems wrong, ask.
+was_removed	%1$s removed %2$s
+and	%1$s and %2$s
+make_trip	Make a trip of it?
+head	Head admin
+takeover	Takeover requested
+take_over	Become head admin
+take_back	Withdraw request
+may_take_over	As an admin you can ask for the head role.
+head_away	%1$s has been away for %2$d days
+hand_over	Hand over the head role
+hand_over_what	You stay an admin
+stay_head	Stop it, I am staying
+back_again	You are back
+let_take_over	Let %1$s take over
+notice_confirm	Invited by %1$s. Tap to confirm.
+notice_takeover	%1$s asked for it. Tap to look.
+p_pictures.one	%1$d picture
+p_pictures.other	%1$d pictures
+p_on_the_way.one	%1$d picture on the way
+p_on_the_way.other	%1$d pictures on the way
+p_away.one	Not seen for %1$d day
+p_away.other	Not seen for %1$d days
+p_move.one	Move %1$d picture
+p_move.other	Move %1$d pictures
+p_add.one	Add %1$d picture
+p_add.other	Add %1$d pictures
+p_delete_ask.one	Delete %1$d picture for everyone?
+p_delete_ask.other	Delete %1$d pictures for everyone?
+p_delete_album_why.one	%1$d picture disappears for everyone. Admins can bring the album back for 30 days.
+p_delete_album_why.other	%1$d pictures disappear for everyone. Admins can bring the album back for 30 days.
+p_devices.one	%1$d device
+p_devices.other	%1$d devices
+p_gone_in.one	Gone for good in %1$d day
+p_gone_in.other	Gone for good in %1$d days
+p_pages.one	%1$d page · A4 · day by day
+p_pages.other	%1$d pages · A4 · day by day
+p_adding.one	Adding
+p_adding.other	Added %1$d of %2$d
+p_not_added.one	%1$d file did not work
+p_not_added.other	%1$d files did not work
+p_pictures_from.one	%1$d picture from %2$s
+p_pictures_from.other	%1$d pictures from %2$s
+p_takeover_why.one	%1$s becomes head admin in %2$d day unless %3$s stops it.
+p_takeover_why.other	%1$s becomes head admin in %2$d days unless %3$s stops it.
+p_back_again_why.one	%1$s asked to become head admin. Without your no this happens in %2$d day.
+p_back_again_why.other	%1$s asked to become head admin. Without your no this happens in %2$d days.
+p_albums.one	%1$d album
+p_albums.other	%1$d albums
+further	Another family or group
+found_further	Start a family or group
+found_new	Start
+found_new_what	With its own people and albums
+join_what	Scan an invitation
+families	Your families and groups
+waits	Waiting to be confirmed
+not_in	You are no longer in it
+shown_now	Shown now
+withdraw_ask	Withdraw the request?
+withdraw_why	You will not join “%1$s” then.
+withdraw	Withdraw
+let_in_now	You are now in “%1$s”
+look_there	Tap to have a look
+seen_by	Everyone in “%1$s” can see this.
+p_people.one	%d person
+p_people.other	%d people
+auto_update	Update automatically
+auto_update_what	New versions come over Wi-Fi
+new_version	New version %1$s
+update_now	Tap to update
+update_allow	Android asks for permission once
+updating	Updating
+update_failed	The update did not work
+try_again	Tap to try again
+syncs_with	Syncing with %1$s
+sync	Sync
+pictures_of	%1$d of %2$d pictures
+arrived_at	Arrived with %1$d of %2$d
+has_it	Has it
+not_yet	On its way
+reply	Reply
+edit_comment	Edit
+edited	edited
+reply_to	Reply to %1$s
+react	React with %1$s
+to_gallery	Save to gallery
+in_gallery	Saved to the gallery
+saving	%1$d of %2$d into the gallery
+p_not_in_gallery.one	One picture is not completely here yet
+p_not_in_gallery.other	%d pictures are not completely here yet
+arriving	Pictures are arriving
+leave	Leave “%1$s”
+leave_ask	Leave “%1$s”?
+leave_why	The family disappears from here at once. Your pictures stay with the others.
+delete_all	Delete for everybody
+delete_all_what	Everybody gets 30 days to save pictures
+delete_all_ask	Delete “%1$s” for everybody?
+delete_all_why	The family disappears from here at once. On the phones of the others, all albums and pictures are deleted in 30 days. You can take it back until then.
+delete_only	Delete “%1$s”
+delete_only_ask	Delete “%1$s”?
+leave_alone	You are alone in this family. All albums and pictures in it will be gone for good.
+delete_here	Delete from this phone
+delete_here_ask	Delete “%1$s” from this phone?
+delete_here_why	You are no longer in this family. What is here will be gone for good. The others keep everything.
+delete_yes	Delete
+heir	Who becomes head admin?
+heir_why	So far it is you. Somebody has to carry on “%1$s”.
+leave_heir	%1$s becomes head admin.
+leaving	Being left
+leaving_why	It goes on in the background until the others know and have all pictures. Then everything here deletes itself.
+ending	Being deleted
+delete_now	Delete from here now
+stay	Keep the family
+rename_family	Rename the family
+has_left	%1$s left the family
+ends_title	“%1$s” is being deleted
+ends_soon	Save what you want to keep.
+p_leave_only.one	%d picture is only on this phone so far. It still goes to the others in the background.
+p_leave_only.other	%d pictures are only on this phone so far. They still go to the others in the background.
+p_ends_in.one	Gone for everybody in %d day.
+p_ends_in.other	Gone for everybody in %d days.
+p_now_loses.one	%d picture would be lost, because nobody else has it yet.
+p_now_loses.other	%d pictures would be lost, because nobody else has them yet.
+support	Support Leporello
+support_what	A small donation
+support_why	Leporello is free, without ads and without selling data. A small donation helps it go on.
+copy	Copy
+copied	Copied
+as_text	Share as text
+brightness	Brightness
+own_in	Add “%1$s”?
+own_in_why	It will belong to you and see everything. Confirm only if you are adding a device yourself right now.
+almost_own	Confirm this device on your other one. You can close the app.
+g_f54abc	Code of the invitation
+g_491957	The camera does not work right now. Open a picture of the code instead.
+g_6b38ed	Hold the code on the phone in front of the camera. If you only see a bright spot, dim it with the slider below it.
+g_308e60	Scan Code
+g_4dacae	Leporello is running already without a window.
+g_fdf8a1	The original has not arrived completely yet.
+g_a3eae5	This format cannot be read here.
+g_71e27a	%-d %B %Y
+g_df99e8	Still Empty
+g_fcb48f	Drag pictures or videos here or open them with the plus.
+g_4cadb0	No Results Found
+g_c4b86f	Search for an album, a month or a person.
+g_3a54aa	%A, %-d %B %Y
+g_d534be	Video
+g_d84eeb	Photo
+g_c550bf	Text for the Album
+g_13e71f	Write Text
+g_ce27a4	No Comments Yet
+g_b9509b	Write a Comment
+g_f6f468	Send
+g_ee0eaa	Cannot Be Shown Here
+g_4b5cfc	The original is here and can be saved.
+g_ad260c	Previous Picture
+g_d885cc	Next Picture
+g_61a1e4	Save Original
+g_355f79	Comments
+g_7fd909	Original saved
+g_efb503	No Albums Yet
+g_2cea27	picture
+g_752f50	pictures
+g_9cb87b	Add Pictures to This Album
+g_243092	New Album
+g_475949	Create
+g_dcd1d5	Name
+g_94c70a	Your photos, only on your devices.
+g_1c2686	Delete for Everybody
+g_1fd9ae	Invite
+g_e4bb9f	Start
+g_fd30fe	Join
+g_f1c553	Rename Family
+g_b14bf1	Want to Join
+g_e6b752	Your new device?
+g_340ad7	Invited by {}
+g_55cc67	Head Admin
+g_0ad460	Exchanging pictures
+g_baf223	Has everything
+g_d0bde7	1 picture to go
+g_1456c4	{} pictures to go
+g_bb0347	you
+g_0d21bd	Online
+g_47cefe	Further Family or Group
+g_ce0640	With its own people and albums
+g_ce1211	Delete “{}” from This Device
+g_6ce372	Delete “{}”
+g_15bcab	Leave “{}”
+g_347443	Add “{}”?
+g_bdd482	It will belong to you and see everything. Confirm only if you are adding a device yourself right now.
+g_0d8010	Let {} In?
+g_90ec61	Invited by {1}. {0} will then see all photos of “{2}”.
+g_73b6e4	Later
+g_a2d285	Decline
+g_9fd728	Add
+g_967e07	Let In
+g_19766e	Cancel
+g_a3ec52	Delete “{}” from This Device?
+g_0f78dc	You are no longer in this family. What is here will be gone for good. The others keep everything.
+g_e2d0a5	Delete
+g_ebad8b	Delete “{}”?
+g_4290bd	You are alone in this family. All albums and pictures in it will be gone for good.
+g_fb1b7f	The family disappears from here at once. Your pictures stay with the others.
+g_9d1b6c	 1 picture is only on this device so far. It still goes to the others in the background.
+g_3c1c72	 {} pictures are only on this device so far. They still go to the others in the background.
+g_3cfda5	Leave “{}”?
+g_fc6e4a	Leave
+g_18623d	New Head Admin
+g_708fae	Delete “{}” for Everybody?
+g_0232a7	The family disappears from here at once. On the devices of the others, all albums and pictures are deleted in 30 days. You can take it back until then.
+g_9cd26b	Your Name
+g_52d0db	Name and Picture
+g_11a676	Done
+g_19f6e7	Name of the Family or Group
+g_cc036a	No Longer Admin
+g_0da0b3	Hand the Head Role to {}?
+g_62139f	Only {} can give it back to you. You stay an admin.
+g_e54e55	Hand Over
+g_9f0276	Hand Over Head Role…
+g_f60d9e	Make Admin
+g_9861b6	Remove {}?
+g_c538ca	{} keeps what has arrived already but gets nothing new.
+g_c3812f	Remove
+g_708d25	Remove…
+g_5af3f8	Manage {}
+g_d31e23	Copy as Text
+g_dd69a6	Scan it with Leporello on the other device. The invitation is for one person, and you confirm them afterwards.
+g_af4ea0	Invitation
+g_a4c64c	Invitation copied
+g_870a17	Receive new pictures of the family
+g_fc70e2	Start a Family
+g_248911	Invitation No Longer Valid
+g_d5ba5f	It was already used or is too old. Ask in “{}” for a new one.
+g_50f2ec	Almost There
+g_9c3452	Confirm this device on your other one.
+g_4f90bd	An admin of “{}” still has to confirm you.
+g_6d0d18	Choose a Picture of Yourself
+g_41ce87	Remove Picture
+g_7cbf9c	This picture cannot be read.
+g_46b4bf	Scan the code of the invitation, open a picture of it or paste it as text.
+g_69cd7e	Open Picture
+g_10969f	Scan with the Camera
+g_8b561c	{} invites you to “{}”.
+g_bd1b93	There is no code in this picture.
+g_1227db	An admin still has to confirm you.
+g_a9b719	{} changed your text
+g_eb25bd	Edit Text
+g_71988c	Text
+g_40c842	Changes by {}
+g_4d2c53	Restore My Text
+g_fa6730	Fine
+g_a45446	“{0}” will be deleted for everybody in {1} days. Save what you want to keep.
+g_39aa38	invitation no longer valid
+g_ce5603	waits for confirmation
+g_5f784e	being deleted
+g_7a2ddf	being left
+g_19fba0	news
+g_7fb8c3	Gone for everybody in {} days.
+g_31b0ad	It goes on in the background until the others know and have all pictures. Then everything here deletes itself.
+g_964725	It goes on in the background until the others have all pictures. Nobody else has {} of them yet, they would be lost now.
+g_7d9eb7	Close
+g_51cc46	Delete from Here Now
+g_4acc2d	Keep the Family
+g_974283	Withdraw the Request?
+g_afc7f9	You will then not join “{}”.
+g_164546	Withdraw
+g_05248f	{} wants to join
+g_4909e4	{} of {} added
+g_37096c	1 new picture
+g_c350df	{} new pictures
+g_54cadb	Start at _Login
+g_aee09a	_Keyboard Shortcuts
+g_7827e2	_About Leporello
+g_8e6e1e	_Quit
+g_5153a5	Leporello Cannot Start
+g_5e3147	Photos
+g_57bca6	Albums
+g_bd2d67	Family
+g_65f172	Album, month or person
+g_e5f307	_New Album…
+g_424810	Add Pictures
+g_d47d7c	More
+g_35f989	Main Menu
+g_49c266	Search
+g_e23e04	Families
+g_410763	Limited data: originals wait for another network
+g_2fa9c5	Load Anyway
+g_6ee8f7	From now on, Leporello also receives pictures after you log in
+g_c461db	Fullscreen
+g_59cdaa	Keyboard Shortcuts
+g_b3eb37	Quit

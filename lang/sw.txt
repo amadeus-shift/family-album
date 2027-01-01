@@ -1,0 +1,496 @@
+photos	Picha
+albums	Albamu
+family	Familia
+trip	Safari
+trip_end	Mwisho wa %1$s
+open	Fungua
+close	Funga
+photo_on	Picha, %1$s
+video_on	Video, %1$s
+range	%1$s hadi %2$s
+back	Rudi
+info	Maelezo
+loading	Inapakia picha halisi
+taken	Ilipigwa
+added_by	Iliongezwa na
+album	Albamu
+no_album	Hakuna
+size	Ukubwa
+invite	Alika
+invitation	Mwaliko
+scan	Changanua kwa simu ile nyingine.
+then_you	Kisha wewe unathibitisha.
+then_admin	Kisha msimamizi anathibitisha.
+qr	Msimbo wa QR wa mwaliko
+wants_in	%1$s anataka kujiunga
+invited_by	Amealikwa na %1$s
+sees_all	%1$s ataona picha zote za familia.
+admin_decides	Bado msimamizi anahitaji kumthibitisha %1$s.
+let_in	Mthibitishe %1$s
+confirm	Thibitisha
+decline	Kataa
+you	%1$s (wewe)
+admin	Msimamizi
+founded	Alianzisha familia
+complete	Ana kila kitu
+just_joined	Mpya katika familia
+make_admin	Mfanye msimamizi
+make_admin_what	Anaweza kuthibitisha na kufuta kwa wote
+no_admin	Si msimamizi tena
+no_admin_what	Anabaki katika familia
+remove	Ondoa kwenye familia
+remove_what	Hapati chochote kipya tena
+remove_ask	Umwondoe %1$s?
+remove_why	%1$s anabaki na picha alizokwisha kupokea lakini hapati mpya.
+remove_yes	Ondoa
+cancel	Ghairi
+no_lock	Simu yako haina kufuli ya skrini
+no_lock_why	Bila hiyo, yeyote mwenye simu yako anaweza kuwaingiza watu kwenye familia.
+set_lock	Weka kufuli
+app_line	Picha zako, kwenye vifaa vyenu tu.
+found	Anzisha familia
+join	Jiunge
+preparing	Inaandaa · MB %1$d kati ya %2$d
+no_internet	Hakuna intaneti
+no_internet_why	Maandalizi yanahitaji intaneti mara moja. Baadaye yanaendelea yenyewe.
+volla_ask	Uunganishe kwenye Volla Cloud?
+volla_why	Tayari inaendeshwa kwenye simu hii. Hii inaokoa nafasi na betri.
+volla_yes	Unganisha
+volla_no	Bila Volla Cloud
+your_name	Jina lako
+your_family	Jina la familia au kikundi
+name_face	Jina na picha
+choose_face	Chagua picha yako
+remove_face	Ondoa picha
+face_unreadable	Picha hii haiwezi kusomwa.
+name_hint	Hivyo ndivyo wengine watakavyokuona, kwa mfano Mama au Lina.
+scan_hint	Weka msimbo wa mtu mwingine ndani ya fremu.
+scan_wrong	Huo si mwaliko wa Leporello.
+camera_why	Ili kuchanganua msimbo, programu inahitaji kamera.
+camera_allow	Ruhusu kamera
+invitation_from	Mwaliko kutoka kwa %1$s
+pictures_label	Picha
+needs	Albamu inahitaji
+free	Nafasi kwenye simu hii
+soon	Karibu tayari
+coming	Picha zinafika kidogo kidogo, haraka zaidi kwa Wi-Fi.
+too_little	%1$s zinapungua. Hadi kuwe na nafasi, picha halisi mpya zitasubiri.
+be_there	Nimo
+almost	Karibu tayari
+almost_why	Msimamizi wa “%1$s” bado anahitaji kukuthibitisha. Unaweza kufunga programu.
+spent	Mwaliko haufanyi kazi tena
+spent_why	Umekwisha kutumika au ni wa zamani mno. Omba mpya katika “%1$s”.
+scan_new	Changanua mpya
+dismiss	Ondoa
+select	Chagua
+into_album	Kwenye albamu
+share	Shiriki
+delete	Futa
+delete_why	Zitatoweka kwa kila mtu katika familia. Hili haliwezi kutenduliwa.
+new_album	Albamu mpya
+new_album_what	Safari au tukio
+album_name	Jina la albamu
+create_album	Unda albamu
+fits_date	Inalingana na tarehe
+last_used	Ilitumika mwisho
+only_timeline	Mfuatano wa muda tu
+only_timeline_what	Haimo kwenye albamu yoyote
+no_albums	Bado hakuna albamu
+no_albums_why	Ongeza picha kisha uchague “Albamu mpya”.
+fetch_ask	Urudishe “%1$s”?
+fetch_why	Inahitaji %1$s kwenye simu hii.
+fetch	Rudisha
+not_here	Haiko kwenye simu hii · %1$s
+empty	Bado tupu
+write_text	Andika maandishi
+edit_text	Hariri maandishi
+text_changed	%1$s amebadilisha maandishi yako
+look	Tazama
+look_changes	Tazama mabadiliko
+done	Imekamilika
+more	Zaidi
+rename	Badilisha jina
+delete_album_ask	Ufute “%1$s” kwa wote?
+export	Hamisha
+export_what	Ili kuchapisha au kuhifadhi
+drop	Ondoa kwenye simu hii
+drop_what	Inaweka wazi %1$s
+drop_ask	Uondoe kwenye simu hii?
+drop_why	Hii inaweka wazi %1$s. Familia inabaki na “%2$s”, na unaweza kuirudisha.
+only_admin	Msimamizi tu
+search	Tafuta
+search_hint	Albamu, mwezi au mtu
+remove_filter	Ondoa kichujio
+videos	Video
+people	Watu
+years	Miaka
+kind	Aina
+nothing_found	Hakuna kilichopatikana
+p_new_comments.one	Maoni mapya
+p_new_comments.other	Maoni %d mapya
+new_pictures	Mpya hapa
+settings	Mipangilio
+your_devices	Vifaa vyako
+background	Pokea chinichini
+background_what	Pia baada ya simu kuwashwa
+mobile_data	Tumia data ya simu
+mobile_data_what	Vinginevyo Wi-Fi tu chinichini
+storage	Hifadhi
+used_free	%1$s imetumika · %2$s iko wazi
+bin	Pipa
+notices	Arifa
+in_android	Weka katika Android
+about	Kuhusu Leporello
+version	Toleo %1$s · Leseni
+leave_yes	Ondoka
+storage_used	inatumiwa na albamu kwenye simu hii
+storage_free	%1$s iko wazi
+by_album	Kwa albamu
+loose	Bila albamu %1$d
+storage_hint	Gusa ili kuondoa albamu kwenye simu hii. Familia inabaki nayo.
+this_device	Kifaa hiki
+other_device	Kifaa kingine
+since	Tangu: %1$s
+add_device	Ongeza kifaa
+device_hint	Kwa kifaa chako kingine. Msimbo unafanya kazi kwa dakika 10.
+sign_out_ask	Uondoe kifaa hiki?
+sign_out_why	Hakitapata chochote kipya tena. Kiondoe tu baada ya kila kitu kufika hapa.
+sign_out	Ondoa kifaa
+bin_empty	Pipa ni tupu.
+bin_hint	Gusa ili kurudisha albamu.
+bin_hint_member	Msimamizi anaweza kurudisha albamu.
+restore_ask	Urudishe “%1$s”?
+restore_why	Kila mtu ataiona tena.
+restore	Rudisha
+about_text	Picha zimehifadhiwa kwa usimbaji fiche, kwenye vifaa vya familia yako tu. Hakuna akaunti, hakuna wingu, hakuna matangazo.
+built_with	Imejengwa kwa
+changes	Mabadiliko
+by	na %1$s
+fine	Iko sawa
+my_text_back	Rudisha maandishi yangu
+book	Kitabu cha picha (PDF)
+book_what	Kurasa tayari kuchapishwa
+originals	Picha halisi
+originals_what	Picha na video zote katika folda
+not_encrypted	Faili zilizohamishwa hazina tena usimbaji fiche.
+exporting	Inahamisha. Acha programu wazi.
+exported	Imehamishwa
+export_failed	Haikufaulu. Je, kuna nafasi ya kutosha?
+save_pdf	Hifadhi PDF
+comments_in_book	Maoni: %1$d kati ya %2$d
+which_comments	Ni maoni gani yawekwe kwenye kitabu?
+comments	Maoni
+no_comments	Bado hakuna. Andika ya kwanza.
+write_comment	Andika maoni
+send	Tuma
+delete_comment	Ufute maoni?
+today	leo
+yesterday	jana
+play	Cheza
+pause	Sitisha
+other_album	Albamu nyingine
+as_cover	Tumia kama jalada
+cannot_show	Simu hii haiwezi kuonyesha faili halisi. Unaweza kuishiriki au kuihamisha.
+empty_title	Bado tupu
+empty_why	Ongeza picha za kwanza au walete wanafamilia.
+add_pictures	Ongeza picha
+removed_title	Haumo tena katika “%1$s”
+removed_why	Kilichopo hapa kinabaki. Hakuna kipya kinachofika.
+added	Imeongezwa
+almost_full	Hifadhi inakaribia kujaa
+almost_full_why	Picha mpya zinasubiri. Ondoa albamu kwenye simu ili kupata nafasi.
+no_net	Hakuna mtandao
+no_net_why	Picha mpya zitatumwa mara utakapounganishwa tena.
+joined	Mpya katika familia: %1$s
+new_device	%1$s ana kifaa kipya
+new_device_why	Ikionekana si sahihi, uliza.
+was_removed	%1$s amemwondoa %2$s
+and	%1$s na %2$s
+make_trip	Uifanye safari?
+head	Msimamizi mkuu
+takeover	Ombi la kuchukua nafasi
+take_over	Kuwa msimamizi mkuu
+take_back	Ondoa ombi
+may_take_over	Kama msimamizi unaweza kuomba nafasi ya mkuu.
+head_away	%1$s hajaonekana kwa siku %2$d
+hand_over	Kabidhi nafasi ya mkuu
+hand_over_what	Unabaki msimamizi
+stay_head	Zuia, ninabaki
+back_again	Umerudi
+let_take_over	Mruhusu %1$s achukue nafasi
+notice_confirm	Amealikwa na %1$s. Gusa ili kuthibitisha.
+notice_takeover	%1$s ameiomba. Gusa ili kutazama.
+p_pictures.one	Picha %1$d
+p_pictures.other	Picha %1$d
+p_on_the_way.one	Picha %1$d iko njiani
+p_on_the_way.other	Picha %1$d ziko njiani
+p_away.one	Hajaonekana kwa siku %1$d
+p_away.other	Hajaonekana kwa siku %1$d
+p_move.one	Hamisha picha %1$d
+p_move.other	Hamisha picha %1$d
+p_add.one	Ongeza picha %1$d
+p_add.other	Ongeza picha %1$d
+p_delete_ask.one	Ufute picha %1$d kwa wote?
+p_delete_ask.other	Ufute picha %1$d kwa wote?
+p_delete_album_why.one	Picha %1$d itatoweka kwa wote. Wasimamizi wanaweza kurudisha albamu ndani ya siku 30.
+p_delete_album_why.other	Picha %1$d zitatoweka kwa wote. Wasimamizi wanaweza kurudisha albamu ndani ya siku 30.
+p_devices.one	Kifaa %1$d
+p_devices.other	Vifaa %1$d
+p_gone_in.one	Itatoweka kabisa baada ya siku %1$d
+p_gone_in.other	Itatoweka kabisa baada ya siku %1$d
+p_pages.one	Ukurasa %1$d · A4 · siku kwa siku
+p_pages.other	Kurasa %1$d · A4 · siku kwa siku
+p_adding.one	Inaongeza
+p_adding.other	Zimeongezwa %1$d kati ya %2$d
+p_not_added.one	Faili %1$d haikufaulu
+p_not_added.other	Faili %1$d hazikufaulu
+p_pictures_from.one	Picha %1$d kutoka kwa %2$s
+p_pictures_from.other	Picha %1$d kutoka kwa %2$s
+p_takeover_why.one	%1$s atakuwa msimamizi mkuu baada ya siku %2$d isipokuwa %3$s azuie.
+p_takeover_why.other	%1$s atakuwa msimamizi mkuu baada ya siku %2$d isipokuwa %3$s azuie.
+p_back_again_why.one	%1$s ameomba kuwa msimamizi mkuu. Usipokataa, hili litatokea baada ya siku %2$d.
+p_back_again_why.other	%1$s ameomba kuwa msimamizi mkuu. Usipokataa, hili litatokea baada ya siku %2$d.
+p_albums.one	Albamu %1$d
+p_albums.other	Albamu %1$d
+further	Familia au kikundi kingine
+found_further	Anzisha familia au kikundi
+found_new	Anzisha
+found_new_what	Chenye watu na albamu zake
+join_what	Changanua mwaliko
+families	Familia na vikundi vyako
+waits	Inasubiri kuthibitishwa
+not_in	Haumo tena
+shown_now	Inaonyeshwa sasa
+withdraw_ask	Uondoe ombi?
+withdraw_why	Basi hutajiunga na “%1$s”.
+withdraw	Ondoa ombi
+let_in_now	Sasa umo katika “%1$s”
+look_there	Gusa ili kutazama
+seen_by	Kila mtu katika “%1$s” anaweza kuona hili.
+p_people.one	Mtu %d
+p_people.other	Watu %d
+auto_update	Sasisha kiotomatiki
+auto_update_what	Matoleo mapya huja kupitia Wi-Fi
+new_version	Toleo jipya %1$s
+update_now	Gusa ili kusasisha
+update_allow	Android inaomba ruhusa mara moja
+updating	Inasasisha
+update_failed	Usasishaji haukufaulu
+try_again	Gusa ili kujaribu tena
+syncs_with	Inasawazisha na %1$s
+sync	Sawazisha
+pictures_of	Picha %1$d kati ya %2$d
+arrived_at	Imefika kwa %1$d kati ya %2$d
+has_it	Anayo
+not_yet	Iko njiani
+reply	Jibu
+edit_comment	Hariri
+edited	imehaririwa
+reply_to	Mjibu %1$s
+react	Itikia kwa %1$s
+to_gallery	Hifadhi kwenye matunzio
+in_gallery	Imehifadhiwa kwenye matunzio
+saving	%1$d kati ya %2$d kwenye matunzio
+p_not_in_gallery.one	Picha moja bado haijafika kikamilifu
+p_not_in_gallery.other	Picha %d bado hazijafika kikamilifu
+arriving	Picha zinawasili
+leave	Ondoka “%1$s”
+leave_ask	Uondoke “%1$s”?
+leave_why	Familia inatoweka hapa mara moja. Picha zako zinabaki kwa wengine.
+delete_all	Futa kwa kila mtu
+delete_all_what	Kila mtu anapata siku 30 za kuhifadhi picha
+delete_all_ask	Ufute “%1$s” kwa kila mtu?
+delete_all_why	Familia inatoweka hapa mara moja. Kwenye simu za wengine, albamu na picha zote zitafutwa baada ya siku 30. Unaweza kubatilisha hadi wakati huo.
+delete_only	Futa “%1$s”
+delete_only_ask	Ufute “%1$s”?
+leave_alone	Uko peke yako katika familia hii. Albamu na picha zote ndani yake zitatoweka kabisa.
+delete_here	Futa kwenye simu hii
+delete_here_ask	Ufute “%1$s” kwenye simu hii?
+delete_here_why	Haumo tena katika familia hii. Kilichopo hapa kitatoweka kabisa. Wengine wanabaki na kila kitu.
+delete_yes	Futa
+heir	Nani awe msimamizi mkuu?
+heir_why	Hadi sasa ni wewe. Mtu anahitaji kuendeleza “%1$s”.
+leave_heir	%1$s anakuwa msimamizi mkuu.
+leaving	Unaondoka
+leaving_why	Inaendelea chinichini hadi wengine wajue na wawe na picha zote. Kisha kila kitu hapa kinajifuta.
+ending	Inafutwa
+delete_now	Futa hapa sasa
+stay	Baki na familia
+rename_family	Badilisha jina la familia
+has_left	%1$s ameondoka kwenye familia
+ends_title	“%1$s” inafutwa
+ends_soon	Hifadhi unachotaka kubaki nacho.
+p_leave_only.one	Picha %d bado iko kwenye simu hii tu. Bado inaenda kwa wengine chinichini.
+p_leave_only.other	Picha %d bado ziko kwenye simu hii tu. Bado zinaenda kwa wengine chinichini.
+p_ends_in.one	Itatoweka kwa kila mtu baada ya siku %d.
+p_ends_in.other	Itatoweka kwa kila mtu baada ya siku %d.
+p_now_loses.one	Picha %d ingepotea, kwa sababu hakuna mwingine aliye nayo bado.
+p_now_loses.other	Picha %d zingepotea, kwa sababu hakuna mwingine aliye nazo bado.
+support	Saidia Leporello
+support_what	Mchango mdogo
+support_why	Leporello ni ya bure, haina matangazo na haiuzi data. Mchango mdogo unaisaidia kuendelea.
+copy	Nakili
+copied	Imenakiliwa
+as_text	Shiriki kama maandishi
+brightness	Mwangaza
+own_in	Uongeze “%1$s”?
+own_in_why	Kitakuwa chako na kitaona kila kitu. Thibitisha tu ikiwa wewe mwenyewe unaongeza kifaa sasa hivi.
+almost_own	Thibitisha kifaa hiki kwenye kile chako kingine. Unaweza kufunga programu.
+g_f54abc	Msimbo wa mwaliko
+g_491957	Kamera haifanyi kazi sasa hivi. Badala yake fungua picha ya msimbo.
+g_6b38ed	Weka msimbo ulio kwenye simu mbele ya kamera. Ukiona doa jeupe tu, punguza mwanga kwa kitelezi kilicho chini yake.
+g_308e60	Changanua msimbo
+g_4dacae	Leporello tayari inaendeshwa bila dirisha.
+g_fdf8a1	Faili halisi bado haijafika kikamilifu.
+g_a3eae5	Muundo huu hauwezi kusomwa hapa.
+g_71e27a	%-d %B %Y
+g_df99e8	Bado tupu
+g_fcb48f	Buruta picha au video hapa au zifungue kwa alama ya kujumlisha.
+g_4cadb0	Hakuna matokeo
+g_c4b86f	Tafuta albamu, mwezi au mtu.
+g_3a54aa	%A, %-d %B %Y
+g_d534be	Video
+g_d84eeb	Picha
+g_c550bf	Maandishi ya albamu
+g_13e71f	Andika maandishi
+g_ce27a4	Bado hakuna maoni
+g_b9509b	Andika maoni
+g_f6f468	Tuma
+g_ee0eaa	Haiwezi kuonyeshwa hapa
+g_4b5cfc	Faili halisi iko hapa na inaweza kuhifadhiwa.
+g_ad260c	Picha iliyotangulia
+g_d885cc	Picha inayofuata
+g_61a1e4	Hifadhi faili halisi
+g_355f79	Maoni
+g_7fd909	Faili halisi imehifadhiwa
+g_efb503	Bado hakuna albamu
+g_2cea27	picha
+g_752f50	picha
+g_9cb87b	Ongeza picha kwenye albamu hii
+g_243092	Albamu mpya
+g_475949	Unda
+g_dcd1d5	Jina
+g_94c70a	Picha zako, kwenye vifaa vyenu tu.
+g_1c2686	Futa kwa kila mtu
+g_1fd9ae	Alika
+g_e4bb9f	Anzisha
+g_fd30fe	Jiunge
+g_f1c553	Badilisha jina la familia
+g_b14bf1	Wanataka kujiunga
+g_e6b752	Kifaa chako kipya?
+g_340ad7	Amealikwa na {}
+g_55cc67	Msimamizi mkuu
+g_0ad460	Inabadilishana picha
+g_baf223	Ana kila kitu
+g_d0bde7	Imebaki picha 1
+g_1456c4	Zimebaki picha {}
+g_bb0347	wewe
+g_0d21bd	Mtandaoni
+g_47cefe	Familia au kikundi kingine
+g_ce0640	Chenye watu na albamu zake
+g_ce1211	Futa “{}” kwenye kifaa hiki
+g_6ce372	Futa “{}”
+g_15bcab	Ondoka “{}”
+g_347443	Uongeze “{}”?
+g_bdd482	Kitakuwa chako na kitaona kila kitu. Thibitisha tu ikiwa wewe mwenyewe unaongeza kifaa sasa hivi.
+g_0d8010	Umruhusu {} aingie?
+g_90ec61	Amealikwa na {1}. {0} ataona picha zote za “{2}”.
+g_73b6e4	Baadaye
+g_a2d285	Kataa
+g_9fd728	Ongeza
+g_967e07	Ruhusu
+g_19766e	Ghairi
+g_a3ec52	Ufute “{}” kwenye kifaa hiki?
+g_0f78dc	Haumo tena katika familia hii. Kilichopo hapa kitatoweka kabisa. Wengine wanabaki na kila kitu.
+g_e2d0a5	Futa
+g_ebad8b	Ufute “{}”?
+g_4290bd	Uko peke yako katika familia hii. Albamu na picha zote ndani yake zitatoweka kabisa.
+g_fb1b7f	Familia inatoweka hapa mara moja. Picha zako zinabaki kwa wengine.
+g_9d1b6c	 Picha 1 bado iko kwenye kifaa hiki tu. Bado inaenda kwa wengine chinichini.
+g_3c1c72	 Picha {} bado ziko kwenye kifaa hiki tu. Bado zinaenda kwa wengine chinichini.
+g_3cfda5	Uondoke “{}”?
+g_fc6e4a	Ondoka
+g_18623d	Msimamizi mkuu mpya
+g_708fae	Ufute “{}” kwa kila mtu?
+g_0232a7	Familia inatoweka hapa mara moja. Kwenye vifaa vya wengine, albamu na picha zote zitafutwa baada ya siku 30. Unaweza kubatilisha hadi wakati huo.
+g_9cd26b	Jina lako
+g_52d0db	Jina na picha
+g_11a676	Imekamilika
+g_19f6e7	Jina la familia au kikundi
+g_cc036a	Si msimamizi tena
+g_0da0b3	Ukabidhi nafasi ya mkuu kwa {}?
+g_62139f	Ni {} tu anayeweza kukurudishia. Unabaki msimamizi.
+g_e54e55	Kabidhi
+g_9f0276	Kabidhi nafasi ya mkuu…
+g_f60d9e	Mfanye msimamizi
+g_9861b6	Umwondoe {}?
+g_c538ca	{} anabaki na kilichokwisha kufika lakini hapati kipya.
+g_c3812f	Ondoa
+g_708d25	Ondoa…
+g_5af3f8	Simamia {}
+g_d31e23	Nakili kama maandishi
+g_dd69a6	Uchanganue kwa Leporello kwenye kifaa kingine. Mwaliko ni wa mtu mmoja, na unamthibitisha baadaye.
+g_af4ea0	Mwaliko
+g_a4c64c	Mwaliko umenakiliwa
+g_870a17	Pokea picha mpya za familia
+g_fc70e2	Anzisha familia
+g_248911	Mwaliko haufanyi kazi tena
+g_d5ba5f	Umekwisha kutumika au ni wa zamani mno. Omba mpya katika “{}”.
+g_50f2ec	Karibu tayari
+g_9c3452	Thibitisha kifaa hiki kwenye kile chako kingine.
+g_4f90bd	Msimamizi wa “{}” bado anahitaji kukuthibitisha.
+g_6d0d18	Chagua picha yako
+g_41ce87	Ondoa picha
+g_7cbf9c	Picha hii haiwezi kusomwa.
+g_46b4bf	Changanua msimbo wa mwaliko, fungua picha yake au ubandike kama maandishi.
+g_69cd7e	Fungua picha
+g_10969f	Changanua kwa kamera
+g_8b561c	{} anakualika kwenye “{}”.
+g_bd1b93	Hakuna msimbo katika picha hii.
+g_1227db	Bado msimamizi anahitaji kukuthibitisha.
+g_a9b719	{} amebadilisha maandishi yako
+g_eb25bd	Hariri maandishi
+g_71988c	Maandishi
+g_40c842	Mabadiliko ya {}
+g_4d2c53	Rejesha maandishi yangu
+g_fa6730	Sawa
+g_a45446	“{0}” itafutwa kwa kila mtu baada ya siku {1}. Hifadhi unachotaka kubaki nacho.
+g_39aa38	mwaliko haufanyi kazi tena
+g_ce5603	inasubiri uthibitisho
+g_5f784e	inafutwa
+g_7a2ddf	unaondoka
+g_19fba0	mapya
+g_7fb8c3	Itatoweka kwa kila mtu baada ya siku {}.
+g_31b0ad	Inaendelea chinichini hadi wengine wajue na wawe na picha zote. Kisha kila kitu hapa kinajifuta.
+g_964725	Inaendelea chinichini hadi wengine wawe na picha zote. Hakuna mwingine aliye na {} kati yake bado, zingepotea sasa.
+g_7d9eb7	Funga
+g_51cc46	Futa hapa sasa
+g_4acc2d	Baki na familia
+g_974283	Uondoe ombi?
+g_afc7f9	Basi hutajiunga na “{}”.
+g_164546	Ondoa ombi
+g_05248f	{} anataka kujiunga
+g_4909e4	{} kati ya {} zimeongezwa
+g_37096c	Picha 1 mpya
+g_c350df	Picha {} mpya
+g_54cadb	Anza wakati wa _kuingia
+g_aee09a	_Njia za mkato za kibodi
+g_7827e2	_Kuhusu Leporello
+g_8e6e1e	_Ondoka
+g_5153a5	Leporello haiwezi kuanza
+g_5e3147	Picha
+g_57bca6	Albamu
+g_bd2d67	Familia
+g_65f172	Albamu, mwezi au mtu
+g_e5f307	_Albamu mpya…
+g_424810	Ongeza picha
+g_d47d7c	Zaidi
+g_35f989	Menyu kuu
+g_49c266	Tafuta
+g_e23e04	Familia
+g_410763	Data ina kikomo: faili halisi zinasubiri mtandao mwingine
+g_2fa9c5	Pakia hata hivyo
+g_6ee8f7	Kuanzia sasa, Leporello pia itapokea picha baada ya wewe kuingia
+g_c461db	Skrini nzima
+g_59cdaa	Njia za mkato za kibodi
+g_b3eb37	Ondoka

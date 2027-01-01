@@ -1,0 +1,496 @@
+photos	Myndir
+albums	Albúm
+family	Fjölskylda
+trip	Ferð
+trip_end	Lok: %1$s
+open	Opna
+close	Loka
+photo_on	Mynd, %1$s
+video_on	Myndband, %1$s
+range	%1$s til %2$s
+back	Til baka
+info	Upplýsingar
+loading	Sæki frumrit
+taken	Tekin
+added_by	Bætt við af
+album	Albúm
+no_album	Ekkert
+size	Stærð
+invite	Bjóða
+invitation	Boð
+scan	Skannaðu með hinum símanum.
+then_you	Svo staðfestir þú.
+then_admin	Svo staðfestir stjórnandi.
+qr	QR-kóði boðsins
+wants_in	%1$s vill vera með
+invited_by	Í boði frá %1$s
+sees_all	%1$s mun þá sjá allar myndir fjölskyldunnar.
+admin_decides	Stjórnandi á enn eftir að staðfesta %1$s.
+let_in	Staðfesta %1$s
+confirm	Staðfesta
+decline	Hafna
+you	%1$s (þú)
+admin	Stjórnandi
+founded	Stofnaði fjölskylduna
+complete	Er með allt
+just_joined	Nýr meðlimur í fjölskyldunni
+make_admin	Gera að stjórnanda
+make_admin_what	Má staðfesta og eyða hjá öllum
+no_admin	Ekki lengur stjórnandi
+no_admin_what	Verður áfram í fjölskyldunni
+remove	Fjarlægja úr fjölskyldunni
+remove_what	Fær ekkert nýtt framar
+remove_ask	Fjarlægja %1$s?
+remove_why	%1$s heldur myndunum sem þegar hafa borist en fær ekkert nýtt.
+remove_yes	Fjarlægja
+cancel	Hætta við
+no_lock	Síminn þinn er ekki með skjálás
+no_lock_why	Án hans gæti hver sem heldur á símanum hleypt fólki inn í fjölskylduna.
+set_lock	Setja upp lás
+app_line	Myndirnar þínar, aðeins í tækjunum ykkar.
+found	Stofna fjölskyldu
+join	Vera með
+preparing	Set upp · %1$d af %2$d MB
+no_internet	Ekkert net
+no_internet_why	Uppsetningin þarf netið einu sinni. Svo heldur hún áfram af sjálfu sér.
+volla_ask	Tengjast Volla Cloud?
+volla_why	Það er þegar í gangi í símanum. Það sparar geymslupláss og rafhlöðu.
+volla_yes	Tengjast
+volla_no	Án Volla Cloud
+your_name	Nafnið þitt
+your_family	Nafn fjölskyldunnar eða hópsins
+name_face	Nafn og mynd
+choose_face	Veldu mynd af þér
+remove_face	Fjarlægja mynd
+face_unreadable	Ekki er hægt að lesa þessa mynd.
+name_hint	Svona sjá hin þig, til dæmis Mamma eða Lina.
+scan_hint	Haltu kóða hins innan rammans.
+scan_wrong	Þetta er ekki boð í Leporello.
+camera_why	Appið þarf myndavélina til að skanna kóðann.
+camera_allow	Leyfa myndavél
+invitation_from	Boð frá %1$s
+pictures_label	Myndir
+needs	Albúmið þarf
+free	Laust í símanum
+soon	Alveg að koma
+coming	Myndirnar berast smám saman, hraðast á Wi-Fi.
+too_little	Það vantar %1$s. Ný frumrit bíða þar til pláss losnar.
+be_there	Ég er með
+almost	Alveg að koma
+almost_why	Stjórnandi í „%1$s“ á enn eftir að staðfesta þig. Þú getur lokað appinu.
+spent	Boðið gildir ekki lengur
+spent_why	Það hefur þegar verið notað eða er of gamalt. Biddu um nýtt í „%1$s“.
+scan_new	Skanna nýtt
+dismiss	Loka
+select	Velja
+into_album	Í albúm
+share	Deila
+delete	Eyða
+delete_why	Þær hverfa hjá öllum í fjölskyldunni. Ekki er hægt að afturkalla þetta.
+new_album	Nýtt albúm
+new_album_what	Ferð eða tilefni
+album_name	Heiti albúmsins
+create_album	Búa til albúm
+fits_date	Passar við dagsetninguna
+last_used	Síðast notað
+only_timeline	Aðeins tímalínan
+only_timeline_what	Ekki í neinu albúmi
+no_albums	Engin albúm enn
+no_albums_why	Bættu við myndum og veldu „Nýtt albúm“.
+fetch_ask	Sækja „%1$s“ aftur?
+fetch_why	Það þarf %1$s í símanum.
+fetch	Sækja
+not_here	Ekki í þessum síma · %1$s
+empty	Enn tómt
+write_text	Skrifa texta
+edit_text	Breyta texta
+text_changed	%1$s breytti textanum þínum
+look	Skoða
+look_changes	Skoðaðu breytingarnar
+done	Lokið
+more	Meira
+rename	Endurnefna
+delete_album_ask	Eyða „%1$s“ hjá öllum?
+export	Flytja út
+export_what	Til að prenta eða geyma
+drop	Fjarlægja úr þessum síma
+drop_what	Losar %1$s
+drop_ask	Fjarlægja úr þessum síma?
+drop_why	Þetta losar %1$s. Fjölskyldan heldur „%2$s“ og þú getur sótt það aftur.
+only_admin	Aðeins sem stjórnandi
+search	Leita
+search_hint	Albúm, mánuður eða manneskja
+remove_filter	Fjarlægja síu
+videos	Myndbönd
+people	Fólk
+years	Ár
+kind	Tegund
+nothing_found	Ekkert fannst
+p_new_comments.one	%d ný athugasemd
+p_new_comments.other	%d nýjar athugasemdir
+new_pictures	Nýtt
+settings	Stillingar
+your_devices	Tækin þín
+background	Taka á móti í bakgrunni
+background_what	Líka eftir að kveikt er á símanum
+mobile_data	Nota farsímagögn
+mobile_data_what	Annars aðeins á Wi-Fi í bakgrunni
+storage	Geymsla
+used_free	%1$s í notkun · %2$s laus
+bin	Rusl
+notices	Tilkynningar
+in_android	Stillt í Android
+about	Um Leporello
+version	Útgáfa %1$s · Leyfi
+leave_yes	Hætta
+storage_used	notað af albúminu í þessum síma
+storage_free	%1$s laus
+by_album	Eftir albúmum
+loose	Utan albúma %1$d
+storage_hint	Ýttu til að fjarlægja albúm úr þessum síma. Fjölskyldan heldur því.
+this_device	Þetta tæki
+other_device	Annað tæki
+since	Síðan: %1$s
+add_device	Bæta við tæki
+device_hint	Fyrir hitt tækið þitt. Kóðinn gildir í 10 mínútur.
+sign_out_ask	Skrá þetta tæki út?
+sign_out_why	Það fær ekkert nýtt framar. Skráðu það ekki út fyrr en allt hefur borist hingað.
+sign_out	Skrá út
+bin_empty	Ruslið er tómt.
+bin_hint	Ýttu til að endurheimta albúm.
+bin_hint_member	Stjórnandi getur endurheimt albúm.
+restore_ask	Endurheimta „%1$s“?
+restore_why	Allir sjá það aftur.
+restore	Endurheimta
+about_text	Myndirnar eru geymdar dulkóðaðar, aðeins í tækjum fjölskyldunnar þinnar. Enginn reikningur, ekkert ský, engar auglýsingar.
+built_with	Smíðað með
+changes	Breytingar
+by	frá %1$s
+fine	Lítur vel út
+my_text_back	Fá textann minn aftur
+book	Myndabók (PDF)
+book_what	Síður tilbúnar til prentunar
+originals	Frumrit
+originals_what	Allar myndir og myndbönd í möppu
+not_encrypted	Útfluttar skrár eru ekki lengur dulkóðaðar.
+exporting	Flyt út. Hafðu appið opið.
+exported	Flutt út
+export_failed	Þetta tókst ekki. Er nóg pláss?
+save_pdf	Vista PDF
+comments_in_book	Athugasemdir: %1$d af %2$d
+which_comments	Hvaða athugasemdir eiga að fara í bókina?
+comments	Athugasemdir
+no_comments	Engar enn. Skrifaðu þá fyrstu.
+write_comment	Skrifa athugasemd
+send	Senda
+delete_comment	Eyða athugasemd?
+today	í dag
+yesterday	í gær
+play	Spila
+pause	Gera hlé
+other_album	Annað albúm
+as_cover	Nota sem forsíðu
+cannot_show	Þessi sími getur ekki sýnt frumritið. Þú getur deilt því eða flutt það út.
+empty_title	Enn tómt
+empty_why	Bættu við fyrstu myndunum eða fáðu fjölskylduna með.
+add_pictures	Bæta við myndum
+removed_title	Þú ert ekki lengur í „%1$s“
+removed_why	Það sem er hér verður áfram. Ekkert nýtt berst.
+added	Bætt við
+almost_full	Geymslan er næstum full
+almost_full_why	Nýjar myndir bíða. Fjarlægðu albúm úr símanum til að rýma til.
+no_net	Ekkert netsamband
+no_net_why	Nýjar myndir sendast um leið og samband næst aftur.
+joined	Nýtt í fjölskyldunni: %1$s
+new_device	%1$s er með nýtt tæki
+new_device_why	Spyrðu ef það virðist skrýtið.
+was_removed	%1$s fjarlægði %2$s
+and	%1$s og %2$s
+make_trip	Gera ferð úr þessu?
+head	Yfirstjórnandi
+takeover	Beðið um yfirtöku
+take_over	Verða yfirstjórnandi
+take_back	Draga beiðni til baka
+may_take_over	Sem stjórnandi getur þú beðið um yfirhlutverkið.
+head_away	%1$s hefur ekki sést í %2$d daga
+hand_over	Afhenda yfirhlutverkið
+hand_over_what	Þú verður áfram stjórnandi
+stay_head	Stöðva, ég verð áfram
+back_again	Þú ert komin(n) aftur
+let_take_over	Leyfa %1$s að taka við
+notice_confirm	Í boði frá %1$s. Ýttu til að staðfesta.
+notice_takeover	%1$s bað um það. Ýttu til að skoða.
+p_pictures.one	%1$d mynd
+p_pictures.other	%1$d myndir
+p_on_the_way.one	%1$d mynd á leiðinni
+p_on_the_way.other	%1$d myndir á leiðinni
+p_away.one	Ekki sést í %1$d dag
+p_away.other	Ekki sést í %1$d daga
+p_move.one	Færa %1$d mynd
+p_move.other	Færa %1$d myndir
+p_add.one	Bæta við %1$d mynd
+p_add.other	Bæta við %1$d myndum
+p_delete_ask.one	Eyða %1$d mynd hjá öllum?
+p_delete_ask.other	Eyða %1$d myndum hjá öllum?
+p_delete_album_why.one	%1$d mynd hverfur hjá öllum. Stjórnendur geta endurheimt albúmið í 30 daga.
+p_delete_album_why.other	%1$d myndir hverfa hjá öllum. Stjórnendur geta endurheimt albúmið í 30 daga.
+p_devices.one	%1$d tæki
+p_devices.other	%1$d tæki
+p_gone_in.one	Eyðist endanlega eftir %1$d dag
+p_gone_in.other	Eyðist endanlega eftir %1$d daga
+p_pages.one	%1$d síða · A4 · dag fyrir dag
+p_pages.other	%1$d síður · A4 · dag fyrir dag
+p_adding.one	Bætti við %1$d af %2$d
+p_adding.other	Bætti við %1$d af %2$d
+p_not_added.one	%1$d skrá tókst ekki
+p_not_added.other	%1$d skrár tókust ekki
+p_pictures_from.one	%1$d mynd frá %2$s
+p_pictures_from.other	%1$d myndir frá %2$s
+p_takeover_why.one	%1$s verður yfirstjórnandi eftir %2$d dag nema %3$s stöðvi það.
+p_takeover_why.other	%1$s verður yfirstjórnandi eftir %2$d daga nema %3$s stöðvi það.
+p_back_again_why.one	%1$s bað um að verða yfirstjórnandi. Ef þú segir ekki nei gerist það eftir %2$d dag.
+p_back_again_why.other	%1$s bað um að verða yfirstjórnandi. Ef þú segir ekki nei gerist það eftir %2$d daga.
+p_albums.one	%1$d albúm
+p_albums.other	%1$d albúm
+further	Önnur fjölskylda eða hópur
+found_further	Stofna fjölskyldu eða hóp
+found_new	Stofna
+found_new_what	Með eigið fólk og albúm
+join_what	Skanna boð
+families	Fjölskyldurnar og hóparnir þínir
+waits	Bíður staðfestingar
+not_in	Þú ert ekki lengur með
+shown_now	Sýnt núna
+withdraw_ask	Draga beiðnina til baka?
+withdraw_why	Þá gengur þú ekki í „%1$s“.
+withdraw	Draga til baka
+let_in_now	Nú ert þú í „%1$s“
+look_there	Ýttu til að skoða
+seen_by	Allir í „%1$s“ geta séð þetta.
+p_people.one	%d manneskja
+p_people.other	%d manneskjur
+auto_update	Uppfæra sjálfkrafa
+auto_update_what	Nýjar útgáfur berast yfir Wi-Fi
+new_version	Ný útgáfa %1$s
+update_now	Ýttu til að uppfæra
+update_allow	Android biður um leyfi einu sinni
+updating	Uppfæri
+update_failed	Uppfærslan tókst ekki
+try_again	Ýttu til að reyna aftur
+syncs_with	Samstilli við %1$s
+sync	Samstilla
+pictures_of	%1$d af %2$d myndum
+arrived_at	Komin til %1$d af %2$d
+has_it	Er með hana
+not_yet	Á leiðinni
+reply	Svara
+edit_comment	Breyta
+edited	breytt
+reply_to	Svara %1$s
+react	Bregðast við með %1$s
+to_gallery	Vista í myndasafn
+in_gallery	Vistað í myndasafni
+saving	%1$d af %2$d í myndasafnið
+p_not_in_gallery.one	%d mynd er ekki alveg komin enn
+p_not_in_gallery.other	%d myndir eru ekki alveg komnar enn
+arriving	Myndir eru að berast
+leave	Hætta í „%1$s“
+leave_ask	Hætta í „%1$s“?
+leave_why	Fjölskyldan hverfur héðan strax. Myndirnar þínar verða áfram hjá hinum.
+delete_all	Eyða hjá öllum
+delete_all_what	Allir fá 30 daga til að vista myndir
+delete_all_ask	Eyða „%1$s“ hjá öllum?
+delete_all_why	Fjölskyldan hverfur héðan strax. Í símum hinna er öllum albúmum og myndum eytt eftir 30 daga. Þangað til getur þú hætt við.
+delete_only	Eyða „%1$s“
+delete_only_ask	Eyða „%1$s“?
+leave_alone	Þú ert ein(n) í þessari fjölskyldu. Öll albúm og myndir í henni hverfa fyrir fullt og allt.
+delete_here	Eyða úr þessum síma
+delete_here_ask	Eyða „%1$s“ úr þessum síma?
+delete_here_why	Þú ert ekki lengur í þessari fjölskyldu. Það sem er hér hverfur fyrir fullt og allt. Hin halda öllu.
+delete_yes	Eyða
+heir	Hver verður yfirstjórnandi?
+heir_why	Hingað til ert það þú. Einhver þarf að halda „%1$s“ gangandi.
+leave_heir	%1$s verður yfirstjórnandi.
+leaving	Verið að yfirgefa
+leaving_why	Þetta heldur áfram í bakgrunni þar til hin vita það og eru með allar myndir. Þá eyðist allt hér af sjálfu sér.
+ending	Verið að eyða
+delete_now	Eyða héðan núna
+stay	Halda fjölskyldunni
+rename_family	Endurnefna fjölskylduna
+has_left	%1$s yfirgaf fjölskylduna
+ends_title	Verið er að eyða „%1$s“
+ends_soon	Vistaðu það sem þú vilt eiga.
+p_leave_only.one	%d mynd er enn sem komið er aðeins í þessum síma. Hún fer samt til hinna í bakgrunni.
+p_leave_only.other	%d myndir eru enn sem komið er aðeins í þessum síma. Þær fara samt til hinna í bakgrunni.
+p_ends_in.one	Horfið hjá öllum eftir %d dag.
+p_ends_in.other	Horfið hjá öllum eftir %d daga.
+p_now_loses.one	%d mynd myndi glatast því enginn annar er með hana enn.
+p_now_loses.other	%d myndir myndu glatast því enginn annar er með þær enn.
+support	Styðja Leporello
+support_what	Lítið framlag
+support_why	Leporello er ókeypis, án auglýsinga og selur engin gögn. Lítið framlag hjálpar því að halda áfram.
+copy	Afrita
+copied	Afritað
+as_text	Deila sem texta
+brightness	Birtustig
+own_in	Bæta „%1$s“ við?
+own_in_why	Það mun tilheyra þér og sjá allt. Staðfestu aðeins ef þú ert að bæta við tæki núna.
+almost_own	Staðfestu þetta tæki í hinu tækinu þínu. Þú getur lokað appinu.
+g_f54abc	Kóði boðsins
+g_491957	Myndavélin virkar ekki núna. Opnaðu frekar mynd af kóðanum.
+g_6b38ed	Haltu kóðanum í símanum fyrir framan myndavélina. Ef þú sérð bara bjartan blett skaltu dempa hann með sleðanum fyrir neðan.
+g_308e60	Skanna kóða
+g_4dacae	Leporello er þegar í gangi án glugga.
+g_fdf8a1	Frumritið hefur ekki borist að fullu enn.
+g_a3eae5	Ekki er hægt að lesa þetta snið hér.
+g_71e27a	%-d. %B %Y
+g_df99e8	Enn tómt
+g_fcb48f	Dragðu myndir eða myndbönd hingað eða opnaðu þau með plúsnum.
+g_4cadb0	Engar niðurstöður
+g_c4b86f	Leitaðu að albúmi, mánuði eða manneskju.
+g_3a54aa	%A, %-d. %B %Y
+g_d534be	Myndband
+g_d84eeb	Mynd
+g_c550bf	Texti albúmsins
+g_13e71f	Skrifa texta
+g_ce27a4	Engar athugasemdir enn
+g_b9509b	Skrifa athugasemd
+g_f6f468	Senda
+g_ee0eaa	Ekki hægt að sýna hér
+g_4b5cfc	Frumritið er hér og hægt er að vista það.
+g_ad260c	Fyrri mynd
+g_d885cc	Næsta mynd
+g_61a1e4	Vista frumrit
+g_355f79	Athugasemdir
+g_7fd909	Frumrit vistað
+g_efb503	Engin albúm enn
+g_2cea27	mynd
+g_752f50	myndir
+g_9cb87b	Bæta myndum í þetta albúm
+g_243092	Nýtt albúm
+g_475949	Búa til
+g_dcd1d5	Nafn
+g_94c70a	Myndirnar þínar, aðeins í tækjunum ykkar.
+g_1c2686	Eyða hjá öllum
+g_1fd9ae	Bjóða
+g_e4bb9f	Stofna
+g_fd30fe	Vera með
+g_f1c553	Endurnefna fjölskyldu
+g_b14bf1	Vilja vera með
+g_e6b752	Nýja tækið þitt?
+g_340ad7	Í boði frá {}
+g_55cc67	Yfirstjórnandi
+g_0ad460	Skiptist á myndum
+g_baf223	Er með allt
+g_d0bde7	1 mynd eftir
+g_1456c4	{} myndir eftir
+g_bb0347	þú
+g_0d21bd	Nettengt
+g_47cefe	Önnur fjölskylda eða hópur
+g_ce0640	Með eigið fólk og albúm
+g_ce1211	Eyða „{}“ úr þessu tæki
+g_6ce372	Eyða „{}“
+g_15bcab	Hætta í „{}“
+g_347443	Bæta „{}“ við?
+g_bdd482	Það mun tilheyra þér og sjá allt. Staðfestu aðeins ef þú ert að bæta við tæki núna.
+g_0d8010	Hleypa {} inn?
+g_90ec61	Í boði frá {1}. {0} mun þá sjá allar myndir í „{2}“.
+g_73b6e4	Seinna
+g_a2d285	Hafna
+g_9fd728	Bæta við
+g_967e07	Hleypa inn
+g_19766e	Hætta við
+g_a3ec52	Eyða „{}“ úr þessu tæki?
+g_0f78dc	Þú ert ekki lengur í þessari fjölskyldu. Það sem er hér hverfur fyrir fullt og allt. Hin halda öllu.
+g_e2d0a5	Eyða
+g_ebad8b	Eyða „{}“?
+g_4290bd	Þú ert ein(n) í þessari fjölskyldu. Öll albúm og myndir í henni hverfa fyrir fullt og allt.
+g_fb1b7f	Fjölskyldan hverfur héðan strax. Myndirnar þínar verða áfram hjá hinum.
+g_9d1b6c	 1 mynd er enn sem komið er aðeins í þessu tæki. Hún fer samt til hinna í bakgrunni.
+g_3c1c72	 {} myndir eru enn sem komið er aðeins í þessu tæki. Þær fara samt til hinna í bakgrunni.
+g_3cfda5	Hætta í „{}“?
+g_fc6e4a	Hætta
+g_18623d	Nýr yfirstjórnandi
+g_708fae	Eyða „{}“ hjá öllum?
+g_0232a7	Fjölskyldan hverfur héðan strax. Í tækjum hinna er öllum albúmum og myndum eytt eftir 30 daga. Þangað til getur þú hætt við.
+g_9cd26b	Nafnið þitt
+g_52d0db	Nafn og mynd
+g_11a676	Lokið
+g_19f6e7	Nafn fjölskyldunnar eða hópsins
+g_cc036a	Ekki lengur stjórnandi
+g_0da0b3	Afhenda {} yfirhlutverkið?
+g_62139f	Aðeins {} getur skilað þér því. Þú verður áfram stjórnandi.
+g_e54e55	Afhenda
+g_9f0276	Afhenda yfirhlutverkið…
+g_f60d9e	Gera að stjórnanda
+g_9861b6	Fjarlægja {}?
+g_c538ca	{} heldur því sem þegar hefur borist en fær ekkert nýtt.
+g_c3812f	Fjarlægja
+g_708d25	Fjarlægja…
+g_5af3f8	Stjórna {}
+g_d31e23	Afrita sem texta
+g_dd69a6	Skannaðu það með Leporello í hinu tækinu. Boðið er fyrir eina manneskju og svo staðfestir þú hana.
+g_af4ea0	Boð
+g_a4c64c	Boðið afritað
+g_870a17	Taka við nýjum myndum fjölskyldunnar
+g_fc70e2	Stofna fjölskyldu
+g_248911	Boðið gildir ekki lengur
+g_d5ba5f	Það hefur þegar verið notað eða er of gamalt. Biddu um nýtt í „{}“.
+g_50f2ec	Alveg að koma
+g_9c3452	Staðfestu þetta tæki í hinu tækinu þínu.
+g_4f90bd	Stjórnandi í „{}“ á enn eftir að staðfesta þig.
+g_6d0d18	Veldu mynd af þér
+g_41ce87	Fjarlægja mynd
+g_7cbf9c	Ekki er hægt að lesa þessa mynd.
+g_46b4bf	Skannaðu kóða boðsins, opnaðu mynd af honum eða límdu hann inn sem texta.
+g_69cd7e	Opna mynd
+g_10969f	Skanna með myndavélinni
+g_8b561c	{} býður þér í „{}“.
+g_bd1b93	Enginn kóði er á þessari mynd.
+g_1227db	Stjórnandi á enn eftir að staðfesta þig.
+g_a9b719	{} breytti textanum þínum
+g_eb25bd	Breyta texta
+g_71988c	Texti
+g_40c842	Breytingar frá {}
+g_4d2c53	Endurheimta textann minn
+g_fa6730	Fínt
+g_a45446	„{0}“ verður eytt hjá öllum eftir {1} daga. Vistaðu það sem þú vilt eiga.
+g_39aa38	boðið gildir ekki lengur
+g_ce5603	bíður staðfestingar
+g_5f784e	verið að eyða
+g_7a2ddf	verið að yfirgefa
+g_19fba0	nýtt
+g_7fb8c3	Horfið hjá öllum eftir {} daga.
+g_31b0ad	Þetta heldur áfram í bakgrunni þar til hin vita það og eru með allar myndir. Þá eyðist allt hér af sjálfu sér.
+g_964725	Þetta heldur áfram í bakgrunni þar til hin eru með allar myndir. Enginn annar er enn með {} af þeim, þær myndu glatast núna.
+g_7d9eb7	Loka
+g_51cc46	Eyða héðan núna
+g_4acc2d	Halda fjölskyldunni
+g_974283	Draga beiðnina til baka?
+g_afc7f9	Þá gengur þú ekki í „{}“.
+g_164546	Draga til baka
+g_05248f	{} vill vera með
+g_4909e4	{} af {} bætt við
+g_37096c	1 ný mynd
+g_c350df	{} nýjar myndir
+g_54cadb	Ræsa við inn_skráningu
+g_aee09a	_Flýtilyklar
+g_7827e2	_Um Leporello
+g_8e6e1e	_Hætta
+g_5153a5	Ekki tókst að ræsa Leporello
+g_5e3147	Myndir
+g_57bca6	Albúm
+g_bd2d67	Fjölskylda
+g_65f172	Albúm, mánuður eða manneskja
+g_e5f307	_Nýtt albúm…
+g_424810	Bæta við myndum
+g_d47d7c	Meira
+g_35f989	Aðalvalmynd
+g_49c266	Leita
+g_e23e04	Fjölskyldur
+g_410763	Takmarkað gagnamagn: frumritin bíða eftir öðru neti
+g_2fa9c5	Sækja samt
+g_6ee8f7	Héðan í frá tekur Leporello líka á móti myndum eftir að þú skráir þig inn
+g_c461db	Allur skjárinn
+g_59cdaa	Flýtilyklar
+g_b3eb37	Hætta

@@ -1,0 +1,496 @@
+photos	Fotod
+albums	Albumid
+family	Pere
+trip	Reis
+trip_end	Lõpp: %1$s
+open	Ava
+close	Sulge
+photo_on	Foto, %1$s
+video_on	Video, %1$s
+range	%1$s – %2$s
+back	Tagasi
+info	Teave
+loading	Originaali laadimine
+taken	Tehtud
+added_by	Lisas
+album	Album
+no_album	Puudub
+size	Suurus
+invite	Kutsu
+invitation	Kutse
+scan	Skanni teise telefoniga.
+then_you	Siis kinnitad sina.
+then_admin	Siis kinnitab administraator.
+qr	Kutse QR-kood
+wants_in	%1$s soovib liituda
+invited_by	Kutsuja: %1$s
+sees_all	%1$s näeb seejärel kõiki pere fotosid.
+admin_decides	Administraator peab veel kinnitama: %1$s.
+let_in	Kinnita: %1$s
+confirm	Kinnita
+decline	Keeldu
+you	%1$s (sina)
+admin	Administraator
+founded	Pere looja
+complete	Kõik on olemas
+just_joined	Peres uus
+make_admin	Määra administraatoriks
+make_admin_what	Saab kõigi jaoks kinnitada ja kustutada
+no_admin	Pole enam administraator
+no_admin_what	Jääb perre
+remove	Eemalda perest
+remove_what	Ei saa enam midagi uut
+remove_ask	Eemaldada %1$s?
+remove_why	%1$s jätab juba saadud fotod alles, kuid ei saa enam midagi uut.
+remove_yes	Eemalda
+cancel	Loobu
+no_lock	Telefonil pole ekraanilukku
+no_lock_why	Ilma selleta saaks igaüks, kel on sinu telefon käes, inimesi perre lubada.
+set_lock	Seadista lukk
+app_line	Sinu fotod, ainult sinu seadmetes.
+found	Loo pere
+join	Liitu
+preparing	Seadistamine · %1$d / %2$d MB
+no_internet	Internet puudub
+no_internet_why	Seadistamiseks on internetti vaja üks kord. Edasi jätkub kõik ise.
+volla_ask	Kas ühendada Volla Cloudiga?
+volla_why	See töötab juba selles telefonis. Nii säästad ruumi ja akut.
+volla_yes	Ühenda
+volla_no	Ilma Volla Cloudita
+your_name	Sinu nimi
+your_family	Pere või rühma nimi
+name_face	Nimi ja pilt
+choose_face	Vali endast pilt
+remove_face	Eemalda pilt
+face_unreadable	Seda pilti ei saa lugeda.
+name_hint	Nii näevad sind teised, näiteks Ema või Lina.
+scan_hint	Hoia teise inimese kood raami sees.
+scan_wrong	See pole Leporello kutse.
+camera_why	Koodi skannimiseks vajab rakendus kaamerat.
+camera_allow	Luba kaamera
+invitation_from	Kutse saatja: %1$s
+pictures_label	Pildid
+needs	Album vajab
+free	Selles telefonis vaba
+soon	Peaaegu valmis
+coming	Pildid saabuvad vähehaaval, kõige kiiremini WiFi kaudu.
+too_little	Puudu on %1$s. Kuni pole ruumi, jäävad uued originaalid ootele.
+be_there	Olen kampas
+almost	Peaaegu valmis
+almost_why	Pere „%1$s“ administraator peab sind veel kinnitama. Võid rakenduse sulgeda.
+spent	Kutse ei kehti enam
+spent_why	Seda on juba kasutatud või see on liiga vana. Küsi perest „%1$s“ uus.
+scan_new	Skanni uus
+dismiss	Peida
+select	Vali
+into_album	Albumisse
+share	Jaga
+delete	Kustuta
+delete_why	Need kaovad kogu pere jaoks. Seda ei saa tagasi võtta.
+new_album	Uus album
+new_album_what	Reis või sündmus
+album_name	Albumi nimi
+create_album	Loo album
+fits_date	Sobib kuupäevaga
+last_used	Viimati kasutatud
+only_timeline	Ainult ajajoonel
+only_timeline_what	Üheski albumis mitte
+no_albums	Albumeid veel pole
+no_albums_why	Lisa pilte ja vali „Uus album“.
+fetch_ask	Kas tuua „%1$s“ tagasi?
+fetch_why	Selles telefonis on vaja %1$s.
+fetch	Too tagasi
+not_here	Pole selles telefonis · %1$s
+empty	Veel tühi
+write_text	Kirjuta tekst
+edit_text	Muuda teksti
+text_changed	%1$s muutis sinu teksti
+look	Vaata
+look_changes	Vaata muudatused üle
+done	Valmis
+more	Veel
+rename	Nimeta ümber
+delete_album_ask	Kas kustutada „%1$s“ kõigi jaoks?
+export	Ekspordi
+export_what	Printimiseks või alleshoidmiseks
+drop	Eemalda sellest telefonist
+drop_what	Vabastab %1$s
+drop_ask	Kas eemaldada sellest telefonist?
+drop_why	See vabastab %1$s. Perele jääb „%2$s“ alles ja saad selle tagasi tuua.
+only_admin	Ainult administraatorile
+search	Otsi
+search_hint	Album, kuu või inimene
+remove_filter	Eemalda filter
+videos	Videod
+people	Inimesed
+years	Aastad
+kind	Liik
+nothing_found	Midagi ei leitud
+p_new_comments.one	Uus kommentaar
+p_new_comments.other	%d uut kommentaari
+new_pictures	Uut siin
+settings	Seaded
+your_devices	Sinu seadmed
+background	Võta vastu taustal
+background_what	Ka pärast telefoni sisselülitamist
+mobile_data	Kasuta mobiilset andmesidet
+mobile_data_what	Muidu taustal ainult WiFi kaudu
+storage	Talletusruum
+used_free	%1$s kasutusel · %2$s vaba
+bin	Prügikast
+notices	Märguanded
+in_android	Määratakse Androidis
+about	Teave Leporello kohta
+version	Versioon %1$s · Litsentsid
+leave_yes	Lahku
+storage_used	on albumi all selles telefonis
+storage_free	%1$s vaba
+by_album	Albumite kaupa
+loose	Albumita %1$d
+storage_hint	Puuduta, et album sellest telefonist eemaldada. Perele jääb see alles.
+this_device	See seade
+other_device	Teine seade
+since	Alates: %1$s
+add_device	Lisa seade
+device_hint	Sinu teise seadme jaoks. Kood kehtib 10 minutit.
+sign_out_ask	Kas logida see seade välja?
+sign_out_why	See ei saa enam midagi uut. Logi välja alles siis, kui kõik on siia jõudnud.
+sign_out	Logi välja
+bin_empty	Prügikast on tühi.
+bin_hint	Puuduta, et album tagasi tuua.
+bin_hint_member	Albumi saab tagasi tuua administraator.
+restore_ask	Kas tuua „%1$s“ tagasi?
+restore_why	Kõik näevad seda jälle.
+restore	Taasta
+about_text	Pildid on talletatud krüptitult ja ainult sinu pere seadmetes. Ei mingit kontot, pilve ega reklaame.
+built_with	Loodud abivahenditega
+changes	Muudatused
+by	autor: %1$s
+fine	Sobib
+my_text_back	Too minu tekst tagasi
+book	Fotoraamat (PDF)
+book_what	Printimiseks valmis leheküljed
+originals	Originaalid
+originals_what	Kõik fotod ja videod ühes kaustas
+not_encrypted	Eksporditud failid pole enam krüptitud.
+exporting	Eksportimine. Hoia rakendus avatud.
+exported	Eksporditud
+export_failed	See ei õnnestunud. Kas ruumi on piisavalt?
+save_pdf	Salvesta PDF
+comments_in_book	Kommentaare: %1$d / %2$d
+which_comments	Millised kommentaarid raamatusse lähevad?
+comments	Kommentaarid
+no_comments	Veel pole. Kirjuta esimene.
+write_comment	Kirjuta kommentaar
+send	Saada
+delete_comment	Kas kustutada kommentaar?
+today	täna
+yesterday	eile
+play	Esita
+pause	Paus
+other_album	Muu album
+as_cover	Kasuta kaanepildina
+cannot_show	See telefon ei suuda originaali näidata. Saad seda jagada või eksportida.
+empty_title	Veel tühi
+empty_why	Lisa esimesed pildid või kutsu pere juurde.
+add_pictures	Lisa pilte
+removed_title	Sa pole enam peres „%1$s“
+removed_why	See, mis siin on, jääb alles. Midagi uut ei saabu.
+added	Lisatud
+almost_full	Ruum on peaaegu täis
+almost_full_why	Uued pildid ootavad. Ruumi tegemiseks eemalda albumeid telefonist.
+no_net	Võrk puudub
+no_net_why	Uued pildid saadetakse kohe, kui oled jälle ühendatud.
+joined	Peres uus: %1$s
+new_device	%1$s: uus seade
+new_device_why	Kui see tundub vale, küsi üle.
+was_removed	%1$s eemaldas: %2$s
+and	%1$s ja %2$s
+make_trip	Kas teha sellest reis?
+head	Peaadministraator
+takeover	Ülevõtmist on taotletud
+take_over	Hakka peaadministraatoriks
+take_back	Võta taotlus tagasi
+may_take_over	Administraatorina saad peaadministraatori rolli taotleda.
+head_away	%1$s on eemal olnud %2$d päeva
+hand_over	Anna peaadministraatori roll üle
+hand_over_what	Jääd administraatoriks
+stay_head	Peata, ma jään
+back_again	Oled tagasi
+let_take_over	Luba üle võtta: %1$s
+notice_confirm	Kutsuja: %1$s. Puuduta, et kinnitada.
+notice_takeover	Taotleja: %1$s. Puuduta, et vaadata.
+p_pictures.one	%1$d pilt
+p_pictures.other	%1$d pilti
+p_on_the_way.one	%1$d pilt on teel
+p_on_the_way.other	%1$d pilti on teel
+p_away.one	Pole nähtud %1$d päev
+p_away.other	Pole nähtud %1$d päeva
+p_move.one	Teisalda %1$d pilt
+p_move.other	Teisalda %1$d pilti
+p_add.one	Lisa %1$d pilt
+p_add.other	Lisa %1$d pilti
+p_delete_ask.one	Kas kustutada %1$d pilt kõigi jaoks?
+p_delete_ask.other	Kas kustutada %1$d pilti kõigi jaoks?
+p_delete_album_why.one	%1$d pilt kaob kõigi jaoks. Administraatorid saavad albumi 30 päeva jooksul taastada.
+p_delete_album_why.other	%1$d pilti kaob kõigi jaoks. Administraatorid saavad albumi 30 päeva jooksul taastada.
+p_devices.one	%1$d seade
+p_devices.other	%1$d seadet
+p_gone_in.one	Kaob jäädavalt %1$d päeva pärast
+p_gone_in.other	Kaob jäädavalt %1$d päeva pärast
+p_pages.one	%1$d lehekülg · A4 · päevade kaupa
+p_pages.other	%1$d lehekülge · A4 · päevade kaupa
+p_adding.one	Lisamine
+p_adding.other	Lisatud %1$d / %2$d
+p_not_added.one	%1$d faili lisamine ei õnnestunud
+p_not_added.other	%1$d faili lisamine ei õnnestunud
+p_pictures_from.one	%1$d pilt, allikas: %2$s
+p_pictures_from.other	%1$d pilti, allikas: %2$s
+p_takeover_why.one	%1$s saab %2$d päeva pärast peaadministraatoriks, kui %3$s seda ei peata.
+p_takeover_why.other	%1$s saab %2$d päeva pärast peaadministraatoriks, kui %3$s seda ei peata.
+p_back_again_why.one	%1$s soovib saada peaadministraatoriks. Kui sa ei keeldu, juhtub see %2$d päeva pärast.
+p_back_again_why.other	%1$s soovib saada peaadministraatoriks. Kui sa ei keeldu, juhtub see %2$d päeva pärast.
+p_albums.one	%1$d album
+p_albums.other	%1$d albumit
+further	Teine pere või rühm
+found_further	Loo pere või rühm
+found_new	Loo
+found_new_what	Oma inimeste ja albumitega
+join_what	Skanni kutse
+families	Sinu pered ja rühmad
+waits	Ootab kinnitamist
+not_in	Sa pole enam seal
+shown_now	Praegu näidatakse
+withdraw_ask	Kas võtta taotlus tagasi?
+withdraw_why	Siis sa perega „%1$s“ ei liitu.
+withdraw	Võta tagasi
+let_in_now	Oled nüüd peres „%1$s“
+look_there	Puuduta, et vaadata
+seen_by	Seda näevad kõik peres „%1$s“.
+p_people.one	%d inimene
+p_people.other	%d inimest
+auto_update	Uuenda automaatselt
+auto_update_what	Uued versioonid tulevad WiFi kaudu
+new_version	Uus versioon %1$s
+update_now	Puuduta, et uuendada
+update_allow	Android küsib luba ühe korra
+updating	Uuendamine
+update_failed	Uuendamine ei õnnestunud
+try_again	Puuduta, et uuesti proovida
+syncs_with	Sünkroonimine: %1$s
+sync	Sünkrooni
+pictures_of	%1$d / %2$d pilti
+arrived_at	Kohale jõudnud: %1$d / %2$d
+has_it	On olemas
+not_yet	Teel
+reply	Vasta
+edit_comment	Muuda
+edited	muudetud
+reply_to	Vastus: %1$s
+react	Reageeri: %1$s
+to_gallery	Salvesta galeriisse
+in_gallery	Salvestatud galeriisse
+saving	%1$d / %2$d galeriisse
+p_not_in_gallery.one	Üks pilt pole veel täielikult kohal
+p_not_in_gallery.other	%d pilti pole veel täielikult kohal
+arriving	Pilte saabub
+leave	Lahku perest „%1$s“
+leave_ask	Kas lahkuda perest „%1$s“?
+leave_why	Pere kaob siit kohe. Sinu pildid jäävad teistele alles.
+delete_all	Kustuta kõigi jaoks
+delete_all_what	Kõigil on 30 päeva piltide salvestamiseks
+delete_all_ask	Kas kustutada „%1$s“ kõigi jaoks?
+delete_all_why	Pere kaob siit kohe. Teiste telefonides kustutatakse kõik albumid ja pildid 30 päeva pärast. Seni saad selle tagasi võtta.
+delete_only	Kustuta „%1$s“
+delete_only_ask	Kas kustutada „%1$s“?
+leave_alone	Oled selles peres üksi. Kõik selle albumid ja pildid kaovad jäädavalt.
+delete_here	Kustuta sellest telefonist
+delete_here_ask	Kas kustutada „%1$s“ sellest telefonist?
+delete_here_why	Sa pole enam selles peres. See, mis siin on, kaob jäädavalt. Teistele jääb kõik alles.
+delete_yes	Kustuta
+heir	Kellest saab peaadministraator?
+heir_why	Seni oled see sina. Keegi peab peret „%1$s“ edasi vedama.
+leave_heir	%1$s saab peaadministraatoriks.
+leaving	Lahkumine pooleli
+leaving_why	See jätkub taustal, kuni teised on teada saanud ja neil on kõik pildid. Siis kustub siin kõik iseenesest.
+ending	Kustutamine pooleli
+delete_now	Kustuta siit kohe
+stay	Jäta pere alles
+rename_family	Nimeta pere ümber
+has_left	%1$s lahkus perest
+ends_title	„%1$s“ kustutatakse
+ends_soon	Salvesta, mida tahad alles hoida.
+p_leave_only.one	%d pilt on seni ainult selles telefonis. See saadetakse teistele veel taustal.
+p_leave_only.other	%d pilti on seni ainult selles telefonis. Need saadetakse teistele veel taustal.
+p_ends_in.one	Kaob kõigi jaoks %d päeva pärast.
+p_ends_in.other	Kaob kõigi jaoks %d päeva pärast.
+p_now_loses.one	%d pilt läheks kaotsi, sest kellelgi teisel seda veel pole.
+p_now_loses.other	%d pilti läheks kaotsi, sest kellelgi teisel neid veel pole.
+support	Toeta Leporellot
+support_what	Väike annetus
+support_why	Leporello on tasuta, reklaamideta ega müü andmeid. Väike annetus aitab sel edasi tegutseda.
+copy	Kopeeri
+copied	Kopeeritud
+as_text	Jaga tekstina
+brightness	Heledus
+own_in	Kas lisada „%1$s“?
+own_in_why	See hakkab kuuluma sulle ja näeb kõike. Kinnita ainult siis, kui lisad praegu ise seadet.
+almost_own	Kinnita see seade oma teises seadmes. Võid rakenduse sulgeda.
+g_f54abc	Kutse kood
+g_491957	Kaamera praegu ei tööta. Ava selle asemel koodi pilt.
+g_6b38ed	Hoia telefonis olevat koodi kaamera ees. Kui näed ainult eredat laiku, hämarda seda selle all oleva liuguriga.
+g_308e60	Skanni kood
+g_4dacae	Leporello juba töötab ilma aknata.
+g_fdf8a1	Originaal pole veel täielikult kohale jõudnud.
+g_a3eae5	Seda vormingut siin lugeda ei saa.
+g_71e27a	%-d. %B %Y
+g_df99e8	Veel tühi
+g_fcb48f	Lohista pildid või videod siia või ava need plussnupuga.
+g_4cadb0	Tulemusi ei leitud
+g_c4b86f	Otsi albumit, kuud või inimest.
+g_3a54aa	%A, %-d. %B %Y
+g_d534be	Video
+g_d84eeb	Foto
+g_c550bf	Albumi tekst
+g_13e71f	Kirjuta tekst
+g_ce27a4	Kommentaare veel pole
+g_b9509b	Kirjuta kommentaar
+g_f6f468	Saada
+g_ee0eaa	Siin ei saa näidata
+g_4b5cfc	Originaal on siin ja selle saab salvestada.
+g_ad260c	Eelmine pilt
+g_d885cc	Järgmine pilt
+g_61a1e4	Salvesta originaal
+g_355f79	Kommentaarid
+g_7fd909	Originaal salvestatud
+g_efb503	Albumeid veel pole
+g_2cea27	pilt
+g_752f50	pilti
+g_9cb87b	Lisa sellesse albumisse pilte
+g_243092	Uus album
+g_475949	Loo
+g_dcd1d5	Nimi
+g_94c70a	Sinu fotod, ainult sinu seadmetes.
+g_1c2686	Kustuta kõigi jaoks
+g_1fd9ae	Kutsu
+g_e4bb9f	Loo
+g_fd30fe	Liitu
+g_f1c553	Nimeta pere ümber
+g_b14bf1	Soovivad liituda
+g_e6b752	Sinu uus seade?
+g_340ad7	Kutsuja: {}
+g_55cc67	Peaadministraator
+g_0ad460	Piltide vahetamine
+g_baf223	Kõik on olemas
+g_d0bde7	Veel 1 pilt
+g_1456c4	Veel {} pilti
+g_bb0347	sina
+g_0d21bd	Võrgus
+g_47cefe	Teine pere või rühm
+g_ce0640	Oma inimeste ja albumitega
+g_ce1211	Kustuta „{}“ sellest seadmest
+g_6ce372	Kustuta „{}“
+g_15bcab	Lahku perest „{}“
+g_347443	Kas lisada „{}“?
+g_bdd482	See hakkab kuuluma sulle ja näeb kõike. Kinnita ainult siis, kui lisad praegu ise seadet.
+g_0d8010	Kas lubada sisse: {}?
+g_90ec61	Kutsuja: {1}. {0} näeb seejärel kõiki pere „{2}“ fotosid.
+g_73b6e4	Hiljem
+g_a2d285	Keeldu
+g_9fd728	Lisa
+g_967e07	Luba sisse
+g_19766e	Loobu
+g_a3ec52	Kas kustutada „{}“ sellest seadmest?
+g_0f78dc	Sa pole enam selles peres. See, mis siin on, kaob jäädavalt. Teistele jääb kõik alles.
+g_e2d0a5	Kustuta
+g_ebad8b	Kas kustutada „{}“?
+g_4290bd	Oled selles peres üksi. Kõik selle albumid ja pildid kaovad jäädavalt.
+g_fb1b7f	Pere kaob siit kohe. Sinu pildid jäävad teistele alles.
+g_9d1b6c	 1 pilt on seni ainult selles seadmes. See saadetakse teistele veel taustal.
+g_3c1c72	 {} pilti on seni ainult selles seadmes. Need saadetakse teistele veel taustal.
+g_3cfda5	Kas lahkuda perest „{}“?
+g_fc6e4a	Lahku
+g_18623d	Uus peaadministraator
+g_708fae	Kas kustutada „{}“ kõigi jaoks?
+g_0232a7	Pere kaob siit kohe. Teiste seadmetes kustutatakse kõik albumid ja pildid 30 päeva pärast. Seni saad selle tagasi võtta.
+g_9cd26b	Sinu nimi
+g_52d0db	Nimi ja pilt
+g_11a676	Valmis
+g_19f6e7	Pere või rühma nimi
+g_cc036a	Pole enam administraator
+g_0da0b3	Kas anda peaadministraatori roll üle: {}?
+g_62139f	Ainult {} saab selle sulle tagasi anda. Jääd administraatoriks.
+g_e54e55	Anna üle
+g_9f0276	Anna peaadministraatori roll üle…
+g_f60d9e	Määra administraatoriks
+g_9861b6	Kas eemaldada {}?
+g_c538ca	{} jätab juba saabunu alles, kuid ei saa enam midagi uut.
+g_c3812f	Eemalda
+g_708d25	Eemalda…
+g_5af3f8	Halda: {}
+g_d31e23	Kopeeri tekstina
+g_dd69a6	Skanni see teises seadmes Leporelloga. Kutse on ühele inimesele ja pärast kinnitad ta.
+g_af4ea0	Kutse
+g_a4c64c	Kutse kopeeritud
+g_870a17	Võta vastu pere uusi pilte
+g_fc70e2	Loo pere
+g_248911	Kutse ei kehti enam
+g_d5ba5f	Seda on juba kasutatud või see on liiga vana. Küsi perest „{}“ uus.
+g_50f2ec	Peaaegu valmis
+g_9c3452	Kinnita see seade oma teises seadmes.
+g_4f90bd	Pere „{}“ administraator peab sind veel kinnitama.
+g_6d0d18	Vali endast pilt
+g_41ce87	Eemalda pilt
+g_7cbf9c	Seda pilti ei saa lugeda.
+g_46b4bf	Skanni kutse kood, ava selle pilt või kleebi see tekstina.
+g_69cd7e	Ava pilt
+g_10969f	Skanni kaameraga
+g_8b561c	{} kutsub sind perre „{}“.
+g_bd1b93	Selles pildis pole koodi.
+g_1227db	Administraator peab sind veel kinnitama.
+g_a9b719	{} muutis sinu teksti
+g_eb25bd	Muuda teksti
+g_71988c	Tekst
+g_40c842	Muudatuste autor: {}
+g_4d2c53	Taasta minu tekst
+g_fa6730	Sobib
+g_a45446	„{0}“ kustutatakse kõigi jaoks {1} päeva pärast. Salvesta, mida tahad alles hoida.
+g_39aa38	kutse ei kehti enam
+g_ce5603	ootab kinnitamist
+g_5f784e	kustutamisel
+g_7a2ddf	lahkumisel
+g_19fba0	uudised
+g_7fb8c3	Kaob kõigi jaoks {} päeva pärast.
+g_31b0ad	See jätkub taustal, kuni teised on teada saanud ja neil on kõik pildid. Siis kustub siin kõik iseenesest.
+g_964725	See jätkub taustal, kuni teistel on kõik pildid. {} pilti pole veel kellelgi teisel, need läheksid praegu kaotsi.
+g_7d9eb7	Sulge
+g_51cc46	Kustuta siit kohe
+g_4acc2d	Jäta pere alles
+g_974283	Kas võtta taotlus tagasi?
+g_afc7f9	Siis sa perega „{}“ ei liitu.
+g_164546	Võta tagasi
+g_05248f	{} soovib liituda
+g_4909e4	Lisatud {} / {}
+g_37096c	1 uus pilt
+g_c350df	{} uut pilti
+g_54cadb	Käivita _sisselogimisel
+g_aee09a	_Klaviatuuri kiirklahvid
+g_7827e2	_Teave Leporello kohta
+g_8e6e1e	_Välju
+g_5153a5	Leporellot ei saa käivitada
+g_5e3147	Fotod
+g_57bca6	Albumid
+g_bd2d67	Pere
+g_65f172	Album, kuu või inimene
+g_e5f307	_Uus album…
+g_424810	Lisa pilte
+g_d47d7c	Veel
+g_35f989	Peamenüü
+g_49c266	Otsi
+g_e23e04	Pered
+g_410763	Piiratud andmeside: originaalid ootavad teist võrku
+g_2fa9c5	Laadi ikkagi
+g_6ee8f7	Edaspidi võtab Leporello pilte vastu ka pärast sisselogimist
+g_c461db	Täisekraan
+g_59cdaa	Klaviatuuri kiirklahvid
+g_b3eb37	Välju

@@ -12,3 +12,5 @@ jobs:
       - uses: actions/checkout@v4
       - run: cargo test --locked
         working-directory: core
+      # Both apps have to carry exactly what lang/ says.
+      - run: python3 lang/build.py source && python3 lang/build.py && git diff --exit-code && test -z "$(git status --porcelain)"

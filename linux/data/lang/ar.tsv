@@ -1,0 +1,158 @@
+Code of the invitation	رمز الدعوة
+The camera does not work right now. Open a picture of the code instead.	الكاميرا لا تعمل الآن. افتح صورة للرمز بدلًا من ذلك.
+Hold the code on the phone in front of the camera. If you only see a bright spot, dim it with the slider below it.	ضع الرمز الظاهر على الهاتف أمام الكاميرا. إذا رأيت بقعة ساطعة فقط، فخفّف سطوعه بشريط التمرير أسفله.
+Scan Code	مسح الرمز
+Leporello is running already without a window.	Leporello يعمل بالفعل من دون نافذة.
+The original has not arrived completely yet.	لم يصل الأصل كاملًا بعد.
+This format cannot be read here.	تتعذّر قراءة هذا التنسيق هنا.
+%-d %B %Y	%-d %B %Y
+Still Empty	ما زال فارغًا
+Drag pictures or videos here or open them with the plus.	اسحب الصور أو الفيديوهات إلى هنا أو افتحها بزر الإضافة.
+No Results Found	لا توجد نتائج
+Search for an album, a month or a person.	ابحث عن ألبوم أو شهر أو شخص.
+%A, %-d %B %Y	%A، %-d %B %Y
+Video	فيديو
+Photo	صورة
+Text for the Album	نص للألبوم
+Write Text	كتابة نص
+No Comments Yet	لا تعليقات بعد
+Write a Comment	اكتب تعليقًا
+Send	إرسال
+Cannot Be Shown Here	يتعذّر العرض هنا
+The original is here and can be saved.	الأصل هنا ويمكن حفظه.
+Previous Picture	الصورة السابقة
+Next Picture	الصورة التالية
+Save Original	حفظ الأصل
+Comments	التعليقات
+Original saved	حُفظ الأصل
+No Albums Yet	لا ألبومات بعد
+picture	صورة
+pictures	صور
+Add Pictures to This Album	إضافة صور إلى هذا الألبوم
+New Album	ألبوم جديد
+Create	إنشاء
+Name	الاسم
+Your photos, only on your devices.	صوركم، على أجهزتكم فقط.
+Delete for Everybody	حذف للجميع
+Invite	دعوة
+Start	إنشاء
+Join	انضمام
+Rename Family	إعادة تسمية العائلة
+Want to Join	يريدون الانضمام
+Your new device?	جهازك الجديد؟
+Invited by {}	دعوة من {}
+Head Admin	المشرف الرئيسي
+Exchanging pictures	جارٍ تبادل الصور
+Has everything	لديه كل شيء
+1 picture to go	بقيت صورة واحدة
+{} pictures to go	الصور المتبقية: {}
+you	أنت
+Online	متصل
+Further Family or Group	عائلة أو مجموعة أخرى
+With its own people and albums	بأشخاصها وألبوماتها الخاصة
+Delete “{}” from This Device	حذف «{}» من هذا الجهاز
+Delete “{}”	حذف «{}»
+Leave “{}”	مغادرة «{}»
+Add “{}”?	إضافة «{}»؟
+It will belong to you and see everything. Confirm only if you are adding a device yourself right now.	سيكون ملكك ويرى كل شيء. لا تؤكّد إلا إذا كنت تضيف جهازًا بنفسك الآن.
+Let {} In?	السماح لـ{} بالدخول؟
+Invited by {1}. {0} will then see all photos of “{2}”.	دعوة من {1}. سيرى {0} بعدها كل صور «{2}».
+Later	لاحقًا
+Decline	رفض
+Add	إضافة
+Let In	السماح بالدخول
+Cancel	إلغاء
+Delete “{}” from This Device?	حذف «{}» من هذا الجهاز؟
+You are no longer in this family. What is here will be gone for good. The others keep everything.	لم تعد في هذه العائلة. سيختفي ما هو هنا نهائيًا، ويحتفظ الآخرون بكل شيء.
+Delete	حذف
+Delete “{}”?	حذف «{}»؟
+You are alone in this family. All albums and pictures in it will be gone for good.	أنت وحدك في هذه العائلة. ستختفي كل ألبوماتها وصورها نهائيًا.
+The family disappears from here at once. Your pictures stay with the others.	تختفي العائلة من هنا فورًا. وتبقى صورك لدى الآخرين.
+ 1 picture is only on this device so far. It still goes to the others in the background.	صورة واحدة موجودة على هذا الجهاز فقط حتى الآن. ستصل مع ذلك إلى الآخرين في الخلفية.
+ {} pictures are only on this device so far. They still go to the others in the background.	هناك {} من الصور على هذا الجهاز فقط حتى الآن. ستصل مع ذلك إلى الآخرين في الخلفية.
+Leave “{}”?	مغادرة «{}»؟
+Leave	مغادرة
+New Head Admin	المشرف الرئيسي الجديد
+Delete “{}” for Everybody?	حذف «{}» للجميع؟
+The family disappears from here at once. On the devices of the others, all albums and pictures are deleted in 30 days. You can take it back until then.	تختفي العائلة من هنا فورًا. وعلى أجهزة الآخرين تُحذف كل الألبومات والصور خلال 30 يومًا. يمكنك التراجع حتى ذلك الحين.
+Your Name	اسمك
+Name and Picture	الاسم والصورة
+Done	تم
+Name of the Family or Group	اسم العائلة أو المجموعة
+No Longer Admin	إلغاء الإشراف
+Hand the Head Role to {}?	تسليم دور المشرف الرئيسي إلى {}؟
+Only {} can give it back to you. You stay an admin.	لا يستطيع إعادته إليك إلا {}. تبقى مشرفًا.
+Hand Over	تسليم
+Hand Over Head Role…	تسليم دور المشرف الرئيسي…
+Make Admin	تعيين مشرفًا
+Remove {}?	إزالة {}؟
+{} keeps what has arrived already but gets nothing new.	يحتفظ {} بما وصله، لكن لن يصله أي جديد.
+Remove	إزالة
+Remove…	إزالة…
+Manage {}	إدارة {}
+Copy as Text	نسخ كنص
+Scan it with Leporello on the other device. The invitation is for one person, and you confirm them afterwards.	امسحه بتطبيق Leporello على الجهاز الآخر. الدعوة لشخص واحد، وتؤكّده بعد ذلك.
+Invitation	دعوة
+Invitation copied	نُسخت الدعوة
+Receive new pictures of the family	استلام صور العائلة الجديدة
+Start a Family	إنشاء عائلة
+Invitation No Longer Valid	الدعوة لم تعد صالحة
+It was already used or is too old. Ask in “{}” for a new one.	استُخدمت من قبل أو انتهت صلاحيتها. اطلب دعوة جديدة في «{}».
+Almost There	بقي القليل
+Confirm this device on your other one.	أكّد هذا الجهاز من جهازك الآخر.
+An admin of “{}” still has to confirm you.	ما زال على أحد مشرفي «{}» تأكيدك.
+Choose a Picture of Yourself	اختر صورة لك
+Remove Picture	إزالة الصورة
+This picture cannot be read.	تتعذّر قراءة هذه الصورة.
+Scan the code of the invitation, open a picture of it or paste it as text.	امسح رمز الدعوة، أو افتح صورة له، أو الصقه كنص.
+Open Picture	فتح صورة
+Scan with the Camera	المسح بالكاميرا
+{} invites you to “{}”.	يدعوك {} إلى «{}».
+There is no code in this picture.	لا يوجد رمز في هذه الصورة.
+An admin still has to confirm you.	ما زال على أحد المشرفين تأكيدك.
+{} changed your text	غيّر {} نصك
+Edit Text	تعديل النص
+Text	النص
+Changes by {}	تغييرات {}
+Restore My Text	استرجاع نصي
+Fine	حسنًا
+“{0}” will be deleted for everybody in {1} days. Save what you want to keep.	سيُحذف «{0}» للجميع خلال {1} من الأيام. احفظ ما تريد الاحتفاظ به.
+invitation no longer valid	الدعوة لم تعد صالحة
+waits for confirmation	بانتظار التأكيد
+being deleted	جارٍ الحذف
+being left	جارٍ المغادرة
+news	جديد
+Gone for everybody in {} days.	تُحذف للجميع خلال {} من الأيام.
+It goes on in the background until the others know and have all pictures. Then everything here deletes itself.	تستمر العملية في الخلفية حتى يعلم الآخرون وتصلهم كل الصور، ثم يُحذف كل شيء هنا تلقائيًا.
+It goes on in the background until the others have all pictures. Nobody else has {} of them yet, they would be lost now.	تستمر العملية في الخلفية حتى تصل كل الصور إلى الآخرين. هناك {} من الصور ليست لدى أحد غيرك بعد، وستضيع الآن.
+Close	إغلاق
+Delete from Here Now	حذف من هنا الآن
+Keep the Family	الإبقاء على العائلة
+Withdraw the Request?	سحب الطلب؟
+You will then not join “{}”.	لن تنضم عندئذٍ إلى «{}».
+Withdraw	سحب
+{} wants to join	{} يريد الانضمام
+{} of {} added	تمت إضافة {} من {}
+1 new picture	صورة جديدة واحدة
+{} new pictures	صور جديدة: {}
+Start at _Login	البدء عند _تسجيل الدخول
+_Keyboard Shortcuts	ا_ختصارات لوحة المفاتيح
+_About Leporello	_حول Leporello
+_Quit	إ_نهاء
+Leporello Cannot Start	تعذّر تشغيل Leporello
+Photos	الصور
+Albums	الألبومات
+Family	العائلة
+Album, month or person	ألبوم أو شهر أو شخص
+_New Album…	_ألبوم جديد…
+Add Pictures	إضافة صور
+More	المزيد
+Main Menu	القائمة الرئيسية
+Search	بحث
+Families	العائلات
+Limited data: originals wait for another network	بيانات محدودة: الأصول تنتظر شبكة أخرى
+Load Anyway	التحميل على أي حال
+From now on, Leporello also receives pictures after you log in	من الآن، يستلم Leporello الصور أيضًا بعد تسجيل دخولك
+Fullscreen	ملء الشاشة
+Keyboard Shortcuts	اختصارات لوحة المفاتيح
+Quit	إنهاء

@@ -1,0 +1,158 @@
+Code of the invitation	Kod pozivnice
+The camera does not work right now. Open a picture of the code instead.	Kamera trenutno ne radi. Umjesto toga otvori sliku koda.
+Hold the code on the phone in front of the camera. If you only see a bright spot, dim it with the slider below it.	Drži kod na telefonu ispred kamere. Ako vidiš samo svijetlu mrlju, priguši ga klizačem ispod.
+Scan Code	Skeniraj kod
+Leporello is running already without a window.	Leporello već radi bez prozora.
+The original has not arrived completely yet.	Original još nije potpuno stigao.
+This format cannot be read here.	Ovaj format ovdje nije moguće pročitati.
+%-d %B %Y	%-d. %B %Y.
+Still Empty	Još prazno
+Drag pictures or videos here or open them with the plus.	Prevuci slike ili video snimke ovamo ili ih otvori plusom.
+No Results Found	Nema rezultata
+Search for an album, a month or a person.	Potraži album, mjesec ili osobu.
+%A, %-d %B %Y	%A, %-d. %B %Y.
+Video	Video
+Photo	Fotografija
+Text for the Album	Tekst za album
+Write Text	Napiši tekst
+No Comments Yet	Još nema komentara
+Write a Comment	Napiši komentar
+Send	Pošalji
+Cannot Be Shown Here	Ovdje se ne može prikazati
+The original is here and can be saved.	Original je ovdje i može se sačuvati.
+Previous Picture	Prethodna slika
+Next Picture	Sljedeća slika
+Save Original	Sačuvaj original
+Comments	Komentari
+Original saved	Original sačuvan
+No Albums Yet	Još nema albuma
+picture	slika
+pictures	slike
+Add Pictures to This Album	Dodaj slike u ovaj album
+New Album	Novi album
+Create	Napravi
+Name	Naziv
+Your photos, only on your devices.	Tvoje fotografije, samo na tvojim uređajima.
+Delete for Everybody	Izbriši za sve
+Invite	Pozovi
+Start	Osnuj
+Join	Pridruži se
+Rename Family	Preimenuj porodicu
+Want to Join	Žele da se pridruže
+Your new device?	Tvoj novi uređaj?
+Invited by {}	Pozivnica od: {}
+Head Admin	Glavni administrator
+Exchanging pictures	Razmjena slika
+Has everything	Ima sve
+1 picture to go	Još 1 slika
+{} pictures to go	Preostale slike: {}
+you	ti
+Online	Na mreži
+Further Family or Group	Još jedna porodica ili grupa
+With its own people and albums	Sa svojim ljudima i albumima
+Delete “{}” from This Device	Izbriši „{}” s ovog uređaja
+Delete “{}”	Izbriši „{}”
+Leave “{}”	Napusti „{}”
+Add “{}”?	Dodati „{}”?
+It will belong to you and see everything. Confirm only if you are adding a device yourself right now.	Pripadat će tebi i vidjeti sve. Potvrdi samo ako upravo ti dodaješ uređaj.
+Let {} In?	Pustiti unutra: {}?
+Invited by {1}. {0} will then see all photos of “{2}”.	Pozivnica od: {1}. {0} će tada vidjeti sve fotografije „{2}”.
+Later	Kasnije
+Decline	Odbij
+Add	Dodaj
+Let In	Pusti unutra
+Cancel	Otkaži
+Delete “{}” from This Device?	Izbrisati „{}” s ovog uređaja?
+You are no longer in this family. What is here will be gone for good. The others keep everything.	Više nisi u ovoj porodici. Šta je ovdje, zauvijek će nestati. Ostali zadržavaju sve.
+Delete	Izbriši
+Delete “{}”?	Izbrisati „{}”?
+You are alone in this family. All albums and pictures in it will be gone for good.	U ovoj porodici nema nikoga osim tebe. Svi albumi i slike zauvijek će nestati.
+The family disappears from here at once. Your pictures stay with the others.	Porodica odmah nestaje odavde. Tvoje slike ostaju kod ostalih.
+ 1 picture is only on this device so far. It still goes to the others in the background.	1 slika je zasad samo na ovom uređaju. Još će u pozadini stići do ostalih.
+ {} pictures are only on this device so far. They still go to the others in the background.	Slike samo na ovom uređaju: {}. Još će u pozadini stići do ostalih.
+Leave “{}”?	Napustiti „{}”?
+Leave	Napusti
+New Head Admin	Novi glavni administrator
+Delete “{}” for Everybody?	Izbrisati „{}” za sve?
+The family disappears from here at once. On the devices of the others, all albums and pictures are deleted in 30 days. You can take it back until then.	Porodica odmah nestaje odavde. Na uređajima ostalih svi albumi i slike brišu se za 30 dana. Do tada to možeš povući.
+Your Name	Tvoje ime
+Name and Picture	Ime i slika
+Done	Gotovo
+Name of the Family or Group	Naziv porodice ili grupe
+No Longer Admin	Ukloni ulogu administratora
+Hand the Head Role to {}?	Predati glavnu ulogu: {}?
+Only {} can give it back to you. You stay an admin.	Samo {} može ti je vratiti. Ostaješ administrator.
+Hand Over	Predaj
+Hand Over Head Role…	Predaj glavnu ulogu…
+Make Admin	Postavi za administratora
+Remove {}?	Ukloniti: {}?
+{} keeps what has arrived already but gets nothing new.	{} zadržava ono što je već stiglo, ali ne dobija ništa novo.
+Remove	Ukloni
+Remove…	Ukloni…
+Manage {}	Upravljaj: {}
+Copy as Text	Kopiraj kao tekst
+Scan it with Leporello on the other device. The invitation is for one person, and you confirm them afterwards.	Skeniraj ga aplikacijom Leporello na drugom uređaju. Pozivnica je za jednu osobu, koju zatim potvrđuješ.
+Invitation	Pozivnica
+Invitation copied	Pozivnica kopirana
+Receive new pictures of the family	Primaj nove slike porodice
+Start a Family	Osnuj porodicu
+Invitation No Longer Valid	Pozivnica više ne važi
+It was already used or is too old. Ask in “{}” for a new one.	Već je iskorištena ili je prestara. Zatraži novu u „{}”.
+Almost There	Još malo
+Confirm this device on your other one.	Potvrdi ovaj uređaj na svom drugom.
+An admin of “{}” still has to confirm you.	Administrator grupe „{}” još te mora potvrditi.
+Choose a Picture of Yourself	Odaberi svoju sliku
+Remove Picture	Ukloni sliku
+This picture cannot be read.	Ovu sliku nije moguće pročitati.
+Scan the code of the invitation, open a picture of it or paste it as text.	Skeniraj kod pozivnice, otvori njegovu sliku ili ga zalijepi kao tekst.
+Open Picture	Otvori sliku
+Scan with the Camera	Skeniraj kamerom
+{} invites you to “{}”.	{} te poziva u „{}”.
+There is no code in this picture.	Na ovoj slici nema koda.
+An admin still has to confirm you.	Administrator te još mora potvrditi.
+{} changed your text	{} – izmjena tvog teksta
+Edit Text	Uredi tekst
+Text	Tekst
+Changes by {}	Izmjene od: {}
+Restore My Text	Vrati moj tekst
+Fine	U redu
+“{0}” will be deleted for everybody in {1} days. Save what you want to keep.	„{0}” će se za {1} dana izbrisati za sve. Sačuvaj ono što želiš zadržati.
+invitation no longer valid	pozivnica više ne važi
+waits for confirmation	čeka potvrdu
+being deleted	briše se
+being left	napuštanje u toku
+news	novosti
+Gone for everybody in {} days.	Svima nestaje za {} dana.
+It goes on in the background until the others know and have all pictures. Then everything here deletes itself.	Nastavlja se u pozadini dok ostali ne saznaju i ne dobiju sve slike. Tada se sve ovdje samo izbriše.
+It goes on in the background until the others have all pictures. Nobody else has {} of them yet, they would be lost now.	Nastavlja se u pozadini dok ostali ne dobiju sve slike. Slike koje još niko drugi nema: {}. Sada bi se izgubile.
+Close	Zatvori
+Delete from Here Now	Izbriši odavde sada
+Keep the Family	Zadrži porodicu
+Withdraw the Request?	Povući zahtjev?
+You will then not join “{}”.	Tada se nećeš pridružiti „{}”.
+Withdraw	Povuci
+{} wants to join	{} želi da se pridruži
+{} of {} added	Dodano {} od {}
+1 new picture	1 nova slika
+{} new pictures	Nove slike: {}
+Start at _Login	Pokreni pri _prijavi
+_Keyboard Shortcuts	_Prečice na tastaturi
+_About Leporello	_O aplikaciji Leporello
+_Quit	_Izađi
+Leporello Cannot Start	Leporello se ne može pokrenuti
+Photos	Fotografije
+Albums	Albumi
+Family	Porodica
+Album, month or person	Album, mjesec ili osoba
+_New Album…	_Novi album…
+Add Pictures	Dodaj slike
+More	Više
+Main Menu	Glavni meni
+Search	Pretraži
+Families	Porodice
+Limited data: originals wait for another network	Ograničeni podaci: originali čekaju drugu mrežu
+Load Anyway	Ipak učitaj
+From now on, Leporello also receives pictures after you log in	Leporello sada prima slike i nakon tvoje prijave
+Fullscreen	Cijeli ekran
+Keyboard Shortcuts	Prečice na tastaturi
+Quit	Izađi

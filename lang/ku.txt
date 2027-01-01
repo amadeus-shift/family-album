@@ -1,0 +1,496 @@
+photos	Wêne
+albums	Albûm
+family	Malbat
+trip	Rêwîtî
+trip_end	Dawiya %1$s
+open	Veke
+close	Bigire
+photo_on	Wêne, %1$s
+video_on	Vîdyo, %1$s
+range	%1$s – %2$s
+back	Paş
+info	Agahî
+loading	Dosyaya resen tê barkirin
+taken	Dema kişandinê
+added_by	Yê/a lê zêde kiriye
+album	Albûm
+no_album	Tune
+size	Mezinahî
+invite	Vexwîne
+invitation	Vexwendin
+scan	Bi telefona din bişopîne.
+then_you	Paşê tu piştrast dikî.
+then_admin	Paşê rêveberek piştrast dike.
+qr	Koda QR a vexwendinê
+wants_in	%1$s dixwaze tevlî bibe
+invited_by	Vexwendin ji: %1$s
+sees_all	Wê gavê %1$s dê hemû wêneyên malbatê bibîne.
+admin_decides	Divê hîn rêveberek %1$s piştrast bike.
+let_in	Piştrast bike: %1$s
+confirm	Piştrast bike
+decline	Red bike
+you	%1$s (tu)
+admin	Rêveber
+founded	Malbat ava kiriye
+complete	Her tişt heye
+just_joined	Nû di malbatê de
+make_admin	Bike rêveber
+make_admin_what	Dikare ji bo her kesî piştrast bike û jê bibe
+no_admin	Ji rêveberiyê derxe
+no_admin_what	Di malbatê de dimîne
+remove	Ji malbatê derxe
+remove_what	Êdî tiştên nû nagire
+remove_ask	%1$s were derxistin?
+remove_why	%1$s wêneyên ku girtine digire, lê tiştên nû nagire.
+remove_yes	Derxe
+cancel	Betal bike
+no_lock	Qefla ekrana telefona te tune
+no_lock_why	Bêyî wê her kesê ku telefona te bigire dikare mirovan bîne nav malbatê.
+set_lock	Qeflekê saz bike
+app_line	Wêneyên te, tenê li ser cîhazên te.
+found	Malbatek ava bike
+join	Tevlî bibe
+preparing	Tê amadekirin · %1$d / %2$d MB
+no_internet	Înternet tune
+no_internet_why	Ji bo amadekirinê carekê înternet pêwîst e. Paşê bixwe berdewam dike.
+volla_ask	Bi Volla Cloud re were girêdan?
+volla_why	Jixwe li vê telefonê dixebite. Ev cih û pîlê diparêze.
+volla_yes	Girê bide
+volla_no	Bêyî Volla Cloud
+your_name	Navê te
+your_family	Navê malbatê an komê
+name_face	Nav û wêne
+choose_face	Wêneyekî xwe hilbijêre
+remove_face	Wêneyê rake
+face_unreadable	Ev wêne nayê xwendin.
+name_hint	Yên din te wisa dibînin, mînak Dayê an Lîna.
+scan_hint	Koda kesê din di nav çarçoveyê de bigire.
+scan_wrong	Ev ne vexwendineke Leporello ye.
+camera_why	Ji bo şopandina kodê, sepanê kamera pêwîst e.
+camera_allow	Destûra kamerayê bide
+invitation_from	Vexwendin ji %1$s
+pictures_label	Wêne
+needs	Albûm dixwaze
+free	Cihê vala li vê telefonê
+soon	Hindik maye
+coming	Wêne hêdî hêdî tên, bi Wi-Fi herî zû.
+too_little	%1$s kêm e. Heta cih çêbibe, dosyayên resen ên nû li bendê dimînin.
+be_there	Ez jî li vir im
+almost	Hindik maye
+almost_why	Divê hîn rêveberekî “%1$s” te piştrast bike. Tu dikarî sepanê bigirî.
+spent	Vexwendin êdî ne derbasdar e
+spent_why	Jixwe hatiye bikaranîn an pir kevn e. Ji “%1$s” yeke nû bixwaze.
+scan_new	Yeke nû bişopîne
+dismiss	Bigire
+select	Hilbijêre
+into_album	Bike albûmê
+share	Parve bike
+delete	Jê bibe
+delete_why	Ji bo her kesî di malbatê de winda dibin. Ev nayê vegerandin.
+new_album	Albûma nû
+new_album_what	Rêwîtî an bûyer
+album_name	Navê albûmê
+create_album	Albûm çêke
+fits_date	Li dîrokê tê
+last_used	Herî dawî hat bikaranîn
+only_timeline	Tenê xêza demê
+only_timeline_what	Di tu albûmê de nîne
+no_albums	Hîn albûm tune
+no_albums_why	Wêneyan lê zêde bike û “Albûma nû” hilbijêre.
+fetch_ask	“%1$s” were vegerandin?
+fetch_why	Ji bo vê %1$s li vê telefonê pêwîst e.
+fetch	Bîne
+not_here	Ne li vê telefonê ye · %1$s
+empty	Hîn vala ye
+write_text	Nivîsek binivîse
+edit_text	Nivîsê biguherîne
+text_changed	%1$s nivîsa te guherand
+look	Binêre
+look_changes	Li guhertinan binêre
+done	Temam
+more	Zêdetir
+rename	Nav biguherîne
+delete_album_ask	“%1$s” ji bo her kesî were jêbirin?
+export	Derxistin
+export_what	Ji bo çapkirinê an parastinê
+drop	Ji vê telefonê rake
+drop_what	%1$s cih vala dike
+drop_ask	Ji vê telefonê were rakirin?
+drop_why	Ev %1$s cih vala dike. Malbat “%2$s” diparêze, û tu dikarî wê vegerînî.
+only_admin	Tenê wek rêveber
+search	Bigere
+search_hint	Albûm, meh an kes
+remove_filter	Parzûnê rake
+videos	Vîdyo
+people	Kes
+years	Sal
+kind	Cure
+nothing_found	Tiştek nehat dîtin
+p_new_comments.one	Şîroveyeke nû
+p_new_comments.other	%d şîroveyên nû
+new_pictures	Li vir nû
+settings	Mîheng
+your_devices	Cîhazên te
+background	Di paşxaneyê de bistîne
+background_what	Piştî vekirina telefonê jî
+mobile_data	Daneya mobîl bi kar bîne
+mobile_data_what	Wekî din di paşxaneyê de tenê bi Wi-Fi
+storage	Bîrgeh
+used_free	%1$s hat bikaranîn · %2$s vala
+bin	Çopdank
+notices	Agahdarî
+in_android	Di Android de saz bike
+about	Derbarê Leporello de
+version	Guherto %1$s · Lîsans
+leave_yes	Derkeve
+storage_used	albûm li vê telefonê digire
+storage_free	%1$s vala
+by_album	Li gorî albûmê
+loose	Bêyî albûm %1$d
+storage_hint	Bitikîne da ku albûmekê ji vê telefonê rakî. Malbat wê diparêze.
+this_device	Ev cîhaz
+other_device	Cîhazeke din
+since	Ji %1$s ve
+add_device	Cîhaz lê zêde bike
+device_hint	Ji bo cîhaza te ya din. Kod 10 deqeyan derbasdar e.
+sign_out_ask	Ev cîhaz were derxistin?
+sign_out_why	Êdî tiştên nû nagire. Tenê piştî ku her tişt hat vir derxe.
+sign_out	Derxe
+bin_empty	Çopdank vala ye.
+bin_hint	Bitikîne da ku albûmekê vegerînî.
+bin_hint_member	Rêveberek dikare albûmekê vegerîne.
+restore_ask	“%1$s” were vegerandin?
+restore_why	Her kes dê wê dîsa bibîne.
+restore	Vegerîne
+about_text	Wêne bi şîfrekirî, tenê li ser cîhazên malbata te têne parastin. Ne hesab, ne ewr, ne reklam.
+built_with	Bi van hatiye çêkirin
+changes	Guhertin
+by	ji aliyê %1$s
+fine	Baş e
+my_text_back	Nivîsa min vegerîne
+book	Pirtûka wêneyan (PDF)
+book_what	Rûpelên amade ji bo çapê
+originals	Dosyayên resen
+originals_what	Hemû wêne û vîdyo di peldankekê de
+not_encrypted	Dosyayên derxistî êdî ne şîfrekirî ne.
+exporting	Tê derxistin. Sepanê vekirî bihêle.
+exported	Hat derxistin
+export_failed	Bi ser neket. Cih têr dike?
+save_pdf	PDF tomar bike
+comments_in_book	Şîrove: %1$d / %2$d
+which_comments	Kîjan şîrove bikevin pirtûkê?
+comments	Şîrove
+no_comments	Hîn tune. Ya yekem binivîse.
+write_comment	Şîroveyek binivîse
+send	Bişîne
+delete_comment	Şîrove were jêbirin?
+today	îro
+yesterday	duh
+play	Lêxe
+pause	Rawestîne
+other_album	Albûmeke din
+as_cover	Bike berg
+cannot_show	Ev telefon nikare dosyaya resen nîşan bide. Tu dikarî wê parve bikî an derxî.
+empty_title	Hîn vala ye
+empty_why	Wêneyên pêşîn lê zêde bike an malbatê bîne.
+add_pictures	Wêne lê zêde bike
+removed_title	Tu êdî ne di “%1$s” de yî
+removed_why	Tiştên li vir dimînin. Tiştên nû nayên.
+added	Hat zêdekirin
+almost_full	Bîrgeh hema hema tije ye
+almost_full_why	Wêneyên nû li bendê ne. Ji bo cih vekirinê albûman ji telefonê rake.
+no_net	Tor tune
+no_net_why	Wêneyên nû dê bên şandin gava ku tu dîsa girêdayî bî.
+joined	Nû di malbatê de: %1$s
+new_device	Cîhazeke nû ya %1$s heye
+new_device_why	Ger şaş xuya dike, bipirse.
+was_removed	%1$s %2$s derxist
+and	%1$s û %2$s
+make_trip	Em vê bikin rêwîtî?
+head	Serrêveber
+takeover	Wergirtina rolê hat xwestin
+take_over	Bibe serrêveber
+take_back	Daxwazê vekişîne
+may_take_over	Wek rêveber tu dikarî rola serrêveber bixwazî.
+head_away	%1$s %2$d roj in li vir nîne
+hand_over	Rola serrêveber radest bike
+hand_over_what	Tu rêveber dimînî
+stay_head	Rawestîne, ez dimînim
+back_again	Tu vegeriyayî
+let_take_over	Bihêle %1$s wergire
+notice_confirm	Vexwendin ji %1$s. Ji bo piştrastkirinê bitikîne.
+notice_takeover	%1$s ev xwest. Ji bo dîtinê bitikîne.
+p_pictures.one	%1$d wêne
+p_pictures.other	%1$d wêne
+p_on_the_way.one	%1$d wêne di rê de ye
+p_on_the_way.other	%1$d wêne di rê de ne
+p_away.one	%1$d roj in nehatiye dîtin
+p_away.other	%1$d roj in nehatiye dîtin
+p_move.one	%1$d wêneyî biguhezîne
+p_move.other	%1$d wêneyan biguhezîne
+p_add.one	%1$d wêneyî lê zêde bike
+p_add.other	%1$d wêneyan lê zêde bike
+p_delete_ask.one	%1$d wêne ji bo her kesî were jêbirin?
+p_delete_ask.other	%1$d wêne ji bo her kesî werin jêbirin?
+p_delete_album_why.one	%1$d wêne ji bo her kesî winda dibe. Rêveber dikarin di nav 30 rojan de albûmê vegerînin.
+p_delete_album_why.other	%1$d wêne ji bo her kesî winda dibin. Rêveber dikarin di nav 30 rojan de albûmê vegerînin.
+p_devices.one	%1$d cîhaz
+p_devices.other	%1$d cîhaz
+p_gone_in.one	Piştî %1$d rojê bi temamî winda dibe
+p_gone_in.other	Piştî %1$d rojan bi temamî winda dibe
+p_pages.one	%1$d rûpel · A4 · roj bi roj
+p_pages.other	%1$d rûpel · A4 · roj bi roj
+p_adding.one	Tê zêdekirin
+p_adding.other	%1$d / %2$d hatin zêdekirin
+p_not_added.one	%1$d dosya bi ser neket
+p_not_added.other	%1$d dosya bi ser neketin
+p_pictures_from.one	%1$d wêne ji %2$s
+p_pictures_from.other	%1$d wêne ji %2$s
+p_takeover_why.one	Heke %3$s nesekinîne, %1$s piştî %2$d rojê dibe serrêveber.
+p_takeover_why.other	Heke %3$s nesekinîne, %1$s piştî %2$d rojan dibe serrêveber.
+p_back_again_why.one	%1$s xwest bibe serrêveber. Heke tu nebêjî na, ev piştî %2$d rojê çêdibe.
+p_back_again_why.other	%1$s xwest bibe serrêveber. Heke tu nebêjî na, ev piştî %2$d rojan çêdibe.
+p_albums.one	%1$d albûm
+p_albums.other	%1$d albûm
+further	Malbat an komeke din
+found_further	Malbat an komekê ava bike
+found_new	Ava bike
+found_new_what	Bi kes û albûmên xwe
+join_what	Vexwendinekê bişopîne
+families	Malbat û komên te
+waits	Li benda piştrastkirinê
+not_in	Tu êdî ne tê de yî
+shown_now	Niha tê nîşandan
+withdraw_ask	Daxwaz were vekişandin?
+withdraw_why	Wê gavê tu tevlî “%1$s” nabî.
+withdraw	Vekişîne
+let_in_now	Tu niha di “%1$s” de yî
+look_there	Ji bo dîtinê bitikîne
+seen_by	Her kesê di “%1$s” de dikare vê bibîne.
+p_people.one	%d kes
+p_people.other	%d kes
+auto_update	Bixweber nûve bike
+auto_update_what	Guhertoyên nû bi Wi-Fi tên
+new_version	Guhertoya nû %1$s
+update_now	Ji bo nûvekirinê bitikîne
+update_allow	Android carekê destûrê dixwaze
+updating	Tê nûvekirin
+update_failed	Nûvekirin bi ser neket
+try_again	Ji bo ceribandina dîsa bitikîne
+syncs_with	Bi %1$s re tê hevdemkirin
+sync	Hevdem bike
+pictures_of	%1$d / %2$d wêne
+arrived_at	Gihîştin: %1$d / %2$d
+has_it	Gihîştiyê
+not_yet	Di rê de ye
+reply	Bersiv bide
+edit_comment	Biguherîne
+edited	hat guherandin
+reply_to	Bersiva %1$s bide
+react	Bi %1$s bertek nîşan bide
+to_gallery	Li galeriyê tomar bike
+in_gallery	Li galeriyê hat tomarkirin
+saving	Li galeriyê: %1$d / %2$d
+p_not_in_gallery.one	%d wêne hîn bi temamî nehatiye
+p_not_in_gallery.other	%d wêne hîn bi temamî nehatine
+arriving	Wêne tên
+leave	Ji “%1$s” derkeve
+leave_ask	Ji “%1$s” derkevî?
+leave_why	Malbat tavilê ji vir winda dibe. Wêneyên te li cem yên din dimînin.
+delete_all	Ji bo her kesî jê bibe
+delete_all_what	Her kes 30 roj digire ku wêneyan tomar bike
+delete_all_ask	“%1$s” ji bo her kesî were jêbirin?
+delete_all_why	Malbat tavilê ji vir winda dibe. Li ser telefonên yên din hemû albûm û wêne piştî 30 rojan têne jêbirin. Heta wê demê tu dikarî vegerînî.
+delete_only	“%1$s” jê bibe
+delete_only_ask	“%1$s” were jêbirin?
+leave_alone	Tu di vê malbatê de bi tenê yî. Hemû albûm û wêneyên tê de dê bi temamî winda bibin.
+delete_here	Ji vê telefonê jê bibe
+delete_here_ask	“%1$s” ji vê telefonê were jêbirin?
+delete_here_why	Tu êdî ne di vê malbatê de yî. Tiştên li vir dê bi temamî winda bibin. Yên din her tiştî diparêzin.
+delete_yes	Jê bibe
+heir	Kî dibe serrêveber?
+heir_why	Heta niha tu yî. Divê yek “%1$s” bidomîne.
+leave_heir	%1$s dibe serrêveber.
+leaving	Tê derketin
+leaving_why	Di paşxaneyê de berdewam dike heta yên din pê bihesin û hemû wêneyan bigirin. Paşê her tiştê li vir bixwe tê jêbirin.
+ending	Tê jêbirin
+delete_now	Niha ji vir jê bibe
+stay	Malbatê bihêle
+rename_family	Navê malbatê biguherîne
+has_left	%1$s ji malbatê derket
+ends_title	“%1$s” tê jêbirin
+ends_soon	Tiştên ku tu dixwazî bihêlî tomar bike.
+p_leave_only.one	%d wêne heta niha tenê li vê telefonê ye. Di paşxaneyê de dîsa diçe ba yên din.
+p_leave_only.other	%d wêne heta niha tenê li vê telefonê ne. Di paşxaneyê de dîsa diçin ba yên din.
+p_ends_in.one	Piştî %d rojê ji bo her kesî winda dibe.
+p_ends_in.other	Piştî %d rojan ji bo her kesî winda dibe.
+p_now_loses.one	%d wêne dê winda bibûya, ji ber ku hîn li cem kesekî din nîne.
+p_now_loses.other	%d wêne dê winda bibûna, ji ber ku hîn li cem kesekî din nînin.
+support	Piştgiriya Leporello bike
+support_what	Bexşîneke biçûk
+support_why	Leporello belaş e, bê reklam e û daneyan nafiroşe. Bexşîneke biçûk alîkariya berdewamiya wê dike.
+copy	Kopî bike
+copied	Hat kopîkirin
+as_text	Wek nivîs parve bike
+brightness	Ronahî
+own_in	“%1$s” were zêdekirin?
+own_in_why	Dê ya te be û her tiştî bibîne. Tenê heke tu niha bixwe cîhazekê lê zêde dikî piştrast bike.
+almost_own	Vê cîhazê li ser ya xwe ya din piştrast bike. Tu dikarî sepanê bigirî.
+g_f54abc	Koda vexwendinê
+g_491957	Kamera niha naxebite. Li şûna wê wêneyekî kodê veke.
+g_6b38ed	Koda li ser telefonê li ber kamerayê bigire. Heke tu tenê lekeyeke ronî bibînî, bi şemitokê li jêrê ronahiyê kêm bike.
+g_308e60	Kodê bişopîne
+g_4dacae	Leporello jixwe bê pencere dixebite.
+g_fdf8a1	Dosyaya resen hîn bi temamî nehatiye.
+g_a3eae5	Ev format li vir nayê xwendin.
+g_71e27a	%-d %B %Y
+g_df99e8	Hîn vala ye
+g_fcb48f	Wêne an vîdyoyan bikişîne vir an bi nîşana zêdekirinê veke.
+g_4cadb0	Encam nehat dîtin
+g_c4b86f	Li albûm, meh an kesekî bigere.
+g_3a54aa	%A, %-d %B %Y
+g_d534be	Vîdyo
+g_d84eeb	Wêne
+g_c550bf	Nivîsa albûmê
+g_13e71f	Nivîs binivîse
+g_ce27a4	Hîn şîrove tune
+g_b9509b	Şîroveyek binivîse
+g_f6f468	Bişîne
+g_ee0eaa	Li vir nayê nîşandan
+g_4b5cfc	Dosyaya resen li vir e û dikare were tomarkirin.
+g_ad260c	Wêneyê berê
+g_d885cc	Wêneyê din
+g_61a1e4	Dosyaya resen tomar bike
+g_355f79	Şîrove
+g_7fd909	Dosyaya resen hat tomarkirin
+g_efb503	Hîn albûm tune
+g_2cea27	wêne
+g_752f50	wêne
+g_9cb87b	Wêneyan li vê albûmê zêde bike
+g_243092	Albûma nû
+g_475949	Çêke
+g_dcd1d5	Nav
+g_94c70a	Wêneyên te, tenê li ser cîhazên te.
+g_1c2686	Ji bo her kesî jê bibe
+g_1fd9ae	Vexwîne
+g_e4bb9f	Ava bike
+g_fd30fe	Tevlî bibe
+g_f1c553	Navê malbatê biguherîne
+g_b14bf1	Dixwazin tevlî bibin
+g_e6b752	Cîhaza te ya nû ye?
+g_340ad7	Vexwendin ji {}
+g_55cc67	Serrêveber
+g_0ad460	Wêne têne guhertin
+g_baf223	Her tişt heye
+g_d0bde7	1 wêne maye
+g_1456c4	{} wêne mane
+g_bb0347	tu
+g_0d21bd	Serhêl
+g_47cefe	Malbat an komeke din
+g_ce0640	Bi kes û albûmên xwe
+g_ce1211	“{}” ji vê cîhazê jê bibe
+g_6ce372	“{}” jê bibe
+g_15bcab	Ji “{}” derkeve
+g_347443	“{}” were zêdekirin?
+g_bdd482	Dê ya te be û her tiştî bibîne. Tenê heke tu niha bixwe cîhazekê lê zêde dikî piştrast bike.
+g_0d8010	{} were qebûlkirin?
+g_90ec61	Vexwendin ji {1}. Wê gavê {0} dê hemû wêneyên “{2}” bibîne.
+g_73b6e4	Paşê
+g_a2d285	Red bike
+g_9fd728	Lê zêde bike
+g_967e07	Qebûl bike
+g_19766e	Betal bike
+g_a3ec52	“{}” ji vê cîhazê were jêbirin?
+g_0f78dc	Tu êdî ne di vê malbatê de yî. Tiştên li vir dê bi temamî winda bibin. Yên din her tiştî diparêzin.
+g_e2d0a5	Jê bibe
+g_ebad8b	“{}” were jêbirin?
+g_4290bd	Tu di vê malbatê de bi tenê yî. Hemû albûm û wêneyên tê de dê bi temamî winda bibin.
+g_fb1b7f	Malbat tavilê ji vir winda dibe. Wêneyên te li cem yên din dimînin.
+g_9d1b6c	 1 wêne heta niha tenê li vê cîhazê ye. Di paşxaneyê de dîsa diçe ba yên din.
+g_3c1c72	 {} wêne heta niha tenê li vê cîhazê ne. Di paşxaneyê de dîsa diçin ba yên din.
+g_3cfda5	Ji “{}” derkevî?
+g_fc6e4a	Derkeve
+g_18623d	Serrêveberê nû
+g_708fae	“{}” ji bo her kesî were jêbirin?
+g_0232a7	Malbat tavilê ji vir winda dibe. Li ser cîhazên yên din hemû albûm û wêne piştî 30 rojan têne jêbirin. Heta wê demê tu dikarî vegerînî.
+g_9cd26b	Navê te
+g_52d0db	Nav û wêne
+g_11a676	Temam
+g_19f6e7	Navê malbatê an komê
+g_cc036a	Ji rêveberiyê derxe
+g_0da0b3	Rola serrêveber ji {} re were radestkirin?
+g_62139f	Tenê {} dikare wê li te vegerîne. Tu rêveber dimînî.
+g_e54e55	Radest bike
+g_9f0276	Rola serrêveber radest bike…
+g_f60d9e	Bike rêveber
+g_9861b6	{} were derxistin?
+g_c538ca	{} tiştên ku hatine digire, lê tiştên nû nagire.
+g_c3812f	Derxe
+g_708d25	Derxe…
+g_5af3f8	{} bi rê ve bibe
+g_d31e23	Wek nivîs kopî bike
+g_dd69a6	Li cîhaza din bi Leporello bişopîne. Vexwendin ji bo kesekî ye, paşê tu wî/wê piştrast dikî.
+g_af4ea0	Vexwendin
+g_a4c64c	Vexwendin hat kopîkirin
+g_870a17	Wêneyên nû yên malbatê bistîne
+g_fc70e2	Malbatek ava bike
+g_248911	Vexwendin êdî ne derbasdar e
+g_d5ba5f	Jixwe hatiye bikaranîn an pir kevn e. Ji “{}” yeke nû bixwaze.
+g_50f2ec	Hindik maye
+g_9c3452	Vê cîhazê li ser ya xwe ya din piştrast bike.
+g_4f90bd	Divê hîn rêveberekî “{}” te piştrast bike.
+g_6d0d18	Wêneyekî xwe hilbijêre
+g_41ce87	Wêneyê rake
+g_7cbf9c	Ev wêne nayê xwendin.
+g_46b4bf	Koda vexwendinê bişopîne, wêneyekî wê veke an wek nivîs pêve bike.
+g_69cd7e	Wêne veke
+g_10969f	Bi kamerayê bişopîne
+g_8b561c	{} te vedixwîne “{}”.
+g_bd1b93	Di vî wêneyî de kod tune.
+g_1227db	Divê hîn rêveberek te piştrast bike.
+g_a9b719	{} nivîsa te guherand
+g_eb25bd	Nivîsê biguherîne
+g_71988c	Nivîs
+g_40c842	Guhertinên ji aliyê {}
+g_4d2c53	Nivîsa min vegerîne
+g_fa6730	Baş e
+g_a45446	“{0}” piştî {1} rojan ji bo her kesî tê jêbirin. Tiştên ku tu dixwazî bihêlî tomar bike.
+g_39aa38	vexwendin êdî ne derbasdar e
+g_ce5603	li benda piştrastkirinê
+g_5f784e	tê jêbirin
+g_7a2ddf	tê derketin
+g_19fba0	nûçe
+g_7fb8c3	Piştî {} rojan ji bo her kesî winda dibe.
+g_31b0ad	Di paşxaneyê de berdewam dike heta yên din pê bihesin û hemû wêneyan bigirin. Paşê her tiştê li vir bixwe tê jêbirin.
+g_964725	Di paşxaneyê de berdewam dike heta yên din hemû wêneyan bigirin. {} ji wan hîn li cem kesekî din nînin, niha dê winda bibûna.
+g_7d9eb7	Bigire
+g_51cc46	Niha ji vir jê bibe
+g_4acc2d	Malbatê bihêle
+g_974283	Daxwaz were vekişandin?
+g_afc7f9	Wê gavê tu tevlî “{}” nabî.
+g_164546	Vekişîne
+g_05248f	{} dixwaze tevlî bibe
+g_4909e4	{} / {} hatin zêdekirin
+g_37096c	1 wêneyê nû
+g_c350df	{} wêneyên nû
+g_54cadb	Di _têketinê de dest pê bike
+g_aee09a	_Kurteriyên klavyeyê
+g_7827e2	_Derbarê Leporello de
+g_8e6e1e	D_erkeve
+g_5153a5	Leporello nikare dest pê bike
+g_5e3147	Wêne
+g_57bca6	Albûm
+g_bd2d67	Malbat
+g_65f172	Albûm, meh an kes
+g_e5f307	_Albûma nû…
+g_424810	Wêne lê zêde bike
+g_d47d7c	Zêdetir
+g_35f989	Menuya sereke
+g_49c266	Bigere
+g_e23e04	Malbat
+g_410763	Daneya sînorkirî: dosyayên resen li benda toreke din in
+g_2fa9c5	Dîsa jî bar bike
+g_6ee8f7	Ji niha û pê ve Leporello piştî têketina te jî wêneyan digire
+g_c461db	Ekrana tijî
+g_59cdaa	Kurteriyên klavyeyê
+g_b3eb37	Derkeve

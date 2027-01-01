@@ -20,6 +20,7 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.ZoneOffset
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -94,6 +95,18 @@ class HolochainNode(private val context: Context, private val servers: Servers) 
     override fun online() = act { it.online() }
 
     override fun hold(hold: Boolean) = act { it.hold(hold) }
+
+    /** Something may just not be possible, as long as a key is on its way for example. That must never end the app. */
+    private suspend fun <T> ask(otherwise: T, what: suspend () -> T): T = withContext(Dispatchers.IO) {
+        try {
+            what()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.w(TAG, "did not work", e)
+            otherwise
+        }
+    }
 
     private fun act(what: (Core) -> Unit) {
         scope.launch {
@@ -187,7 +200,7 @@ class HolochainNode(private val context: Context, private val servers: Servers) 
 
     override fun renameFamily(name: String) = act { it.renameFamily(name) }
 
-    override suspend fun invite(own: Boolean): String = withContext(Dispatchers.IO) { core.await().invite(own) }
+    override suspend fun invite(own: Boolean): String? = ask(null) { core.await().invite(own) }
 
     override fun confirm(request: Request) = act { it.confirm(request.id) }
 
@@ -207,7 +220,7 @@ class HolochainNode(private val context: Context, private val servers: Servers) 
 
     override fun setFace(picture: ByteArray?) = act { it.setFace(picture ?: ByteArray(0)) }
 
-    override suspend fun face(person: Long): Bitmap? = withContext(Dispatchers.IO) { core.await().face(person)?.let(::readFace) }
+    override suspend fun face(person: Long): Bitmap? = ask(null) { core.await().face(person)?.let(::readFace) }
 
     override fun remove(device: Device) = act { it.removeDevice(device.id) }
 
@@ -235,7 +248,7 @@ class HolochainNode(private val context: Context, private val servers: Servers) 
         }
     }
 
-    override suspend fun newAlbum(title: String): Long = withContext(Dispatchers.IO) { core.await().newAlbum(title) }
+    override suspend fun newAlbum(title: String): Long? = ask(null) { core.await().newAlbum(title) }
 
     override fun rename(album: Long, title: String) = act { it.renameAlbum(album, title) }
 
@@ -257,7 +270,7 @@ class HolochainNode(private val context: Context, private val servers: Servers) 
 
     override fun delete(photos: List<Long>) = act { core -> photos.forEach(core::delete) }
 
-    override suspend fun comments(photo: Long): List<Comment> = withContext(Dispatchers.IO) {
+    override suspend fun comments(photo: Long): List<Comment> = ask(emptyList()) {
         core.await().comments(photo).map { Comment(it.id, it.byId, it.by, Instant.ofEpochMilli(it.time), it.text, it.mayDelete, it.mayEdit, it.edited, it.answers, it.reactions.map(::reaction)) }
     }
 
@@ -267,11 +280,11 @@ class HolochainNode(private val context: Context, private val servers: Servers) 
 
     override suspend fun editComment(photo: Long, comment: Long, text: String) = withContext(Dispatchers.IO) { core.await().editComment(photo, comment, text) }
 
-    override suspend fun reactions(photo: Long) = withContext(Dispatchers.IO) { core.await().reactions(photo).map(::reaction) }
+    override suspend fun reactions(photo: Long) = ask(emptyList()) { core.await().reactions(photo).map(::reaction) }
 
     override suspend fun react(photo: Long, comment: Long?, emoji: String?) = withContext(Dispatchers.IO) { core.await().react(photo, comment, emoji.orEmpty()) }
 
-    override suspend fun whoHas(photo: Long) = withContext(Dispatchers.IO) { core.await().whoHas(photo).toSet() }
+    override suspend fun whoHas(photo: Long) = ask(emptySet()) { core.await().whoHas(photo).toSet() }
 
     override suspend fun deleteComment(photo: Long, comment: Long) = withContext(Dispatchers.IO) { core.await().deleteComment(photo, comment) }
 
