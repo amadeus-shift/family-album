@@ -472,3 +472,6 @@ g_6ee8f7	从现在起，登录后 Leporello 也会接收照片
 g_c461db	全屏
 g_59cdaa	键盘快捷键
 g_b3eb37	退出
+guard	锁定应用
+guard_what	用指纹或屏幕锁打开
+unlock	解锁

@@ -141,6 +141,9 @@
     <string name="your_devices">Do ghléasanna</string>
     <string name="background">Faigh sa chúlra</string>
     <string name="background_what">Fiú tar éis an fón a chur ar siúl</string>
+    <string name="guard">Cuir glas ar an aip</string>
+    <string name="guard_what">Oscail le méarlorg nó glas scáileáin</string>
+    <string name="unlock">Díghlasáil</string>
     <string name="mobile_data">Úsáid sonraí soghluaiste</string>
     <string name="mobile_data_what">Seachas sin, Wi-Fi amháin sa chúlra</string>
     <string name="storage">Stóras</string>

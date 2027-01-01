@@ -138,6 +138,9 @@
     <string name="your_devices">तुमची डिव्हाइस</string>
     <string name="background">बॅकग्राउंडमध्ये मिळवा</string>
     <string name="background_what">फोन सुरू केल्यानंतरही</string>
+    <string name="guard">ॲप लॉक करा</string>
+    <string name="guard_what">फिंगरप्रिंट किंवा स्क्रीन लॉकने उघडा</string>
+    <string name="unlock">अनलॉक करा</string>
     <string name="mobile_data">मोबाइल डेटा वापरा</string>
     <string name="mobile_data_what">नाहीतर बॅकग्राउंडमध्ये फक्त Wi-Fi</string>
     <string name="storage">स्टोरेज</string>

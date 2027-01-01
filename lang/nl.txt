@@ -494,3 +494,6 @@ g_6ee8f7	Vanaf nu ontvangt Leporello ook foto’s nadat je je hebt aangemeld
 g_c461db	Volledig scherm
 g_59cdaa	Sneltoetsen
 g_b3eb37	Afsluiten
+guard	App vergrendelen
+guard_what	Openen met vingerafdruk of schermvergrendeling
+unlock	Ontgrendelen

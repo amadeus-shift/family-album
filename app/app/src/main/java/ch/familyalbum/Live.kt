@@ -112,6 +112,7 @@ class Live(private val context: Context, private val node: Node, private val vis
             .setContentText(if (total == 0) context.getString(R.string.arriving) else if (total == 1) null else context.getString(R.string.pictures_of, done, total))
             .setShortCriticalText("$done/$total".takeIf { total > 1 && it.length <= 7 })
             .setStyle(style).setContentIntent(open).setCategory(NotificationCompat.CATEGORY_PROGRESS).setColor(accent(1))
+            .setVisibility(if (Prefs(context).guarded) NotificationCompat.VISIBILITY_SECRET else NotificationCompat.VISIBILITY_PRIVATE)
             .setOngoing(true).setOnlyAlertOnce(true).setRequestPromotedOngoing(true).setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE).build()
     }
 

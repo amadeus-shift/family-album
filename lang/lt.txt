@@ -538,3 +538,6 @@ g_6ee8f7	Nuo šiol Leporello gaus nuotraukas ir tau prisijungus
 g_c461db	Visas ekranas
 g_59cdaa	Spartieji klavišai
 g_b3eb37	Baigti
+guard	Užrakinti programą
+guard_what	Atidaryti piršto atspaudu arba ekrano užraktu
+unlock	Atrakinti

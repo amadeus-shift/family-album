@@ -138,6 +138,9 @@
     <string name="your_devices">మీ పరికరాలు</string>
     <string name="background">బ్యాక్‌గ్రౌండ్‌లో అందుకో</string>
     <string name="background_what">ఫోన్ ఆన్ చేసిన తర్వాత కూడా</string>
+    <string name="guard">యాప్‌ను లాక్ చేయి</string>
+    <string name="guard_what">వేలిముద్ర లేదా స్క్రీన్ లాక్‌తో తెరువు</string>
+    <string name="unlock">అన్‌లాక్ చేయి</string>
     <string name="mobile_data">మొబైల్ డేటా వాడు</string>
     <string name="mobile_data_what">లేకుంటే బ్యాక్‌గ్రౌండ్‌లో Wi-Fi మాత్రమే</string>
     <string name="storage">స్టోరేజ్</string>

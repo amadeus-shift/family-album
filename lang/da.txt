@@ -494,3 +494,6 @@ g_6ee8f7	Fra nu af modtager Leporello også billeder, når du er logget ind
 g_c461db	Fuld skærm
 g_59cdaa	Tastaturgenveje
 g_b3eb37	Afslut
+guard	Lås appen
+guard_what	Åbn med fingeraftryk eller skærmlås
+unlock	Lås op

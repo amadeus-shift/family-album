@@ -137,6 +137,9 @@
     <string name="your_devices">你的设备</string>
     <string name="background">后台接收</string>
     <string name="background_what">手机开机后也接收</string>
+    <string name="guard">锁定应用</string>
+    <string name="guard_what">用指纹或屏幕锁打开</string>
+    <string name="unlock">解锁</string>
     <string name="mobile_data">使用移动数据</string>
     <string name="mobile_data_what">否则后台仅使用 Wi-Fi</string>
     <string name="storage">存储空间</string>

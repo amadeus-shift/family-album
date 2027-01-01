@@ -133,6 +133,9 @@ settings	Settings
 your_devices	Your devices
 background	Receive in the background
 background_what	Also after the phone was switched on
+guard	Lock the app
+guard_what	Open with fingerprint or screen lock
+unlock	Unlock
 mobile_data	Use mobile data
 mobile_data_what	Otherwise only Wi-Fi in the background
 storage	Storage

@@ -140,6 +140,9 @@
     <string name="your_devices">Tvoje naprave</string>
     <string name="background">Prejemaj v ozadju</string>
     <string name="background_what">Tudi po vklopu telefona</string>
+    <string name="guard">Zakleni aplikacijo</string>
+    <string name="guard_what">Odpri s prstnim odtisom ali zaklepanjem zaslona</string>
+    <string name="unlock">Odkleni</string>
     <string name="mobile_data">Uporabljaj mobilne podatke</string>
     <string name="mobile_data_what">Sicer v ozadju samo Wi-Fi</string>
     <string name="storage">Shramba</string>

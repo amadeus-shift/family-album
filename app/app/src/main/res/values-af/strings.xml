@@ -138,6 +138,9 @@
     <string name="your_devices">Jou toestelle</string>
     <string name="background">Ontvang in die agtergrond</string>
     <string name="background_what">Ook nadat die foon aangeskakel is</string>
+    <string name="guard">Sluit die app</string>
+    <string name="guard_what">Maak oop met vingerafdruk of skermslot</string>
+    <string name="unlock">Ontsluit</string>
     <string name="mobile_data">Gebruik mobiele data</string>
     <string name="mobile_data_what">Anders net Wi-Fi in die agtergrond</string>
     <string name="storage">Berging</string>

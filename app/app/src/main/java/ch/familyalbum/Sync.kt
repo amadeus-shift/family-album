@@ -103,7 +103,8 @@ class Notices(private val context: Context, node: Node, private val visible: () 
     private fun show(id: Int, notice: Notice) {
         if (Build.VERSION.SDK_INT >= 33 && context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return
         val open = PendingIntent.getActivity(context, id, Intent(context, MainActivity::class.java).putExtra(FAMILY, notice.family).apply { notice.photo?.let { putExtra(PHOTO, it) } }, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
-        manager.notify(id, Notification.Builder(context, if (notice.photo == null) CHANNEL else COMMENTS).setStyle(Notification.BigTextStyle().bigText(notice.text)).setSmallIcon(R.drawable.ic_notice).setContentTitle(notice.title).setContentText(notice.text).setContentIntent(open).setAutoCancel(true).build())
+        manager.notify(id, Notification.Builder(context, if (notice.photo == null) CHANNEL else COMMENTS).setStyle(Notification.BigTextStyle().bigText(notice.text)).setSmallIcon(R.drawable.ic_notice).setContentTitle(notice.title).setContentText(notice.text).setContentIntent(open).setAutoCancel(true)
+            .setVisibility(if (Prefs(context).guarded) Notification.VISIBILITY_SECRET else Notification.VISIBILITY_PRIVATE).build())
     }
 
     companion object {

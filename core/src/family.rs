@@ -5,12 +5,15 @@
 
 use crate::keys::{DevicePublic, InviteSecret, KeyId, KeyRing};
 use crate::original::Error;
+use crate::signed::{good, seat_words};
 use crate::{Agent, AlbumId, Hash, PersonId};
 use serde::{Deserialize, Serialize};
+use serde_bytes::ByteBuf;
 use std::collections::{BTreeMap, BTreeSet};
 
 pub const DAY: i64 = 86_400_000_000;
-/// Two who remove each other within this time did not know of the other's removal.
+/// Two who remove each other within this time did not know of the other's removal. Only for
+/// removals that do not say what was known.
 const AT_ONCE: i64 = 600_000_000;
 const ABSENT: i64 = 21 * DAY;
 const NOTICE: i64 = 7 * DAY;
@@ -27,8 +30,20 @@ pub enum Fact {
     Invite { id: [u8; 16], own: bool },
     Decline { request: Hash },
     /// With the new family key for everyone who stays. One's own person means leaving.
-    Remove { person: PersonId, keys: Rekey },
-    RemoveDevice { device: Agent, keys: Rekey },
+    ///
+    /// `knew` is what the remover knew of them, see [`Cut`].
+    Remove {
+        person: PersonId,
+        keys: Rekey,
+        #[serde(default)]
+        knew: Option<ByteBuf>,
+    },
+    RemoveDevice {
+        device: Agent,
+        keys: Rekey,
+        #[serde(default)]
+        knew: Option<ByteBuf>,
+    },
     /// Hands on keys that a device should have but did not get.
     Rekey(Rekey),
     Admin { person: PersonId, on: bool },
@@ -46,8 +61,13 @@ pub enum Fact {
     Title { album: AlbumId, title: String },
     DeleteAlbum { album: AlbumId },
     RestoreAlbum { album: AlbumId },
-    /// The key this device signs with in an album network.
-    Seat { album: AlbumId, agent: Agent },
+    /// The key this device signs with in an album network, and that key's signature to it.
+    Seat {
+        album: AlbumId,
+        agent: Agent,
+        #[serde(default)]
+        proof: ByteBuf,
+    },
     /// This device has so many pictures of the album completely.
     Has { album: AlbumId, pictures: u32 },
     /// "I would like to take the album off this phone, does somebody keep it?"
@@ -61,6 +81,49 @@ pub enum Fact {
         #[serde(with = "serde_bytes")]
         picture: Vec<u8>,
     },
+    /// "This device had said that, too, before it was removed."
+    Knew { device: Agent, items: ByteBuf },
+}
+
+impl Fact {
+    /// What changes or takes away something of others. After a removal it only counts if it was
+    /// known before; anything else could be dated back.
+    fn weighs(&self) -> bool {
+        !matches!(
+            self,
+            Self::Founded { .. } | Self::Invite { .. } | Self::Opened | Self::Album { .. } | Self::Seat { .. } | Self::Has { .. } | Self::MayDrop { .. } | Self::Keep { .. }
+        )
+    }
+}
+
+/// Enough of a hash to recognise it.
+type Short = [u8; 16];
+
+fn short(hash: &Hash) -> Short {
+    *hash.first_chunk().expect("32 bytes")
+}
+
+/// As many as fit well into one fact.
+const KNOWN: usize = 50_000;
+
+pub fn known<'a>(hashes: impl IntoIterator<Item = &'a Hash>) -> ByteBuf {
+    ByteBuf::from(hashes.into_iter().take(KNOWN).flat_map(short).collect::<Vec<u8>>())
+}
+
+fn knows(known: &[u8], hash: &Hash) -> bool {
+    known.chunks_exact(16).any(|k| k == short(hash))
+}
+
+/// The end of some devices. Somebody who was removed can still write, and date it back. So a
+/// removal says what was known of them, others add what they knew, and no more than that counts.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Cut {
+    pub removal: Hash,
+    pub time: i64,
+    /// The device that wrote it.
+    pub by: Agent,
+    devices: BTreeSet<Agent>,
+    knew: BTreeSet<Short>,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -229,6 +292,16 @@ pub struct Family {
     now: i64,
     /// Confirmations that do not count, see [`Self::doubt`].
     void: BTreeSet<Hash>,
+    /// What counted and [`Fact::weighs`], by device.
+    pub weighty: BTreeMap<Agent, Vec<Hash>>,
+    /// By device: what does not count because nobody has said that they knew it.
+    pub unheard: Vec<(Agent, Hash)>,
+    cuts: Vec<Cut>,
+    /// All removals that counted and say what was known.
+    ends: Vec<Cut>,
+    /// By which removal a device went.
+    gone_by: BTreeMap<Agent, (Hash, Agent)>,
+    vouched: Vec<(Agent, Short)>,
 }
 
 /// A clock may be this much ahead. What is dated later can wait until then.
@@ -238,10 +311,40 @@ impl Family {
     /// `first` is the key the family was founded with, known from the founding device onwards.
     pub fn replay(founder: Agent, first: KeyId, mut items: Vec<Item>, now: i64) -> Self {
         items.sort_by_key(|i| (i.time, i.hash));
+        // Which removals count decides what else counts, possibly other removals. They are settled
+        // one by one, first those that no other open one calls into question.
+        let (mut cuts, mut dropped): (Vec<Cut>, BTreeSet<Hash>) = Default::default();
+        loop {
+            let family = Self::replay_with(founder, first, &items, now, &cuts);
+            let stands = |c: &Cut| family.ends.iter().any(|e| e.removal == c.removal);
+            if let Some(at) = cuts.iter().position(|c| !stands(c)) {
+                dropped.insert(cuts.remove(at).removal);
+                continue;
+            }
+            let open: Vec<&Cut> = family.ends.iter().filter(|e| !dropped.contains(&e.removal) && !cuts.iter().any(|c| c.removal == e.removal)).collect();
+            let doubted = |e: &Cut| open.iter().any(|o| o.devices.contains(&e.by) && !o.knew.contains(&short(&e.removal)));
+            let mutual = |e: &Cut| open.iter().any(|o| o.devices.contains(&e.by) && e.devices.contains(&o.by));
+            if let Some(next) = open.iter().find(|e| !doubted(e)).or_else(|| open.iter().find(|e| mutual(e))).or(open.first()) {
+                cuts.push((*next).clone());
+                continue;
+            }
+            let mut more = false;
+            for (device, item) in &family.vouched {
+                for cut in cuts.iter_mut().filter(|c| c.devices.contains(device)) {
+                    more |= cut.knew.insert(*item);
+                }
+            }
+            if !more {
+                return family;
+            }
+        }
+    }
+
+    fn replay_with(founder: Agent, first: KeyId, items: &[Item], now: i64, cuts: &[Cut]) -> Self {
         let mut void = BTreeSet::new();
         loop {
             let known = void.len();
-            let family = Self::replay_without(founder, first, &items, now, void);
+            let family = Self::replay_without(founder, first, items, now, void, cuts);
             if family.void.len() == known {
                 return family;
             }
@@ -249,8 +352,8 @@ impl Family {
         }
     }
 
-    fn replay_without(founder: Agent, first: KeyId, items: &[Item], now: i64, void: BTreeSet<Hash>) -> Self {
-        let mut family = Self { key: first, keys: [first].into(), now, void, ..Self::default() };
+    fn replay_without(founder: Agent, first: KeyId, items: &[Item], now: i64, void: BTreeSet<Hash>, cuts: &[Cut]) -> Self {
+        let mut family = Self { key: first, keys: [first].into(), now, void, cuts: cuts.to_vec(), ..Self::default() };
         // Requests stand on their own: whoever judges them may have a clock that runs behind.
         for item in items {
             if let Said::Request { invite, request } = &item.said {
@@ -330,6 +433,56 @@ impl Family {
         let person = self.people.get(&device.person)?;
         let gone = [device.removed, person.removed].into_iter().flatten().min();
         gone.is_none_or(|gone| time < gone).then_some(person.id)
+    }
+
+    /// Who has this key in an album network, whether still in the family or not.
+    pub fn owner(&self, seat: &Agent) -> Option<PersonId> {
+        Some(self.devices.get(self.seats.get(seat)?)?.person)
+    }
+
+    /// Whether something that weighs may count: everything by a device that is still here, and of
+    /// others only what was known when they went.
+    fn heard(&self, device: &Agent, hash: &Hash) -> bool {
+        self.cuts.iter().filter(|c| c.devices.contains(device)).all(|c| c.removal == *hash || c.knew.contains(&short(hash)))
+    }
+
+    /// The same for what was said in an album network.
+    pub fn heard_in_album(&self, seat: &Agent, hash: &Hash) -> bool {
+        self.seats.get(seat).is_some_and(|device| self.heard(device, hash))
+    }
+
+    /// When the device was removed, for those who knew more of it than whoever did that.
+    pub fn end_of(&self, device: &Agent) -> Option<i64> {
+        self.cuts.iter().filter(|c| c.devices.contains(device)).map(|c| c.time).min()
+    }
+
+    fn end(&mut self, devices: BTreeSet<Agent>, knew: &Option<ByteBuf>, removal: Hash, by: Agent, time: i64) {
+        for device in &devices {
+            self.gone_by.entry(*device).or_insert((removal, by));
+        }
+        if let Some(knew) = knew {
+            let knew = knew.as_chunks::<16>().0.iter().copied().collect();
+            self.ends.push(Cut { removal, time, by, devices, knew });
+        }
+    }
+
+    fn devices_of(&self, person: &PersonId) -> BTreeSet<Agent> {
+        self.devices.iter().filter(|(_, d)| d.person == *person && d.removed.is_none()).map(|(a, _)| *a).collect()
+    }
+
+    /// Whether the author removed whoever removed them, without knowing: then both are out.
+    fn both(&self, item: &Item) -> bool {
+        let Some((removal, by)) = self.gone_by.get(&item.author) else { return false };
+        let Some(other) = self.devices.get(by).filter(|_| *by != item.author) else { return false };
+        match &item.said {
+            Said::Fact(Fact::Remove { person, knew, .. }) => {
+                let time = self.people.get(&self.devices[&item.author].person).and_then(|p| p.removed).unwrap_or(item.time);
+                let unknown = knew.as_ref().map_or((item.time - time).abs() <= AT_ONCE, |k| !knows(k, removal));
+                *person == other.person && other.person != self.devices[&item.author].person && !self.admin(person) && unknown
+            }
+            Said::Fact(Fact::RemoveDevice { device, knew, .. }) => device == by && other.person == self.devices[&item.author].person && knew.as_ref().is_some_and(|k| !knows(k, removal)),
+            _ => false,
+        }
     }
 
     pub fn devices_now(&self) -> impl Iterator<Item = (&Agent, &Device)> {
@@ -430,25 +583,50 @@ impl Family {
         }
         let device = self.devices.get(&item.author)?;
         let me = device.person;
-        if device.removed.is_some() {
-            return None;
-        }
-        if !self.active(&me) {
-            // Both removed each other without knowing: then both are out.
-            if let Said::Fact(Fact::Remove { person, .. }) = &item.said {
-                let at_once = self.removals.get(&me).is_some_and(|(by, t)| by == person && (time - t).abs() <= AT_ONCE);
-                if at_once && !self.admin(person) {
-                    self.remove(*person, me, time);
+        let out = device.removed.is_some() || !self.active(&me);
+        let weighs = matches!(&item.said, Said::Fact(fact) if fact.weighs());
+        // An answer to one's own removal is the one thing that cannot be told apart.
+        let heard = !weighs || self.heard(&item.author, &item.hash) || matches!(&item.said, Said::Fact(Fact::Remove { .. } | Fact::RemoveDevice { .. })) && self.answers(item);
+        if out {
+            if heard && self.both(item) {
+                match &item.said {
+                    Said::Fact(Fact::Remove { person, knew, .. }) => {
+                        self.end(self.devices_of(person), knew, item.hash, item.author, time);
+                        self.remove(*person, me, time);
+                    }
+                    Said::Fact(Fact::RemoveDevice { device, knew, .. }) => {
+                        self.end([*device].into(), knew, item.hash, item.author, time);
+                        if let Some(d) = self.devices.get_mut(device) {
+                            d.removed.get_or_insert(time);
+                        }
+                    }
+                    _ => {}
                 }
             }
             return None;
         }
+        if !heard {
+            self.unheard.push((item.author, item.hash));
+            return None;
+        }
+        if weighs {
+            self.weighty.entry(item.author).or_default().push(item.hash);
+        }
         match &item.said {
             Said::Request { .. } => {}
             Said::Confirmation { member, own, admission } => return self.confirm(me, *member, *own, admission, item),
-            Said::Fact(fact) => self.apply(fact, item.author, me, time),
+            Said::Fact(fact) => self.apply(fact, item.author, me, time, item.hash),
         }
         None
+    }
+
+    /// Whether this removes the one whose removal ended the author.
+    fn answers(&self, item: &Item) -> bool {
+        self.cuts.iter().filter(|c| c.devices.contains(&item.author)).any(|c| match &item.said {
+            Said::Fact(Fact::Remove { person, .. }) => self.devices.get(&c.by).is_some_and(|d| d.person == *person) && !self.admin(person),
+            Said::Fact(Fact::RemoveDevice { device, .. }) => *device == c.by,
+            _ => false,
+        })
     }
 
     fn confirm(&mut self, me: PersonId, member: Agent, own: bool, admission: &Admission, item: &Item) -> Option<Agent> {
@@ -485,7 +663,7 @@ impl Family {
         }
     }
 
-    fn apply(&mut self, fact: &Fact, device: Agent, me: PersonId, time: i64) {
+    fn apply(&mut self, fact: &Fact, device: Agent, me: PersonId, time: i64, hash: Hash) {
         let admin = self.admin(&me);
         let head = self.head() == Some(me);
         match fact {
@@ -505,9 +683,10 @@ impl Family {
                     self.declined.insert(*request);
                 }
             }
-            Fact::Remove { person, keys } => {
+            Fact::Remove { person, keys, knew } => {
                 // Admins cannot be removed; everybody but the head may leave.
                 if self.active(person) && if *person == me { !head } else { !self.admin(person) } {
+                    self.end(self.devices_of(person), knew, hash, device, time);
                     self.remove(*person, me, time);
                     self.rekey(keys, true, device);
                     if *person != me {
@@ -515,10 +694,11 @@ impl Family {
                     }
                 }
             }
-            Fact::RemoveDevice { device: gone, keys } => {
+            Fact::RemoveDevice { device: gone, keys, knew } => {
                 let others = self.devices.iter().any(|(a, d)| a != gone && d.person == me && d.removed.is_none());
                 if let Some(d) = self.devices.get_mut(gone).filter(|d| d.person == me && d.removed.is_none() && others) {
                     d.removed = Some(time);
+                    self.end([*gone].into(), knew, hash, device, time);
                     self.rekey(keys, true, device);
                     self.doubt(me, keys);
                 }
@@ -594,8 +774,18 @@ impl Family {
                 a.deleted.take_if(|t| time < *t + BIN);
             }),
             Fact::DeleteAlbum { .. } | Fact::RestoreAlbum { .. } => {}
-            Fact::Seat { agent, .. } => {
-                self.seats.entry(*agent).or_insert(device);
+            Fact::Seat { album, agent, proof } => {
+                if good(agent, &seat_words(album, &device), proof) {
+                    self.seats.insert(*agent, device);
+                }
+            }
+            Fact::Knew { device: of, items } => {
+                // Nobody vouches for themselves, and nobody can know what was before their time.
+                let other = self.devices.get(of).is_some_and(|d| d.person != me);
+                let long = self.cuts.iter().any(|c| c.devices.contains(of) && self.devices[&device].since < c.time);
+                if other && long {
+                    self.vouched.extend(items.as_chunks::<16>().0.iter().map(|i| (*of, *i)));
+                }
             }
             Fact::Has { album, pictures } => self.album(album, |a| {
                 a.has.insert(device, *pictures);

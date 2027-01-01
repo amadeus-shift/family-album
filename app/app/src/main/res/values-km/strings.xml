@@ -137,6 +137,9 @@
     <string name="your_devices">ឧបករណ៍របស់អ្នក</string>
     <string name="background">ទទួលនៅផ្ទៃខាងក្រោយ</string>
     <string name="background_what">ទោះបីក្រោយបើកទូរសព្ទក៏ដោយ</string>
+    <string name="guard">ចាក់សោកម្មវិធី</string>
+    <string name="guard_what">បើកដោយស្នាមម្រាមដៃ ឬសោអេក្រង់</string>
+    <string name="unlock">ដោះសោ</string>
     <string name="mobile_data">ប្រើទិន្នន័យចល័ត</string>
     <string name="mobile_data_what">បើមិនដូច្នោះ ផ្ទៃខាងក្រោយប្រើតែ Wi-Fi</string>
     <string name="storage">ទំហំផ្ទុក</string>

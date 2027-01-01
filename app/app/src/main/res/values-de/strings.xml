@@ -136,6 +136,9 @@
     <string name="your_devices">Deine Geräte</string>
     <string name="background">Im Hintergrund empfangen</string>
     <string name="background_what">Auch nach dem Einschalten des Handys</string>
+    <string name="guard">App sperren</string>
+    <string name="guard_what">Mit Fingerabdruck oder Gerätesperre öffnen</string>
+    <string name="unlock">Entsperren</string>
     <string name="mobile_data">Über mobile Daten</string>
     <string name="mobile_data_what">Sonst im Hintergrund nur im WLAN</string>
     <string name="storage">Speicher</string>

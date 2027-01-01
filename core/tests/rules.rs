@@ -3,7 +3,9 @@ use family_album_core::album::{self, Contents, Picture};
 use family_album_core::family::*;
 use family_album_core::keys::DevicePublic;
 use family_album_core::original::Header;
+use family_album_core::signed::{comment_words, picture_words, seat_words, Signed};
 use family_album_core::{Agent, Hash};
+use ed25519_dalek::{Signer, SigningKey};
 
 const MAMA: Agent = [1; 32];
 const PAPA: Agent = [2; 32];
@@ -19,6 +21,19 @@ fn rekey(n: u8, to: &[Agent]) -> Rekey {
     Rekey { key: [n; 8], wrapped: to.iter().map(|a| (*a, Default::default())).collect() }
 }
 
+fn key_of(seat: u8) -> SigningKey {
+    SigningKey::from_bytes(&[seat; 32])
+}
+
+/// The key a device has in an album.
+fn seat_of(seat: u8) -> Agent {
+    key_of(seat).verifying_key().to_bytes()
+}
+
+fn sign(seat: u8, words: &[u8]) -> Signed {
+    Signed { seat: seat_of(seat), proof: key_of(seat).sign(words).to_bytes().to_vec().into() }
+}
+
 #[derive(Default, Clone)]
 struct Log(Vec<Item>);
 
@@ -32,6 +47,11 @@ impl Log {
 
     fn fact(&mut self, author: Agent, time: i64, fact: Fact) -> Hash {
         self.say(author, time, Said::Fact(fact))
+    }
+
+    fn sit(&mut self, device: Agent, time: i64, seat: u8) -> Hash {
+        let proof = sign(seat, &seat_words(&[7; 16], &device)).proof;
+        self.fact(device, time, Fact::Seat { album: [7; 16], agent: seat_of(seat), proof })
     }
 
     fn founded() -> Self {
@@ -121,13 +141,13 @@ fn a_slow_clock_does_not_lose_anything() {
 #[test]
 fn removing() {
     let mut log = Log::three();
-    log.fact(LINA, 30, Fact::Remove { person: PAPA, keys: rekey(1, &[MAMA, LINA]) });
+    log.fact(LINA, 30, Fact::Remove { person: PAPA, keys: rekey(1, &[MAMA, LINA]), knew: None });
     let family = log.see(100);
     assert!(!family.active(&PAPA) && family.key == [1; 8] && family.lacking().is_empty());
     assert_eq!(family.news.last().unwrap().1, News::Removed { person: PAPA, by: LINA });
     // Whoever is out cannot do anything any more, and the head cannot be removed.
-    log.fact(PAPA, 30 + DAY, Fact::Remove { person: LINA, keys: rekey(2, &[PAPA]) });
-    log.fact(LINA, 40 + DAY, Fact::Remove { person: MAMA, keys: rekey(3, &[LINA]) });
+    log.fact(PAPA, 30 + DAY, Fact::Remove { person: LINA, keys: rekey(2, &[PAPA]), knew: None });
+    log.fact(LINA, 40 + DAY, Fact::Remove { person: MAMA, keys: rekey(3, &[LINA]), knew: None });
     let family = log.see(9 * DAY);
     assert!(family.active(&LINA) && family.active(&MAMA) && family.key == [1; 8]);
 }
@@ -135,8 +155,8 @@ fn removing() {
 #[test]
 fn removing_each_other_at_once_counts_twice() {
     let mut log = Log::three();
-    log.fact(LINA, 30, Fact::Remove { person: PAPA, keys: rekey(1, &[MAMA, LINA]) });
-    log.fact(PAPA, 31, Fact::Remove { person: LINA, keys: rekey(2, &[MAMA, PAPA]) });
+    log.fact(LINA, 30, Fact::Remove { person: PAPA, keys: rekey(1, &[MAMA, LINA]), knew: None });
+    log.fact(PAPA, 31, Fact::Remove { person: LINA, keys: rekey(2, &[MAMA, PAPA]), knew: None });
     let family = log.see(100);
     assert!(!family.active(&PAPA) && !family.active(&LINA));
 }
@@ -146,7 +166,7 @@ fn a_key_somebody_missed_is_noticed_and_handed_on() {
     let mut log = Log::founded();
     log.join(MAMA, PAPA, 10);
     let request = log.ask(PAPA, LINA, false, 20);
-    log.fact(MAMA, 25, Fact::Remove { person: PAPA, keys: rekey(1, &[MAMA]) });
+    log.fact(MAMA, 25, Fact::Remove { person: PAPA, keys: rekey(1, &[MAMA]), knew: None });
     assert!(log.see(100).asking.is_empty(), "an invitation ends with whoever gave it");
     let _ = request;
     let request = log.ask(MAMA, NOAH, false, 30);
@@ -167,7 +187,7 @@ fn only_the_head_names_admins_and_only_they_delete_albums() {
     let family = log.see(100);
     assert!(!family.admin(&PAPA) && family.albums[&album].deleted.is_none());
     log.fact(MAMA, 40, Fact::Admin { person: PAPA, on: true });
-    log.fact(LINA, 41, Fact::Remove { person: PAPA, keys: rekey(1, &[LINA]) });
+    log.fact(LINA, 41, Fact::Remove { person: PAPA, keys: rekey(1, &[LINA]), knew: None });
     log.fact(PAPA, 42, Fact::DeleteAlbum { album });
     let family = log.see(100);
     assert!(family.admin(&PAPA) && family.key == FIRST);
@@ -230,8 +250,8 @@ fn several_devices_are_one_person() {
     log.confirm(PAPA, NOAH, request, true, 33);
     let family = log.see(100);
     assert_eq!((family.devices[&NOAH].person, family.people.len()), (PAPA, 3));
-    log.fact(NOAH, 40, Fact::RemoveDevice { device: PAPA, keys: rekey(1, &[NOAH, MAMA, LINA]) });
-    log.fact(NOAH, 41, Fact::RemoveDevice { device: NOAH, keys: rekey(2, &[]) });
+    log.fact(NOAH, 40, Fact::RemoveDevice { device: PAPA, keys: rekey(1, &[NOAH, MAMA, LINA]), knew: None });
+    log.fact(NOAH, 41, Fact::RemoveDevice { device: NOAH, keys: rekey(2, &[]), knew: None });
     log.fact(PAPA, 42, Fact::Name { name: "Dieb".into() });
     let family = log.see(100);
     assert!(family.active(&PAPA) && family.people[&PAPA].name == "P2" && family.key == [1; 8]);
@@ -256,21 +276,21 @@ fn an_album_leaves_a_phone_only_if_somebody_keeps_it() {
 
 fn picture(n: u8) -> Picture {
     let header = Header { id: [n; 32], len: 1, pieces: 1 };
-    Picture { key: FIRST, header: header.clone(), checksum: [n; 32], pieces: vec![[n; 32]], preview: (header, [0; 32]), taken: 0, width: 1, height: 1, video_seconds: None, mime: "image/jpeg".into(), origin: None }
+    Picture { key: FIRST, header: header.clone(), checksum: [n; 32], pieces: vec![[n; 32]], preview: (header, [0; 32]), taken: 0, width: 1, height: 1, video_seconds: None, mime: "image/jpeg".into(), origin: None, signed: None }
 }
 
 #[test]
 fn album_rules() {
     let mut log = Log::three();
     for (person, seat) in [(MAMA, 11), (PAPA, 12), (LINA, 13)] {
-        log.fact(person, 30, Fact::Seat { album: [7; 16], agent: [seat; 32] });
+        log.sit(person, 30, seat);
     }
-    log.fact(MAMA, 1000, Fact::Remove { person: LINA, keys: rekey(1, &[MAMA, PAPA]) });
+    log.fact(MAMA, 1000, Fact::Remove { person: LINA, keys: rekey(1, &[MAMA, PAPA]), knew: None });
     let family = log.see(2000);
     let mut items = Vec::new();
     let mut say = |seat: u8, time: i64, fact| {
         let hash = [items.len() as u8 + 1; 32];
-        items.push(album::Item { hash, author: [seat; 32], time, fact });
+        items.push(album::Item { hash, author: seat_of(seat), time, fact });
         hash
     };
     let mine = say(12, 100, album::Fact::Picture(picture(1).into()));
@@ -279,20 +299,20 @@ fn album_rules() {
     let late = say(13, 1001, album::Fact::Picture(picture(3).into()));
     let stranger = say(99, 103, album::Fact::Picture(picture(4).into()));
     say(13, 104, album::Fact::Delete { picture: mine });
-    say(12, 105, album::Fact::Comment { picture: twice, text: "schön".into(), origin: None, answers: None });
-    let rude = say(13, 106, album::Fact::Comment { picture: hers, text: "x".into(), origin: None, answers: None });
+    say(12, 105, album::Fact::Comment { picture: twice, text: "schön".into(), origin: None, answers: None, signed: None });
+    let rude = say(13, 106, album::Fact::Comment { picture: hers, text: "x".into(), origin: None, answers: None, signed: None });
     say(12, 107, album::Fact::Uncomment { comment: rude });
     say(12, 108, album::Fact::Text { day: None, text: "a".into() });
     say(13, 109, album::Fact::Text { day: None, text: "b".into() });
-    let first = say(12, 112, album::Fact::Comment { picture: hers, text: "wo?".into(), origin: None, answers: None });
-    let answer = say(13, 113, album::Fact::Comment { picture: hers, text: "am Seee".into(), origin: None, answers: Some(first) });
-    say(13, 114, album::Fact::Edit { comment: answer, text: "am See".into() });
-    say(12, 115, album::Fact::Edit { comment: answer, text: "not mine".into() });
-    let deleted = say(13, 115, album::Fact::Comment { picture: hers, text: "oh".into(), origin: None, answers: None });
+    let first = say(12, 112, album::Fact::Comment { picture: hers, text: "wo?".into(), origin: None, answers: None, signed: None });
+    let answer = say(13, 113, album::Fact::Comment { picture: hers, text: "am Seee".into(), origin: None, answers: Some(first), signed: None });
+    say(13, 114, album::Fact::Edit { comment: answer, text: "am See".into(), signed: None });
+    say(12, 115, album::Fact::Edit { comment: answer, text: "not mine".into(), signed: None });
+    let deleted = say(13, 115, album::Fact::Comment { picture: hers, text: "oh".into(), origin: None, answers: None, signed: None });
     say(13, 116, album::Fact::Uncomment { comment: deleted });
-    let gone = say(12, 116, album::Fact::Comment { picture: hers, text: "weg".into(), origin: None, answers: Some(deleted) });
+    let gone = say(12, 116, album::Fact::Comment { picture: hers, text: "weg".into(), origin: None, answers: Some(deleted), signed: None });
     for (seat, time, to, emoji) in [(12, 117, answer, "👍"), (12, 118, answer, "❤️"), (13, 119, hers, "😂"), (13, 120, hers, ""), (12, 121, twice, "😮"), (13, 122, deleted, "👍")] {
-        say(seat, time, album::Fact::React { to, emoji: emoji.into(), origin: None });
+        say(seat, time, album::Fact::React { to, emoji: emoji.into(), origin: None, signed: None });
     }
     say(12, 123, album::Fact::Got { pictures: vec![hers, late] });
     let all = Contents::replay(&family, items.clone());
@@ -302,15 +322,15 @@ fn album_rules() {
     let said = |hash| all.comments.iter().find(|c| c.hash == hash).unwrap();
     assert_eq!((said(answer).text.as_str(), said(answer).edited, said(answer).answers), ("am See", true, Some(first)));
     assert_eq!(said(gone).answers, None, "the answered one was deleted");
-    let reactions: Vec<_> = all.reactions.iter().map(|(to, who)| (*to, who.values().map(String::as_str).collect::<Vec<_>>())).collect();
+    let reactions: Vec<_> = all.reactions.iter().map(|(to, who)| (*to, who.values().map(|r| r.emoji.as_str()).collect::<Vec<_>>())).collect();
     assert_eq!(reactions, [(mine, vec!["😮"]), (answer, vec!["❤️"])]);
     assert_eq!((all.got[&hers].len(), all.got[&mine].len(), all.got.len()), (2, 2, 2));
     assert_eq!(all.texts[&None].iter().map(|t| t.text.as_str()).collect::<Vec<_>>(), ["a", "b"]);
     items.reverse();
     assert_eq!(Contents::replay(&family, items.clone()), all);
     // The head deletes everything, others only their own.
-    items.push(album::Item { hash: [200; 32], author: [11; 32], time: 110, fact: album::Fact::Delete { picture: hers } });
-    items.push(album::Item { hash: [201; 32], author: [12; 32], time: 111, fact: album::Fact::Moved { picture: mine, to: [8; 16], checksum: [1; 32] } });
+    items.push(album::Item { hash: [200; 32], author: seat_of(11), time: 110, fact: album::Fact::Delete { picture: hers } });
+    items.push(album::Item { hash: [201; 32], author: seat_of(12), time: 111, fact: album::Fact::Moved { picture: mine, to: [8; 16], checksum: [1; 32] } });
     let mut all = Contents::replay(&family, items);
     assert_eq!(all.pictures.len(), 1);
     all.let_go(|_, _| false);
@@ -347,7 +367,7 @@ fn nobody_hands_keys_to_whom_a_removed_person_let_in() {
     let mut log = Log::three();
     log.fact(MAMA, 30, Fact::Admin { person: PAPA, on: true });
     log.fact(MAMA, 50, Fact::Admin { person: PAPA, on: false });
-    log.fact(MAMA, 60, Fact::Remove { person: PAPA, keys: rekey(1, &[MAMA, LINA]) });
+    log.fact(MAMA, 60, Fact::Remove { person: PAPA, keys: rekey(1, &[MAMA, LINA]), knew: None });
     // Written after the removal, but dated before it.
     let request = log.ask(PAPA, NOAH, false, 40);
     log.confirm(PAPA, NOAH, request, false, 42);
@@ -362,10 +382,10 @@ fn whom_a_removed_person_let_in_late_is_asked_about_again() {
     log.confirm(PAPA, NOAH, request, false, 42);
     log.fact(MAMA, 50, Fact::Admin { person: PAPA, on: false });
     let mut knew = log.clone();
-    log.fact(LINA, 60, Fact::Remove { person: PAPA, keys: rekey(1, &[MAMA, LINA]) });
+    log.fact(LINA, 60, Fact::Remove { person: PAPA, keys: rekey(1, &[MAMA, LINA]), knew: None });
     assert!(!log.see(100).active(&NOAH));
     // Who had long been there stays, and the key has reached them.
-    knew.fact(LINA, 60, Fact::Remove { person: PAPA, keys: rekey(1, &[MAMA, LINA, NOAH]) });
+    knew.fact(LINA, 60, Fact::Remove { person: PAPA, keys: rekey(1, &[MAMA, LINA, NOAH]), knew: None });
     assert!(knew.see(100).active(&NOAH) && knew.see(100).lacking().is_empty());
 }
 
@@ -379,7 +399,7 @@ fn a_stolen_device_lets_no_other_in_afterwards() {
     let stranger = [9; 32];
     let request = log.ask(NOAH, stranger, true, 50);
     log.confirm(NOAH, stranger, request, true, 52);
-    log.fact(PAPA, 60, Fact::RemoveDevice { device: NOAH, keys: rekey(1, &[MAMA, PAPA, LINA]) });
+    log.fact(PAPA, 60, Fact::RemoveDevice { device: NOAH, keys: rekey(1, &[MAMA, PAPA, LINA]), knew: None });
     let family = log.see(100);
     assert!(!family.devices.contains_key(&stranger) && family.lacking().is_empty());
 }
@@ -392,7 +412,7 @@ fn nobody_drops_an_admin_by_leaving_them_out() {
     log.confirm(PAPA, NOAH, request, false, 42);
     log.fact(MAMA, 44, Fact::Admin { person: NOAH, on: true });
     log.fact(MAMA, 46, Fact::Admin { person: PAPA, on: false });
-    log.fact(LINA, 60, Fact::Remove { person: PAPA, keys: rekey(1, &[MAMA, LINA]) });
+    log.fact(LINA, 60, Fact::Remove { person: PAPA, keys: rekey(1, &[MAMA, LINA]), knew: None });
     let family = log.see(100);
     assert!(family.active(&NOAH));
     assert_eq!(family.lacking(), vec![(NOAH, [1; 8])]);
@@ -401,7 +421,7 @@ fn nobody_drops_an_admin_by_leaving_them_out() {
 #[test]
 fn who_leaves_does_not_know_the_next_key() {
     let mut log = Log::three();
-    log.fact(PAPA, 30, Fact::Remove { person: PAPA, keys: rekey(1, &[MAMA, LINA]) });
+    log.fact(PAPA, 30, Fact::Remove { person: PAPA, keys: rekey(1, &[MAMA, LINA]), knew: None });
     assert!(log.see(100).needs_new_key());
     log.fact(LINA, 40, Fact::NewKey(rekey(2, &[MAMA, LINA])));
     // Mama noticed at the same moment.
@@ -426,11 +446,114 @@ fn everybody_has_only_their_own_face() {
 #[test]
 fn who_never_got_the_key_makes_a_new_one() {
     let mut log = Log::three();
-    log.fact(MAMA, 30, Fact::RemoveDevice { device: MAMA, keys: rekey(9, &[]) });
+    log.fact(MAMA, 30, Fact::RemoveDevice { device: MAMA, keys: rekey(9, &[]), knew: None });
     log.fact(LINA, 31, Fact::NewKey(rekey(8, &[MAMA, PAPA, LINA])));
     assert_eq!(log.see(100).key, FIRST, "nobody needs one");
-    log.fact(MAMA, 40, Fact::Remove { person: PAPA, keys: rekey(1, &[MAMA]) });
+    log.fact(MAMA, 40, Fact::Remove { person: PAPA, keys: rekey(1, &[MAMA]), knew: None });
     assert_eq!(log.see(100).lacking(), vec![(LINA, [1; 8])]);
     log.fact(LINA, 50, Fact::NewKey(rekey(2, &[MAMA, LINA])));
     assert_eq!(log.see(100).key, [2; 8]);
+}
+
+fn shared() -> Log {
+    let mut log = Log::three();
+    log.fact(MAMA, 30, Fact::Album { id: [7; 16], network: [5; 32], title: "Tessin".into(), year: None });
+    for (person, seat) in [(MAMA, 11), (PAPA, 12), (LINA, 13)] {
+        log.sit(person, 31, seat);
+    }
+    log
+}
+
+fn item(n: u8, seat: u8, time: i64, fact: album::Fact) -> album::Item {
+    album::Item { hash: [n; 32], author: seat_of(seat), time, fact }
+}
+
+#[test]
+fn nobody_speaks_for_somebody_else() {
+    let family = shared().see(100);
+    let moved = |by, signed| Picture { origin: Some((by, 5)), signed, ..picture(1) };
+    let words = picture_words(&[1; 32], &[1; 32]);
+    let by = |p: Picture| Contents::replay(&family, vec![item(1, 12, 50, album::Fact::Picture(p.into()))]).pictures[&[1; 32]].by;
+    assert_eq!(by(moved(LINA, None)), PAPA);
+    assert_eq!(by(moved(LINA, Some(sign(12, &words)))), PAPA);
+    assert_eq!(by(moved(MAMA, Some(sign(13, &words)))), PAPA);
+    assert_eq!(by(moved(LINA, Some(sign(13, &words)))), LINA, "really hers");
+    let words = comment_words(&[1; 32], "schön");
+    for (text, origin) in [("schön", LINA), ("blöd", PAPA)] {
+        let fact = album::Fact::Comment { picture: [1; 32], text: text.into(), origin: Some((LINA, 5)), answers: None, signed: Some(sign(13, &words)) };
+        let all = Contents::replay(&family, vec![item(1, 12, 50, album::Fact::Picture(picture(1).into())), item(2, 12, 51, fact)]);
+        assert_eq!(all.comments[0].by, origin);
+    }
+    let fact = album::Fact::React { to: [1; 32], emoji: "👎".into(), origin: Some(LINA), signed: Some(sign(12, b"x")) };
+    assert!(Contents::replay(&family, vec![item(1, 12, 50, album::Fact::Picture(picture(1).into())), item(2, 12, 51, fact)]).reactions.is_empty());
+}
+
+#[test]
+fn nobody_takes_the_key_of_somebody_else() {
+    let mut log = shared();
+    let proof = sign(13, &seat_words(&[7; 16], &LINA)).proof;
+    log.fact(PAPA, 1, Fact::Seat { album: [7; 16], agent: seat_of(13), proof });
+    log.fact(PAPA, 30, Fact::Seat { album: [7; 16], agent: seat_of(13), proof: vec![0; 64].into() });
+    assert_eq!(log.see(100).owner(&seat_of(13)), Some(LINA));
+}
+
+#[test]
+fn pictures_that_cannot_be_are_left_out() {
+    let family = shared().see(100);
+    for broken in [Picture { pieces: vec![], ..picture(1) }, Picture { header: Header { id: [1; 32], len: u64::MAX, pieces: 1 }, ..picture(1) }] {
+        assert!(Contents::replay(&family, vec![item(1, 12, 50, album::Fact::Picture(broken.into()))]).pictures.is_empty());
+    }
+}
+
+#[test]
+fn whoever_was_removed_cannot_date_back() {
+    let mut log = shared();
+    let known = log.fact(PAPA, 40, Fact::Title { album: [7; 16], title: "Ticino".into() });
+    let missed = log.fact(PAPA, 41, Fact::Rename { family: "x".into() });
+    let knew = Some(known(&[known, [1; 32]]));
+    log.fact(MAMA, 100, Fact::Remove { person: PAPA, keys: rekey(1, &[MAMA, LINA]), knew });
+    log.fact(PAPA, 99, Fact::Remove { person: LINA, keys: rekey(2, &[MAMA, PAPA]), knew: Some(vec![].into()) });
+    let title = log.fact(PAPA, 98, Fact::Title { album: [7; 16], title: "böse".into() });
+    let family = log.see(1000);
+    assert!(family.active(&LINA) && !family.active(&PAPA) && family.key == [1; 8]);
+    assert_eq!(family.albums[&[7; 16]].title, "Ticino");
+    let items = |_| vec![
+        item(1, 12, 50, album::Fact::Picture(picture(1).into())),
+        item(2, 12, 51, album::Fact::Picture(picture(2).into())),
+        item(3, 12, 60, album::Fact::Delete { picture: [2; 32] }),
+        item(9, 12, 99, album::Fact::Delete { picture: [1; 32] }),
+    ];
+    let all = Contents::replay(&family, items(()));
+    assert_eq!((all.pictures.len(), all.unheard.len()), (2, 2));
+    // Somebody else had heard of one more thing. Whoever was removed cannot vouch for themselves.
+    log.fact(LINA, 101, Fact::Knew { device: PAPA, items: known(&[[3; 32], missed]) });
+    log.fact(PAPA, 97, Fact::Knew { device: PAPA, items: known(&[title, [9; 32]]) });
+    let family = log.see(1000);
+    assert_eq!(family.albums[&[7; 16]].title, "Ticino");
+    assert_eq!(Contents::replay(&family, items(())).pictures.keys().collect::<Vec<_>>(), [&[1; 32]]);
+}
+
+/// Nobody can tell who was first, so both are out, but nobody else.
+#[test]
+fn striking_back_reaches_only_whoever_did_it() {
+    let mut log = Log::three();
+    log.join(MAMA, NOAH, 40);
+    let none = || Some(known(&[]));
+    log.fact(LINA, 1_000_000_000, Fact::Remove { person: PAPA, keys: rekey(1, &[MAMA, LINA, NOAH]), knew: none() });
+    log.fact(PAPA, 50, Fact::Remove { person: NOAH, keys: rekey(2, &[MAMA, PAPA, LINA]), knew: none() });
+    assert!(log.see(2_000_000_000).active(&NOAH));
+    log.fact(PAPA, 51, Fact::Remove { person: LINA, keys: rekey(3, &[MAMA, PAPA, NOAH]), knew: none() });
+    let family = log.see(2_000_000_000);
+    assert!(family.active(&NOAH) && family.active(&MAMA) && !family.active(&PAPA) && !family.active(&LINA));
+}
+
+#[test]
+fn leaving_says_what_one_had_said() {
+    let mut log = shared();
+    let title = log.fact(PAPA, 40, Fact::Title { album: [7; 16], title: "Ticino".into() });
+    log.fact(PAPA, 50, Fact::Remove { person: PAPA, keys: rekey(1, &[MAMA, LINA]), knew: Some(known(&[title])) });
+    log.fact(PAPA, 45, Fact::Title { album: [7; 16], title: "böse".into() });
+    let family = log.see(100);
+    assert!(!family.active(&PAPA) && family.left(&PAPA));
+    assert_eq!(family.albums[&[7; 16]].title, "Ticino");
 }

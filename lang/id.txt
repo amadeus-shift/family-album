@@ -472,3 +472,6 @@ g_6ee8f7	Mulai sekarang, Leporello juga menerima foto setelah kamu masuk
 g_c461db	Layar penuh
 g_59cdaa	Pintasan Papan Ketik
 g_b3eb37	Keluar
+guard	Kunci aplikasi
+guard_what	Buka dengan sidik jari atau kunci layar
+unlock	Buka kunci

@@ -139,6 +139,9 @@
     <string name="your_devices">Tavas ierīces</string>
     <string name="background">Saņemt fonā</string>
     <string name="background_what">Arī pēc tālruņa ieslēgšanas</string>
+    <string name="guard">Bloķēt lietotni</string>
+    <string name="guard_what">Atvērt ar pirksta nospiedumu vai ekrāna bloķēšanu</string>
+    <string name="unlock">Atbloķēt</string>
     <string name="mobile_data">Izmantot mobilos datus</string>
     <string name="mobile_data_what">Citādi fonā tikai ar Wi-Fi</string>
     <string name="storage">Krātuve</string>

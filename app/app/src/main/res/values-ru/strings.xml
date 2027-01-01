@@ -140,6 +140,9 @@
     <string name="your_devices">Ваши устройства</string>
     <string name="background">Получать в фоне</string>
     <string name="background_what">Также после включения телефона</string>
+    <string name="guard">Блокировать приложение</string>
+    <string name="guard_what">Открывать по отпечатку или блокировке экрана</string>
+    <string name="unlock">Разблокировать</string>
     <string name="mobile_data">Мобильный интернет</string>
     <string name="mobile_data_what">Иначе в фоне только Wi-Fi</string>
     <string name="storage">Хранилище</string>

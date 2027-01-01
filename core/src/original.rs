@@ -67,6 +67,11 @@ impl Header {
         })
     }
 
+    /// Whether the length fits the number of pieces.
+    pub fn sound(&self) -> bool {
+        self.pieces > 0 && self.len.div_ceil(PIECE_LEN as u64) == u64::from(self.pieces)
+    }
+
     fn piece_len(&self, index: u32) -> u64 {
         let start = u64::from(index) * PIECE_LEN as u64;
         self.len.saturating_sub(start).min(PIECE_LEN as u64)

@@ -138,6 +138,9 @@
     <string name="your_devices">Құрылғыларыңыз</string>
     <string name="background">Фондық режимде қабылдау</string>
     <string name="background_what">Телефон қосылғаннан кейін де</string>
+    <string name="guard">Қолданбаны құлыптау</string>
+    <string name="guard_what">Саусақ ізімен немесе экран құлпымен ашу</string>
+    <string name="unlock">Құлыпты ашу</string>
     <string name="mobile_data">Мобильді интернетті пайдалану</string>
     <string name="mobile_data_what">Әйтпесе фонда тек Wi-Fi арқылы</string>
     <string name="storage">Жад</string>

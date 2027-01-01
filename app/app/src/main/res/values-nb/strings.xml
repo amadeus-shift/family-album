@@ -138,6 +138,9 @@
     <string name="your_devices">Enhetene dine</string>
     <string name="background">Motta i bakgrunnen</string>
     <string name="background_what">Også etter at telefonen er slått på</string>
+    <string name="guard">Lås appen</string>
+    <string name="guard_what">Åpne med fingeravtrykk eller skjermlås</string>
+    <string name="unlock">Lås opp</string>
     <string name="mobile_data">Bruk mobildata</string>
     <string name="mobile_data_what">Ellers bare på wifi i bakgrunnen</string>
     <string name="storage">Lagring</string>

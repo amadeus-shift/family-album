@@ -494,3 +494,6 @@ g_6ee8f7	Hemendik aurrera, Leporellok saioa hasi ondoren ere jasoko ditu irudiak
 g_c461db	Pantaila osoa
 g_59cdaa	Teklatuko lasterbideak
 g_b3eb37	Irten
+guard	Blokeatu aplikazioa
+guard_what	Ireki hatz-markarekin edo pantailaren blokeoarekin
+unlock	Desblokeatu

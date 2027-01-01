@@ -138,6 +138,9 @@
     <string name="your_devices">Zure gailuak</string>
     <string name="background">Jaso atzeko planoan</string>
     <string name="background_what">Baita telefonoa piztu ondoren ere</string>
+    <string name="guard">Blokeatu aplikazioa</string>
+    <string name="guard_what">Ireki hatz-markarekin edo pantailaren blokeoarekin</string>
+    <string name="unlock">Desblokeatu</string>
     <string name="mobile_data">Erabili datu mugikorrak</string>
     <string name="mobile_data_what">Bestela, Wi-Fi bidez soilik atzeko planoan</string>
     <string name="storage">Biltegia</string>

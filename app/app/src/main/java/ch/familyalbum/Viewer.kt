@@ -148,7 +148,7 @@ fun Viewer(screen: Screen.Viewer, photos: List<Photo>, albums: List<Album>, fami
     if (moving) ChooseAlbum(
         pluralStringResource(R.plurals.move, 1, 1), listOf(photo.day), node, previews, { Box(Modifier.size(72.dp)) { Preview(photo.id, previews, null, RoundedCornerShape(16.dp)) } }, { moving = false },
     ) { if (it != album?.id) node.move(listOf(photo.id), it) }
-    if (deleting) AskDelete(1, { deleting = false }) { deleting = false; node.delete(listOf(photo.id)) }
+    if (deleting) AskDelete(listOf(photo), node, { deleting = false }) { deleting = false; node.delete(listOf(photo.id)) }
 }
 
 @Composable

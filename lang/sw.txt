@@ -494,3 +494,6 @@ g_6ee8f7	Kuanzia sasa, Leporello pia itapokea picha baada ya wewe kuingia
 g_c461db	Skrini nzima
 g_59cdaa	Njia za mkato za kibodi
 g_b3eb37	Ondoka
+guard	Funga programu
+guard_what	Fungua kwa alama ya kidole au kufuli la skrini
+unlock	Fungua

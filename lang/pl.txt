@@ -538,3 +538,6 @@ g_6ee8f7	Od teraz Leporello odbiera zdjęcia także po zalogowaniu
 g_c461db	Pełny ekran
 g_59cdaa	Skróty klawiszowe
 g_b3eb37	Zakończ
+guard	Blokuj aplikację
+guard_what	Otwieraj odciskiem palca lub blokadą ekranu
+unlock	Odblokuj

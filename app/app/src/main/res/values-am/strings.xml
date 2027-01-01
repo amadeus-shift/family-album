@@ -138,6 +138,9 @@
     <string name="your_devices">መሣሪያዎችዎ</string>
     <string name="background">ከበስተጀርባ ተቀበል</string>
     <string name="background_what">ስልኩ ከተከፈተ በኋላም</string>
+    <string name="guard">መተግበሪያውን ቆልፍ</string>
+    <string name="guard_what">በጣት አሻራ ወይም በማያ ገጽ መቆለፊያ ክፈት</string>
+    <string name="unlock">ክፈት</string>
     <string name="mobile_data">የሞባይል ዳታ ተጠቀም</string>
     <string name="mobile_data_what">አለበለዚያ ከበስተጀርባ በWi-Fi ብቻ</string>
     <string name="storage">ማከማቻ</string>

@@ -138,6 +138,9 @@
     <string name="your_devices">Dine enheder</string>
     <string name="background">Modtag i baggrunden</string>
     <string name="background_what">Også efter at telefonen er tændt</string>
+    <string name="guard">Lås appen</string>
+    <string name="guard_what">Åbn med fingeraftryk eller skærmlås</string>
+    <string name="unlock">Lås op</string>
     <string name="mobile_data">Brug mobildata</string>
     <string name="mobile_data_what">Ellers kun via wi-fi i baggrunden</string>
     <string name="storage">Lagerplads</string>

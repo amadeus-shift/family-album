@@ -3,6 +3,7 @@
 use crate::family::Family;
 use crate::keys::KeyId;
 use crate::original::Header;
+use crate::signed::{comment_words, picture_words, reaction_words, Signed};
 use crate::{Agent, AlbumId, Hash, PersonId};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
@@ -25,6 +26,17 @@ pub struct Picture {
     pub mime: String,
     /// Set if it was moved here: who put it in originally and since when it is there.
     pub origin: Option<(PersonId, i64)>,
+    /// By whoever put it in originally. Goes along when it is moved.
+    #[serde(default)]
+    pub signed: Option<Signed>,
+}
+
+impl Picture {
+    /// Whether what it says about itself can be true. Nobody may make the others stumble.
+    fn sound(&self) -> bool {
+        let whole = |header: &Header, pieces: usize| header.pieces as usize == pieces && header.sound();
+        whole(&self.header, self.pieces.len()) && whole(&self.preview.0, 1)
+    }
 }
 
 /// Written in an album network. Unknown ones of later versions are skipped when reading.
@@ -35,17 +47,34 @@ pub enum Fact {
     /// The same picture now lies in another album.
     Moved { picture: Hash, to: AlbumId, checksum: [u8; 32] },
     /// `origin` is set if the comment moved along with its picture.
-    Comment { picture: Hash, text: String, origin: Option<(PersonId, i64)>, answers: Option<Hash> },
+    Comment { picture: Hash, text: String, origin: Option<(PersonId, i64)>, answers: Option<Hash>, #[serde(default)] signed: Option<Signed> },
     Uncomment { comment: Hash },
     /// Only by whoever wrote it.
-    Edit { comment: Hash, text: String },
+    Edit { comment: Hash, text: String, #[serde(default)] signed: Option<Signed> },
     /// To a picture or a comment; one for each person, empty takes it away.
-    React { to: Hash, emoji: String, origin: Option<PersonId> },
+    React { to: Hash, emoji: String, origin: Option<PersonId>, #[serde(default)] signed: Option<Signed> },
     /// For the album or one of its days. Empty takes it away.
     Text { day: Option<i32>, text: String },
     Cover { picture: Hash },
     /// The originals of these are completely on this device.
     Got { pictures: Vec<Hash> },
+}
+
+impl Fact {
+    /// What changes or takes away something, see [`crate::family::Cut`].
+    fn weighs(&self) -> bool {
+        !matches!(self, Self::Picture(_) | Self::Comment { .. } | Self::Got { .. })
+    }
+
+    /// Where the signature of the author goes, if it has none yet.
+    pub fn unsigned(&mut self) -> Option<&mut Option<Signed>> {
+        let signed = match self {
+            Self::Picture(p) => &mut p.signed,
+            Self::Comment { signed, .. } | Self::Edit { signed, .. } | Self::React { signed, .. } => signed,
+            _ => return None,
+        };
+        signed.is_none().then_some(signed)
+    }
 }
 
 #[derive(Clone, Debug)]
@@ -75,6 +104,13 @@ pub struct Comment {
     pub moved: bool,
     /// The comment this one answers.
     pub answers: Option<Hash>,
+    pub signed: Option<Signed>,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Reaction {
+    pub emoji: String,
+    pub signed: Option<Signed>,
 }
 
 /// Longer than any single emoji, far too short for a text.
@@ -92,7 +128,7 @@ pub struct Contents {
     pub pictures: BTreeMap<Hash, Shown>,
     pub comments: Vec<Comment>,
     /// To pictures and comments.
-    pub reactions: BTreeMap<Hash, BTreeMap<PersonId, String>>,
+    pub reactions: BTreeMap<Hash, BTreeMap<PersonId, Reaction>>,
     /// All versions, oldest first; the last one counts. `None` is the text of the album.
     pub texts: BTreeMap<Option<i32>, Vec<Text>>,
     pub cover: Option<Hash>,
@@ -100,38 +136,79 @@ pub struct Contents {
     pub got: BTreeMap<Hash, BTreeSet<PersonId>>,
     /// Pictures that wait for their arrival in another album.
     pub moved: Vec<(Hash, AlbumId, [u8; 32])>,
+    /// As in [`Family`], by key in this album.
+    pub weighty: BTreeMap<Agent, Vec<Hash>>,
+    pub unheard: Vec<(Agent, Hash)>,
 }
 
 impl Contents {
+    /// What the author of this signs, if it can be known.
+    pub fn words(&self, fact: &Fact) -> Option<Vec<u8>> {
+        let checksum = |picture: &Hash| Some(&self.pictures.get(picture)?.picture.checksum);
+        let comment = |hash: &Hash| self.comments.iter().find(|c| c.hash == *hash);
+        match fact {
+            Fact::Picture(p) => Some(picture_words(&p.header.id, &p.checksum)),
+            Fact::Comment { picture, text, .. } => Some(comment_words(checksum(picture)?, text)),
+            Fact::Edit { comment: to, text, .. } => Some(comment_words(checksum(&comment(to)?.picture)?, text)),
+            Fact::React { to, emoji, .. } => match comment(to) {
+                Some(c) => Some(reaction_words(checksum(&c.picture)?, Some(&c.text), emoji)),
+                None => Some(reaction_words(checksum(to)?, None, emoji)),
+            },
+            _ => None,
+        }
+    }
+
+    /// Who moves something may say whose it is only with that person's signature.
+    fn vouched(&self, family: &Family, fact: &Fact) -> bool {
+        let (origin, signed) = match fact {
+            Fact::Picture(p) => (p.origin.map(|(by, _)| by), &p.signed),
+            Fact::Comment { origin, signed, .. } => (origin.map(|(by, _)| by), signed),
+            Fact::React { origin, signed, .. } => (*origin, signed),
+            _ => return false,
+        };
+        let (Some(by), Some(signed)) = (origin, signed) else { return false };
+        family.owner(&signed.seat) == Some(by) && self.words(fact).is_some_and(|words| signed.good(&words))
+    }
+
     pub fn replay(family: &Family, mut items: Vec<Item>) -> Self {
         items.sort_by_key(|i| (i.time, i.hash));
         let mut all = Self::default();
         let mut deleted: Vec<(Hash, PersonId)> = Vec::new();
         let mut uncommented: Vec<(Hash, PersonId)> = Vec::new();
-        let mut edits: Vec<(Hash, PersonId, String)> = Vec::new();
+        let mut edits: Vec<(Hash, PersonId, String, Option<Signed>)> = Vec::new();
         for item in items {
             let Some(me) = family.speaker(&item.author, item.time) else { continue };
+            if item.fact.weighs() {
+                if !family.heard_in_album(&item.author, &item.hash) {
+                    all.unheard.push((item.author, item.hash));
+                    continue;
+                }
+                all.weighty.entry(item.author).or_default().push(item.hash);
+            }
+            let vouched = all.vouched(family, &item.fact);
             match item.fact {
+                Fact::Picture(picture) if !picture.sound() => {}
                 Fact::Picture(picture) => {
-                    let (by, since) = picture.origin.unwrap_or((me, item.time));
+                    let (by, since) = picture.origin.filter(|_| vouched).unwrap_or((me, item.time));
                     all.got.entry(item.hash).or_default().insert(me);
                     all.pictures.insert(item.hash, Shown { picture: *picture, by, since });
                 }
                 Fact::Delete { picture } => deleted.push((picture, me)),
                 Fact::Moved { picture, to, checksum } => all.moved.push((picture, to, checksum)),
-                Fact::Comment { picture, text, origin, answers } => {
-                    let (by, time) = origin.unwrap_or((me, item.time));
-                    all.comments.push(Comment { hash: item.hash, picture, by, time, text, edited: false, moved: origin.is_some(), answers });
+                Fact::Comment { picture, text, origin, answers, signed } => {
+                    let (by, time) = origin.filter(|_| vouched).unwrap_or((me, item.time));
+                    all.comments.push(Comment { hash: item.hash, picture, by, time, text, edited: false, moved: origin.is_some(), answers, signed });
                 }
                 Fact::Uncomment { comment } => uncommented.push((comment, me)),
-                Fact::Edit { comment, text } => edits.push((comment, me, text)),
-                Fact::React { to, emoji, origin } => {
+                Fact::Edit { comment, text, signed } => edits.push((comment, me, text, signed)),
+                Fact::React { origin: Some(_), .. } if !vouched => {}
+                Fact::React { to, emoji, origin, signed } => {
                     let all = all.reactions.entry(to).or_default();
                     let by = origin.unwrap_or(me);
                     if emoji.is_empty() {
                         all.remove(&by);
                     } else if emoji.len() <= EMOJI {
-                        all.insert(by, emoji);
+                        all.insert(by, Reaction { emoji, signed });
                     }
                 }
                 Fact::Text { day, text } => {
@@ -150,9 +227,9 @@ impl Contents {
             }
         }
         all.comments.retain(|c| !uncommented.iter().any(|(hash, me)| *hash == c.hash && (c.by == *me || family.admin(me))));
-        for (comment, me, text) in edits {
+        for (comment, me, text, signed) in edits {
             if let Some(c) = all.comments.iter_mut().find(|c| c.hash == comment && c.by == me) {
-                (c.text, c.edited) = (text, true);
+                (c.text, c.edited, c.signed) = (text, true, signed);
             }
         }
         all.once();

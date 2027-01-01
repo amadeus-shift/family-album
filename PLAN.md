@@ -369,6 +369,10 @@ In Ordnung: Verschlüsselung und Schlüsselverteilung, Ablage auf Android, keine
 Bleibt offen:
 
 - **Linux:** Der Schlüssel liegt als Datei neben den Daten. Wer an die unverschlüsselte Festplatte kommt, liest alles. Die App fragt am PC vor wichtigen Schritten nicht nach einem Kennwort; es zählt die entsperrte Sitzung.
+- **Nach dem Entfernen zählt nur, was vorher bekannt war** (01.01.2027). Die Zeit eines Eintrags nennt sein Verfasser selbst. Darum schreibt das Entfernen auf, welche Änderungen man von der Person kannte; andere Geräte ergänzen, was sie vorher schon hatten. Bilder und Kommentare bleiben immer.
+- **Unterschriften** (01.01.2027): Jedes Gerät unterschreibt seinen Platz in einem Album, seine Bilder, Kommentare und Reaktionen. So kann beim Verschieben niemand etwas unter fremdem Namen ablegen.
+- **Fremde oder mehrere Bilder für alle löschen, die Familie verlassen oder hier löschen:** mit Sperre (01.01.2027). Hat das Handy keine, geht es ohne.
+- **App sperren** (entschieden am 01.01.2027, standardmässig aus): Einstellung auf Android. Die App öffnet dann nur mit Fingerabdruck oder Gerätesperre, bei jedem Öffnen; nur wer aus der App heraus ein Bild aussucht, kommt ohne zurück. Mitteilungen und die Übersicht der offenen Apps zeigen nichts mehr. Ein- und Ausschalten braucht die Sperre. Linux bietet Flatpaks dafür nichts an.
 - Die Sperre ist eine Frage der App, keine Regel im Netz. Gegen ein aufgebrochenes Gerät hilft sie nicht.
 - Ein Admin mit falscher Uhr kann ein Album so löschen, dass der Papierkorb kürzer ist oder entfällt.
 - **Bekannte Lücken in Bibliotheken** (931 mit osv.dev verglichen): Alle hängen an Holochain und lassen sich nicht einzeln heben. `quinn` steht nur in der Liste und wird nicht aufgerufen, `zip` braucht nur das Bauen. Übrig sind `libsqlite3-sys`, `lru`, `memmap2` und `ruzstd`, bei denen wir keinen Weg von aussen gesehen, es aber nicht bewiesen haben. Bei jeder Version neu prüfen.

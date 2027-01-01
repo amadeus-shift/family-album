@@ -5,6 +5,7 @@ import android.content.ClipboardManager
 import android.content.Intent
 import android.os.StatFs
 import android.provider.Settings
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -52,16 +53,28 @@ fun SettingsPage(family: Family, albums: List<Album>, node: Node, open: (Screen)
     val prefs = remember { Prefs(context) }
     var mobile by remember { mutableStateOf(prefs.mobileData) }
     var background by remember { mutableStateOf(prefs.background) }
+    var guarded by remember { mutableStateOf(prefs.guarded) }
+    val activity = LocalActivity.current
     var renaming by rememberSaveable { mutableStateOf(false) }
     val used = albums.filter { it.away == null }.sumOf { it.bytes }
     val bin = albums.filter { it.deleted != null }
     Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
         val updates = remember { Update.own(context) }
         var automatic by remember { mutableStateOf(Update.automatic(context)) }
-        val count = 7 + (if (node.throughVolla) 0 else 1) + (if (bin.isEmpty()) 0 else 1) + if (updates) 1 else 0
+        val count = 8 + (if (node.throughVolla) 0 else 1) + (if (bin.isEmpty()) 0 else 1) + if (updates) 1 else 0
         var i = 0
         Choice(family.self.name, stringResource(R.string.name_face), group(i++, count), start = { Face(family.self.id, family.self.name, 48.dp) }) { renaming = true }
         Choice(stringResource(R.string.your_devices), pluralStringResource(R.plurals.devices, family.devices.size, family.devices.size), group(i++, count)) { open(Screen.Devices) }
+        val unlock = rememberUnlock()
+        val guard = stringResource(R.string.guard)
+        // Both ways, or whoever picks up the phone could just switch it off.
+        fun protect() = unlock(guard) {
+            guarded = !guarded
+            prefs.guarded = guarded
+            Guard.open()
+            activity?.let { Guard.cover(it, guarded) }
+        }
+        Choice(guard, stringResource(R.string.guard_what), group(i++, count), end = { Switch(guarded, null) }) { protect() }
         fun receive() {
             background = !background
             prefs.background = background

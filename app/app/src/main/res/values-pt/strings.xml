@@ -139,6 +139,9 @@
     <string name="your_devices">Seus aparelhos</string>
     <string name="background">Receber em segundo plano</string>
     <string name="background_what">Também depois de ligar o telefone</string>
+    <string name="guard">Bloquear o app</string>
+    <string name="guard_what">Abrir com a digital ou o bloqueio de tela</string>
+    <string name="unlock">Desbloquear</string>
     <string name="mobile_data">Usar dados móveis</string>
     <string name="mobile_data_what">Senão, em segundo plano só no Wi-Fi</string>
     <string name="storage">Armazenamento</string>

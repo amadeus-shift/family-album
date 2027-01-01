@@ -472,3 +472,6 @@ g_6ee8f7	今後、Leporelloはログイン後にも写真を受信します
 g_c461db	全画面表示
 g_59cdaa	キーボードショートカット
 g_b3eb37	終了
+guard	アプリをロック
+guard_what	指紋または画面ロックで開く
+unlock	ロックを解除

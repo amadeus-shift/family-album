@@ -516,3 +516,6 @@ g_6ee8f7	A partir de ahora, Leporello tambi√©n recibe fotos cuando inicias sesi√
 g_c461db	Pantalla completa
 g_59cdaa	Atajos de teclado
 g_b3eb37	Salir
+guard	Bloquear la app
+guard_what	Abrir con huella o bloqueo de pantalla
+unlock	Desbloquear

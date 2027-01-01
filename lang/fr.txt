@@ -156,3 +156,6 @@ g_6ee8f7	Désormais, Leporello reçoit aussi les images après ta connexion
 g_c461db	Plein écran
 g_59cdaa	Raccourcis clavier
 g_b3eb37	Quitter
+guard	Verrouiller l’appli
+guard_what	Ouvrir avec l’empreinte ou le verrouillage de l’écran
+unlock	Déverrouiller

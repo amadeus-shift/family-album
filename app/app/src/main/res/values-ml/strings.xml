@@ -138,6 +138,9 @@
     <string name="your_devices">നിങ്ങളുടെ ഉപകരണങ്ങൾ</string>
     <string name="background">പശ്ചാത്തലത്തിൽ സ്വീകരിക്കുക</string>
     <string name="background_what">ഫോൺ ഓൺ ചെയ്ത ശേഷവും</string>
+    <string name="guard">ആപ്പ് ലോക്ക് ചെയ്യുക</string>
+    <string name="guard_what">വിരലടയാളം അല്ലെങ്കിൽ സ്ക്രീൻ ലോക്ക് ഉപയോഗിച്ച് തുറക്കുക</string>
+    <string name="unlock">അൺലോക്ക് ചെയ്യുക</string>
     <string name="mobile_data">മൊബൈൽ ഡാറ്റ ഉപയോഗിക്കുക</string>
     <string name="mobile_data_what">അല്ലെങ്കിൽ പശ്ചാത്തലത്തിൽ Wi-Fi മാത്രം</string>
     <string name="storage">സ്റ്റോറേജ്</string>

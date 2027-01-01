@@ -15,7 +15,36 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         if (savedInstanceState == null) take(intent)
-        setContent { AppTheme { Root((application as AlbumApp).node, incoming) } }
+        val prefs = Prefs(this)
+        Guard.cover(this, prefs.guarded)
+        setContent { AppTheme { Guarded(prefs) { Root((application as AlbumApp).node, incoming) } } }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        if (!turning) Guard.comeBack()
+        turning = false
+    }
+
+    override fun onResume() {
+        super.onResume()
+        Guard.back()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        turning = isChangingConfigurations
+    }
+
+    @Deprecated("Everything that is opened for a result comes through here")
+    override fun startActivityForResult(intent: Intent, requestCode: Int, options: Bundle?) {
+        if (requestCode >= 0) Guard.errand()
+        @Suppress("DEPRECATION") super.startActivityForResult(intent, requestCode, options)
+    }
+
+    private companion object {
+        /** The phone was turned: the activity is a new one, but nobody was away. */
+        var turning = false
     }
 
     override fun onNewIntent(intent: Intent) {

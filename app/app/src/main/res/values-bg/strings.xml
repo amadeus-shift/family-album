@@ -138,6 +138,9 @@
     <string name="your_devices">Вашите устройства</string>
     <string name="background">Получаване във фонов режим</string>
     <string name="background_what">И след включване на телефона</string>
+    <string name="guard">Заключване на приложението</string>
+    <string name="guard_what">Отваряне с пръстов отпечатък или заключване на екрана</string>
+    <string name="unlock">Отключване</string>
     <string name="mobile_data">Мобилни данни</string>
     <string name="mobile_data_what">Иначе във фонов режим само по Wi-Fi</string>
     <string name="storage">Хранилище</string>

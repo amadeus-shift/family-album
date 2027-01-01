@@ -138,6 +138,9 @@
     <string name="your_devices">Je apparaten</string>
     <string name="background">Op de achtergrond ontvangen</string>
     <string name="background_what">Ook nadat de telefoon is aangezet</string>
+    <string name="guard">App vergrendelen</string>
+    <string name="guard_what">Openen met vingerafdruk of schermvergrendeling</string>
+    <string name="unlock">Ontgrendelen</string>
     <string name="mobile_data">Mobiele data gebruiken</string>
     <string name="mobile_data_what">Anders op de achtergrond alleen via wifi</string>
     <string name="storage">Opslag</string>

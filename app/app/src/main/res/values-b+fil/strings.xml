@@ -138,6 +138,9 @@
     <string name="your_devices">Mga device mo</string>
     <string name="background">Tumanggap sa background</string>
     <string name="background_what">Kahit pagkatapos buksan ang telepono</string>
+    <string name="guard">I-lock ang app</string>
+    <string name="guard_what">Buksan gamit ang fingerprint o lock ng screen</string>
+    <string name="unlock">I-unlock</string>
     <string name="mobile_data">Gumamit ng mobile data</string>
     <string name="mobile_data_what">Kung hindi, Wi-Fi lang sa background</string>
     <string name="storage">Storage</string>

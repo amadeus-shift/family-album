@@ -138,6 +138,9 @@
     <string name="your_devices">Cîhazên te</string>
     <string name="background">Di paşxaneyê de bistîne</string>
     <string name="background_what">Piştî vekirina telefonê jî</string>
+    <string name="guard">Sepanê kilît bike</string>
+    <string name="guard_what">Bi şopa tiliyê an kilîta ekranê veke</string>
+    <string name="unlock">Kilîtê veke</string>
     <string name="mobile_data">Daneya mobîl bi kar bîne</string>
     <string name="mobile_data_what">Wekî din di paşxaneyê de tenê bi Wi-Fi</string>
     <string name="storage">Bîrgeh</string>

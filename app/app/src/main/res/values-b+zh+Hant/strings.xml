@@ -137,6 +137,9 @@
     <string name="your_devices">你的裝置</string>
     <string name="background">在背景接收</string>
     <string name="background_what">手機開機後也接收</string>
+    <string name="guard">鎖定應用程式</string>
+    <string name="guard_what">用指紋或螢幕鎖開啟</string>
+    <string name="unlock">解鎖</string>
     <string name="mobile_data">使用行動數據</string>
     <string name="mobile_data_what">否則背景僅使用 Wi-Fi</string>
     <string name="storage">儲存空間</string>

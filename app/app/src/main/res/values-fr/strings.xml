@@ -138,6 +138,9 @@
     <string name="your_devices">Tes appareils</string>
     <string name="background">Recevoir en arrière-plan</string>
     <string name="background_what">Aussi après l\'allumage du téléphone</string>
+    <string name="guard">Verrouiller l’appli</string>
+    <string name="guard_what">Ouvrir avec l’empreinte ou le verrouillage de l’écran</string>
+    <string name="unlock">Déverrouiller</string>
     <string name="mobile_data">Via les données mobiles</string>
     <string name="mobile_data_what">Sinon, en arrière-plan seulement en Wi-Fi</string>
     <string name="storage">Stockage</string>

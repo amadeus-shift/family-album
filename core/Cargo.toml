@@ -6,6 +6,7 @@ publish = false
 
 [dependencies]
 aes-gcm = "0.10"
+ed25519-dalek = "3.0.0"
 getrandom = "0.3"
 hkdf = "0.12"
 ml-kem = { version = "0.3.8", features = ["getrandom", "zeroize"] }

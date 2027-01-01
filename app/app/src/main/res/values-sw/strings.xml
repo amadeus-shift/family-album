@@ -138,6 +138,9 @@
     <string name="your_devices">Vifaa vyako</string>
     <string name="background">Pokea chinichini</string>
     <string name="background_what">Pia baada ya simu kuwashwa</string>
+    <string name="guard">Funga programu</string>
+    <string name="guard_what">Fungua kwa alama ya kidole au kufuli la skrini</string>
+    <string name="unlock">Fungua</string>
     <string name="mobile_data">Tumia data ya simu</string>
     <string name="mobile_data_what">Vinginevyo Wi-Fi tu chinichini</string>
     <string name="storage">Hifadhi</string>

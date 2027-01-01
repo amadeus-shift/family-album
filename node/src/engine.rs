@@ -5,6 +5,7 @@ use crate::{fail, Result};
 use family_album_core::album::{self, Contents, Picture, Shown};
 use family_album_core::family::{self, decode, encode, open_request, seal_request, Admission, Asking, Family, Rekey, Request, Said};
 use family_album_core::keys::{seal, DevicePublic, DeviceSecret, KeyId, KeyRing};
+use family_album_core::signed::{seat_words, Signed};
 use family_album_core::original::{random, FamilyKey, Header, PieceCipher, PIECE_LEN};
 use family_album_core::ticket::Ticket;
 use family_album_core::{Agent, AlbumId, Hash, PersonId};
@@ -213,6 +214,41 @@ impl State {
 
     fn key(&self) -> Result<&FamilyKey> {
         self.ring.get(&self.family.key).ok_or_else(|| fail("the current family key has not arrived yet"))
+    }
+
+    /// What is known here of devices that are about to be removed. Anything else they say later,
+    /// dated back, then does not count.
+    fn heard_of(&self, gone: impl Fn(&Agent, &family::Device) -> bool) -> ByteBuf {
+        let goes = |device: &Agent| self.family.devices.get(device).is_some_and(|d| gone(device, d));
+        let family = self.family.weighty.iter().filter(|(a, _)| goes(a));
+        let albums = self.albums.values().flat_map(|a| &a.contents.weighty).filter(|(seat, _)| self.family.seats.get(*seat).is_some_and(&goes));
+        // The newest first, should it ever be too much.
+        family::known(family.chain(albums).flat_map(|(_, said)| said.iter().rev()))
+    }
+
+    /// What was here before its author was removed, though whoever removed them did not know it.
+    fn vouch_for(&self) -> BTreeMap<Agent, Vec<Hash>> {
+        let mut all: BTreeMap<Agent, Vec<Hash>> = BTreeMap::new();
+        let Some(since) = self.device().and_then(|d| self.family.devices.get(&d)).map(|d| d.since) else { return all };
+        let mut look = |device: &Agent, hash: &Hash, at: Option<i64>| {
+            let time = self.family.end_of(device);
+            let mine = self.family.devices.get(device).is_none_or(|d| Some(d.person) == self.me());
+            if !mine && at.zip(time).is_some_and(|(at, time)| at < time && since < time) {
+                all.entry(*device).or_default().push(*hash);
+            }
+        };
+        if !self.family.unheard.is_empty() {
+            let arrived: HashMap<Hash, i64> = self.log.items.iter().map(|i| (i.item.hash, i.at)).collect();
+            self.family.unheard.iter().for_each(|(device, hash)| look(device, hash, arrived.get(hash).copied()));
+        }
+        for open in self.albums.values() {
+            for (seat, hash) in &open.contents.unheard {
+                if let Some(device) = self.family.seats.get(seat) {
+                    look(device, hash, open.arrived.get(hash).copied());
+                }
+            }
+        }
+        all
     }
 
     /// Helps to find out why a key is missing. Names nobody and shows no key.
@@ -523,16 +559,21 @@ impl Engine {
 
     pub async fn say_in(&self, album: &AlbumId, fact: album::Fact) -> Result<Hash> {
         let _working = self.working.lock().await;
-        let hash = self.say_in_only(album, &fact).await?;
+        let hash = self.say_in_only(album, fact).await?;
         self.refresh_album(album).await?;
         Ok(hash)
     }
 
-    async fn say_in_only(&self, album: &AlbumId, fact: &album::Fact) -> Result<Hash> {
+    async fn say_in_only(&self, album: &AlbumId, mut fact: album::Fact) -> Result<Hash> {
+        // With it the others can tell whose it is, even after somebody has moved it.
+        let words = self.see(|s| Some((s.albums.get(album)?.net.clone(), s.album(album)?.words(&fact)?)));
+        if let (Some((net, words)), Some(signed)) = (words, fact.unsigned()) {
+            *signed = Some(Signed { seat: net.agent, proof: net.sign(&words).await?.into() });
+        }
         let (net, sealed) = self.see(|s| {
             let open = s.albums.get(album).ok_or_else(|| fail("the album is not on this device"))?;
             let seed = s.family.albums.get(album).ok_or_else(|| fail("no such album"))?.network;
-            Ok::<_, crate::Failure>((open.net.clone(), seal(s.key()?, &seed, &open.net.agent, &encode(fact)).map_err(fail)?))
+            Ok::<_, crate::Failure>((open.net.clone(), seal(s.key()?, &seed, &open.net.agent, &encode(&fact)).map_err(fail)?))
         })?;
         net.add_fact(&sealed, None).await
     }
@@ -575,11 +616,13 @@ impl Engine {
     }
 
     pub async fn remove(&self, person: PersonId) -> Result<()> {
-        self.with_new_key(|d, _| d.person != person, |keys| family::Fact::Remove { person, keys }).await
+        let knew = self.see(|s| s.heard_of(|_, d| d.person == person));
+        self.with_new_key(|d, _| d.person != person, |keys| family::Fact::Remove { person, keys, knew: Some(knew) }).await
     }
 
     pub async fn remove_device(&self, device: Agent) -> Result<()> {
-        self.with_new_key(|_, a| *a != device, |keys| family::Fact::RemoveDevice { device, keys }).await
+        let knew = self.see(|s| s.heard_of(|a, _| *a == device));
+        self.with_new_key(|_, a| *a != device, |keys| family::Fact::RemoveDevice { device, keys, knew: Some(knew) }).await
     }
 
     /// The person wants out. True if nothing keeps this device from forgetting the family at once.
@@ -720,7 +763,7 @@ impl Engine {
                 .family
                 .albums
                 .values()
-                .filter(|a| member && s.saved.albums.get(&a.id).is_none_or(|p| p.dropped.is_none() && !(p.joined && p.seated)))
+                .filter(|a| member && s.saved.albums.get(&a.id).is_none_or(|p| p.dropped.is_none() && !(p.joined && p.signed)))
                 .map(|a| (a.id, a.network))
                 .collect();
             let known = !s.family.people.is_empty();
@@ -736,13 +779,16 @@ impl Engine {
                 None => timed("joining an album", self.conductor.join(&app, &seed, None, None)).await?,
             };
             let agent = net.agent;
+            let device = self.see(State::device).ok_or_else(|| fail("not in a family"))?;
+            let proof = net.sign(&seat_words(&id, &device)).await?.into();
+            let seat = family::Fact::Seat { album: id, agent, proof };
             self.change(|s| {
                 s.albums.entry(id).or_insert_with(|| Open { net, app, log: Log::default(), contents: Contents::default(), arrived: HashMap::new() });
                 s.saved.albums.entry(id).or_default().joined = true;
             });
             self.save()?;
-            timed("saying so", self.say_only(&family::Fact::Seat { album: id, agent })).await?;
-            self.change(|s| s.saved.albums.entry(id).or_default().seated = true);
+            timed("saying so", self.say_only(&seat)).await?;
+            self.change(|s| s.saved.albums.entry(id).or_default().signed = true);
             self.save()?;
         }
         for id in gone {
@@ -830,7 +876,7 @@ impl Engine {
         let sealed = PieceCipher::new(&key, small.clone()).seal(0, &new.preview).map_err(fail)?;
         let preview = (small, net.add_piece(&sealed, None).await?);
         let New { taken, width, height, video_seconds, mime, .. } = new;
-        let picture = Picture { key: key.id(), header, checksum, pieces, preview, taken, width, height, video_seconds, mime, origin: None };
+        let picture = Picture { key: key.id(), header, checksum, pieces, preview, taken, width, height, video_seconds, mime, origin: None, signed: None };
         let hash = self.say_in(&album, album::Fact::Picture(picture.into())).await?;
         self.change(|s| s.saved.complete.insert(hash));
         self.save()?;
@@ -858,12 +904,12 @@ impl Engine {
             let mut now_called = HashMap::from([(picture, hash)]);
             for c in comments {
                 let answers = c.answers.and_then(|a| now_called.get(&a).copied());
-                let copy = self.say_in(&to, album::Fact::Comment { picture: hash, text: c.text, origin: Some((c.by, c.time)), answers }).await?;
+                let copy = self.say_in(&to, album::Fact::Comment { picture: hash, text: c.text, origin: Some((c.by, c.time)), answers, signed: c.signed }).await?;
                 now_called.insert(c.hash, copy);
             }
             for (old, new) in now_called {
-                for (by, emoji) in reactions.get(&old).into_iter().flatten() {
-                    self.say_in(&to, album::Fact::React { to: new, emoji: emoji.clone(), origin: Some(*by) }).await?;
+                for (by, r) in reactions.get(&old).into_iter().flatten().filter(|(_, r)| r.signed.is_some()) {
+                    self.say_in(&to, album::Fact::React { to: new, emoji: r.emoji.clone(), origin: Some(*by), signed: r.signed.clone() }).await?;
                 }
             }
             self.change(|s| s.saved.complete.insert(hash));
@@ -1121,6 +1167,10 @@ impl Engine {
             self.say_only(&family::Fact::NewKey(keys)).await?;
             did = true;
         }
+        for (device, items) in self.see(State::vouch_for) {
+            self.say_only(&family::Fact::Knew { device, items: family::known(&items) }).await?;
+            did = true;
+        }
         let promises = self.see(|s| {
             let me = s.device();
             let full = |a: &family::Album| me.is_some_and(|me| a.has.get(&me).is_some_and(|n| Some(*n as usize) == s.album(&a.id).map(|c| c.pictures.len())));
@@ -1239,7 +1289,7 @@ impl Engine {
             return Ok(false);
         }
         for (album, pictures) in news {
-            self.say_in_only(&album, &album::Fact::Got { pictures }).await?;
+            self.say_in_only(&album, album::Fact::Got { pictures }).await?;
             self.refresh_album(&album).await?;
         }
         *self.told.lock().unwrap() = Some(Instant::now());

@@ -138,6 +138,9 @@
     <string name="your_devices">შენი მოწყობილობები</string>
     <string name="background">ფონურად მიღება</string>
     <string name="background_what">ტელეფონის ჩართვის შემდეგაც</string>
+    <string name="guard">აპის ჩაკეტვა</string>
+    <string name="guard_what">გახსნა თითის ანაბეჭდით ან ეკრანის საკეტით</string>
+    <string name="unlock">განბლოკვა</string>
     <string name="mobile_data">მობილური ინტერნეტის გამოყენება</string>
     <string name="mobile_data_what">სხვა შემთხვევაში ფონურად მხოლოდ Wi-Fi-ით</string>
     <string name="storage">მეხსიერება</string>

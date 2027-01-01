@@ -5,6 +5,7 @@ pub mod album;
 pub mod family;
 pub mod keys;
 pub mod original;
+pub mod signed;
 pub mod ticket;
 pub mod timeline;
 

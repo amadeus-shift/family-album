@@ -140,6 +140,9 @@
     <string name="your_devices">Ваші пристрої</string>
     <string name="background">Отримувати у фоні</string>
     <string name="background_what">Також після ввімкнення телефона</string>
+    <string name="guard">Блокувати застосунок</string>
+    <string name="guard_what">Відкривати відбитком або блокуванням екрана</string>
+    <string name="unlock">Розблокувати</string>
     <string name="mobile_data">Мобільний інтернет</string>
     <string name="mobile_data_what">Інакше у фоні лише Wi-Fi</string>
     <string name="storage">Сховище</string>

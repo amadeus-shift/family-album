@@ -18,9 +18,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 
+fun interface Unlock {
+    /** With `needed` nothing happens on a phone without a screen lock. */
+    operator fun invoke(title: String, needed: Boolean, action: () -> Unit)
+    operator fun invoke(title: String, action: () -> Unit) = invoke(title, true, action)
+}
+
 /** Asks for fingerprint, face or the screen lock of the phone. The action runs only after success. */
 @Composable
-fun rememberUnlock(): (title: String, action: () -> Unit) -> Unit {
+fun rememberUnlock(): Unlock {
     val activity = LocalActivity.current!!
     var waiting by remember { mutableStateOf<(() -> Unit)?>(null) }
     var noLock by remember { mutableStateOf(false) }
@@ -32,9 +38,9 @@ fun rememberUnlock(): (title: String, action: () -> Unit) -> Unit {
         noLock = false
         activity.startActivity(Intent(Settings.ACTION_SECURITY_SETTINGS))
     }
-    return { title, action ->
+    return Unlock { title, needed, action ->
         val keyguard = activity.getSystemService(KeyguardManager::class.java)
-        if (!keyguard.isDeviceSecure) noLock = true
+        if (!keyguard.isDeviceSecure) if (needed) noLock = true else action()
         else if (Build.VERSION.SDK_INT >= 30) BiometricPrompt.Builder(activity).setTitle(title)
             .setAllowedAuthenticators(Authenticators.BIOMETRIC_STRONG or Authenticators.DEVICE_CREDENTIAL).build()
             .authenticate(CancellationSignal(), activity.mainExecutor, object : BiometricPrompt.AuthenticationCallback() {

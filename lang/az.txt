@@ -494,3 +494,6 @@ g_6ee8f7	Bundan sonra Leporello sistemə daxil olduqdan sonra da şəkil qəbul 
 g_c461db	Tam ekran
 g_59cdaa	Klaviatura qısayolları
 g_b3eb37	Çıx
+guard	Tətbiqi kilidlə
+guard_what	Barmaq izi və ya ekran kilidi ilə aç
+unlock	Kilidi aç

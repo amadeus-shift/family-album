@@ -138,6 +138,9 @@
     <string name="your_devices">Cihazlarınız</string>
     <string name="background">Arxa fonda qəbul et</string>
     <string name="background_what">Telefon yandırıldıqdan sonra da</string>
+    <string name="guard">Tətbiqi kilidlə</string>
+    <string name="guard_what">Barmaq izi və ya ekran kilidi ilə aç</string>
+    <string name="unlock">Kilidi aç</string>
     <string name="mobile_data">Mobil internetdən istifadə et</string>
     <string name="mobile_data_what">Əks halda arxa fonda yalnız Wi-Fi ilə</string>
     <string name="storage">Yaddaş</string>

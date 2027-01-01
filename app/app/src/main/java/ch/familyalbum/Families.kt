@@ -89,11 +89,14 @@ fun Families(id: Long, node: Node, close: () -> Unit, open: (Screen) -> Unit) {
         Choice(stringResource(R.string.found_new), stringResource(R.string.found_new_what), group(0, 2), start = { Sign(Icons.plus) }) { close(); open(Screen.Found) }
         Choice(stringResource(R.string.join), stringResource(R.string.join_what), group(1, 2), start = { Sign(Icons.family) }) { close(); open(Screen.Join) }
     }
+    val unlock = rememberUnlock()
     returning?.let { family ->
         val why = family.ends?.let { pluralStringResource(R.plurals.ends_in, it, it) } ?: (stringResource(R.string.leaving_why) + if (family.onlyHere > 0) " " + pluralStringResource(R.plurals.now_loses, family.onlyHere, family.onlyHere) else "")
         Ask(family.name, why, stringResource(R.string.delete_now), no = stringResource(R.string.stay), onNo = { node.stay(family.id); returning = null; close() }, away = { returning = null }) {
-            node.forget(family.id)
-            returning = null
+            unlock(family.name, false) {
+                node.forget(family.id)
+                returning = null
+            }
         }
     }
     withdrawing?.let { family ->

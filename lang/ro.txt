@@ -516,3 +516,6 @@ g_6ee8f7	De acum, Leporello primește poze și după ce te autentifici
 g_c461db	Ecran complet
 g_59cdaa	Scurtături de tastatură
 g_b3eb37	Ieșire
+guard	Blochează aplicația
+guard_what	Deschide cu amprenta sau blocarea ecranului
+unlock	Deblochează

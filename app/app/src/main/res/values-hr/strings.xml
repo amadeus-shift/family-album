@@ -139,6 +139,9 @@
     <string name="your_devices">Tvoji uređaji</string>
     <string name="background">Primaj u pozadini</string>
     <string name="background_what">I nakon uključivanja telefona</string>
+    <string name="guard">Zaključaj aplikaciju</string>
+    <string name="guard_what">Otvaranje otiskom prsta ili zaključavanjem zaslona</string>
+    <string name="unlock">Otključaj</string>
     <string name="mobile_data">Koristi mobilne podatke</string>
     <string name="mobile_data_what">Inače u pozadini samo Wi-Fi</string>
     <string name="storage">Pohrana</string>

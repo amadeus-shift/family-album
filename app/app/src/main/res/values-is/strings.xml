@@ -138,6 +138,9 @@
     <string name="your_devices">Tækin þín</string>
     <string name="background">Taka á móti í bakgrunni</string>
     <string name="background_what">Líka eftir að kveikt er á símanum</string>
+    <string name="guard">Læsa forritinu</string>
+    <string name="guard_what">Opna með fingrafari eða skjálás</string>
+    <string name="unlock">Opna lás</string>
     <string name="mobile_data">Nota farsímagögn</string>
     <string name="mobile_data_what">Annars aðeins á Wi-Fi í bakgrunni</string>
     <string name="storage">Geymsla</string>

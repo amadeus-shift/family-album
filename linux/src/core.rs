@@ -92,7 +92,7 @@ impl Core {
     pub async fn original(&self, picture: &PictureView) -> Option<glib::Bytes> {
         let (album, id, len) = (self.album.clone(), picture.id, picture.bytes);
         let bytes = gio::spawn_blocking(move || {
-            let mut all = Vec::with_capacity(len as usize);
+            let mut all = Vec::new();
             while (all.len() as u64) < len {
                 let some = album.read(id, all.len() as u64, (len - all.len() as u64).min(4_000_000) as u32).ok()?;
                 if some.is_empty() {
