@@ -89,7 +89,7 @@
     <string name="into_album">Til album</string>
     <string name="share">Del</string>
     <string name="delete">Slett</string>
-    <string name="delete_why">De forsvinner for alle i familien. Dette kan ikke angres.</string>
+    <string name="delete_why">De forsvinner for alle i familien.</string>
     <string name="new_album">Nytt album</string>
     <string name="new_album_what">Reise eller anledning</string>
     <string name="album_name">Navnet på albumet</string>

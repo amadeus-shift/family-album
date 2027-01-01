@@ -88,7 +88,7 @@
     <string name="into_album">Into album</string>
     <string name="share">Share</string>
     <string name="delete">Delete</string>
-    <string name="delete_why">They disappear for everyone in the family. This cannot be undone.</string>
+    <string name="delete_why">They disappear for everyone in the family.</string>
     <string name="new_album">New album</string>
     <string name="new_album_what">Trip or occasion</string>
     <string name="album_name">Name of the album</string>

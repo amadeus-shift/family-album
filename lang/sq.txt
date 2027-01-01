@@ -86,7 +86,7 @@ select	Zgjidh
 into_album	Në album
 share	Ndaj
 delete	Fshi
-delete_why	Zhduken për të gjithë në familje. Kjo nuk mund të zhbëhet.
+delete_why	Zhduken për të gjithë në familje.
 new_album	Album i ri
 new_album_what	Udhëtim ose rast
 album_name	Emri i albumit

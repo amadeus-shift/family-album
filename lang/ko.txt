@@ -86,7 +86,7 @@ select	선택
 into_album	앨범에 넣기
 share	공유
 delete	삭제
-delete_why	가족 모두에게서 사라져요. 되돌릴 수 없어요.
+delete_why	가족 모두에게서 사라져요.
 new_album	새 앨범
 new_album_what	여행이나 행사
 album_name	앨범 이름

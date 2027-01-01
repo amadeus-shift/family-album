@@ -4,9 +4,10 @@ use crate::store::{AlbumPlace, Arrived, Dropped, Place, Saved, Store, Waiting};
 use crate::{fail, Result};
 use family_album_core::album::{self, Contents, Picture, Shown};
 use family_album_core::family::{self, decode, encode, open_request, seal_request, Admission, Asking, Family, Rekey, Request, Said};
-use family_album_core::keys::{seal, DevicePublic, DeviceSecret, KeyId, KeyRing};
+use family_album_core::keys::{seal, DevicePublic, DeviceSecret, InviteSecret, KeyId, KeyRing};
 use family_album_core::signed::{seat_words, Signed};
 use family_album_core::original::{random, FamilyKey, Header, PieceCipher, PIECE_LEN};
+use family_album_core::own::{self, Offer, Own, Seen};
 use family_album_core::ticket::Ticket;
 use family_album_core::{Agent, AlbumId, Hash, PersonId};
 use serde_bytes::ByteBuf;
@@ -59,6 +60,20 @@ pub struct State {
     lost: Option<(Instant, bool)>,
     /// Whether another device of this person is in touch.
     company: bool,
+    /// What the devices of this person last told each other, this one included.
+    pub own: BTreeMap<Agent, Own>,
+    /// What the person has looked at on their other devices.
+    elsewhere: Seen,
+}
+
+/// Marks what somebody did in an album. News of the family itself have no album.
+fn mark(album: Option<&AlbumId>, by: &PersonId) -> u64 {
+    let (a, b) = (album.map_or(0, |a| short(a)), short(by));
+    a.rotate_left(1) ^ b
+}
+
+pub fn short(long: &[u8]) -> u64 {
+    u64::from_be_bytes(long[..8].try_into().expect("ids are longer"))
 }
 
 /// So long the others get to hear that somebody left.
@@ -131,7 +146,7 @@ impl State {
     /// waits cannot read anything yet, but the number of the invitation lies open in each request.
     pub fn spent(&self) -> bool {
         let (Some(waiting), Some(net)) = (&self.saved.waiting, &self.net) else { return false };
-        if waiting.own && now() > waiting.since + family::OWN_CODE {
+        if waiting.own && waiting.token.is_none() && now() > waiting.since + family::OWN_CODE {
             return true;
         }
         let items = || self.log.items.iter().map(|i| &i.item);
@@ -146,7 +161,7 @@ impl State {
     pub fn asking(&self) -> impl Iterator<Item = &Asking> {
         let (me, now) = (self.me(), now());
         let admin = me.is_some_and(|me| self.family.admin(&me));
-        self.family.asking.iter().filter(move |a| if a.own { Some(a.invited_by) == me } else { admin }).filter(move |a| a.until.is_none_or(|t| now < t))
+        self.family.asking.iter().filter(|a| !a.quiet).filter(move |a| if a.own { Some(a.invited_by) == me } else { admin }).filter(move |a| a.until.is_none_or(|t| now < t))
     }
 
     pub fn me(&self) -> Option<PersonId> {
@@ -162,7 +177,8 @@ impl State {
     }
 
     pub fn picture(&self, album: &AlbumId, picture: &Hash) -> Option<&Shown> {
-        self.album(album)?.pictures.get(picture)
+        let all = self.album(album)?;
+        all.pictures.get(picture).or_else(|| all.bin.get(picture).map(|b| &b.shown))
     }
 
     /// Whether this device belongs to the family. Only then does anybody listen to it.
@@ -171,10 +187,63 @@ impl State {
         self.family.devices_now().any(|(a, _)| *a == me)
     }
 
+    /// Whether only this device was taken out, and the person is still there with another one Leaving is something else.
+    pub fn put_out(&self) -> bool {
+        let here = self.device().filter(|_| self.saved.waiting.is_none() && self.saved.leaving.is_none()).and_then(|d| self.family.devices.get(&d));
+        here.is_some_and(|d| d.removed.is_some() && self.family.active(&d.person))
+    }
+
     /// Further devices of this person.
     pub fn more_devices(&self) -> bool {
         let (device, me) = (self.device(), self.me());
         self.family.devices_now().any(|(a, d)| Some(d.person) == me && Some(*a) != device)
+    }
+
+    /// The further devices of this person that have said something.
+    pub fn others(&self) -> impl Iterator<Item = (&Agent, &Own)> {
+        let device = self.device();
+        self.own.iter().filter(move |(a, _)| Some(**a) != device)
+    }
+
+    fn read_own(&mut self) {
+        let (Some(device), Some(me)) = (self.device(), self.me()) else { return };
+        let Ok(secret) = DeviceSecret::from_bytes(&self.saved.device) else { return };
+        let mine = self.family.devices_now().filter(|(_, d)| d.person == me);
+        self.own = mine.filter_map(|(a, _)| Some((*a, Own::open(self.family.own.get(a)?, &device, &secret)?))).collect();
+        let mut elsewhere = Seen::default();
+        self.others().for_each(|(_, own)| elsewhere.join(&own.seen));
+        self.elsewhere = elsewhere;
+    }
+
+    /// Whether the person has not looked at this yet, on none of their devices.
+    pub fn is_new(&self, album: &AlbumId, hash: &Hash, by: &PersonId, time: i64) -> bool {
+        self.arrived(album, hash) > self.saved.seen && !self.elsewhere.has(mark(Some(album), by), time)
+    }
+
+    pub fn is_news(&self, time: i64) -> bool {
+        time > self.saved.seen && !self.elsewhere.has(0, time)
+    }
+
+    pub fn text_is_new(&self, text: u64) -> bool {
+        !self.saved.looked.texts.contains(&text) && !self.elsewhere.texts.contains(&text)
+    }
+
+    pub fn visited(&self) -> bool {
+        self.saved.visited || self.elsewhere.visited
+    }
+
+    /// The person has looked at everything that is here now.
+    fn look(&mut self) {
+        let mut looked = std::mem::take(&mut self.saved.looked);
+        for (id, album) in &self.albums {
+            album.contents.pictures.values().for_each(|p| looked.look(mark(Some(id), &p.by), p.since));
+            album.contents.comments.iter().for_each(|c| looked.look(mark(Some(id), &c.by), c.time));
+        }
+        if let Some(last) = self.family.news.iter().map(|(time, _)| *time).max() {
+            looked.look(0, last);
+        }
+        self.saved.looked = looked;
+        self.saved.seen = now();
     }
 
     /// Nobody else would notice if this person were gone.
@@ -290,6 +359,7 @@ impl State {
             Some(family::Item { hash: i.item.hash, author, time: i.item.time, said })
         });
         self.family = Family::replay(place.founder, first.id(), items.collect(), now());
+        self.read_own();
     }
 
     fn replay_album(&mut self, id: &AlbumId) {
@@ -372,7 +442,7 @@ impl Engine {
         let mut saved = store.load()?;
         if saved.device.is_empty() {
             saved.device = DeviceSecret::generate().map_err(fail)?.to_bytes().to_vec();
-            store.save(&saved)?;
+            store.save(|| saved.clone())?;
         }
         let mut state = State { ring: KeyRing::new(saved.keys.iter().map(|k| FamilyKey::from_bytes(*k)).collect()), saved, ..State::default() };
         if let Some(place) = &state.saved.family {
@@ -403,7 +473,7 @@ impl Engine {
     }
 
     fn save(&self) -> Result<()> {
-        self.store.save(&self.see(|s| s.saved.clone()))
+        self.store.save(|| self.see(|s| s.saved.clone()))
     }
 
     fn secret(&self) -> Result<DeviceSecret> {
@@ -455,8 +525,17 @@ impl Engine {
 
     /// Makes an invitation; the code goes into the QR code.
     pub async fn invite(&self, own: bool) -> Result<String> {
+        self.ticket(own, false).await
+    }
+
+    /// For the device `to`, which this person has confirmed in another family.
+    pub async fn offer(&self, to: [u8; 16]) -> Result<Offer> {
+        Ok(Offer { to, code: self.ticket(true, true).await?, token: InviteSecret(random().map_err(fail)?) })
+    }
+
+    async fn ticket(&self, own: bool, quiet: bool) -> Result<String> {
         let id: [u8; 16] = random().map_err(fail)?;
-        self.say(family::Fact::Invite { id, own }).await?;
+        self.say(family::Fact::Invite { id, own, quiet }).await?;
         self.see(|s| {
             let place = s.saved.family.as_ref().ok_or_else(|| fail("not in a family"))?;
             let pictures = s.albums.values().flat_map(|a| a.contents.pictures.values());
@@ -477,13 +556,18 @@ impl Engine {
     }
 
     pub async fn join(&self, ticket: &Ticket, name: &str) -> Result<()> {
+        self.join_with(ticket, name, None).await
+    }
+
+    /// The token comes with an [`Offer`].
+    pub async fn join_with(&self, ticket: &Ticket, name: &str, token: Option<InviteSecret>) -> Result<()> {
         let _working = self.working.lock().await;
         self.leave_family().await?;
         let place = Place { app: format!("family-{}", now()), seed: ticket.network, founder: ticket.founder };
         let net = self.conductor.join(&place.app, &place.seed, Some(&place.founder), None).await?;
         self.change(|s| {
             s.saved.family = Some(place);
-            s.saved.waiting = Some(Waiting { family: ticket.family.clone(), name: name.into(), invite: ticket.invite, secret: ticket.secret.clone(), asked: false, own: ticket.own, since: now() });
+            s.saved.waiting = Some(Waiting { family: ticket.family.clone(), name: name.into(), invite: ticket.invite, secret: ticket.secret.clone(), asked: false, own: ticket.own, since: now(), token });
             s.net = Some(net);
         });
         self.save()?;
@@ -499,7 +583,8 @@ impl Engine {
     async fn ask(&self) -> Result<()> {
         let Some(waiting) = self.see(|s| s.saved.waiting.clone()).filter(|w| !w.asked) else { return Ok(()) };
         let net = self.family_net()?;
-        let request = Request { name: waiting.name, keys: self.secret()?.public() };
+        let proof = waiting.token.as_ref().map_or(Ok(ByteBuf::new()), |t| own::proof(t, &net.agent)).map_err(fail)?;
+        let request = Request { name: waiting.name, keys: self.secret()?.public(), proof };
         net.add_request(seal_request(&waiting.invite, &waiting.secret, &net.agent, &request).map_err(fail)?).await?;
         self.change(|s| s.saved.waiting.iter_mut().for_each(|w| w.asked = true));
         self.save()
@@ -585,6 +670,42 @@ impl Engine {
         let asking = self.see(|s| s.asking().find(|a| a.request == *request).cloned());
         self.let_in(&asking.ok_or_else(|| fail("nobody is asking any more"))?).await?;
         self.refresh_family().await.map(|_| ())
+    }
+
+    /// Devices this person has confirmed in another family come in without being asked about.
+    pub async fn let_own_in(&self, offers: &[Offer]) -> Result<bool> {
+        let _working = self.working.lock().await;
+        let asking: Vec<Asking> = self.see(|s| {
+            let me = s.me().filter(|_| s.inside());
+            s.family.asking.iter().filter(|a| a.quiet && Some(a.invited_by) == me && offers.iter().any(|o| o.fits(a))).cloned().collect()
+        });
+        for asking in &asking {
+            self.let_in(asking).await?;
+        }
+        if !asking.is_empty() {
+            self.refresh_family().await?;
+        }
+        Ok(!asking.is_empty())
+    }
+
+    /// Tells the other devices of this person, unless they know it already.
+    pub async fn tell_own(&self, own: Own) -> Result<bool> {
+        let _working = self.working.lock().await;
+        let sealed = self.see(|s| {
+            let (Some(device), Some(me)) = (s.device().filter(|_| s.inside()), s.me()) else { return Ok(None) };
+            let to: BTreeMap<&Agent, &DevicePublic> = s.family.devices_now().filter(|(_, d)| d.person == me).map(|(a, d)| (a, &d.keys)).collect();
+            let told = s.own.get(&device) == Some(&own) && s.family.own.get(&device).is_some_and(|t| t.iter().map(|(a, _)| a).eq(to.keys().copied()));
+            if to.len() < 2 || told { Ok(None) } else { own.seal(to.into_iter()).map(Some) }
+        });
+        let Some(to) = sealed.map_err(fail)? else { return Ok(false) };
+        self.say_only(&family::Fact::Own { to }).await?;
+        self.refresh_family().await
+    }
+
+    /// What is here now has been looked at.
+    pub fn look(&self) -> Result<()> {
+        self.change(State::look);
+        self.save()
     }
 
     async fn let_in(&self, asking: &Asking) -> Result<()> {

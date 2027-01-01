@@ -86,7 +86,7 @@ select	Hautatu
 into_album	Albumera
 share	Partekatu
 delete	Ezabatu
-delete_why	Familiako guztientzat desagertuko dira. Ezin da desegin.
+delete_why	Familiako guztientzat desagertuko dira.
 new_album	Album berria
 new_album_what	Bidaia edo ospakizuna
 album_name	Albumaren izena

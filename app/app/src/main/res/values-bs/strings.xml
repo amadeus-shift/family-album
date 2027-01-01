@@ -89,7 +89,7 @@
     <string name="into_album">U album</string>
     <string name="share">Dijeli</string>
     <string name="delete">Izbriši</string>
-    <string name="delete_why">Nestaju svima u porodici. Ovo se ne može poništiti.</string>
+    <string name="delete_why">Nestaju svima u porodici.</string>
     <string name="new_album">Novi album</string>
     <string name="new_album_what">Putovanje ili prilika</string>
     <string name="album_name">Naziv albuma</string>

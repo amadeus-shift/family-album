@@ -89,7 +89,7 @@
     <string name="into_album">アルバムに入れる</string>
     <string name="share">共有</string>
     <string name="delete">削除</string>
-    <string name="delete_why">家族全員の端末から消えます。元に戻せません。</string>
+    <string name="delete_why">家族全員の端末から消えます。</string>
     <string name="new_album">新しいアルバム</string>
     <string name="new_album_what">旅行やイベント</string>
     <string name="album_name">アルバム名</string>

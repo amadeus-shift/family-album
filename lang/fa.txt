@@ -86,7 +86,7 @@ select	انتخاب
 into_album	به آلبوم
 share	هم‌رسانی
 delete	حذف
-delete_why	برای همهٔ اعضای خانواده ناپدید می‌شوند. این کار برگشت‌پذیر نیست.
+delete_why	برای همهٔ اعضای خانواده ناپدید می‌شوند.
 new_album	آلبوم تازه
 new_album_what	سفر یا مناسبت
 album_name	نام آلبوم

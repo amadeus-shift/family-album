@@ -86,7 +86,7 @@ select	Seleccionar
 into_album	Al álbum
 share	Compartir
 delete	Eliminar
-delete_why	Desaparecen para toda la familia. Esto no se puede deshacer.
+delete_why	Desaparecen para toda la familia.
 new_album	Álbum nuevo
 new_album_what	Viaje u ocasión
 album_name	Nombre del álbum

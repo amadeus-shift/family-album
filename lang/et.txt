@@ -86,7 +86,7 @@ select	Vali
 into_album	Albumisse
 share	Jaga
 delete	Kustuta
-delete_why	Need kaovad kogu pere jaoks. Seda ei saa tagasi võtta.
+delete_why	Need kaovad kogu pere jaoks.
 new_album	Uus album
 new_album_what	Reis või sündmus
 album_name	Albumi nimi

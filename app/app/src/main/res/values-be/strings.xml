@@ -89,7 +89,7 @@
     <string name="into_album">У альбом</string>
     <string name="share">Абагуліць</string>
     <string name="delete">Выдаліць</string>
-    <string name="delete_why">Яны знікнуць для ўсіх у сям’і. Гэта нельга адрабіць.</string>
+    <string name="delete_why">Яны знікнуць для ўсіх у сям’і.</string>
     <string name="new_album">Новы альбом</string>
     <string name="new_album_what">Паездка ці падзея</string>
     <string name="album_name">Назва альбома</string>

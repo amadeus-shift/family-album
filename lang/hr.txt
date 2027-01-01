@@ -86,7 +86,7 @@ select	Odaberi
 into_album	U album
 share	Dijeli
 delete	Izbriši
-delete_why	Nestaju svima u obitelji. To se ne može poništiti.
+delete_why	Nestaju svima u obitelji.
 new_album	Novi album
 new_album_what	Putovanje ili prigoda
 album_name	Naziv albuma

@@ -86,7 +86,7 @@ select	Selectează
 into_album	În album
 share	Distribuie
 delete	Șterge
-delete_why	Dispar pentru toți din familie. Acest lucru nu poate fi anulat.
+delete_why	Dispar pentru toți din familie.
 new_album	Album nou
 new_album_what	Călătorie sau ocazie
 album_name	Numele albumului

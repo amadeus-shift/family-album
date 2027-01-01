@@ -89,7 +89,7 @@
     <string name="into_album">Cho vào album</string>
     <string name="share">Chia sẻ</string>
     <string name="delete">Xóa</string>
-    <string name="delete_why">Chúng sẽ biến mất với cả gia đình. Không thể hoàn tác.</string>
+    <string name="delete_why">Chúng sẽ biến mất với cả gia đình.</string>
     <string name="new_album">Album mới</string>
     <string name="new_album_what">Chuyến đi hoặc dịp đặc biệt</string>
     <string name="album_name">Tên album</string>

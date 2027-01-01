@@ -86,7 +86,7 @@ select	Pilih
 into_album	Ke album
 share	Bagikan
 delete	Hapus
-delete_why	Akan hilang bagi semua orang di keluarga. Ini tidak bisa dibatalkan.
+delete_why	Akan hilang bagi semua orang di keluarga.
 new_album	Album baru
 new_album_what	Perjalanan atau acara
 album_name	Nama album

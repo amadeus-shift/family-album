@@ -89,7 +89,7 @@
     <string name="into_album">Do alba</string>
     <string name="share">Sdílet</string>
     <string name="delete">Smazat</string>
-    <string name="delete_why">Zmizí všem v rodině. Nelze to vrátit zpět.</string>
+    <string name="delete_why">Zmizí všem v rodině.</string>
     <string name="new_album">Nové album</string>
     <string name="new_album_what">Výlet nebo událost</string>
     <string name="album_name">Název alba</string>

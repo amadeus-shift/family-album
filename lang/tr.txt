@@ -86,7 +86,7 @@ select	Seç
 into_album	Albüme
 share	Paylaş
 delete	Sil
-delete_why	Ailedeki herkes için kaybolur. Bu geri alınamaz.
+delete_why	Ailedeki herkes için kaybolur.
 new_album	Yeni albüm
 new_album_what	Gezi veya özel gün
 album_name	Albüm adı

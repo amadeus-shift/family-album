@@ -89,7 +89,7 @@
     <string name="into_album">به آلبوم</string>
     <string name="share">هم‌رسانی</string>
     <string name="delete">حذف</string>
-    <string name="delete_why">برای همهٔ اعضای خانواده ناپدید می‌شوند. این کار برگشت‌پذیر نیست.</string>
+    <string name="delete_why">برای همهٔ اعضای خانواده ناپدید می‌شوند.</string>
     <string name="new_album">آلبوم تازه</string>
     <string name="new_album_what">سفر یا مناسبت</string>
     <string name="album_name">نام آلبوم</string>

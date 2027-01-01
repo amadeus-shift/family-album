@@ -86,7 +86,7 @@ select	ਚੁਣੋ
 into_album	ਐਲਬਮ ਵਿੱਚ
 share	ਸਾਂਝਾ ਕਰੋ
 delete	ਮਿਟਾਓ
-delete_why	ਇਹ ਪਰਿਵਾਰ ਵਿੱਚ ਸਭ ਲਈ ਗ਼ਾਇਬ ਹੋ ਜਾਣਗੀਆਂ। ਇਹ ਵਾਪਸ ਨਹੀਂ ਹੋ ਸਕਦਾ।
+delete_why	ਇਹ ਪਰਿਵਾਰ ਵਿੱਚ ਸਭ ਲਈ ਗ਼ਾਇਬ ਹੋ ਜਾਣਗੀਆਂ।
 new_album	ਨਵੀਂ ਐਲਬਮ
 new_album_what	ਯਾਤਰਾ ਜਾਂ ਮੌਕਾ
 album_name	ਐਲਬਮ ਦਾ ਨਾਂ

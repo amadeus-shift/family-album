@@ -32,9 +32,9 @@ def plain(text):
     return html.unescape(text).replace("\\'", "'").replace('\\"', '"')
 
 
-def android():
+def android(code=''):
     """All keys with their English text, plurals as {form: text}."""
-    xml = (RES / 'values/strings.xml').read_text()
+    xml = (RES / ('values-' + code if code else 'values') / 'strings.xml').read_text()
     for m in re.finditer(r'<string name="(\w+)">(.*?)</string>|<plurals name="(\w+)">(.*?)</plurals>', xml, re.S):
         if m[1]:
             yield m[1], plain(m[2])
@@ -71,10 +71,23 @@ def escape(text):
 
 def build():
     english, desk, bad, codes = dict(android()), gnome(), 0, []
+    twins = {}
+    for key, text in english.items():
+        many = text if isinstance(text, str) else text['other']
+        twins.setdefault(many.replace('%1$d', '{}').replace('%1$s', '{}').lower(), key if isinstance(text, str) else key + '.other')
     for file in sorted(LANG.glob('*.txt')):
         code = file.stem
         have = dict(l.split('\t', 1) for l in file.read_text().splitlines() if '\t' in l)
         problems, out = [], []
+
+        # What Android already says in this language, GNOME need not have again.
+        said = have if code not in BY_HAND else {k if isinstance(t, str) else k + '.other': t if isinstance(t, str) else t['other'] for k, t in android(code)}
+        for key, text in desk.items():
+            twin = twins.get(text.lower())
+            if key not in have and twin:
+                form = twin.replace('.other', '.many') if code in ('ru', 'uk', 'be', 'pl') else twin
+                if form in said:
+                    have[key] = said[form].replace('%1$d', '{}').replace('%1$s', '{}')
 
         def check(key, source, optional='', other=None):
             text = have.get(key, '').strip()

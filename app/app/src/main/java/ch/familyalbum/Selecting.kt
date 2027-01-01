@@ -121,7 +121,8 @@ fun AskDelete(photos: List<Photo>, node: Node, no: () -> Unit, yes: () -> Unit) 
     val family by node.family.collectAsStateWithLifecycle()
     val unlock = rememberUnlock()
     val title = pluralStringResource(R.plurals.delete_ask, photos.size, photos.size)
-    Ask(title, stringResource(R.string.delete_why), stringResource(R.string.delete_all), onNo = no) {
+    val why = stringResource(R.string.delete_why) + "\n" + stringResource(R.string.bin) + ": " + pluralStringResource(R.plurals.gone_in, 30, 30)
+    Ask(title, why, stringResource(R.string.delete_all), onNo = no) {
         if (photos.size > 1 || photos.any { it.by != family.self.name }) unlock(title, false, yes) else yes()
     }
 }

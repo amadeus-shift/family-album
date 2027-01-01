@@ -86,7 +86,7 @@ select	Selecteren
 into_album	In album
 share	Delen
 delete	Verwijderen
-delete_why	Ze verdwijnen voor iedereen in de familie. Dit kan niet ongedaan worden gemaakt.
+delete_why	Ze verdwijnen voor iedereen in de familie.
 new_album	Nieuw album
 new_album_what	Reis of gelegenheid
 album_name	Naam van het album

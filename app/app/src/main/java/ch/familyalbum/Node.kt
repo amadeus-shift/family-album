@@ -8,6 +8,9 @@ import java.time.LocalDateTime
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
 
+/** What was deleted together comes back together. */
+data class Binned(val photos: List<Photo>, val deleted: Instant)
+
 data class Photo(
     val id: Long,
     val taken: LocalDateTime,
@@ -118,6 +121,9 @@ interface Node {
     val setup: StateFlow<Setup>
     val timeline: StateFlow<List<Block>>
     val albums: StateFlow<List<Album>>
+
+    /** Deleted pictures this person may bring back, the latest first. */
+    val bin: StateFlow<List<Binned>>
     /** The family being shown. */
     val family: StateFlow<Family>
 
@@ -204,6 +210,7 @@ interface Node {
     fun delete(album: Long)
 
     fun restore(album: Long)
+    fun restore(photos: List<Long>)
 
     fun drop(album: Long)
 

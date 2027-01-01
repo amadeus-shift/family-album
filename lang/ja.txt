@@ -86,7 +86,7 @@ select	選択
 into_album	アルバムに入れる
 share	共有
 delete	削除
-delete_why	家族全員の端末から消えます。元に戻せません。
+delete_why	家族全員の端末から消えます。
 new_album	新しいアルバム
 new_album_what	旅行やイベント
 album_name	アルバム名

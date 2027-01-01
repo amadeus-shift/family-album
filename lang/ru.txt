@@ -86,7 +86,7 @@ select	Выбрать
 into_album	В альбом
 share	Поделиться
 delete	Удалить
-delete_why	Они исчезнут у всех в семье. Это нельзя отменить.
+delete_why	Они исчезнут у всех в семье.
 new_album	Новый альбом
 new_album_what	Поездка или событие
 album_name	Название альбома

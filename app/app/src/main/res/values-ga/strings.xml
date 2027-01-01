@@ -89,7 +89,7 @@
     <string name="into_album">Isteach in albam</string>
     <string name="share">Comhroinn</string>
     <string name="delete">Scrios</string>
-    <string name="delete_why">Imeoidh siad do gach duine sa teaghlach. Ní féidir é seo a chealú.</string>
+    <string name="delete_why">Imeoidh siad do gach duine sa teaghlach.</string>
     <string name="new_album">Albam nua</string>
     <string name="new_album_what">Turas nó ócáid</string>
     <string name="album_name">Ainm an albaim</string>

@@ -132,3 +132,89 @@ fn several_families() {
     assert_eq!((names(&papa.view()), papa.view().family.as_str()), (vec!["Arbeit"], "Arbeit"));
     assert_eq!(std::fs::read_dir(two.path()).unwrap().filter(|e| e.as_ref().unwrap().file_name().to_str().unwrap().starts_with("own")).count(), 1);
 }
+
+/// Whatever belongs to a person is there on all their devices, without asking again.
+#[test]
+fn devices_of_one_person() {
+    let srv = BootstrapSrv::new(Config { prune_interval: Duration::from_secs(60), ..Config::testing() }).unwrap();
+    let url = format!("http://{}", srv.listen_addrs()[0]);
+    let open = |dir: &Path| Album::open(dir.to_str().unwrap().into(), vec![7; 32], url.clone(), url.clone(), Arc::new(Nobody)).unwrap();
+    let dirs: Vec<_> = (0..3).map(|_| tempfile::tempdir().unwrap()).collect();
+    let (phone, pc, papa) = (open(dirs[0].path()), open(dirs[1].path()), open(dirs[2].path()));
+    let sorted = |who: &Album| { let view = who.view(); let mut all: Vec<String> = view.families.iter().filter(|f| !f.removed).map(|f| f.name.clone()).collect(); all.sort(); all };
+    let nobody_asks = || for who in [&phone, &pc] { assert!(who.view().families.iter().all(|f| f.asking.is_empty() && !f.waiting)) };
+    let family = |who: &Album, name: &str| who.view().families.iter().find(|f| f.name == name).map(|f| f.id).unwrap();
+
+    phone.found("Mama".into(), "Wandern".into(), None).unwrap();
+    add(&phone, family(&phone, "Wandern"), None, b"on the phone");
+    phone.found("Mama".into(), "Muster".into(), None).unwrap();
+    pc.found("Anna".into(), "Arbeit".into(), None).unwrap();
+    let add_pc = || {
+        phone.switch_to(family(&phone, "Muster")).unwrap();
+        pc.join(phone.invite(true).unwrap(), "".into(), None).unwrap();
+        until("the phone asks about the PC", || phone.view().asking.len() == 1);
+        phone.confirm(phone.view().asking[0].id).unwrap();
+    };
+    add_pc();
+    until("all three on the PC", || sorted(&pc) == ["Arbeit", "Muster", "Wandern"]);
+    nobody_asks();
+    until("all three on the phone", || sorted(&phone) == ["Arbeit", "Muster", "Wandern"]);
+    nobody_asks();
+    pc.switch_to(family(&pc, "Wandern")).unwrap();
+    until("the picture is there, too", || count(&pc.view()) == 1);
+    assert!(pc.view().people.len() == 1 && matches!(pc.view().people[0].role, RoleView::Head), "one person with two devices");
+    phone.switch_to(family(&phone, "Arbeit")).unwrap();
+    assert_eq!(phone.view().people.iter().map(|p| p.name.as_str()).collect::<Vec<_>>(), ["Anna"], "the name belongs to the group");
+
+    // What is looked at on one device is not new on the other.
+    papa.join({ phone.switch_to(family(&phone, "Wandern")).unwrap(); phone.invite(false).unwrap() }, "Papa".into(), None).unwrap();
+    until("both devices ask about Papa", || [&phone, &pc].iter().all(|w| w.view().asking.len() == 1));
+    pc.confirm(pc.view().asking[0].id).unwrap();
+    until("neither asks any more", || [&phone, &pc].iter().all(|w| w.view().asking.is_empty()));
+    until("Papa is in", || count(&papa.view()) == 1);
+    add(&papa, papa.view().id, None, b"by Papa");
+    until("Papa sees his own", || count(&papa.view()) == 2);
+    let picture = papa.view().blocks[0].pictures.iter().find(|p| p.by == "Papa").unwrap().id;
+    papa.comment(picture, "Schau!".into(), None).unwrap();
+    let new = |who: &Album| who.view().blocks.iter().flat_map(|b| &b.pictures).filter(|p| p.new && p.said.is_some()).count();
+    until("new on both", || new(&phone) == 1 && new(&pc) == 1);
+    phone.seen().unwrap();
+    until("seen on both", || new(&phone) == 0 && new(&pc) == 0 && pc.view().news.is_empty() && pc.view().families.iter().all(|f| f.said.is_empty() && !f.news));
+    papa.comment(picture, "Und nun?".into(), None).unwrap();
+    let said = |who: &Album| who.view().families.iter().map(|f| f.said.len()).sum::<usize>();
+    until("a later one is new again", || said(&phone) == 1 && said(&pc) == 1);
+
+    // Deleted on one device, out of the bin again on the other, with what was said about it.
+    let wandern = |who: &Album| { who.switch_to(family(who, "Wandern")).unwrap(); who.view() };
+    phone.delete(picture).unwrap();
+    until("gone for all", || [&phone, &pc, &papa].iter().all(|w| count(&w.view()) == 1));
+    let bin = |who: &Album| wandern(who).bin.iter().map(|b| b.pictures.len()).collect::<Vec<_>>();
+    until("in the bin of whoever may bring it back", || bin(&pc) == [1] && bin(&papa) == [1]);
+    assert!(pc.preview(picture).unwrap().is_some());
+    pc.restore(picture).unwrap();
+    until("back for all", || [&phone, &pc, &papa].iter().all(|w| count(&w.view()) == 2 && w.view().bin.is_empty() && w.comments(picture).len() == 2));
+    assert_eq!(papa.read(picture, 0, 100).unwrap(), b"by Papa");
+
+    // Later groups come as well. Taken off one device, a group stays away there and goes on elsewhere.
+    pc.found("Mama".into(), "Chor".into(), None).unwrap();
+    until("the new group is on the phone", || sorted(&phone).contains(&"Chor".to_owned()));
+    let choir = family(&phone, "Chor");
+    until("the phone knows the PC there", || { phone.switch_to(choir).unwrap(); phone.view().devices.len() == 2 });
+    phone.leave(choir, None).unwrap();
+    until("off the phone", || !sorted(&phone).contains(&"Chor".to_owned()));
+    std::thread::sleep(Duration::from_secs(8));
+    assert!(!sorted(&phone).contains(&"Chor".to_owned()) && sorted(&pc).contains(&"Chor".to_owned()));
+
+    // A lost device is out everywhere at once, and back everywhere once it is confirmed again.
+    phone.switch_to(family(&phone, "Muster")).unwrap();
+    let gone = phone.view().devices.iter().find(|d| !d.this).unwrap().id;
+    phone.remove_device(gone).unwrap();
+    until("only the choir is left", || sorted(&pc) == ["Chor"]);
+    for name in ["Muster", "Wandern", "Arbeit"] {
+        phone.switch_to(family(&phone, name)).unwrap();
+        assert_eq!(phone.view().devices.len(), 1, "{name}");
+    }
+    add_pc();
+    until("back again", || sorted(&pc) == ["Arbeit", "Chor", "Muster", "Wandern"]);
+    nobody_asks();
+}

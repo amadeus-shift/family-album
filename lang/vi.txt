@@ -86,7 +86,7 @@ select	Chọn
 into_album	Cho vào album
 share	Chia sẻ
 delete	Xóa
-delete_why	Chúng sẽ biến mất với cả gia đình. Không thể hoàn tác.
+delete_why	Chúng sẽ biến mất với cả gia đình.
 new_album	Album mới
 new_album_what	Chuyến đi hoặc dịp đặc biệt
 album_name	Tên album

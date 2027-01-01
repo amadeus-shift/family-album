@@ -89,7 +89,7 @@
     <string name="into_album">Σε άλμπουμ</string>
     <string name="share">Κοινοποίηση</string>
     <string name="delete">Διαγραφή</string>
-    <string name="delete_why">Εξαφανίζονται για όλους στην οικογένεια. Δεν αναιρείται.</string>
+    <string name="delete_why">Εξαφανίζονται για όλους στην οικογένεια.</string>
     <string name="new_album">Νέο άλμπουμ</string>
     <string name="new_album_what">Ταξίδι ή περίσταση</string>
     <string name="album_name">Όνομα άλμπουμ</string>

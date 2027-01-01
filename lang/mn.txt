@@ -86,7 +86,7 @@ select	Сонгох
 into_album	Цомог руу
 share	Хуваалцах
 delete	Устгах
-delete_why	Гэр бүлийн бүх хүнд алга болно. Буцаах боломжгүй.
+delete_why	Гэр бүлийн бүх хүнд алга болно.
 new_album	Шинэ цомог
 new_album_what	Аялал эсвэл үйл явдал
 album_name	Цомгийн нэр

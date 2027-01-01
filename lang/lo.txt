@@ -86,7 +86,7 @@ select	ເລືອກ
 into_album	ໃສ່ອະລະບໍ້າ
 share	ແບ່ງປັນ
 delete	ລຶບ
-delete_why	ມັນຈະຫາຍໄປຈາກທຸກຄົນໃນຄອບຄົວ. ກູ້ຄືນບໍ່ໄດ້.
+delete_why	ມັນຈະຫາຍໄປຈາກທຸກຄົນໃນຄອບຄົວ.
 new_album	ອະລະບໍ້າໃໝ່
 new_album_what	ການທ່ຽວ ຫຼື ງານ
 album_name	ຊື່ອະລະບໍ້າ

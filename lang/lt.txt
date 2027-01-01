@@ -86,7 +86,7 @@ select	Pasirinkti
 into_album	Į albumą
 share	Dalytis
 delete	Ištrinti
-delete_why	Jos dings visiems šeimos nariams. To atšaukti negalima.
+delete_why	Jos dings visiems šeimos nariams.
 new_album	Naujas albumas
 new_album_what	Kelionė ar proga
 album_name	Albumo pavadinimas

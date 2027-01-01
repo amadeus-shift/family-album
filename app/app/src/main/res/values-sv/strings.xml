@@ -89,7 +89,7 @@
     <string name="into_album">Till album</string>
     <string name="share">Dela</string>
     <string name="delete">Radera</string>
-    <string name="delete_why">De försvinner för alla i familjen. Det går inte att ångra.</string>
+    <string name="delete_why">De försvinner för alla i familjen.</string>
     <string name="new_album">Nytt album</string>
     <string name="new_album_what">Resa eller tillfälle</string>
     <string name="album_name">Albumets namn</string>

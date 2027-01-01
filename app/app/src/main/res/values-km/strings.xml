@@ -89,7 +89,7 @@
     <string name="into_album">ដាក់ក្នុងអាល់ប៊ុម</string>
     <string name="share">ចែករំលែក</string>
     <string name="delete">លុប</string>
-    <string name="delete_why">វានឹងបាត់ពីគ្រប់គ្នាក្នុងគ្រួសារ។ មិនអាចត្រឡប់វិញបានទេ។</string>
+    <string name="delete_why">វានឹងបាត់ពីគ្រប់គ្នាក្នុងគ្រួសារ។</string>
     <string name="new_album">អាល់ប៊ុមថ្មី</string>
     <string name="new_album_what">ដំណើរ ឬពិធីបុណ្យ</string>
     <string name="album_name">ឈ្មោះអាល់ប៊ុម</string>

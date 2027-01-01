@@ -89,7 +89,7 @@
     <string name="into_album">Do albumu</string>
     <string name="share">Udostępnij</string>
     <string name="delete">Usuń</string>
-    <string name="delete_why">Znikną u wszystkich w rodzinie. Tego nie można cofnąć.</string>
+    <string name="delete_why">Znikną u wszystkich w rodzinie.</string>
     <string name="new_album">Nowy album</string>
     <string name="new_album_what">Podróż lub okazja</string>
     <string name="album_name">Nazwa albumu</string>

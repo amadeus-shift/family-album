@@ -139,7 +139,13 @@ class SampleNode : Node {
     override fun textSeen(album: Long, day: LocalDate?) = change(album) { a -> a.copy(text = a.text?.copy(before = null), days = a.days.mapValues { it.value.copy(before = null) }) }
     override fun setCover(photo: Long) = albums.update { all -> all.map { a -> if (a.photos.any { it.id == photo }) a.copy(cover = photo) else a } }
     override fun move(photos: List<Long>, album: Long?) = Unit
-    override fun delete(photos: List<Long>) = photos { it.takeIf { it.id !in photos } }
+    override val bin = MutableStateFlow<List<Binned>>(emptyList())
+    override fun delete(photos: List<Long>) {
+        val gone = timeline.value.photos().filter { it.id in photos }
+        photos { it.takeIf { it.id !in photos } }
+        bin.update { listOf(Binned(gone, Instant.now())) + it }
+    }
+    override fun restore(photos: List<Long>) = bin.update { all -> all.filter { b -> b.photos.none { it.id in photos } } }
     override suspend fun comments(photo: Long) = said[photo].orEmpty()
 
     override fun hurry(hurry: Boolean) = Unit

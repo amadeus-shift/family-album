@@ -86,7 +86,7 @@ select	ምረጥ
 into_album	ወደ አልበም
 share	አጋራ
 delete	ሰርዝ
-delete_why	በቤተሰቡ ውስጥ ላሉ ሁሉ ይጠፋሉ። ይህ ሊቀለበስ አይችልም።
+delete_why	በቤተሰቡ ውስጥ ላሉ ሁሉ ይጠፋሉ።
 new_album	አዲስ አልበም
 new_album_what	ጉዞ ወይም ዝግጅት
 album_name	የአልበሙ ስም

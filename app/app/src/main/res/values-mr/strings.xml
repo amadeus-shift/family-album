@@ -89,7 +89,7 @@
     <string name="into_album">अल्बममध्ये</string>
     <string name="share">शेअर करा</string>
     <string name="delete">डिलीट करा</string>
-    <string name="delete_why">कुटुंबातील सर्वांसाठी ती नाहीशी होतील. हे परत घेता येत नाही.</string>
+    <string name="delete_why">कुटुंबातील सर्वांसाठी ती नाहीशी होतील.</string>
     <string name="new_album">नवीन अल्बम</string>
     <string name="new_album_what">सहल किंवा प्रसंग</string>
     <string name="album_name">अल्बमचे नाव</string>

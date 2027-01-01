@@ -89,7 +89,7 @@
     <string name="into_album">In album</string>
     <string name="share">Delen</string>
     <string name="delete">Verwijderen</string>
-    <string name="delete_why">Ze verdwijnen voor iedereen in de familie. Dit kan niet ongedaan worden gemaakt.</string>
+    <string name="delete_why">Ze verdwijnen voor iedereen in de familie.</string>
     <string name="new_album">Nieuw album</string>
     <string name="new_album_what">Reis of gelegenheid</string>
     <string name="album_name">Naam van het album</string>

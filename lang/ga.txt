@@ -86,7 +86,7 @@ select	Roghnaigh
 into_album	Isteach in albam
 share	Comhroinn
 delete	Scrios
-delete_why	Imeoidh siad do gach duine sa teaghlach. Ní féidir é seo a chealú.
+delete_why	Imeoidh siad do gach duine sa teaghlach.
 new_album	Albam nua
 new_album_what	Turas nó ócáid
 album_name	Ainm an albaim

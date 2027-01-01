@@ -89,7 +89,7 @@
     <string name="into_album">Альбомга</string>
     <string name="share">Уртаклашу</string>
     <string name="delete">Бетерү</string>
-    <string name="delete_why">Алар гаиләдәге һәркем өчен юкка чыга. Моны кире кайтарып булмый.</string>
+    <string name="delete_why">Алар гаиләдәге һәркем өчен юкка чыга.</string>
     <string name="new_album">Яңа альбом</string>
     <string name="new_album_what">Сәяхәт яки вакыйга</string>
     <string name="album_name">Альбом исеме</string>

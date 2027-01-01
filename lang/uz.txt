@@ -86,7 +86,7 @@ select	Tanlash
 into_album	Albomga
 share	Ulashish
 delete	Oʻchirish
-delete_why	Ular oiladagi hamma uchun yoʻqoladi. Buni qaytarib boʻlmaydi.
+delete_why	Ular oiladagi hamma uchun yoʻqoladi.
 new_album	Yangi albom
 new_album_what	Sayohat yoki voqea
 album_name	Albom nomi

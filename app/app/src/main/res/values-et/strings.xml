@@ -89,7 +89,7 @@
     <string name="into_album">Albumisse</string>
     <string name="share">Jaga</string>
     <string name="delete">Kustuta</string>
-    <string name="delete_why">Need kaovad kogu pere jaoks. Seda ei saa tagasi võtta.</string>
+    <string name="delete_why">Need kaovad kogu pere jaoks.</string>
     <string name="new_album">Uus album</string>
     <string name="new_album_what">Reis või sündmus</string>
     <string name="album_name">Albumi nimi</string>

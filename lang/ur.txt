@@ -86,7 +86,7 @@ select	منتخب کریں
 into_album	البم میں
 share	اشتراک کریں
 delete	حذف کریں
-delete_why	یہ خاندان میں سب کے لیے غائب ہو جائیں گی۔ اسے واپس نہیں کیا جا سکتا۔
+delete_why	یہ خاندان میں سب کے لیے غائب ہو جائیں گی۔
 new_album	نیا البم
 new_album_what	سفر یا تقریب
 album_name	البم کا نام

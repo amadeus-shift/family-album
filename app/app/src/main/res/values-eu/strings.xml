@@ -89,7 +89,7 @@
     <string name="into_album">Albumera</string>
     <string name="share">Partekatu</string>
     <string name="delete">Ezabatu</string>
-    <string name="delete_why">Familiako guztientzat desagertuko dira. Ezin da desegin.</string>
+    <string name="delete_why">Familiako guztientzat desagertuko dira.</string>
     <string name="new_album">Album berria</string>
     <string name="new_album_what">Bidaia edo ospakizuna</string>
     <string name="album_name">Albumaren izena</string>

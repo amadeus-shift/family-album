@@ -86,7 +86,7 @@ select	เลือก
 into_album	ใส่อัลบั้ม
 share	แชร์
 delete	ลบ
-delete_why	รูปจะหายไปสำหรับทุกคนในครอบครัว และเลิกทำไม่ได้
+delete_why	รูปจะหายไปสำหรับทุกคนในครอบครัว
 new_album	อัลบั้มใหม่
 new_album_what	ทริปหรือโอกาสพิเศษ
 album_name	ชื่ออัลบั้ม

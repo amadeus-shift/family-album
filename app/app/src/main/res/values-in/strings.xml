@@ -89,7 +89,7 @@
     <string name="into_album">Ke album</string>
     <string name="share">Bagikan</string>
     <string name="delete">Hapus</string>
-    <string name="delete_why">Akan hilang bagi semua orang di keluarga. Ini tidak bisa dibatalkan.</string>
+    <string name="delete_why">Akan hilang bagi semua orang di keluarga.</string>
     <string name="new_album">Album baru</string>
     <string name="new_album_what">Perjalanan atau acara</string>
     <string name="album_name">Nama album</string>

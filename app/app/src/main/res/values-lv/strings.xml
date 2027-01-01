@@ -89,7 +89,7 @@
     <string name="into_album">Albumā</string>
     <string name="share">Kopīgot</string>
     <string name="delete">Dzēst</string>
-    <string name="delete_why">Tie pazudīs visiem ģimenē. To nevar atsaukt.</string>
+    <string name="delete_why">Tie pazudīs visiem ģimenē.</string>
     <string name="new_album">Jauns albums</string>
     <string name="new_album_what">Ceļojums vai notikums</string>
     <string name="album_name">Albuma nosaukums</string>

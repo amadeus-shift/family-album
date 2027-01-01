@@ -89,7 +89,7 @@
     <string name="into_album">Sa album</string>
     <string name="share">Ibahagi</string>
     <string name="delete">I-delete</string>
-    <string name="delete_why">Mawawala ang mga ito para sa lahat sa pamilya. Hindi na ito maibabalik.</string>
+    <string name="delete_why">Mawawala ang mga ito para sa lahat sa pamilya.</string>
     <string name="new_album">Bagong album</string>
     <string name="new_album_what">Biyahe o okasyon</string>
     <string name="album_name">Pangalan ng album</string>

@@ -86,7 +86,7 @@ select	Избиране
 into_album	В албум
 share	Споделяне
 delete	Изтриване
-delete_why	Изчезват за всички в семейството. Това не може да се отмени.
+delete_why	Изчезват за всички в семейството.
 new_album	Нов албум
 new_album_what	Пътуване или повод
 album_name	Име на албума

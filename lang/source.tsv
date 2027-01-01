@@ -86,7 +86,7 @@ select	Select
 into_album	Into album
 share	Share
 delete	Delete
-delete_why	They disappear for everyone in the family. This cannot be undone.
+delete_why	They disappear for everyone in the family.
 new_album	New album
 new_album_what	Trip or occasion
 album_name	Name of the album
@@ -373,6 +373,10 @@ g_9cb87b	Add Pictures to This Album
 g_243092	New Album
 g_475949	Create
 g_dcd1d5	Name
+g_2e9b70	The bin is empty.
+g_4ea33d	Gone for good in {} days
+g_7cc73d	Bring Back
+g_be177b	Bin
 g_94c70a	Your photos, only on your devices.
 g_1c2686	Delete for Everybody
 g_1fd9ae	Invite

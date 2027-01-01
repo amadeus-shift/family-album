@@ -89,7 +89,7 @@
     <string name="into_album">Albomga</string>
     <string name="share">Ulashish</string>
     <string name="delete">Oʻchirish</string>
-    <string name="delete_why">Ular oiladagi hamma uchun yoʻqoladi. Buni qaytarib boʻlmaydi.</string>
+    <string name="delete_why">Ular oiladagi hamma uchun yoʻqoladi.</string>
     <string name="new_album">Yangi albom</string>
     <string name="new_album_what">Sayohat yoki voqea</string>
     <string name="album_name">Albom nomi</string>

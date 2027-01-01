@@ -89,7 +89,7 @@
     <string name="into_album">આલ્બમમાં</string>
     <string name="share">શેર કરો</string>
     <string name="delete">ડિલીટ કરો</string>
-    <string name="delete_why">તે પરિવારમાં બધા માટે ગાયબ થઈ જશે. આ પાછું નહીં લઈ શકાય.</string>
+    <string name="delete_why">તે પરિવારમાં બધા માટે ગાયબ થઈ જશે.</string>
     <string name="new_album">નવું આલ્બમ</string>
     <string name="new_album_what">પ્રવાસ કે પ્રસંગ</string>
     <string name="album_name">આલ્બમનું નામ</string>

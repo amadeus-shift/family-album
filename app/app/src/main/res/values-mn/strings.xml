@@ -89,7 +89,7 @@
     <string name="into_album">Цомог руу</string>
     <string name="share">Хуваалцах</string>
     <string name="delete">Устгах</string>
-    <string name="delete_why">Гэр бүлийн бүх хүнд алга болно. Буцаах боломжгүй.</string>
+    <string name="delete_why">Гэр бүлийн бүх хүнд алга болно.</string>
     <string name="new_album">Шинэ цомог</string>
     <string name="new_album_what">Аялал эсвэл үйл явдал</string>
     <string name="album_name">Цомгийн нэр</string>

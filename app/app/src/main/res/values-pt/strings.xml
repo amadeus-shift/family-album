@@ -89,7 +89,7 @@
     <string name="into_album">Para um álbum</string>
     <string name="share">Compartilhar</string>
     <string name="delete">Excluir</string>
-    <string name="delete_why">Elas desaparecem para toda a família. Não é possível desfazer.</string>
+    <string name="delete_why">Elas desaparecem para toda a família.</string>
     <string name="new_album">Novo álbum</string>
     <string name="new_album_what">Viagem ou ocasião</string>
     <string name="album_name">Nome do álbum</string>

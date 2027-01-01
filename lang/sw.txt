@@ -86,7 +86,7 @@ select	Chagua
 into_album	Kwenye albamu
 share	Shiriki
 delete	Futa
-delete_why	Zitatoweka kwa kila mtu katika familia. Hili haliwezi kutenduliwa.
+delete_why	Zitatoweka kwa kila mtu katika familia.
 new_album	Albamu mpya
 new_album_what	Safari au tukio
 album_name	Jina la albamu

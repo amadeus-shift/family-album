@@ -86,7 +86,7 @@ select	Velg
 into_album	Til album
 share	Del
 delete	Slett
-delete_why	De forsvinner for alle i familien. Dette kan ikke angres.
+delete_why	De forsvinner for alle i familien.
 new_album	Nytt album
 new_album_what	Reise eller anledning
 album_name	Navnet på albumet

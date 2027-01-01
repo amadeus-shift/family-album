@@ -86,7 +86,7 @@ select	Kies
 into_album	In album
 share	Deel
 delete	Vee uit
-delete_why	Hulle verdwyn vir almal in die familie. Dit kan nie ontdoen word nie.
+delete_why	Hulle verdwyn vir almal in die familie.
 new_album	Nuwe album
 new_album_what	Reis of geleentheid
 album_name	Naam van die album

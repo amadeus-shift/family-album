@@ -89,7 +89,7 @@
     <string name="into_album">В албум</string>
     <string name="share">Споделяне</string>
     <string name="delete">Изтриване</string>
-    <string name="delete_why">Изчезват за всички в семейството. Това не може да се отмени.</string>
+    <string name="delete_why">Изчезват за всички в семейството.</string>
     <string name="new_album">Нов албум</string>
     <string name="new_album_what">Пътуване или повод</string>
     <string name="album_name">Име на албума</string>

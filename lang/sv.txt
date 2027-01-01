@@ -86,7 +86,7 @@ select	Markera
 into_album	Till album
 share	Dela
 delete	Radera
-delete_why	De försvinner för alla i familjen. Det går inte att ångra.
+delete_why	De försvinner för alla i familjen.
 new_album	Nytt album
 new_album_what	Resa eller tillfälle
 album_name	Albumets namn

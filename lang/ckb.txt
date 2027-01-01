@@ -86,7 +86,7 @@ select	هەڵبژاردن
 into_album	بۆ ناو ئەلبووم
 share	هاوبەشی پێبکە
 delete	سڕینەوە
-delete_why	بۆ هەموو کەسێکی خێزان نامێنن. ئەمە ناگەڕێتەوە.
+delete_why	بۆ هەموو کەسێکی خێزان نامێنن.
 new_album	ئەلبوومی نوێ
 new_album_what	گەشت یان بۆنە
 album_name	ناوی ئەلبووم
