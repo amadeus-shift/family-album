@@ -2,7 +2,11 @@ package ch.familyalbum
 
 import android.Manifest
 import android.content.Intent
+import android.database.ContentObserver
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
+import android.provider.Settings
 import android.view.WindowManager.LayoutParams
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -198,14 +202,21 @@ fun AskForNotices(now: Boolean) {
     }
 }
 
+/** As bright as it gets for other phones, until the person moves the slider: that much dazzles a webcam. */
 @Composable
 private fun BrightAndAwake() {
     val window = LocalActivity.current!!.window
     DisposableEffect(window) {
-        window.attributes = window.attributes.apply { screenBrightness = LayoutParams.BRIGHTNESS_OVERRIDE_FULL }
+        fun bright(how: Float) { window.attributes = window.attributes.apply { screenBrightness = how } }
+        val slider = object : ContentObserver(Handler(Looper.getMainLooper())) {
+            override fun onChange(selfChange: Boolean) = bright(LayoutParams.BRIGHTNESS_OVERRIDE_NONE)
+        }
+        bright(LayoutParams.BRIGHTNESS_OVERRIDE_FULL)
         window.addFlags(LayoutParams.FLAG_KEEP_SCREEN_ON)
+        window.context.contentResolver.registerContentObserver(Settings.System.getUriFor(Settings.System.SCREEN_BRIGHTNESS), false, slider)
         onDispose {
-            window.attributes = window.attributes.apply { screenBrightness = LayoutParams.BRIGHTNESS_OVERRIDE_NONE }
+            window.context.contentResolver.unregisterContentObserver(slider)
+            bright(LayoutParams.BRIGHTNESS_OVERRIDE_NONE)
             window.clearFlags(LayoutParams.FLAG_KEEP_SCREEN_ON)
         }
     }
