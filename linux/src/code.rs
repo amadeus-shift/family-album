@@ -205,7 +205,7 @@ pub async fn scan(shown: &Rc<Shown>) -> Option<String> {
     };
     let screen = gtk::Picture::builder().content_fit(gtk::ContentFit::Cover).hexpand(true).vexpand(true).overflow(gtk::Overflow::Hidden).build();
     screen.add_css_class("card");
-    let what = gtk::Label::builder().label(tr("Halte den Code auf dem Handy vor die Kamera.", "Hold the code on the phone in front of the camera.")).wrap(true).justify(gtk::Justification::Center).build();
+    let what = gtk::Label::builder().label(tr("Halte den Code auf dem Handy vor die Kamera. Siehst du nur einen hellen Fleck, stell das Handy dunkler.", "Hold the code on the phone in front of the camera. If you only see a bright spot, dim the phone.")).wrap(true).justify(gtk::Justification::Center).build();
     let whole = gtk::Box::builder().orientation(gtk::Orientation::Vertical).spacing(18).margin_start(24).margin_end(24).margin_top(6).margin_bottom(24).build();
     whole.append(&screen);
     whole.append(&what);
