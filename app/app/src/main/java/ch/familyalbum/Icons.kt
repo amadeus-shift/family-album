@@ -1,0 +1,41 @@
+package ch.familyalbum
+
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathFillType
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.addPathNodes
+import androidx.compose.ui.unit.dp
+
+private fun icon(name: String, path: String): ImageVector = ImageVector.Builder(name, 24.dp, 24.dp, 24f, 24f)
+    .addPath(addPathNodes(path), PathFillType.EvenOdd, fill = SolidColor(Color.Black)).build()
+
+object Icons {
+    val photos = icon("photos", "M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Zm2 13h12l-4-5-3 4-2-2Z")
+    val albums = icon("albums", "M5 3h3v18H5Zm5 0h3v18h-3Zm6 .5 2.9-.6 3.1 17.6-3 .6Z")
+    val family = icon("family", "M9 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm8 0a3 3 0 1 1 0-6 3 3 0 0 1 0 6ZM2 20c0-4 3-7 7-7s7 3 7 7Zm15.5 0c0-2.5-.8-4.7-2.3-6.2 4-.8 6.8 2 6.8 6.2Z")
+    val down = icon("down", "M6.7 8.3 12 13.6l5.3-5.3 1.4 1.4L12 16.4 5.3 9.7Z")
+    val back = icon("back", "M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20Z")
+    val star = icon("star", "M12 2.5l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.5l-6 3.3 1.3-6.7-5-4.6 6.8-.8Z")
+    val close = icon("close", "M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4L12 13.4 6.4 19 5 17.6 10.6 12 5 6.4Z")
+    val info = icon("info", "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1 5h2v2h-2Zm0 4h2v6h-2Z")
+    val plus = icon("plus", "M11 4h2v7h7v2h-7v7h-2v-7H4v-2h7Z")
+    val search = icon("search", "M10 3a7 7 0 1 0 4.2 12.6l5.1 5.1 1.4-1.4-5.1-5.1A7 7 0 0 0 10 3Zm0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10Z")
+    val share = icon("share", "M18 2a3 3 0 0 0-2.9 3.7L8.4 9.5a3 3 0 1 0 0 5l6.7 3.8a3 3 0 1 0 1-1.7l-6.7-3.9a3 3 0 0 0 0-1.4l6.7-3.9A3 3 0 1 0 18 2Z")
+    val comment = icon("comment", "M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-7l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z")
+    val send = icon("send", "M3 3.5 21.5 12 3 20.5l2.2-7L14 12l-8.8-1.5Z")
+    val play = icon("play", "M7 4l13 8-13 8Z")
+    val pause = icon("pause", "M6 4h4v16H6Zm8 0h4v16h-4Z")
+    val delete = icon("delete", "M9 3h6l1 2h4v2H4V5h4ZM5.5 8h13l-1 13h-11Zm4 2.5.4 8h1.3l-.3-8Zm3.6 0-.3 8h1.3l.4-8Z")
+    val more = icon("more", "M5 10a2 2 0 1 1 0 4 2 2 0 0 1 0-4Zm7 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4Zm7 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4Z")
+    val edit = icon("edit", "M16.6 3.4a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L19 9l-4-4ZM13.6 6.4l4 4L8 20l-5 1 1-5Z")
+    val settings = icon("settings", "M10.3 2h3.4l.5 2.7 1.7.7L18.200 3.900l2.400 2.400-1.500 2.300.700 1.700 2.700.500v3.400l-2.700.500-.700 1.700 1.500 2.300-2.400 2.400-2.300-1.500-1.700.700-.500 2.700h-3.400l-.500-2.700-1.700-.700-2.300 1.500-2.400-2.400 1.500-2.300-.700-1.700L1.500 14.200v-3.400l2.700-.500.700-1.700-1.500-2.300 2.400-2.400 2.300 1.500 1.700-.700ZM12 8.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7Z")
+    val check = icon("check", "M9.500 18.500 3.500 12.500 5 11l4.500 4.500L19 6l1.500 1.500Z")
+    val checks = icon("checks", "M6 18 .8 12.800 2.200 11.400 7.400 16.600ZM11.500 18 6.300 12.800 7.700 11.400 11.500 15.200 20 6.700 21.400 8.100ZM10.700 12 9.300 10.600 14.300 5.600 15.700 7Z")
+    val answer = icon("answer", "M10 4v5c7 .5 10.500 4.500 11 11-2.500-4-6-5.500-11-5.500V19.500L2.500 11.800Z")
+    val upload = icon("upload", "M11 16V7.800L7.400 11.400 6 10l6-6 6 6-1.400 1.400L13 7.800V16ZM4 18h16v2H4Z")
+    val download = icon("download", "M11 4h2v8.200l3.600-3.600L18 10l-6 6-6-6 1.400-1.400L11 12.200ZM4 18h16v2H4Z")
+    val book = icon("book", "M3 4.500C6 3.500 9 4 11.200 5.500V20C9 18.500 6 18 3 19Zm18 0C18 3.500 15 4 12.800 5.500V20c2.200-1.500 5.200-2 8.200-1Z")
+    val phone = icon("phone", "M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm0 4v11h10V6Z")
+    val grid = icon("grid", "M3 3h8v8H3Zm10 0h8v8h-8ZM3 13h8v8H3Zm10 0h8v8h-8Z")
+}

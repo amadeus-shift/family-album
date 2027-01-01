@@ -1,0 +1,7 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- For the server on the PC. -->
+    <application android:usesCleartextTraffic="true">
+        <!-- DUMP: only adb holds it. -->
+        <receiver android:name="ch.familyalbum.Test" android:exported="true" android:permission="android.permission.DUMP" />
+    </application>
+</manifest>
