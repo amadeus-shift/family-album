@@ -1,0 +1,14 @@
+[package]
+name = "album_integrity"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+hdi = "=0.8.3"
+serde = "1"
+serde_bytes = "0.11"
+holochain_serialized_bytes = "0.0.57"

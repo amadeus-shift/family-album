@@ -1,0 +1,147 @@
+//! Real devices with real Holochain, talking through a bootstrap server on this computer.
+use family_album_core::album::Fact as Say;
+use family_album_core::family::Fact;
+use family_album_core::ticket::Ticket;
+use family_album_node::engine::{Engine, New};
+use family_album_node::net::Servers;
+use kitsune2_bootstrap_srv::{BootstrapSrv, Config};
+use std::io::Cursor;
+use std::sync::Arc;
+use std::time::{Duration, Instant};
+
+struct Device {
+    engine: Arc<Engine>,
+    _dir: tempfile::TempDir,
+}
+
+async fn device(servers: &Servers) -> Device {
+    let dir = tempfile::tempdir().unwrap();
+    let start = Instant::now();
+    let conductor = Engine::conductor(dir.path(), &[7; 32], servers).await.unwrap();
+    let engine = Arc::new(Engine::start(conductor, &dir.path().join("own"), [7; 32]).await.unwrap());
+    println!("start: {:?}", start.elapsed());
+    Device { engine, _dir: dir }
+}
+
+/// All devices work at the same time until it is so.
+async fn until(what: &str, devices: &[&Device], so: impl Fn() -> bool) {
+    let start = Instant::now();
+    while !so() {
+        assert!(start.elapsed() < Duration::from_secs(90), "did not happen: {what}");
+        futures::future::join_all(devices.iter().map(|d| d.engine.tick())).await.into_iter().for_each(|r| {
+            r.unwrap();
+        });
+        tokio::time::sleep(Duration::from_millis(300)).await;
+    }
+    println!("{what}: {:?}", start.elapsed());
+}
+
+fn new(preview: u8) -> New {
+    New { preview: vec![preview; 30_000], taken: 1_770_000_000, width: 4000, height: 3000, video_seconds: None, mime: "image/jpeg".into() }
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn a_family_shares_an_album() {
+    let srv = tokio::task::spawn_blocking(|| BootstrapSrv::new(Config { prune_interval: Duration::from_secs(60), ..Config::testing() }).unwrap()).await.unwrap();
+    let url = format!("http://{}", srv.listen_addrs()[0]);
+    let servers = Servers { bootstrap: url.clone(), relay: url };
+    let (mama, papa) = (device(&servers).await, device(&servers).await);
+
+    mama.engine.found("Mama", "Muster").await.unwrap();
+    let album = mama.engine.new_album("Tessin", None).await.unwrap();
+    let photo: Vec<u8> = (0..3_456_789u32).map(|i| (i.wrapping_mul(2_654_435_761) >> 13) as u8).collect();
+    let picture = mama.engine.add(album, Cursor::new(&photo), new(1)).await.unwrap().unwrap();
+    assert_eq!(mama.engine.add(album, Cursor::new(&photo), new(1)).await.unwrap(), None, "twice the same");
+
+    let ticket = Ticket::read(&mama.engine.invite(false).await.unwrap()).unwrap();
+    assert_eq!((ticket.family.as_str(), ticket.pictures, ticket.bytes), ("Muster", 1, photo.len() as u64));
+    papa.engine.join(&ticket, "Papa").await.unwrap();
+    until("Mama sees the request", &[&mama, &papa], || mama.engine.see(|s| s.family.asking.len() == 1)).await;
+    assert!(papa.engine.see(|s| s.family.people.is_empty()), "nothing readable before being let in");
+    let request = mama.engine.see(|s| s.family.asking[0].request);
+    mama.engine.confirm(&request).await.unwrap();
+    until("Papa is in", &[&mama, &papa], || papa.engine.see(|s| s.me().is_some())).await;
+    until("Papa sees the picture", &[&mama, &papa], || papa.engine.see(|s| s.picture(&album, &picture).is_some())).await;
+    until("Papa has the original", &[&mama, &papa], || papa.engine.see(|s| s.saved.complete.contains(&picture))).await;
+    let papa_is = papa.engine.see(|s| s.me().unwrap());
+    until("Mama knows that Papa has it", &[&mama, &papa], || mama.engine.see(|s| s.album(&album).unwrap().got[&picture].contains(&papa_is))).await;
+    until("Mama sees Papa online", &[&mama, &papa], || mama.engine.see(|s| s.around.contains_key(&papa_is))).await;
+    assert_eq!(papa.engine.preview(album, picture).await.unwrap().unwrap(), vec![1; 30_000]);
+    assert!(papa.engine.read(album, picture, 0, u32::MAX).await.unwrap() == photo, "byte for byte");
+    assert!(papa.engine.read(album, picture, 999_990, 20).await.unwrap() == photo[999_990..1_000_010]);
+
+    papa.engine.say_in(&album, Say::Comment { picture, text: "schön".into(), origin: None, answers: None }).await.unwrap();
+    until("Mama reads the comment", &[&mama, &papa], || mama.engine.see(|s| s.album(&album).unwrap().comments.len() == 1)).await;
+
+    // An admin made later can let somebody in, although the network knows no names.
+    let papa_id = papa.engine.see(|s| s.me().unwrap());
+    mama.engine.set_admin(papa_id, true).await.unwrap();
+    until("Papa is admin", &[&mama, &papa], || papa.engine.see(|s| s.family.admin(&papa_id))).await;
+    let lina = device(&servers).await;
+    let ticket = Ticket::read(&mama.engine.invite(false).await.unwrap()).unwrap();
+    lina.engine.join(&ticket, "Lina").await.unwrap();
+    let all = [&mama, &papa, &lina];
+    until("Papa sees Lina asking", &all, || papa.engine.see(|s| s.family.asking.len() == 1)).await;
+    let request = papa.engine.see(|s| s.family.asking[0].request);
+    papa.engine.confirm(&request).await.unwrap();
+    until("Lina has everything", &all, || lina.engine.see(|s| s.saved.complete.contains(&picture))).await;
+
+    // Off Lina's phone and back again.
+    lina.engine.drop_album(album).await.unwrap();
+    until("off Lina's phone", &all, || lina.engine.see(|s| s.saved.albums[&album].dropped.is_some())).await;
+    assert_eq!(lina.engine.see(|s| s.saved.albums[&album].dropped.as_ref().unwrap().pictures), 1);
+    lina.engine.fetch_album(album).await.unwrap();
+    until("back on Lina's phone", &all, || lina.engine.see(|s| s.saved.complete.contains(&picture))).await;
+
+    // Moving keeps who put it in, and the comment.
+    let year = papa.engine.year(2026).await.unwrap();
+    papa.engine.move_to(album, picture, year).await.unwrap();
+    until("Lina sees it moved", &all, || {
+        lina.engine.see(|s| s.album(&album).is_some_and(|a| a.pictures.is_empty()) && s.album(&year).is_some_and(|a| a.pictures.len() == 1 && a.comments.len() == 1))
+    })
+    .await;
+    let by = lina.engine.see(|s| s.album(&year).unwrap().pictures.values().next().unwrap().by);
+    assert_eq!(by, mama.engine.see(|s| s.me().unwrap()));
+
+    // After removing somebody the others go on with a new key.
+    let lina_id = lina.engine.see(|s| s.me().unwrap());
+    let old = mama.engine.see(|s| s.family.key);
+    papa.engine.remove(lina_id).await.unwrap();
+    until("Mama has the new key", &[&mama, &papa], || mama.engine.see(|s| s.family.key != old && !s.family.active(&lina_id))).await;
+    mama.engine.say(Fact::Name { name: "Mami".into() }).await.unwrap();
+    until("Papa reads with the new key", &all, || papa.engine.see(|s| s.family.people.values().any(|p| p.name == "Mami"))).await;
+    assert!(lina.engine.see(|s| s.family.people.values().all(|p| p.name != "Mami")), "Lina cannot read it");
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn holding_back() {
+    let srv = tokio::task::spawn_blocking(|| BootstrapSrv::new(Config { prune_interval: Duration::from_secs(60), ..Config::testing() }).unwrap()).await.unwrap();
+    let url = format!("http://{}", srv.listen_addrs()[0]);
+    let servers = Servers { bootstrap: url.clone(), relay: url };
+    let (mama, papa) = (device(&servers).await, device(&servers).await);
+    let both = [&mama, &papa];
+    mama.engine.found("Mama", "Muster").await.unwrap();
+    let album = mama.engine.new_album("Tessin", None).await.unwrap();
+    let first = mama.engine.add(album, Cursor::new(vec![1; 1_500_000]), new(1)).await.unwrap().unwrap();
+    let ticket = Ticket::read(&mama.engine.invite(false).await.unwrap()).unwrap();
+    papa.engine.join(&ticket, "Papa").await.unwrap();
+    until("Mama sees the request", &both, || mama.engine.see(|s| s.family.asking.len() == 1)).await;
+    mama.engine.confirm(&mama.engine.see(|s| s.family.asking[0].request)).await.unwrap();
+    until("Papa has the first", &both, || papa.engine.see(|s| s.saved.complete.contains(&first))).await;
+
+    papa.engine.hold(true).await.unwrap();
+    let second = mama.engine.add(album, Cursor::new(vec![2; 1_500_000]), new(2)).await.unwrap().unwrap();
+    mama.engine.say(Fact::Name { name: "Mami".into() }).await.unwrap();
+    until("the family stays in step", &both, || papa.engine.see(|s| s.family.people.values().any(|p| p.name == "Mami"))).await;
+    for _ in 0..15 {
+        papa.engine.tick().await.unwrap();
+        tokio::time::sleep(Duration::from_secs(1)).await;
+    }
+    assert!(papa.engine.see(|s| s.picture(&album, &second).is_none()), "held back");
+    assert_eq!(papa.engine.read(album, first, 0, 10).await.unwrap(), vec![1; 10], "what is here stays readable");
+    papa.engine.say_in(&album, Say::Comment { picture: first, text: "schön".into(), origin: None, answers: None }).await.unwrap();
+
+    papa.engine.hold(false).await.unwrap();
+    until("the second comes after all", &both, || papa.engine.see(|s| s.saved.complete.contains(&second))).await;
+    until("and the comment leaves", &both, || mama.engine.see(|s| s.album(&album).unwrap().comments.len() == 1)).await;
+}

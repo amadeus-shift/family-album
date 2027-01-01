@@ -1,0 +1,4 @@
+[bindings.kotlin]
+package_name = "ch.familyalbum.core"
+android = true
+android_cleaner = true
