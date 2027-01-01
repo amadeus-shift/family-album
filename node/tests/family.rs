@@ -71,6 +71,23 @@ async fn a_family_shares_an_album() {
     assert!(papa.engine.read(album, picture, 0, u32::MAX).await.unwrap() == photo, "byte for byte");
     assert!(papa.engine.read(album, picture, 999_990, 20).await.unwrap() == photo[999_990..1_000_010]);
 
+    // A further device of Papa, who is no admin: nothing happens before he says so.
+    let tablet = device(&servers).await;
+    let ticket = Ticket::read(&papa.engine.invite(true).await.unwrap()).unwrap();
+    tablet.engine.join(&ticket, "Tablet").await.unwrap();
+    until("Papa is asked about the tablet", &[&mama, &papa, &tablet], || papa.engine.see(|s| s.asking().count() == 1)).await;
+    for _ in 0..10 {
+        futures::future::join_all([&mama, &papa, &tablet].map(|d| d.engine.tick())).await.into_iter().for_each(|r| { r.unwrap(); });
+        tokio::time::sleep(Duration::from_millis(200)).await;
+    }
+    assert!(tablet.engine.see(|s| s.me().is_none()), "let in without being asked");
+    let request = papa.engine.see(|s| s.asking().next().unwrap().request);
+    assert_eq!(mama.engine.see(|s| s.asking().count()), 0, "his device is nobody else's business");
+    assert!(mama.engine.confirm(&request).await.is_err());
+    papa.engine.confirm(&request).await.unwrap();
+    until("the tablet is Papa", &[&mama, &papa, &tablet], || tablet.engine.see(|s| s.me()) == Some(papa_is)).await;
+    drop(tablet);
+
     papa.engine.say_in(&album, Say::Comment { picture, text: "schön".into(), origin: None, answers: None }).await.unwrap();
     until("Mama reads the comment", &[&mama, &papa], || mama.engine.see(|s| s.album(&album).unwrap().comments.len() == 1)).await;
 
@@ -246,5 +263,11 @@ async fn leaving_loses_nothing() {
     }
     assert!(gone.get(), "Mama never got out");
     assert!(papa.engine.see(|s| s.saved.complete.contains(&picture) && s.family.head() == Some(papa_id) && s.family.people.values().filter(|p| p.removed.is_none()).count() == 1));
+    until("Papa makes a key Mama does not know", &[&papa], || {
+        let key = papa.engine.see(|s| s.family.key);
+        let has = |d: &Device| d.engine.see(|s| s.saved.keys.iter().any(|k| family_album_core::original::FamilyKey::from_bytes(*k).id() == key));
+        papa.engine.see(|s| !s.family.needs_new_key()) && has(&papa) && !has(&mama)
+    })
+    .await;
     assert!(papa.engine.leave(None).await.unwrap(), "nobody else is left to wait for");
 }

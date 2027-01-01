@@ -41,7 +41,8 @@ impl Start {
 
     pub fn show(&self, place: &Where) {
         let (icon, title, why) = match place {
-            Where::Waiting { spent: true, family, .. } => ("dialog-warning-symbolic", tr("Einladung schon benutzt", "Invitation Already Used"), tr("Jede Einladung gilt für eine Person. Bitte in «{}» um eine neue.", "Each invitation lets in one person. Ask in “{}” for a new one.").replace("{}", family)),
+            Where::Waiting { spent: true, family, .. } => ("dialog-warning-symbolic", tr("Einladung nicht mehr gültig", "Invitation No Longer Valid"), tr("Sie ist schon benutzt oder abgelaufen. Bitte in «{}» um eine neue.", "It was already used or is too old. Ask in “{}” for a new one.").replace("{}", family)),
+            Where::Waiting { own: true, .. } => ("phone-symbolic", tr("Fast dabei", "Almost There"), tr("Bestätige dieses Gerät auf deinem anderen.", "Confirm this device on your other one.")),
             Where::Waiting { family, .. } => ("system-users-symbolic", tr("Fast dabei", "Almost There"), tr("Ein Admin von «{}» muss dich noch bestätigen.", "An admin of “{}” still has to confirm you.").replace("{}", family)),
             _ => (crate::ID, "Leporello".into(), tr("Eure Fotos, nur auf euren Geräten.", "Your photos, only on your devices.")),
         };
@@ -156,12 +157,17 @@ pub fn join(shown: &Rc<Shown>) {
     }));
     done.connect_clicked(glib::clone!(#[strong] shown, #[weak] dialog, #[weak] code, #[weak] me, move |done| {
         done.set_sensitive(false);
-        let (code, me) = (code.text().trim().to_string(), me.text().trim().to_string());
+        let (code, mut me) = (code.text().trim().to_string(), me.text().trim().to_string());
+        let own = read_ticket(code.clone()).is_some_and(|t| t.own);
+        if own {
+            // The person is known; what they are asked about is the device.
+            me = glib::host_name().to_string();
+        }
         glib::spawn_future_local(glib::clone!(#[strong] shown, #[strong] dialog, async move {
             let asked = shown.tell(shown.core.run(move |a| a.join(code, me)).await).is_some();
             shown.refresh().await;
             if asked && shown.view.borrow().as_ref().is_some_and(|v| matches!(v.place, Where::Inside) && v.families.iter().any(|f| f.waiting)) {
-                shown.toasts.add_toast(adw::Toast::new(&tr("Ein Admin muss dich noch bestätigen.", "An admin still has to confirm you.")));
+                shown.toasts.add_toast(adw::Toast::new(&if own { tr("Bestätige dieses Gerät auf deinem anderen.", "Confirm this device on your other one.") } else { tr("Ein Admin muss dich noch bestätigen.", "An admin still has to confirm you.") }));
             }
             dialog.close();
         }));

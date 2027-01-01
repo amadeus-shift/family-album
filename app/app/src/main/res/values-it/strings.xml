@@ -76,8 +76,8 @@
     <string name="be_there">Ci sto</string>
     <string name="almost">Ci sei quasi</string>
     <string name="almost_why">Un admin di «%1$s» deve ancora confermarti. Puoi chiudere l’app.</string>
-    <string name="spent">Invito già usato</string>
-    <string name="spent_why">Ogni invito vale per una persona. Chiedine uno nuovo in «%1$s».</string>
+    <string name="spent">Invito non più valido</string>
+    <string name="spent_why">È già stato usato o è scaduto. Chiedine uno nuovo in «%1$s».</string>
     <string name="scan_new">Scansiona uno nuovo</string>
     <string name="dismiss">Nascondi</string>
     <string name="select">Seleziona</string>
@@ -153,7 +153,7 @@
     <string name="other_device">Altro dispositivo</string>
     <string name="since">Presente dal: %1$s</string>
     <string name="add_device">Aggiungi dispositivo</string>
-    <string name="device_hint">Installa Leporello sull\'altro tuo dispositivo, tocca «Partecipa» e scansiona questo codice. Solo per i tuoi dispositivi.</string>
+    <string name="device_hint">Installa Leporello sull\'altro tuo dispositivo, tocca «Partecipa» e scansiona questo codice. Solo per i tuoi dispositivi. Il codice vale 10 minuti, poi confermi il dispositivo qui.</string>
     <string name="sign_out_ask">Scollegare il dispositivo?</string>
     <string name="sign_out_why">Non riceverà più nulla di nuovo. Scollegalo solo quando qui c\'è tutto.</string>
     <string name="sign_out">Scollega</string>
@@ -397,4 +397,7 @@
     <string name="copied">Copiato</string>
     <string name="as_text">Condividi come testo</string>
     <string name="brightness">Luminosità</string>
+    <string name="own_in">Aggiungere «%1$s»?</string>
+    <string name="own_in_why">Il dispositivo sarà tuo e vedrà tutto. Conferma solo se stai aggiungendo tu un dispositivo in questo momento.</string>
+    <string name="almost_own">Conferma questo dispositivo sull’altro. Puoi chiudere l’app.</string>
 </resources>

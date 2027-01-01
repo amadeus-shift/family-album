@@ -76,8 +76,8 @@
     <string name="be_there">Participer</string>
     <string name="almost">Presque là</string>
     <string name="almost_why">Un admin de « %1$s » doit encore te confirmer. Tu peux fermer l’app.</string>
-    <string name="spent">Invitation déjà utilisée</string>
-    <string name="spent_why">Chaque invitation vaut pour une personne. Demande-en une nouvelle dans « %1$s ».</string>
+    <string name="spent">Invitation plus valable</string>
+    <string name="spent_why">Elle a déjà servi ou a expiré. Demande-en une nouvelle dans « %1$s ».</string>
     <string name="scan_new">En scanner une nouvelle</string>
     <string name="dismiss">Masquer</string>
     <string name="select">Sélectionner</string>
@@ -153,7 +153,7 @@
     <string name="other_device">Autre appareil</string>
     <string name="since">Là depuis : %1$s</string>
     <string name="add_device">Ajouter un appareil</string>
-    <string name="device_hint">Installe Leporello sur ton autre appareil, touche « Rejoindre » et scanne ce code. Uniquement pour tes propres appareils.</string>
+    <string name="device_hint">Installe Leporello sur ton autre appareil, touche « Rejoindre » et scanne ce code. Uniquement pour tes propres appareils. Le code est valable 10 minutes, puis tu confirmes l’appareil ici.</string>
     <string name="sign_out_ask">Déconnecter l\'appareil ?</string>
     <string name="sign_out_why">Il ne recevra plus rien de nouveau. Déconnecte-le seulement quand tout est arrivé ici.</string>
     <string name="sign_out">Déconnecter</string>
@@ -397,4 +397,7 @@
     <string name="copied">Copié</string>
     <string name="as_text">Partager comme texte</string>
     <string name="brightness">Luminosité</string>
+    <string name="own_in">Ajouter « %1$s » ?</string>
+    <string name="own_in_why">L’appareil sera à toi et verra tout. Confirme seulement si tu ajoutes toi-même un appareil en ce moment.</string>
+    <string name="almost_own">Confirme cet appareil sur ton autre appareil. Tu peux fermer l’app.</string>
 </resources>

@@ -15,6 +15,8 @@ const AT_ONCE: i64 = 600_000_000;
 const ABSENT: i64 = 21 * DAY;
 const NOTICE: i64 = 7 * DAY;
 pub const BIN: i64 = 30 * DAY;
+/// The code for a further device of one's own brings no new name to look at, so it is good for a short time only.
+pub const OWN_CODE: i64 = 10 * 60_000_000;
 
 /// Written in the family network. Unknown ones of later versions are skipped when reading.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -52,6 +54,8 @@ pub enum Fact {
     MayDrop { album: AlbumId },
     /// "I keep it", only to be given while the device has it completely.
     Keep { album: AlbumId, to: Agent },
+    /// Somebody who stays replaces the key that somebody who went has made.
+    NewKey(Rekey),
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -142,6 +146,8 @@ pub struct Device {
     pub since: i64,
     pub removed: Option<i64>,
     has_keys: BTreeSet<KeyId>,
+    /// The confirmation that let it in and the device that wrote it. The founding one has none.
+    let_in: Option<(Hash, Agent)>,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -151,8 +157,10 @@ pub struct Asking {
     pub name: String,
     pub keys: DevicePublic,
     pub invited_by: PersonId,
-    /// A further device of the inviting person, nobody has to be asked.
+    /// A further device of the inviting person, who alone may let it in.
     pub own: bool,
+    /// Too late from then on.
+    pub until: Option<i64>,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -199,29 +207,51 @@ pub struct Family {
     /// Since when the family is about to end.
     pub dissolved: Option<i64>,
     pub news: Vec<(i64, News)>,
-    invites: BTreeMap<[u8; 16], (PersonId, bool)>,
+    /// By whom, whether for a device of their own, and when.
+    invites: BTreeMap<[u8; 16], (PersonId, bool, i64)>,
     used: BTreeSet<[u8; 16]>,
     requests: BTreeMap<Hash, (Agent, [u8; 16], Request)>,
     declined: BTreeSet<Hash>,
     removals: BTreeMap<PersonId, (PersonId, i64)>,
     keys: BTreeSet<KeyId>,
+    /// Who made the current key. Whoever goes must not know the one that follows.
+    key_by: Option<Agent>,
+    now: i64,
+    /// Confirmations that do not count, see [`Self::doubt`].
+    void: BTreeSet<Hash>,
 }
+
+/// A clock may be this much ahead. What is dated later can wait until then.
+const AHEAD: i64 = 60 * 60_000_000;
 
 impl Family {
     /// `first` is the key the family was founded with, known from the founding device onwards.
     pub fn replay(founder: Agent, first: KeyId, mut items: Vec<Item>, now: i64) -> Self {
         items.sort_by_key(|i| (i.time, i.hash));
-        let mut family = Self { key: first, keys: [first].into(), ..Self::default() };
+        let mut void = BTreeSet::new();
+        loop {
+            let known = void.len();
+            let family = Self::replay_without(founder, first, &items, now, void);
+            if family.void.len() == known {
+                return family;
+            }
+            void = family.void;
+        }
+    }
+
+    fn replay_without(founder: Agent, first: KeyId, items: &[Item], now: i64, void: BTreeSet<Hash>) -> Self {
+        let mut family = Self { key: first, keys: [first].into(), now, void, ..Self::default() };
         // Requests stand on their own: whoever judges them may have a clock that runs behind.
-        for item in &items {
+        for item in items {
             if let Said::Request { invite, request } = &item.said {
                 family.requests.insert(item.hash, (item.author, *invite, request.clone()));
             }
         }
         // What somebody says before their confirmation, by a slower clock, waits for it.
         let mut waiting: BTreeMap<Agent, Vec<&Item>> = BTreeMap::new();
-        for item in &items {
-            family.pass_to(item.time);
+        for item in items {
+            // A clock set forward must not make the notice any shorter.
+            family.pass_to(item.time.min(now));
             let mut next = vec![item];
             while let Some(item) = next.pop() {
                 let known = family.devices.contains_key(&item.author) || (item.author == founder && matches!(item.said, Said::Fact(Fact::Founded { .. })));
@@ -247,7 +277,7 @@ impl Family {
                 !self.declined.contains(*hash) && !self.used.contains(invite) && !self.devices.contains_key(device)
             })
             .filter_map(|(hash, (device, invite, request))| {
-                let (invited_by, own) = *self.invites.get(invite)?;
+                let (invited_by, own, since) = *self.invites.get(invite)?;
                 self.active(&invited_by).then(|| Asking {
                     request: *hash,
                     device: *device,
@@ -255,6 +285,7 @@ impl Family {
                     keys: request.keys.clone(),
                     invited_by,
                     own,
+                    until: own.then_some(since + OWN_CODE),
                 })
             })
             .collect()
@@ -320,17 +351,43 @@ impl Family {
         }
     }
 
-    fn admit(&mut self, agent: Agent, person: PersonId, keys: &DevicePublic, has: &[KeyId], since: i64) {
+    fn admit(&mut self, agent: Agent, person: PersonId, keys: &DevicePublic, has: &[KeyId], since: i64, let_in: Option<(Hash, Agent)>) {
         self.devices.insert(
             agent,
-            Device { person, keys: keys.clone(), since, removed: None, has_keys: has.iter().copied().collect() },
+            Device { person, keys: keys.clone(), since, removed: None, has_keys: has.iter().copied().collect(), let_in },
         );
     }
 
-    fn rekey(&mut self, rekey: &Rekey, current: bool) {
+    fn is_gone(&self, device: &Agent) -> bool {
+        self.devices.get(device).is_none_or(|d| d.removed.is_some() || !self.active(&d.person))
+    }
+
+    /// Whether somebody who went made the current key and so could go on reading.
+    pub fn needs_new_key(&self) -> bool {
+        self.key_by.is_some_and(|by| self.is_gone(&by))
+    }
+
+    /// Somebody who was removed can still write, and date it back to when they were allowed to let
+    /// people in. Whoever made the new key did not know of that device, or it would have got the
+    /// key. So it is not let in, and the others are asked again.
+    fn doubt(&mut self, me: PersonId, rekey: &Rekey) {
+        let knew: BTreeSet<&Agent> = rekey.wrapped.iter().map(|(a, _)| a).collect();
+        let doubtful: Vec<Hash> = self
+            .devices
+            .iter()
+            .filter(|(agent, d)| !knew.contains(agent) && d.removed.is_none() && self.active(&d.person))
+            // Nobody gets rid of an admin by pretending not to know them.
+            .filter(|(_, d)| d.person == me || !self.admin(&d.person))
+            .filter_map(|(_, d)| d.let_in.filter(|(_, by)| self.is_gone(by)).map(|(hash, _)| hash))
+            .collect();
+        self.void.extend(doubtful);
+    }
+
+    fn rekey(&mut self, rekey: &Rekey, current: bool, by: Agent) {
         // A key nobody new gets would lock the family out; only a fresh one becomes current.
         if self.keys.insert(rekey.key) && current {
             self.key = rekey.key;
+            self.key_by = Some(by);
         }
         for (agent, _) in &rekey.wrapped {
             if let Some(device) = self.devices.get_mut(agent) {
@@ -350,7 +407,7 @@ impl Family {
                     Person { id: founder, name: name.clone(), invited_by: None, role: Role::Head, since: time, opened: time, removed: None },
                 );
                 let first = self.key;
-                self.admit(founder, founder, keys, &[first], time);
+                self.admit(founder, founder, keys, &[first], time, None);
                 return Some(founder);
             }
             return None;
@@ -372,15 +429,19 @@ impl Family {
         }
         match &item.said {
             Said::Request { .. } => {}
-            Said::Confirmation { member, own, admission } => return self.confirm(me, *member, *own, admission, time),
+            Said::Confirmation { member, own, admission } => return self.confirm(me, *member, *own, admission, item),
             Said::Fact(fact) => self.apply(fact, item.author, me, time),
         }
         None
     }
 
-    fn confirm(&mut self, me: PersonId, member: Agent, own: bool, admission: &Admission, time: i64) -> Option<Agent> {
+    fn confirm(&mut self, me: PersonId, member: Agent, own: bool, admission: &Admission, item: &Item) -> Option<Agent> {
+        let time = item.time;
+        if self.void.contains(&item.hash) {
+            return None;
+        }
         let (device, invite, request) = self.requests.get(&admission.request)?.clone();
-        let (invited_by, for_own) = *self.invites.get(&invite)?;
+        let (invited_by, for_own, _) = *self.invites.get(&invite)?;
         let allowed = if own { for_own && invited_by == me } else { !for_own && self.admin(&me) };
         if !allowed || device != member || self.devices.contains_key(&member) || !self.used.insert(invite) {
             return None;
@@ -394,7 +455,7 @@ impl Family {
             );
             self.news.push((time, News::Joined(member)));
         }
-        self.admit(member, if own { me } else { member }, &request.keys, &admission.keys, time);
+        self.admit(member, if own { me } else { member }, &request.keys, &admission.keys, time, Some((item.hash, item.author)));
         Some(member)
     }
 
@@ -415,10 +476,11 @@ impl Family {
             Fact::Founded { .. } => {}
             Fact::Name { name } => self.people.get_mut(&me).expect("active").name = name.clone(),
             Fact::Invite { id, own } => {
-                self.invites.entry(*id).or_insert((me, *own));
+                self.invites.entry(*id).or_insert((me, *own, time));
             }
             Fact::Decline { request } => {
-                if admin {
+                let invite = self.requests.get(request).and_then(|(_, invite, _)| self.invites.get(invite));
+                if invite.is_some_and(|(by, own, _)| if *own { *by == me } else { admin }) {
                     self.declined.insert(*request);
                 }
             }
@@ -426,19 +488,31 @@ impl Family {
                 // Admins cannot be removed; everybody but the head may leave.
                 if self.active(person) && if *person == me { !head } else { !self.admin(person) } {
                     self.remove(*person, me, time);
-                    self.rekey(keys, true);
+                    self.rekey(keys, true, device);
+                    if *person != me {
+                        self.doubt(me, keys);
+                    }
                 }
             }
             Fact::RemoveDevice { device: gone, keys } => {
                 let others = self.devices.iter().any(|(a, d)| a != gone && d.person == me && d.removed.is_none());
                 if let Some(d) = self.devices.get_mut(gone).filter(|d| d.person == me && d.removed.is_none() && others) {
                     d.removed = Some(time);
-                    self.rekey(keys, true);
+                    self.rekey(keys, true, device);
+                    self.doubt(me, keys);
                 }
             }
             Fact::Rekey(keys) => {
                 if self.keys.contains(&keys.key) {
-                    self.rekey(keys, false);
+                    self.rekey(keys, false, device);
+                }
+            }
+            // Several may notice at once; the first one counts.
+            Fact::NewKey(keys) => {
+                let needed = self.needs_new_key();
+                self.rekey(keys, needed, device);
+                if needed {
+                    self.doubt(me, keys);
                 }
             }
             Fact::Admin { person, on } => {
@@ -455,7 +529,7 @@ impl Family {
                 }
             }
             Fact::Takeover => {
-                if self.may_take_over(&me, time) {
+                if time <= self.now + AHEAD && self.may_take_over(&me, time) {
                     self.takeover = Some(Takeover { by: me, effective: time + NOTICE });
                 }
             }
@@ -473,6 +547,7 @@ impl Family {
                     self.dissolved = on.then_some(time);
                 }
             }
+            Fact::Opened if time > self.now + AHEAD => {}
             Fact::Opened => {
                 let person = self.people.get_mut(&me).expect("active");
                 person.opened = person.opened.max(time);

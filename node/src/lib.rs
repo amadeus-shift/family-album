@@ -10,7 +10,7 @@ pub mod store;
 
 use engine::{now, Engine, State};
 use family_album_core::album::{self, Shown};
-use family_album_core::family::{self, News, Role, DAY};
+use family_album_core::family::{self, Asking, News, Role, DAY};
 use family_album_core::ticket::Ticket;
 use family_album_core::timeline::{timeline, Block, Photo};
 use family_album_core::{AlbumId, Hash};
@@ -45,7 +45,7 @@ fn id(long: &[u8]) -> i64 {
 pub enum Where {
     Outside,
     /// Spent: somebody else came in with this invitation, so nobody will ever see the request.
-    Waiting { family: String, name: String, spent: bool },
+    Waiting { family: String, name: String, spent: bool, own: bool },
     Inside,
     /// Somebody removed this person or device. What is here stays readable.
     Removed,
@@ -78,6 +78,8 @@ pub struct AskingView {
     pub id: i64,
     pub name: String,
     pub invited_by: String,
+    /// A further device of this person; the name is that of the device.
+    pub own: bool,
 }
 
 #[derive(uniffi::Record)]
@@ -874,7 +876,7 @@ impl Album {
 
     /// Whoever asks is answered from anywhere in the app.
     fn request(&self, request: i64) -> Result<(Arc<Engine>, Hash)> {
-        let find = |h: &Arc<Home>| Some((h.engine.clone(), h.engine.see(|s| s.family.asking.iter().map(|a| a.request).find(|r| id(r) == request))?));
+        let find = |h: &Arc<Home>| Some((h.engine.clone(), h.engine.see(|s| s.asking().map(|a| a.request).find(|r| id(r) == request))?));
         self.all().iter().find_map(find).ok_or_else(|| fail("nobody is asking any more"))
     }
 
@@ -949,7 +951,7 @@ fn place(s: &State) -> Where {
     let (me, family) = (s.me(), &s.family);
     match (&s.saved.family, &s.saved.waiting) {
         (None, _) => Where::Outside,
-        (_, Some(w)) => Where::Waiting { family: w.family.clone(), name: w.name.clone(), spent: s.spent() },
+        (_, Some(w)) => Where::Waiting { family: w.family.clone(), name: w.name.clone(), spent: s.spent(), own: w.own },
         _ if me.is_some_and(|me| !family.active(&me)) || s.device().and_then(|d| family.devices.get(&d)).is_some_and(|d| d.removed.is_some()) => Where::Removed,
         _ => Where::Inside,
     }
@@ -977,7 +979,7 @@ fn family_view(s: &State) -> Option<FamilyView> {
         only_here: s.only_here() as u32,
         fresh: !quiet && !s.saved.visited,
         news: !quiet && arrived(),
-        asking: if quiet || !family.admin(&me) { vec![] } else { asking(s) },
+        asking: if quiet { vec![] } else { s.asking().map(|a| asking(s, a)).collect() },
         takeover: family.takeover.as_ref().filter(|_| !leaving && family.people.get(&me).is_some_and(|p| p.role == Role::Head)).map(|t| name(s, &t.by)),
         said: if quiet { vec![] } else { said(s, &me) },
     })
@@ -1010,8 +1012,8 @@ fn reactions(s: &State, album: &AlbumId, to: &Hash) -> Vec<ReactionView> {
     all
 }
 
-fn asking(s: &State) -> Vec<AskingView> {
-    s.family.asking.iter().filter(|a| !a.own).map(|a| AskingView { id: id(&a.request), name: a.name.clone(), invited_by: name(s, &a.invited_by) }).collect()
+fn asking(s: &State, a: &Asking) -> AskingView {
+    AskingView { id: id(&a.request), name: a.name.clone(), invited_by: name(s, &a.invited_by), own: a.own }
 }
 
 fn view(s: &State) -> (View, Index) {
@@ -1113,7 +1115,8 @@ fn view(s: &State) -> (View, Index) {
         family: family.name.clone(),
         me: id(&my),
         people,
-        asking: asking(s),
+        // Everybody sees who waits, but devices of one's own are nobody else's business.
+        asking: s.family.asking.iter().filter(|a| !a.own).chain(s.asking().filter(|a| a.own)).map(|a| asking(s, a)).collect(),
         devices,
         albums,
         blocks,

@@ -67,10 +67,11 @@ impl People {
         if !view.asking.is_empty() {
             let group = adw::PreferencesGroup::builder().title(tr("Wollen dazu", "Want to Join")).build();
             for asking in &view.asking {
-                let row = adw::ActionRow::builder().title(glib::markup_escape_text(&asking.name)).subtitle(glib::markup_escape_text(&tr("Eingeladen von {}", "Invited by {}").replace("{}", &asking.invited_by))).activatable(true).build();
-                row.add_prefix(&adw::Avatar::new(40, Some(&asking.name), true));
+                let about = if asking.own { tr("Dein neues Gerät?", "Your new device?") } else { tr("Eingeladen von {}", "Invited by {}").replace("{}", &asking.invited_by) };
+                let row = adw::ActionRow::builder().title(glib::markup_escape_text(&asking.name)).subtitle(glib::markup_escape_text(&about)).activatable(true).build();
+                if asking.own { row.add_prefix(&gtk::Image::from_icon_name("phone-symbolic")) } else { row.add_prefix(&adw::Avatar::new(40, Some(&asking.name), true)) }
                 row.add_suffix(&gtk::Image::from_icon_name("go-next-symbolic"));
-                let (asking, family) = (AskingView { id: asking.id, name: asking.name.clone(), invited_by: asking.invited_by.clone() }, view.family.clone());
+                let (asking, family) = (AskingView { id: asking.id, name: asking.name.clone(), invited_by: asking.invited_by.clone(), own: asking.own }, view.family.clone());
                 row.connect_activated(glib::clone!(#[weak] shown, move |_| let_in(&shown, &asking, &family)));
                 group.add(&row);
             }
@@ -135,11 +136,13 @@ impl People {
 /// Nobody comes in without a person having looked at the name.
 pub fn let_in(shown: &Rc<Shown>, asking: &AskingView, family: &str) {
     let (id, name, by) = (asking.id, &asking.name, &asking.invited_by);
-    let dialog = adw::AlertDialog::new(
-        Some(&tr("{} dazulassen?", "Let {} In?").replace("{}", name)),
-        Some(&tr("Eingeladen von {1}. {0} sieht danach alle Fotos von «{2}».", "Invited by {1}. {0} will then see all photos of “{2}”.").replace("{0}", name).replace("{1}", by).replace("{2}", family)),
-    );
-    dialog.add_responses(&[("later", &tr("Später", "Later")), ("no", &tr("Ablehnen", "Decline")), ("yes", &tr("Dazulassen", "Let In"))]);
+    let (title, why) = if asking.own {
+        (tr("«{}» hinzufügen?", "Add “{}”?").replace("{}", name), tr("Das Gerät gehört dann zu dir und sieht alles. Bestätige nur, wenn du gerade selbst ein Gerät hinzufügst.", "It will belong to you and see everything. Confirm only if you are adding a device yourself right now."))
+    } else {
+        (tr("{} dazulassen?", "Let {} In?").replace("{}", name), tr("Eingeladen von {1}. {0} sieht danach alle Fotos von «{2}».", "Invited by {1}. {0} will then see all photos of “{2}”.").replace("{0}", name).replace("{1}", by).replace("{2}", family))
+    };
+    let dialog = adw::AlertDialog::new(Some(&title), Some(&why));
+    dialog.add_responses(&[("later", &tr("Später", "Later")), ("no", &tr("Ablehnen", "Decline")), ("yes", &if asking.own { tr("Hinzufügen", "Add") } else { tr("Dazulassen", "Let In") })]);
     dialog.set_response_appearance("no", adw::ResponseAppearance::Destructive);
     dialog.set_response_appearance("yes", adw::ResponseAppearance::Suggested);
     dialog.set_close_response("later");

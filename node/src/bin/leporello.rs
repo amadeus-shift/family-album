@@ -99,7 +99,7 @@ fn run() -> Result<(), String> {
             Where::Waiting { spent: true, .. } => {
                 // Otherwise a new invitation would have to wait beside the old one.
                 view.families.iter().filter(|f| f.spent).try_for_each(|f| album.forget(f.id)).map_err(|e| e.to_string())?;
-                return Err(if german { "Diese Einladung ist schon benutzt. Bitte eine neue holen." } else { "This invitation is already used. Please get a new one." }.into());
+                return Err(if german { "Diese Einladung ist schon benutzt oder abgelaufen. Bitte eine neue holen." } else { "This invitation is already used or too old. Please get a new one." }.into());
             }
             Where::Waiting { family, .. } => (format!("Warte auf die Bestätigung in «{family}» …"), format!("Waiting to be confirmed in “{family}” …")),
             Where::Removed => return Err(if german { "Dieses Gerät wurde aus der Familie entfernt." } else { "This device was removed from the family." }.into()),

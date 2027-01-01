@@ -122,16 +122,26 @@ pub struct New {
 }
 
 impl State {
-    /// Whether somebody else was let in with the invitation this device is waiting with. Whoever
+    /// Whether the invitation this device is waiting with is too old, or somebody else was let in with it. Whoever
     /// waits cannot read anything yet, but the number of the invitation lies open in each request.
     pub fn spent(&self) -> bool {
         let (Some(waiting), Some(net)) = (&self.saved.waiting, &self.net) else { return false };
+        if waiting.own && now() > waiting.since + family::OWN_CODE {
+            return true;
+        }
         let items = || self.log.items.iter().map(|i| &i.item);
         let others: HashSet<Agent> = items()
             .filter(|i| i.author != net.agent && matches!(&i.content, Content::Request(data) if data.starts_with(&waiting.invite)))
             .map(|i| i.author)
             .collect();
         items().any(|i| matches!(&i.content, Content::Confirmation { member, .. } if others.contains(member)))
+    }
+
+    /// Whom this person may answer: new people as an admin, and devices of their own while the code is fresh.
+    pub fn asking(&self) -> impl Iterator<Item = &Asking> {
+        let (me, now) = (self.me(), now());
+        let admin = me.is_some_and(|me| self.family.admin(&me));
+        self.family.asking.iter().filter(move |a| if a.own { Some(a.invited_by) == me } else { admin }).filter(move |a| a.until.is_none_or(|t| now < t))
     }
 
     pub fn me(&self) -> Option<PersonId> {
@@ -240,7 +250,7 @@ impl State {
         for i in &self.log.items {
             let Content::Fact(data) = &i.item.content else { continue };
             let fact = self.ring.open(&place.seed, &i.item.author, data).ok().and_then(|plain| decode(&plain).ok());
-            let (Some(family::Fact::Remove { keys, .. } | family::Fact::RemoveDevice { keys, .. }) | Some(family::Fact::Rekey(keys))) = fact else { continue };
+            let (Some(family::Fact::Remove { keys, .. } | family::Fact::RemoveDevice { keys, .. }) | Some(family::Fact::Rekey(keys) | family::Fact::NewKey(keys))) = fact else { continue };
             if self.ring.get(&keys.key).is_none() {
                 found.extend(keys.wrapped.iter().filter(|(to, _)| *to == me).filter_map(|(_, wrapped)| family_key(&secret.unwrap(wrapped).ok()?)));
             }
@@ -392,7 +402,7 @@ impl Engine {
         let net = self.conductor.join(&place.app, &place.seed, Some(&place.founder), None).await?;
         self.change(|s| {
             s.saved.family = Some(place);
-            s.saved.waiting = Some(Waiting { family: ticket.family.clone(), name: name.into(), invite: ticket.invite, secret: ticket.secret.clone(), asked: false });
+            s.saved.waiting = Some(Waiting { family: ticket.family.clone(), name: name.into(), invite: ticket.invite, secret: ticket.secret.clone(), asked: false, own: ticket.own, since: now() });
             s.net = Some(net);
         });
         self.save()?;
@@ -472,7 +482,7 @@ impl Engine {
 
     pub async fn confirm(&self, request: &Hash) -> Result<()> {
         let _working = self.working.lock().await;
-        let asking = self.see(|s| s.family.asking.iter().find(|a| a.request == *request).cloned());
+        let asking = self.see(|s| s.asking().find(|a| a.request == *request).cloned());
         self.let_in(&asking.ok_or_else(|| fail("nobody is asking any more"))?).await?;
         self.refresh_family().await.map(|_| ())
     }
@@ -965,15 +975,9 @@ impl Engine {
         Ok(true)
     }
 
-    /// What devices do for each other without asking anybody.
+    /// What devices do for each other without asking anybody. Letting somebody in is never among it.
     async fn do_duties(&self) -> Result<bool> {
         let mut did = false;
-        // The device that showed the code already asked for the screen lock.
-        let own: Vec<Asking> = self.see(|s| s.family.asking.iter().filter(|a| a.own && Some(a.invited_by) == s.me()).cloned().collect());
-        for asking in own {
-            self.let_in(&asking).await?;
-            did = true;
-        }
         let lacking = self.see(|s| {
             let mut by_key: BTreeMap<KeyId, Vec<(Agent, DevicePublic)>> = BTreeMap::new();
             for (agent, key) in s.family.lacking() {
@@ -985,6 +989,13 @@ impl Engine {
         })?;
         for keys in lacking {
             self.say_only(&family::Fact::Rekey(keys)).await?;
+            did = true;
+        }
+        // Whoever left made the key for the others, so they know it.
+        if self.see(|s| s.family.needs_new_key() && s.me().is_some_and(|me| s.family.active(&me))) {
+            let key = FamilyKey::generate().map_err(fail)?;
+            let keys = self.see(|s| wrap_for(&key, s.family.devices_now().map(|(a, d)| (a, &d.keys))))?;
+            self.say_only(&family::Fact::NewKey(keys)).await?;
             did = true;
         }
         let promises = self.see(|s| {

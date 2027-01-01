@@ -1,5 +1,6 @@
 package ch.familyalbum
 
+import android.os.Build
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.heading
 import android.os.StatFs
@@ -253,7 +254,7 @@ private fun Join(ticket: Ticket, onJoin: (String) -> Unit, known: String = "", b
         if (enough) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.error,
     )
     if (!ticket.own) NameField(name, stringResource(R.string.your_name), onDone = go) { name = it }
-    BigButton(stringResource(R.string.be_there), Modifier.padding(top = 16.dp), enabled = ticket.own || name.isNotBlank()) { if (ticket.own) onJoin(ticket.invitedBy) else go() }
+    BigButton(stringResource(R.string.be_there), Modifier.padding(top = 16.dp), enabled = ticket.own || name.isNotBlank()) { if (ticket.own) onJoin(Build.MODEL) else go() }
 }
 
 @Composable
@@ -262,7 +263,7 @@ private fun Wait(waiting: Setup.Waiting, leave: (Step) -> Unit) = Halves({
     LaunchedEffect(waiting.spent) { while (!waiting.spent) turn.animateTo(turn.value + 45f, tween(1600)) }
     Face(waiting.name.hashCode().toLong(), waiting.name, 148.dp, turn = turn::value)
 }) {
-    Heading(stringResource(if (waiting.spent) R.string.spent else R.string.almost), stringResource(if (waiting.spent) R.string.spent_why else R.string.almost_why, waiting.family))
+    Heading(stringResource(if (waiting.spent) R.string.spent else R.string.almost), stringResource(if (waiting.spent) R.string.spent_why else if (waiting.own) R.string.almost_own else R.string.almost_why, waiting.family))
     if (waiting.spent) BigButton(stringResource(R.string.scan_new)) { leave(Step.Scan) }
     BigButton(stringResource(R.string.cancel), quiet = true) { leave(Step.Welcome) }
 }

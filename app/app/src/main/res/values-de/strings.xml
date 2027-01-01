@@ -75,8 +75,8 @@
     <string name="be_there">Dabei sein</string>
     <string name="almost">Fast dabei</string>
     <string name="almost_why">Ein Admin von «%1$s» muss dich noch bestätigen. Du kannst die App schliessen.</string>
-    <string name="spent">Einladung schon benutzt</string>
-    <string name="spent_why">Jede Einladung gilt für eine Person. Bitte in «%1$s» um eine neue.</string>
+    <string name="spent">Einladung nicht mehr gültig</string>
+    <string name="spent_why">Sie ist schon benutzt oder abgelaufen. Bitte in «%1$s» um eine neue.</string>
     <string name="scan_new">Neue scannen</string>
     <string name="dismiss">Ausblenden</string>
     <string name="select">Auswählen</string>
@@ -151,7 +151,7 @@
     <string name="other_device">Weiteres Gerät</string>
     <string name="since">Dabei seit: %1$s</string>
     <string name="add_device">Gerät hinzufügen</string>
-    <string name="device_hint">Installiere Leporello auf deinem anderen Gerät, tippe auf «Beitreten» und scanne diesen Code. Nur für deine eigenen Geräte.</string>
+    <string name="device_hint">Installiere Leporello auf deinem anderen Gerät, tippe auf «Beitreten» und scanne diesen Code. Nur für deine eigenen Geräte. Der Code gilt 10 Minuten, danach bestätigst du das Gerät hier.</string>
     <string name="sign_out_ask">Gerät abmelden?</string>
     <string name="sign_out_why">Es bekommt nichts Neues mehr. Melde es erst ab, wenn hier alles da ist.</string>
     <string name="sign_out">Abmelden</string>
@@ -374,4 +374,7 @@
     <string name="copied">Kopiert</string>
     <string name="as_text">Als Text teilen</string>
     <string name="brightness">Helligkeit</string>
+    <string name="own_in">«%1$s» hinzufügen?</string>
+    <string name="own_in_why">Das Gerät gehört dann zu dir und sieht alles. Bestätige nur, wenn du gerade selbst ein Gerät hinzufügst.</string>
+    <string name="almost_own">Bestätige dieses Gerät auf deinem anderen. Du kannst die App schliessen.</string>
 </resources>

@@ -102,7 +102,7 @@ sealed interface Setup {
     data object Ready : Setup
 
     /** Scanned and asked; an admin still has to confirm. */
-    data class Waiting(val family: String, val name: String, val spent: Boolean = false) : Setup
+    data class Waiting(val family: String, val name: String, val spent: Boolean = false, val own: Boolean = false) : Setup
 
     data object Inside : Setup
 
