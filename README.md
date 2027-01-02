@@ -9,12 +9,15 @@
 Alle legen ihre Bilder hinein, alle haben alles, in voller Qualität.<br>
 Ohne Konto, ohne Cloud, ohne Werbung.
 
-<img src="store-listing/de-DE/phone/01-photos.jpg" width="19%" alt="Das Album eurer Familie"> <img src="store-listing/de-DE/phone/02-cloud.jpg" width="19%" alt="Ganz ohne Cloud"> <img src="store-listing/de-DE/phone/03-words.jpg" width="19%" alt="Weisst du noch? Kommentare zu einem Bild"> <img src="store-listing/de-DE/phone/04-family.jpg" width="19%" alt="Nur wer dazugehört"> <img src="store-listing/de-DE/phone/05-album.jpg" width="19%" alt="Ferien wie aus Papier">
+**[Website](https://amadeus-shift.github.io/leporello/)** · **[Herunterladen](https://github.com/amadeus-shift/leporello/releases/latest)** · **[Zapstore](https://zapstore.dev/apps/io.github.amadeus_shift.leporello)**
+
+<a href="https://amadeus-shift.github.io/leporello/"><img src="store-listing/de-DE/phone/01-photos.jpg" width="19%" alt="Das Album eurer Familie"> <img src="store-listing/de-DE/phone/02-cloud.jpg" width="19%" alt="Ganz ohne Cloud"> <img src="store-listing/de-DE/phone/03-words.jpg" width="19%" alt="Weisst du noch? Kommentare zu einem Bild"> <img src="store-listing/de-DE/phone/04-family.jpg" width="19%" alt="Nur wer dazugehört"> <img src="store-listing/de-DE/phone/05-album.jpg" width="19%" alt="Ferien wie aus Papier"></a>
+
+<sub>Die Bilder zeigen eine erfundene Familie.</sub>
 
 </div>
 
-> **[Version 0.1 herunterladen](https://github.com/amadeus-shift/leporello/releases/latest)** für Android und Linux. Es ist die
-> erste Version: Behaltet eure Bilder vorerst auch noch an einem anderen Ort. Die Bilder hier zeigen eine erfundene Familie.
+> Leporello ist noch jung: Behaltet eure Bilder vorerst auch noch an einem anderen Ort.
 
 ## Ein Album, das allen gehört
 
@@ -24,7 +27,7 @@ Leporello bringt sie wieder zusammen: Oma legt ihre Bilder vom Garten hinein, du
 - **Originale, keine Kopien in klein.** Fotos und Videos bleiben genau so, wie sie aufgenommen wurden.
 - **Alben wie aus Papier.** Schreibt zu jedem Tag und jedem Album ein paar Worte dazu.
 - **Reden über Bilder.** Kommentieren, antworten, mit einem Emoji reagieren.
-- **Wiederfinden.** Nach Ort im Titel, Person, Monat oder einem Wort aus euren Texten suchen.
+- **Wiederfinden.** Alles ist nach dem Tag der Aufnahme geordnet. Sucht nach Person, Monat oder einem Wort aus euren Texten.
 - **Mehrere Familien und Gruppen.** Eltern, Patchwork, Wanderfreunde: jede Gruppe für sich und in ihrer eigenen Farbe.
 
 ## So fängt ihr an
@@ -51,10 +54,15 @@ sicher liegen.
 - Wer geht, lässt seine Bilder der Familie. Leporello wartet, bis die anderen alles haben.
 - Soll die Familie ganz gelöscht werden, haben alle 30 Tage Zeit, ihre Bilder zu sichern.
 
-## Wo es läuft
+## Herunterladen
 
-- **Android 9 oder neuer:** nimmt die Farben deines Handys an. Auch auf [Zapstore](https://zapstore.dev/apps/io.github.amadeus_shift.leporello). Beim ersten Start lädt die App rund 13 MB nach.
-- **Linux:** eine eigene App für GNOME, als Flatpak. Neue Versionen kommen danach wie bei jeder anderen App über «Software». Dazu ein Dienst ohne Fenster für einen Rechner, der immer an ist.
+| | So geht es | Gut zu wissen |
+|---|---|---|
+| **Android** 9 oder neuer | Über [Zapstore](https://zapstore.dev/apps/io.github.amadeus_shift.leporello) oder als [APK](https://github.com/amadeus-shift/leporello/releases/latest) | Nimmt die Farben deines Handys an. Beim ersten Start lädt die App rund 13 MB nach. |
+| **Linux** mit GNOME | Als [Flatpak](https://github.com/amadeus-shift/leporello/releases/latest) | Neue Versionen kommen danach über «Software». |
+
+Die App spricht 81 Sprachen. Für einen Rechner, der immer an ist, gibt es einen Dienst ohne Fenster zum
+[Selberbauen](BAUEN.md).
 
 <div align="center"><img src="docs/gnome.webp" width="80%" alt="Leporello unter GNOME"></div>
 
