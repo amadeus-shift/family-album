@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+"""Baut die Website nach website/dist/. Braucht nur Python.
+
+Eine Sprache ist eine Datei in texte/. de.json liegt an der Wurzel, jede weitere
+(fr.json, rm.json ...) in einem eigenen Ordner. Der Sprachwechsel erscheint von selbst.
+"""
+import html
+import json
+import re
+import shutil
+from pathlib import Path
+
+HIER = Path(__file__).resolve().parent
+REPO = HIER.parent
+ZIEL = HIER / "dist"
+ERSTE = "de"
+VON_RECHTS = {"ar", "ckb", "fa", "he", "ur"}
+
+texte = {p.stem: json.loads(p.read_text("utf-8")) for p in sorted((HIER / "texte").glob("*.json"))}
+vorlage = (HIER / "seite.html").read_text("utf-8")
+gebraucht = set(re.findall(r"{{(\w+)}}", vorlage)) - {"wurzel", "sprachen", "dir", "schrift"}
+
+shutil.rmtree(ZIEL, ignore_errors=True)
+(ZIEL / "bilder").mkdir(parents=True)
+shutil.copy(HIER / "stil.css", ZIEL)
+shutil.copy(HIER / "thema.js", ZIEL)
+shutil.copy(HIER / "blaettern.js", ZIEL)
+shutil.copytree(HIER / "schrift", ZIEL / "schrift")
+shutil.copy(REPO / "linux/data/io.github.amadeus_shift.leporello.svg", ZIEL / "bilder/logo.svg")
+for bild in (REPO / "docs").glob("*.webp"):
+    shutil.copy(bild, ZIEL / "bilder")
+
+for kuerzel, text in texte.items():
+    if fehlt := gebraucht - text.keys():
+        raise SystemExit(f"texte/{kuerzel}.json: es fehlt {', '.join(sorted(fehlt))}")
+    wurzel = "./" if kuerzel == ERSTE else "../"
+
+    def pfad(k):
+        return wurzel if k == ERSTE else f"{wurzel}{k}/"
+
+    links = "".join(
+        f'<a href="{pfad(k)}" lang="{t["lang"]}" hreflang="{t["lang"]}"'
+        + (' aria-current="page"' if k == kuerzel else "")
+        + f'><bdi>{html.escape(t["sprache"])}</bdi></a>'
+        for k, t in sorted(texte.items(), key=lambda e: e[1]["sprache"].casefold())
+    )
+    # Die eigene Schrift kennt nur einen Teil der lateinischen Zeichen. Wo ein Buchstabe fehlt,
+    # nimmt die ganze Seite die Schrift des Geräts, statt mitten im Wort zu wechseln.
+    fremd = any(c.isalpha() and ord(c) > 0xFF and c not in "œŒ" for v in text.values() for c in v)
+    werte = {k: html.escape(v) for k, v in text.items()} | {
+        "wurzel": wurzel,
+        "dir": "rtl" if kuerzel in VON_RECHTS else "ltr",
+        "schrift": "geraet" if fremd else "eigen",
+        "sprachen": f'<details class="sprachen"><summary><bdi>{html.escape(text["sprache"])}</bdi></summary><div>{links}</div></details>',
+    }
+    seite = re.sub(r"{{(\w+)}}", lambda m: werte[m[1]], vorlage)
+    ordner = ZIEL if kuerzel == ERSTE else ZIEL / kuerzel
+    ordner.mkdir(exist_ok=True)
+    (ordner / "index.html").write_text(seite, "utf-8")
+
+print(f"{ZIEL}: {', '.join(texte)}")
