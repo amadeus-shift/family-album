@@ -5,11 +5,8 @@ import android.os.Build
 import android.util.Log
 import androidx.core.content.edit
 import java.io.File
-import java.io.FilterInputStream
 import java.io.IOException
 import java.io.InputStream
-import java.net.HttpURLConnection
-import java.net.URL
 import java.security.MessageDigest
 import kotlinx.coroutines.delay
 import org.tukaani.xz.XZInputStream
@@ -55,42 +52,33 @@ object HolochainPart {
 
     /** Before an update replaces the app: what the new version needs, so that it starts without waiting. */
     fun bring(context: Context, assets: List<Pair<String, String>>) {
-        val (name, url) = assets.firstOrNull { it.first.startsWith("holochain-$abi-") } ?: return
+        // An app that has the part inside knows no checksums.
+        val (name, url) = assets.firstOrNull { it.first.startsWith("holochain-${abi ?: Build.SUPPORTED_ABIS.first()}-") } ?: return
         val short = name.removeSuffix(".xz").takeLast(SHORT)
         val file = File(folder(context), "$short.so")
         if (!file.exists()) fetch(url, file, { it.startsWith(short) }) { _, _ -> }
     }
 
-    /** Unpacks while it arrives. [tell] counts in MB. */
+    /** What has arrived stays for the next try, also when the app was closed meanwhile. [tell] counts in MB. */
     private fun fetch(url: String, target: File, right: (String) -> Boolean, tell: (Int, Int) -> Unit) {
-        val connection = URL(url).openConnection() as HttpURLConnection
+        val packed = File(target.path + ".xz")
         val half = File(target.path + ".half")
+        var last = -1L
+        fetch(url, packed) { have, total ->
+            if (have / MB != last) tell((have / MB).toInt(), maxOf(1, (total / MB).toInt()))
+            last = have / MB
+        }
         try {
-            connection.connectTimeout = 15_000
-            connection.readTimeout = 30_000
-            connection.setRequestProperty("User-Agent", "Leporello")
-            if (connection.responseCode != HttpURLConnection.HTTP_OK) throw IOException("HTTP ${connection.responseCode}")
-            val total = connection.contentLengthLong
-            var have = 0L
-            val counted = object : FilterInputStream(connection.inputStream) {
-                override fun read() = super.read().also { if (it >= 0) count(1) }
-                override fun read(into: ByteArray, at: Int, length: Int) = super.read(into, at, length).also { count(it) }
-                private fun count(n: Int) {
-                    val before = have / MB
-                    if (n > 0) have += n
-                    if (have / MB != before || before == 0L) tell((have / MB).toInt(), maxOf(1, (total / MB).toInt()))
-                }
-            }
             val digest = MessageDigest.getInstance("SHA-256")
             half.outputStream().use { out ->
-                XZInputStream(counted).use { it.each { bytes, n -> out.write(bytes, 0, n); digest.update(bytes, 0, n) } }
+                XZInputStream(packed.inputStream().buffered()).use { it.each { bytes, n -> out.write(bytes, 0, n); digest.update(bytes, 0, n) } }
             }
             if (!right(hex(digest))) throw IOException("wrong checksum")
             // Android loads only what nobody can change any more.
             if (!half.setReadOnly() || !half.renameTo(target)) throw IOException("cannot be kept")
         } finally {
             half.delete()
-            connection.disconnect()
+            packed.delete()
         }
     }
 

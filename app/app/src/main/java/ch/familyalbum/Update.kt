@@ -131,17 +131,19 @@ object Update {
     }
 
     private fun bring(context: Context, release: Release, still: () -> Boolean = { true }) {
-        val apk = File(context.cacheDir, "update.apk")
+        val apk = File(context.cacheDir, "update-${release.sha256.take(12)}.apk")
+        context.cacheDir.listFiles { file -> file.name.startsWith("update") && file != apk }?.forEach(File::delete)
+        download(release, apk)
+        HolochainPart.bring(context, release.others)
+        state.value = State.Installing
         try {
-            download(release, apk)
-            HolochainPart.bring(context, release.others)
-            state.value = State.Installing
             check(context, apk)
-            // Somebody has opened the app meanwhile; it must not vanish under their fingers.
-            if (still()) install(context, apk) else offer()
-        } finally {
+        } catch (e: Exception) {
             apk.delete()
+            throw e
         }
+        // Somebody has opened the app meanwhile; it must not vanish under their fingers.
+        if (still()) install(context, apk) else offer()
     }
 
     /** The APK in GitHub's answer. Without a checksum there is no update. */
@@ -181,23 +183,20 @@ object Update {
 
     private fun text(url: String) = get(url) { it.inputStream.bufferedReader().readText() }
 
-    private fun download(release: Release, target: File) = get(release.url) { connection ->
-        val sum = MessageDigest.getInstance("SHA-256")
-        var have = 0L
-        target.outputStream().use { out ->
-            val buffer = ByteArray(256 * 1024)
-            while (true) {
-                val n = connection.inputStream.read(buffer)
-                if (n < 0) break
-                out.write(buffer, 0, n)
-                sum.update(buffer, 0, n)
-                have += n
-                if (have > release.size) throw IOException("larger than announced")
-                state.value = State.Loading(have.toFloat() / release.size)
+    /** What has arrived stays for the next try. */
+    private fun download(release: Release, target: File) {
+        fetch(release.url, target) { have, _ ->
+            if (have > release.size) {
+                target.delete()
+                throw IOException("larger than announced")
             }
+            state.value = State.Loading(have.toFloat() / release.size)
         }
-        if (have != release.size) throw IOException("incomplete: $have of ${release.size} bytes")
-        if (sum.digest().joinToString("") { "%02x".format(it) } != release.sha256) throw IOException("wrong checksum")
+        val sum = MessageDigest.getInstance("SHA-256").digest(target.readBytes()).joinToString("") { "%02x".format(it) }
+        if (sum != release.sha256) {
+            target.delete()
+            throw IOException("wrong checksum")
+        }
     }
 
     /** Android checks all this again; here it ends before anybody is asked. */
