@@ -111,19 +111,23 @@ fun SettingsPage(family: Family, albums: List<Album>, node: Node, open: (Screen)
         Choice(stringResource(R.string.support), stringResource(R.string.support_what), group(i++, count), end = { Icon(Icons.heart, null, tint = MaterialTheme.colorScheme.primary) }) { open(Screen.Support) }
         Choice(stringResource(R.string.about), stringResource(R.string.version, version!!), group(i, count)) { open(Screen.About) }
     }
-    if (renaming) {
-        var name by rememberSaveable { mutableStateOf(family.self.name) }
-        val done = {
-            if (name.isNotBlank()) {
-                node.rename(name.trim())
-                renaming = false
-            }
+    if (renaming) Myself(family, node) { renaming = false }
+}
+
+/** One's own name and picture in this family. */
+@Composable
+fun Myself(family: Family, node: Node, close: () -> Unit) {
+    var name by rememberSaveable { mutableStateOf(family.self.name) }
+    val done = {
+        if (name.isNotBlank()) {
+            node.rename(name.trim())
+            close()
         }
-        Sheet(stringResource(R.string.name_face), { renaming = false }) {
-            FacePicker(family.self.id, name, LocalFaces.current[family.self.id], node::setFace)
-            NameField(name, stringResource(R.string.your_name), onDone = done) { name = it }
-            BigButton(stringResource(R.string.done), Modifier.padding(top = 12.dp), enabled = name.isNotBlank(), onClick = done)
-        }
+    }
+    Sheet(stringResource(R.string.name_face), close) {
+        FacePicker(family.self.id, name, LocalFaces.current[family.self.id], node::setFace)
+        NameField(name, stringResource(R.string.your_name), onDone = done) { name = it }
+        BigButton(stringResource(R.string.done), Modifier.padding(top = 12.dp), enabled = name.isNotBlank(), onClick = done)
     }
 }
 

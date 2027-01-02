@@ -18,6 +18,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.colorspace.ColorSpaces
 import androidx.compose.ui.graphics.lerp
@@ -71,16 +72,20 @@ fun AppTheme(content: @Composable () -> Unit) {
     val locale = LocalConfiguration.current.locales[0]
     val script = remember(locale) { ULocale.addLikelySubtags(ULocale.forLocale(locale)).script }
     MaterialExpressiveTheme(scheme, MotionScheme.expressive(), typography = if (script in setOf("Latn", "Cyrl", "Grek")) latin else joined) {
-        CompositionLocalProvider(LocalContentColor provides scheme.onBackground, content = content)
+        CompositionLocalProvider(LocalContentColor provides scheme.onBackground, LocalPhone provides scheme, content = content)
     }
 }
 
-/** The same colour as bright as before, turned around the colour wheel. Never grey, or families would look alike. */
-private fun Color.turned(degrees: Double): Color {
+/** The colours of the phone itself, for whatever belongs to no family. */
+val LocalPhone = staticCompositionLocalOf<ColorScheme> { error("outside of AppTheme") }
+
+/** The same colour as bright as before, turned around the colour wheel. Never grey, or families would look alike, unless it is [quiet]. */
+private fun Color.turned(degrees: Double, quiet: Boolean = false): Color {
+    if (degrees == 0.0) return this
     val lab = convert(ColorSpaces.Oklab)
     val strength = hypot(lab.green, lab.blue)
-    val more = if (strength < .001f) 1.0 else maxOf(strength, .07f).toDouble() / strength
-    val (a, b) = if (strength < .001f) .07 to .0 else lab.green * more to lab.blue * more
+    val more = if (quiet || strength < .001f) 1.0 else maxOf(strength, .07f).toDouble() / strength
+    val (a, b) = if (strength < .001f && !quiet) .07 to .0 else lab.green * more to lab.blue * more
     val angle = Math.toRadians(degrees)
     return Color(lab.red, (a * cos(angle) - b * sin(angle)).toFloat(), (a * sin(angle) + b * cos(angle)).toFloat(), 1f, ColorSpaces.Oklab).convert(ColorSpaces.Srgb)
 }
@@ -90,10 +95,35 @@ private val turns = listOf(0.0, 120.0, 240.0, 60.0, 180.0, 300.0)
 /** The colours of the phone as they look in one of several families: for the bar and the button that leads to the others. */
 @Composable
 fun shade(number: Int): ColorScheme {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = LocalPhone.current
     val spec = MaterialTheme.motionScheme.slowEffectsSpec<Color>()
     val turn = turns[number % turns.size]
     val strong by animateColorAsState(if (turn == 0.0) scheme.primary else scheme.primary.turned(turn), spec, "strong")
     val soft by animateColorAsState(scheme.primaryContainer.let { if (turn == 0.0) it else it.turned(turn) }, spec, "soft")
-    return scheme.copy(primary = strong, secondary = strong, secondaryContainer = strong, onSecondaryContainer = scheme.onPrimary, surfaceContainer = lerp(scheme.surfaceContainer, soft, .55f))
+    val around = remember(scheme, turn) { scheme.around(turn) }
+    return around.copy(primary = strong, secondary = strong, secondaryContainer = strong, onSecondaryContainer = around.onPrimary, surfaceContainer = lerp(scheme.surfaceContainer, soft, .55f))
+}
+
+/** Everything inside a family wears its colour, so that buttons, signs and cards go with the bar. */
+@Composable
+fun FamilyTheme(number: Int, content: @Composable () -> Unit) {
+    val phone = LocalPhone.current
+    val scheme = remember(phone, number) { phone.around(turns[number % turns.size]) }
+    MaterialTheme(scheme) { CompositionLocalProvider(LocalContentColor provides scheme.onBackground, content = content) }
+}
+
+private fun ColorScheme.around(turn: Double): ColorScheme {
+    fun Color.loud() = turned(turn)
+    fun Color.soft() = turned(turn, quiet = true)
+    return copy(
+        primary = primary.loud(), onPrimary = onPrimary.soft(), primaryContainer = primaryContainer.loud(), onPrimaryContainer = onPrimaryContainer.soft(), inversePrimary = inversePrimary.loud(),
+        secondary = secondary.soft(), onSecondary = onSecondary.soft(), secondaryContainer = secondaryContainer.soft(), onSecondaryContainer = onSecondaryContainer.soft(),
+        tertiary = tertiary.soft(), onTertiary = onTertiary.soft(), tertiaryContainer = tertiaryContainer.soft(), onTertiaryContainer = onTertiaryContainer.soft(),
+        primaryFixed = primaryFixed.loud(), primaryFixedDim = primaryFixedDim.loud(), onPrimaryFixed = onPrimaryFixed.soft(), onPrimaryFixedVariant = onPrimaryFixedVariant.soft(),
+        tertiaryFixed = tertiaryFixed.soft(), tertiaryFixedDim = tertiaryFixedDim.soft(), onTertiaryFixed = onTertiaryFixed.soft(), onTertiaryFixedVariant = onTertiaryFixedVariant.soft(),
+        background = background.soft(), onBackground = onBackground.soft(), surface = surface.soft(), onSurface = onSurface.soft(),
+        surfaceVariant = surfaceVariant.soft(), onSurfaceVariant = onSurfaceVariant.soft(), surfaceTint = surfaceTint.loud(), outline = outline.soft(), outlineVariant = outlineVariant.soft(),
+        surfaceBright = surfaceBright.soft(), surfaceDim = surfaceDim.soft(), surfaceContainerLowest = surfaceContainerLowest.soft(), surfaceContainerLow = surfaceContainerLow.soft(),
+        surfaceContainer = surfaceContainer.soft(), surfaceContainerHigh = surfaceContainerHigh.soft(), surfaceContainerHighest = surfaceContainerHighest.soft(),
+    )
 }

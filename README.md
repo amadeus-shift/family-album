@@ -13,7 +13,8 @@ Ohne Konto, ohne Cloud, ohne Werbung.
 
 </div>
 
-> **Noch in Entwicklung.** Es gibt noch keine Version zum Herunterladen. Die Bilder hier zeigen eine erfundene Familie.
+> **[Version 0.1 herunterladen](https://github.com/amadeus-shift/leporello/releases/latest)** für Android und Linux. Es ist die
+> erste Version: Behaltet eure Bilder vorerst auch noch an einem anderen Ort. Die Bilder hier zeigen eine erfundene Familie.
 
 ## Ein Album, das allen gehört
 
@@ -52,8 +53,8 @@ sicher liegen.
 
 ## Wo es läuft
 
-- **Android:** nimmt die Farben deines Handys an.
-- **Linux:** eine eigene App für GNOME. Dazu ein Dienst ohne Fenster für einen Rechner, der immer an ist.
+- **Android 9 oder neuer:** nimmt die Farben deines Handys an. Beim ersten Start lädt die App rund 13 MB nach.
+- **Linux:** eine eigene App für GNOME, als Flatpak. Dazu ein Dienst ohne Fenster für einen Rechner, der immer an ist.
 
 <div align="center"><img src="docs/gnome.webp" width="80%" alt="Leporello unter GNOME"></div>
 

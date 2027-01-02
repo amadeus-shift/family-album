@@ -575,6 +575,11 @@ impl Engine {
     }
 
     /// Keeps the own picture on this device until the family may see it.
+    /// When this person last chose a picture, and which. An empty one means none.
+    pub fn own_face(&self) -> (i64, Vec<u8>) {
+        self.see(|s| s.me().and_then(|me| s.family.people.get(&me)).map(|p| (p.faced, p.face.as_ref().map(|(_, f)| f.clone()).unwrap_or_default())).unwrap_or_default())
+    }
+
     pub fn keep_face(&self, picture: Vec<u8>) -> Result<()> {
         self.change(|s| s.saved.face = Some(ByteBuf::from(picture)));
         self.save()

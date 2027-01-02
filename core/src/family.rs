@@ -218,6 +218,8 @@ pub struct Person {
     pub removed: Option<i64>,
     /// A small picture of them, and since when.
     pub face: Option<(i64, Vec<u8>)>,
+    /// When they last chose a picture, or none.
+    pub faced: i64,
 }
 
 /// A profile picture is small; nobody may burden the others with more.
@@ -600,7 +602,7 @@ impl Family {
                 self.name = family.clone();
                 self.people.insert(
                     founder,
-                    Person { id: founder, name: name.clone(), invited_by: None, role: Role::Head, since: time, opened: time, removed: None, face: None },
+                    Person { id: founder, name: name.clone(), invited_by: None, role: Role::Head, since: time, opened: time, removed: None, face: None, faced: 0 },
                 );
                 let first = self.key;
                 self.admit(founder, founder, keys, &[first], time, None);
@@ -672,7 +674,7 @@ impl Family {
         } else {
             self.people.insert(
                 member,
-                Person { id: member, name: request.name, invited_by: Some(invited_by), role: Role::Member, since: time, opened: time, removed: None, face: None },
+                Person { id: member, name: request.name, invited_by: Some(invited_by), role: Role::Member, since: time, opened: time, removed: None, face: None, faced: 0 },
             );
             self.news.push((time, News::Joined(member)));
         }
@@ -701,7 +703,9 @@ impl Family {
             Fact::Name { name } => self.people.get_mut(&me).expect("active").name = name.clone(),
             Fact::Face { picture } => {
                 if picture.len() <= MAX_FACE {
-                    self.people.get_mut(&me).expect("active").face = (!picture.is_empty()).then(|| (time, picture.clone()));
+                    let person = self.people.get_mut(&me).expect("active");
+                    person.face = (!picture.is_empty()).then(|| (time, picture.clone()));
+                    person.faced = time;
                 }
             }
             Fact::Invite { id, own, quiet } => {

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Fetches five parts of Holochain 0.7.3, checks them and applies our patches into vendor/ (not kept in the repository):
-# holochain: quick start, memory limit while receiving, albums on hold, finding each other again.
+# holochain: quick start, memory limit while receiving, albums on hold, finding each other again,
+# and keeping the code of a family in memory as long as it runs.
 # holochain_data: finding pictures without reading others (a migration of its own).
 # holochain_state: sorting in pictures while many more arrive.
 # kitsune2_gossip: answering others while somebody cannot be reached.

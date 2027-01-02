@@ -21,6 +21,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
@@ -57,6 +58,7 @@ fun FamilyPage(family: Family, node: Node, onSettings: () -> Unit, onFamilies: (
     var chosen by remember { mutableStateOf<Person?>(null) }
     var removing by remember { mutableStateOf<Person?>(null) }
     var renaming by rememberSaveable { mutableStateOf(false) }
+    var myself by rememberSaveable { mutableStateOf(false) }
     var going by rememberSaveable { mutableStateOf(false) }
     var dissolving by rememberSaveable { mutableStateOf(false) }
     val here = node.families.collectAsStateWithLifecycle().value.find { it.id == family.id }
@@ -96,7 +98,7 @@ fun FamilyPage(family: Family, node: Node, onSettings: () -> Unit, onFamilies: (
                 Member(
                     person, person.id == family.me, group(i, family.members.size),
                     Modifier.animateItem(motion.defaultEffectsSpec(), motion.defaultSpatialSpec(), motion.fastEffectsSpec()),
-                    if (family.canRemove(person) || family.canSetAdmin(person)) ({ chosen = person }) else null,
+                    if (person.id == family.me) ({ myself = true }).takeIf { !out } else if (family.canRemove(person) || family.canSetAdmin(person)) ({ chosen = person }) else null,
                 )
             }
             if (!out) item("invite") {
@@ -105,19 +107,27 @@ fun FamilyPage(family: Family, node: Node, onSettings: () -> Unit, onFamilies: (
                     onInvite, Modifier.animateItem().padding(top = 16.dp).fillMaxWidth().height(64.dp).morphing("invite", shape), shape = shape,
                 ) { Text(stringResource(R.string.invite), style = MaterialTheme.typography.titleMediumEmphasized) }
             }
-            item("further") {
+            item("this") {
                 Column(Modifier.animateItem().padding(top = 13.dp), Arrangement.spacedBy(3.dp)) {
                     val alone = family.members.size < 2 && family.devices.size < 2
                     val ending = family.self.role == Role.Founder && !alone && !out
                     val naming = family.canConfirm && !out
-                    val count = 2 + listOf(ending, naming).count { it }
+                    val count = 1 + listOf(ending, naming).count { it }
                     var i = 0
-                    Choice(stringResource(R.string.further), stringResource(R.string.found_new_what), group(i++, count), start = { Sign(Icons.plus) }, onClick = onFamilies)
                     if (naming) Choice(stringResource(R.string.rename_family), family.name, group(i++, count), start = { Sign(Icons.edit) }) { renaming = true }
                     Choice(
                         if (out) stringResource(R.string.delete_here) else stringResource(if (alone) R.string.delete_only else R.string.leave, family.name), null, group(i++, count), start = { Sign(Icons.close) },
                     ) { going = true }
                     if (ending) Choice(stringResource(R.string.delete_all), stringResource(R.string.delete_all_what), group(i, count), start = { Sign(Icons.delete) }) { dissolving = true }
+                }
+            }
+            // Has nothing to do with this family, so it stands apart and in the colours of the phone.
+            item("others") {
+                Column(Modifier.animateItem().padding(top = 29.dp)) {
+                    HorizontalDivider()
+                    MaterialTheme(LocalPhone.current) {
+                        Choice(stringResource(R.string.further), stringResource(R.string.found_new_what), group(0, 1), Modifier.padding(top = 32.dp), start = { Sign(Icons.plus) }, onClick = onFamilies)
+                    }
                 }
             }
         }
@@ -161,6 +171,7 @@ fun FamilyPage(family: Family, node: Node, onSettings: () -> Unit, onFamilies: (
             BigButton(stringResource(R.string.done), Modifier.padding(top = 12.dp), enabled = name.isNotBlank(), onClick = done)
         }
     }
+    if (myself) Myself(family, node) { myself = false }
     if (going) Leave(family, here, node) { going = false }
     if (dissolving) {
         val sure = stringResource(R.string.delete_all_ask, family.name)

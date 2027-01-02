@@ -86,8 +86,10 @@ fun Families(id: Long, node: Node, close: () -> Unit, open: (Screen) -> Unit) {
                 }
             }
         }
-        Choice(stringResource(R.string.found_new), stringResource(R.string.found_new_what), group(0, 2), start = { Sign(Icons.plus) }) { close(); open(Screen.Found) }
-        Choice(stringResource(R.string.join), stringResource(R.string.join_what), group(1, 2), start = { Sign(Icons.family) }) { close(); open(Screen.Join) }
+        MaterialTheme(LocalPhone.current) {
+            Choice(stringResource(R.string.found_new), stringResource(R.string.found_new_what), group(0, 2), start = { Sign(Icons.plus) }) { close(); open(Screen.Found) }
+            Choice(stringResource(R.string.join), stringResource(R.string.join_what), group(1, 2), start = { Sign(Icons.family) }) { close(); open(Screen.Join) }
+        }
     }
     val unlock = rememberUnlock()
     returning?.let { family ->
