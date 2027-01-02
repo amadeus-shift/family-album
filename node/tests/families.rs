@@ -79,12 +79,17 @@ fn several_families() {
     let picture = view.blocks[0].pictures[0].id;
     let peter = view.people[1].id;
     until("Mama sees Peter's face", || mama.view().families[1].id == wandern && { mama.switch_to(wandern).unwrap(); mama.face(peter) == Some(vec![2; 300]) });
-    assert!(view.people[0].face.is_none() && mama.view().people[1].face.is_some());
+    assert!(mama.view().people[1].face.is_some());
+    until("her picture is in the later family too", || mama.view().people[0].face.is_some());
     mama.switch_to(muster).unwrap();
-    assert!(mama.view().people[0].face.is_some() && mama.face(peter).is_none(), "each family has its own faces");
+    assert!(mama.view().people[0].face.is_some() && mama.face(peter).is_none(), "nobody else's face gets into another family");
     assert!(mama.set_face(vec![0; 200_000]).is_err());
     mama.set_face(vec![]).unwrap();
-    assert!(mama.view().people[0].face.is_none());
+    for family in [wandern, muster] {
+        mama.switch_to(family).unwrap();
+        assert!(mama.view().people[0].face.is_none(), "taken away everywhere");
+    }
+    papa.switch_to(wandern).unwrap();
     until("the original is there", || papa.progress(picture).is_ok_and(|p| p.here == p.all));
     assert_eq!(papa.read(picture, 0, 100).unwrap(), b"for the group");
 
@@ -142,7 +147,11 @@ fn devices_of_one_person() {
     let dirs: Vec<_> = (0..3).map(|_| tempfile::tempdir().unwrap()).collect();
     let (phone, pc, papa) = (open(dirs[0].path()), open(dirs[1].path()), open(dirs[2].path()));
     let sorted = |who: &Album| { let view = who.view(); let mut all: Vec<String> = view.families.iter().filter(|f| !f.removed).map(|f| f.name.clone()).collect(); all.sort(); all };
-    let nobody_asks = || for who in [&phone, &pc] { assert!(who.view().families.iter().all(|f| f.asking.is_empty() && !f.waiting)) };
+    let nobody_asks = |when: &str| for (on, who) in [("phone", &phone), ("PC", &pc)] {
+        for f in who.view().families {
+            assert!(f.asking.is_empty() && !f.waiting, "{when}, {} on the {on}: {} ask, waiting: {}", f.name, f.asking.len(), f.waiting);
+        }
+    };
     let family = |who: &Album, name: &str| who.view().families.iter().find(|f| f.name == name).map(|f| f.id).unwrap();
 
     phone.found("Mama".into(), "Wandern".into(), None).unwrap();
@@ -157,14 +166,26 @@ fn devices_of_one_person() {
     };
     add_pc();
     until("all three on the PC", || sorted(&pc) == ["Arbeit", "Muster", "Wandern"]);
-    nobody_asks();
+    nobody_asks("on the PC");
     until("all three on the phone", || sorted(&phone) == ["Arbeit", "Muster", "Wandern"]);
-    nobody_asks();
+    nobody_asks("on the phone");
     pc.switch_to(family(&pc, "Wandern")).unwrap();
     until("the picture is there, too", || count(&pc.view()) == 1);
     assert!(pc.view().people.len() == 1 && matches!(pc.view().people[0].role, RoleView::Head), "one person with two devices");
     phone.switch_to(family(&phone, "Arbeit")).unwrap();
     assert_eq!(phone.view().people.iter().map(|p| p.name.as_str()).collect::<Vec<_>>(), ["Anna"], "the name belongs to the group");
+
+    // Name and picture belong to the person: the last change counts, whichever device it came from.
+    phone.switch_to(family(&phone, "Wandern")).unwrap();
+    let profile = |who: &Album| { let view = who.view(); (view.people[0].name.clone(), who.face(view.people[0].id)) };
+    for (from, to, name, face) in [(&phone, &pc, "Mami", vec![1; 300]), (&pc, &phone, "Mutti", vec![2; 300])] {
+        from.set_face(face.clone()).unwrap();
+        from.rename(name.into()).unwrap();
+        until("the same profile on both", || profile(to) == (name.into(), Some(face.clone())) && profile(from) == profile(to));
+        from.switch_to(family(from, "Muster")).unwrap();
+        assert!(profile(from).1 == Some(face) && profile(from).0 != name, "the picture is the same everywhere, the name is not");
+        from.switch_to(family(from, "Wandern")).unwrap();
+    }
 
     // What is looked at on one device is not new on the other.
     papa.join({ phone.switch_to(family(&phone, "Wandern")).unwrap(); phone.invite(false).unwrap() }, "Papa".into(), None).unwrap();
@@ -216,5 +237,5 @@ fn devices_of_one_person() {
     }
     add_pc();
     until("back again", || sorted(&pc) == ["Arbeit", "Chor", "Muster", "Wandern"]);
-    nobody_asks();
+    nobody_asks("back again");
 }

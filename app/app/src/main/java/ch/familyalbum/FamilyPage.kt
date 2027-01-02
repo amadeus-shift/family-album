@@ -57,6 +57,7 @@ fun FamilyPage(family: Family, node: Node, onSettings: () -> Unit, onFamilies: (
     var chosen by remember { mutableStateOf<Person?>(null) }
     var removing by remember { mutableStateOf<Person?>(null) }
     var renaming by rememberSaveable { mutableStateOf(false) }
+    var myself by rememberSaveable { mutableStateOf(false) }
     var going by rememberSaveable { mutableStateOf(false) }
     var dissolving by rememberSaveable { mutableStateOf(false) }
     val here = node.families.collectAsStateWithLifecycle().value.find { it.id == family.id }
@@ -96,7 +97,7 @@ fun FamilyPage(family: Family, node: Node, onSettings: () -> Unit, onFamilies: (
                 Member(
                     person, person.id == family.me, group(i, family.members.size),
                     Modifier.animateItem(motion.defaultEffectsSpec(), motion.defaultSpatialSpec(), motion.fastEffectsSpec()),
-                    if (family.canRemove(person) || family.canSetAdmin(person)) ({ chosen = person }) else null,
+                    if (person.id == family.me) ({ myself = true }).takeIf { !out } else if (family.canRemove(person) || family.canSetAdmin(person)) ({ chosen = person }) else null,
                 )
             }
             if (!out) item("invite") {
@@ -161,6 +162,7 @@ fun FamilyPage(family: Family, node: Node, onSettings: () -> Unit, onFamilies: (
             BigButton(stringResource(R.string.done), Modifier.padding(top = 12.dp), enabled = name.isNotBlank(), onClick = done)
         }
     }
+    if (myself) Myself(family, node) { myself = false }
     if (going) Leave(family, here, node) { going = false }
     if (dissolving) {
         val sure = stringResource(R.string.delete_all_ask, family.name)

@@ -403,3 +403,16 @@ diff -ruN a/src/core/workflow/sys_validation_workflow.rs b/src/core/workflow/sys
          }
      }
  }
+--- a/src/core/ribosome/real_ribosome.rs	2006-07-24 03:21:28.000000000 +0200
++++ b/src/core/ribosome/real_ribosome.rs	2027-01-02 00:59:29.347394442 +0100
+@@ -280,7 +280,9 @@
+             WasmBackend::Wasmi => {
+                 Store::new(holochain_wasmer_host::module::wasmi::make_runtime_engine())
+             }
+-            _ => Store::default(),
++            // The engine owns the machine code. Only a store made from it keeps the code in
++            // memory while this instance runs, once the module has left the cache.
++            _ => module_with_engine.store(),
+         }));
+         let function_env = FunctionEnv::new(&mut store.lock().as_store_mut(), Env::default());
+         let (function_env, imports) =

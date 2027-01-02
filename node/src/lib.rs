@@ -653,12 +653,22 @@ impl Album {
         self.say(family::Fact::Name { name })
     }
 
-    /// The own picture in the family being shown. Nothing takes it away.
+    /// The own picture, in all families at once. Nothing takes it away.
     pub fn set_face(&self, picture: Vec<u8>) -> Result<()> {
         if picture.len() > family::MAX_FACE {
             return Err(fail("this picture is too large"));
         }
-        self.say(family::Fact::Face { picture })
+        self.run(async {
+            self.home().engine.say(family::Fact::Face { picture: picture.clone() }).await?;
+            for home in self.all() {
+                if home.inside() && home.engine.own_face().1 != picture {
+                    home.engine.say(family::Fact::Face { picture: picture.clone() }).await?;
+                } else if home.engine.see(|s| s.saved.waiting.is_some()) {
+                    home.engine.keep_face(picture.clone())?;
+                }
+            }
+            Ok(())
+        })
     }
 
     pub fn face(&self, person: i64) -> Option<Vec<u8>> {
@@ -1010,6 +1020,7 @@ impl Company {
             self.store.write("mine", &self.mine)?;
         }
         let inside: Vec<_> = all.iter().filter(|h| h.inside()).collect();
+        let mut changed = same_face(&inside).await?;
         let (mut offers, mut told): (Vec<Offer>, Vec<(Offer, String)>) = Default::default();
         let mut devices: BTreeMap<[u8; 16], BTreeSet<[u8; 32]>> = BTreeMap::new();
         for home in &inside {
@@ -1022,9 +1033,8 @@ impl Company {
                 }
             });
         }
-        let mut changed = false;
         if devices.is_empty() && !all.iter().any(|h| h.engine.see(|s| s.saved.waiting.as_ref().is_some_and(|w| w.token.is_some()))) {
-            return self.tell(&inside, &[]).await;
+            return Ok(self.tell(&inside, &[]).await? | changed);
         }
 
         // What others offer to this device.
@@ -1086,6 +1096,22 @@ impl Company {
         }
         Ok(changed)
     }
+}
+
+/// A family that came later, or from another device, gets the picture chosen last.
+async fn same_face(inside: &[&Arc<Home>]) -> Result<bool> {
+    /// A choice just made may still be on its way here; an older one must not overtake it.
+    const SETTLED: i64 = 60_000_000;
+    let faces: Vec<_> = inside.iter().map(|h| h.engine.own_face()).collect();
+    let Some((last, face)) = faces.iter().max_by_key(|(time, _)| *time).filter(|(time, _)| *time > 0) else { return Ok(false) };
+    let mut changed = false;
+    for (home, (time, _)) in inside.iter().zip(&faces).filter(|(_, (_, other))| other != face) {
+        if *time == 0 || engine::now() - last > SETTLED {
+            home.engine.say(family::Fact::Face { picture: face.clone() }).await?;
+            changed = true;
+        }
+    }
+    Ok(changed)
 }
 
 fn places(dir: &Path) -> Result<Vec<String>> {

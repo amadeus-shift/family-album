@@ -1,6 +1,6 @@
 # Leporello – Plan
 
-Stand: 01.01.2027. Die App ist weitgehend gebaut und läuft in zwei Emulatoren; was vor der ersten Veröffentlichung fehlt, steht in Abschnitt 15. Was nicht nachgewiesen ist, heisst **offen**, Zahlen ohne Messung heissen **Annahme** oder **Ziel**.
+Stand: 02.01.2027. Die App ist weitgehend gebaut und läuft in zwei Emulatoren; was noch nicht geprüft ist, steht in Abschnitt 15. Was nicht nachgewiesen ist, heisst **offen**, Zahlen ohne Messung heissen **Annahme** oder **Ziel**.
 
 ## 1. Was die App ist
 
@@ -393,7 +393,7 @@ Bleibt offen:
 Gewünscht am 01.01.2027. Wer will, wählt ein Bild von sich: auf der Seite mit dem Namen beim Gründen und Beitreten (keine eigene Seite, keine Pflicht) oder später unter «Name und Bild». Es füllt die Form, die jede Person ohnehin hat; ohne Bild bleibt der Anfangsbuchstabe.
 
 - Genommen wird die Mitte des Bildes, 384 × 384, höchstens 100 kB, ohne Angaben der Kamera wie den Ort. Das Original bleibt, wo es ist.
-- Es reist verschlüsselt im Familien-Netz wie der Name und gilt je Familie. Eine weitere Familie schlägt das bisherige vor (Android).
+- Es reist verschlüsselt im Familien-Netz wie der Name und ist in allen Familien und Gruppen gleich (entschieden am 02.01.2027): Die letzte Wahl gilt, auf welchem Gerät und in welcher Familie sie auch getroffen wurde. Der Name bleibt je Familie.
 - Wer beitritt, gibt es erst frei, wenn er bestätigt ist. Bis dahin liegt es nur auf seinem Gerät.
 - Frühere Bilder bleiben verschlüsselt im Netz liegen, wie alles; gezeigt wird nur das letzte.
 
@@ -600,9 +600,9 @@ Nur am PC gemessen: Holochain 0.7.3, beide Knoten in einem Programm auf demselbe
 | Lizenz | **GPL-3.0** mit Ausnahme für Holochain |
 | Signatur | Schlüssel liegt ausserhalb des Projekts und als GitHub-Secret. Ohne Kopie davon sind keine Updates mehr möglich |
 | Server | öffentliche, siehe Abschnitt 8 |
-| Erste Veröffentlichung | wartet auf die Liste unten |
+| Erste Veröffentlichung | 0.1.0 auf GitHub, entschieden am 02.01.2027; die Liste unten ist noch offen |
 
-### Was vor der ersten Veröffentlichung fehlt
+### Was noch nicht geprüft ist
 
 1. Zwei echte Handys teilen ein Album über die echten Server, mit Kamera und Fingerabdruck.
 2. Viele Bilder auf einem Handy: Speicher, Ruckeln, Akku. Bisher nur am PC gemessen.
