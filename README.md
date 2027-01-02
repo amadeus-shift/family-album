@@ -46,7 +46,8 @@ Weil jeder alles hat, ist ein verlorenes Handy kein verlorenes Album.
 
 **Gut zu wissen:** Zwei Geräte müssen gleichzeitig online sein, damit neue Bilder ankommen. Und weil die Originale auf jedem
 Gerät liegen, brauchen sie dort Platz. Alben, die du gerade nicht brauchst, kannst du vom Handy nehmen, sobald sie anderswo
-sicher liegen.
+sicher liegen. Zum Original gehören auch Datum, Kamera und der Ort der Aufnahme: Eure Familie bekommt sie mit, soweit das
+Handy sie herausgibt.
 
 ## Ihr entscheidet
 

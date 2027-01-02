@@ -1,6 +1,7 @@
 package ch.familyalbum
 
 import android.content.Context
+import android.content.Intent
 import android.database.Cursor
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -10,7 +11,10 @@ import android.media.ExifInterface
 import android.media.MediaMetadataRetriever
 import android.net.Uri
 import android.os.Build
+import android.provider.MediaStore
 import android.provider.OpenableColumns
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts.PickMultipleVisualMedia
 import androidx.core.graphics.scale
 import ch.familyalbum.core.NewPicture
 import java.io.ByteArrayInputStream
@@ -31,6 +35,12 @@ private const val SHOWN = 4096
 
 private val exifTime = DateTimeFormatter.ofPattern("yyyy:MM:dd HH:mm:ss")
 private val videoFormat = DateTimeFormatter.ofPattern("yyyyMMdd'T'HHmmss.SSSX")
+
+/** The photo picker of Android, asked for whole originals: otherwise it takes out the place they were taken at. Before Android 17.1 it does so in any case. */
+class PickOriginals : PickMultipleVisualMedia() {
+    override fun createIntent(context: Context, input: PickVisualMediaRequest): Intent =
+        super.createIntent(context, input).putExtra(MediaStore.EXTRA_REQUEST_LOCATION_METADATA_ACCESS, true)
+}
 
 /** What the album has to know about a file. The file itself is not touched. */
 fun Context.describe(file: Uri): NewPicture {

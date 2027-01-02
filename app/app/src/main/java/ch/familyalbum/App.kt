@@ -4,7 +4,6 @@ import android.net.Uri
 import androidx.activity.compose.PredictiveBackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
-import androidx.activity.result.contract.ActivityResultContracts.PickMultipleVisualMedia
 import androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibilityScope
@@ -312,7 +311,7 @@ private fun Home(
         }
     }
     val selection = rememberSaveable(saver = Selection.saver) { Selection() }
-    val picker = rememberLauncherForActivityResult(PickMultipleVisualMedia()) { incoming.files = it }
+    val picker = rememberLauncherForActivityResult(PickOriginals()) { incoming.files = it }
     val add = { picker.launch(PickVisualMediaRequest(PickVisualMedia.ImageAndVideo)) }
     val holder = rememberSaveableStateHolder()
     var choosing by rememberSaveable { mutableStateOf(false) }
