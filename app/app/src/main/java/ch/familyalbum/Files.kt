@@ -1,6 +1,7 @@
 package ch.familyalbum
 
 import android.content.Context
+import android.database.Cursor
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.ImageDecoder
@@ -9,6 +10,7 @@ import android.media.ExifInterface
 import android.media.MediaMetadataRetriever
 import android.net.Uri
 import android.os.Build
+import android.provider.OpenableColumns
 import androidx.core.graphics.scale
 import ch.familyalbum.core.NewPicture
 import java.io.ByteArrayInputStream
@@ -17,6 +19,7 @@ import java.io.IOException
 import java.io.InputStream
 import java.nio.ByteBuffer
 import java.time.Instant
+import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.ZoneId
 import java.time.ZoneOffset
@@ -66,7 +69,7 @@ fun Context.thumbnail(file: Uri): Bitmap? {
 
 private fun Context.exif(file: Uri) = runCatching { stream(file).use(::ExifInterface) }.getOrNull()
 
-private fun photoTime(exif: ExifInterface?) = listOf(ExifInterface.TAG_DATETIME_ORIGINAL, ExifInterface.TAG_DATETIME).firstNotNullOfOrNull { tag ->
+private fun photoTime(exif: ExifInterface?) = listOf(ExifInterface.TAG_DATETIME_ORIGINAL, ExifInterface.TAG_DATETIME_DIGITIZED, ExifInterface.TAG_DATETIME).firstNotNullOfOrNull { tag ->
         exif?.getAttribute(tag)?.let { runCatching { LocalDateTime.parse(it, exifTime) }.getOrNull() }
 }
 
@@ -105,14 +108,25 @@ private fun Context.describeVideo(file: Uri, type: String): NewPicture {
 
 private fun Context.stream(file: Uri): InputStream = contentResolver.openInputStream(file) ?: throw IOException("cannot be opened")
 
-/** When the picture itself does not say when it was taken. */
+/**
+ * When the picture itself does not say when it was taken: the day in its name, then what the phone knows about the file.
+ * Each column is asked for alone, because some places refuse the whole question over one they do not know.
+ */
 private fun Context.modified(file: Uri): LocalDateTime {
-    val time = runCatching {
-        contentResolver.query(file, arrayOf("datetaken", "last_modified"), null, null, null)?.use { c ->
-            if (c.moveToFirst()) (0 until c.columnCount).firstNotNullOfOrNull { i -> c.getLong(i).takeIf { it > 0 } } else null
-        }
-    }.getOrNull()
+    fun <T> ask(column: String, read: Cursor.() -> T?): T? =
+        runCatching { contentResolver.query(file, arrayOf(column), null, null, null)?.use { if (it.moveToFirst()) it.read() else null } }.getOrNull()
+    fun time(column: String, unit: Long = 1) = ask(column) { getLong(0).takeIf { it > 0 }?.times(unit) }
+    ask(OpenableColumns.DISPLAY_NAME) { getString(0) }?.let(::dayInName)?.let { return it.atTime(12, 0) }
+    val time = time("datetaken") ?: time("last_modified") ?: time("date_modified", 1000)
     return LocalDateTime.ofInstant(time?.let(Instant::ofEpochMilli) ?: Instant.now(), ZoneId.systemDefault())
+}
+
+private val day = Regex("""(?<!\d)((?:19|20)\d\d)([-_.]?)(\d\d)\2(\d\d)(?!\d)""")
+
+/** Messengers take the time out of a picture, but often leave the day in its name: IMG-20260804-WA0003.jpg. */
+internal fun dayInName(name: String): LocalDate? = day.findAll(name).firstNotNullOfOrNull { found ->
+    val (year, _, month, day) = found.destructured
+    runCatching { LocalDate.of(year.toInt(), month.toInt(), day.toInt()) }.getOrNull()?.takeIf { it <= LocalDate.now() }
 }
 
 /** The middle of the picture as a small square-ish one of around 30 kB. */

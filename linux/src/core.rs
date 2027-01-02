@@ -188,11 +188,31 @@ pub async fn paint(bytes: glib::Bytes) -> Option<gdk::Texture> {
 fn taken(file: &Path) -> Option<i64> {
     let mut reader = std::io::BufReader::new(std::fs::File::open(file).ok()?);
     let exif = exif::Reader::new().read_from_container(&mut reader).ok()?;
-    let field = [exif::Tag::DateTimeOriginal, exif::Tag::DateTime].iter().find_map(|t| exif.get_field(*t, exif::In::PRIMARY))?;
-    let exif::Value::Ascii(ref lines) = field.value else { return None };
-    let time = exif::DateTime::from_ascii(lines.first()?).ok()?;
-    let day = chrono::NaiveDate::from_ymd_opt(time.year.into(), time.month.into(), time.day.into())?;
-    Some(day.and_hms_opt(time.hour.into(), time.minute.into(), time.second.into())?.and_utc().timestamp())
+    // Empty or impossible ones are passed over, like in the Android app.
+    [exif::Tag::DateTimeOriginal, exif::Tag::DateTimeDigitized, exif::Tag::DateTime].into_iter().find_map(|tag| {
+        let exif::Value::Ascii(ref lines) = exif.get_field(tag, exif::In::PRIMARY)?.value else { return None };
+        let time = exif::DateTime::from_ascii(lines.first()?).ok()?;
+        let day = chrono::NaiveDate::from_ymd_opt(time.year.into(), time.month.into(), time.day.into())?;
+        Some(day.and_hms_opt(time.hour.into(), time.minute.into(), time.second.into())?.and_utc().timestamp())
+    })
+}
+
+/// Messengers take the time out of a picture, but often leave the day in its name: IMG-20260804-WA0003.jpg.
+fn day_in_name(file: &Path) -> Option<i64> {
+    let name = file.file_stem()?.to_str()?;
+    let digits = |s: &str, n: usize| s.get(..n).filter(|d| d.bytes().all(|b| b.is_ascii_digit())).map(str::to_owned);
+    name.char_indices().filter(|(at, _)| !name[..*at].ends_with(|c: char| c.is_ascii_digit())).find_map(|(at, _)| {
+        let rest = &name[at..];
+        let year = digits(rest, 4).filter(|y| y.starts_with("19") || y.starts_with("20"))?;
+        let gap = rest[4..].chars().next().filter(|c| "-_.".contains(*c)).map_or("", |_| &rest[4..5]);
+        let rest = rest[4..].strip_prefix(gap)?;
+        let month = digits(rest, 2)?;
+        let rest = rest[2..].strip_prefix(gap)?;
+        let day = digits(rest, 2)?;
+        if rest[2..].starts_with(|c: char| c.is_ascii_digit()) { return None; }
+        let day = chrono::NaiveDate::from_ymd_opt(year.parse().ok()?, month.parse().ok()?, day.parse().ok()?)?;
+        (day <= chrono::Local::now().date_naive()).then(|| day.and_hms_opt(12, 0, 0).map(|d| d.and_utc().timestamp()))?
+    })
 }
 
 fn texture(pixels: image::RgbaImage) -> gdk::Texture {
@@ -245,11 +265,51 @@ fn describe(file: &Path) -> Result<NewPicture> {
         let time = std::fs::metadata(file).and_then(|m| m.modified()).unwrap_or_else(|_| std::time::SystemTime::now());
         chrono::DateTime::<chrono::Local>::from(time).naive_local().and_utc().timestamp()
     };
-    Ok(NewPicture { preview: preview.into_inner(), taken: time.unwrap_or_else(changed), width, height, video_seconds, mime })
+    Ok(NewPicture { preview: preview.into_inner(), taken: time.or_else(|| day_in_name(file)).unwrap_or_else(changed), width, height, video_seconds, mime })
 }
 
 /// The text in a picture of an invitation.
 pub fn code_in(file: &Path) -> Option<String> {
     let picture = image::open(file).ok()?.to_luma8();
     family_album_node::code::read(&picture, picture.width(), picture.height())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn day(name: &str) -> Option<String> {
+        day_in_name(Path::new(name)).map(|t| chrono::DateTime::from_timestamp(t, 0).unwrap().format("%Y-%m-%d").to_string())
+    }
+
+    #[test]
+    fn the_day_in_a_name() {
+        for name in ["IMG-20260804-WA0003.jpg", "signal-2026-08-04-12-30-11-123.jpg", "PXL_20260804_101112123.jpg", "Screenshot_2026.08.04.png", "20260804.jpg", "Zürich 2026-08-04.jpg"] {
+            assert_eq!(day(name).as_deref(), Some("2026-08-04"), "{name}");
+        }
+        for name in ["1000000123.jpg", "IMG_2026.jpg", "20261341.jpg", "120260804.jpg", "2026-0804.jpg", "20990101.jpg", "Ferien.jpg"] {
+            assert_eq!(day(name), None, "{name}");
+        }
+    }
+
+    /// The day comes from the camera, whenever the file was copied here.
+    #[test]
+    fn the_day_the_camera_wrote() {
+        let file = std::env::temp_dir().join(format!("leporello-{}-20200101.jpg", std::process::id()));
+        // A little JPEG with nothing but DateTimeOriginal.
+        let mut tiff = b"MM\0*\0\0\0\x08\0\x01\x87\x69\0\x04\0\0\0\x01\0\0\0\x1a\0\0\0\0".to_vec();
+        tiff.extend(b"\0\x01\x90\x03\0\x02\0\0\0\x14\0\0\0\x2c\0\0\0\0");
+        tiff.extend(b"2019:07:14 18:30:05\0");
+        let mut jpeg = Vec::new();
+        image::codecs::jpeg::JpegEncoder::new(&mut jpeg).encode_image(&image::RgbImage::new(40, 40)).unwrap();
+        let mut bytes = b"\xff\xd8\xff\xe1".to_vec();
+        bytes.extend((tiff.len() as u16 + 8).to_be_bytes());
+        bytes.extend(b"Exif\0\0");
+        bytes.extend(&tiff);
+        bytes.extend(&jpeg[2..]);
+        std::fs::write(&file, &bytes).unwrap();
+        let new = describe(&file);
+        std::fs::remove_file(&file).unwrap();
+        assert_eq!(chrono::DateTime::from_timestamp(new.unwrap().taken, 0).unwrap().to_string(), "2019-07-14 18:30:05 UTC");
+    }
 }
