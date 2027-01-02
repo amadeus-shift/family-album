@@ -250,8 +250,8 @@ fun App(node: Node, id: Long, incoming: Incoming) {
                         Screen.Bin -> BinPage(albums, isAdmin, node, previews, ::back)
                         Screen.About -> AboutPage(::back)
                         Screen.Support -> SupportPage(::back)
-                        Screen.Found -> FoundFurther(family.self, node, ::back)
-                        Screen.Join -> JoinFurther(family.self, node, ::back)
+                        Screen.Found -> MaterialTheme(LocalPhone.current) { FoundFurther(family.self, node, ::back) }
+                        Screen.Join -> MaterialTheme(LocalPhone.current) { JoinFurther(family.self, node, ::back) }
                         Screen.Search -> Search(remember(blocks) { blocks.photos() }, albums, family, previews, seen, { open(Screen.Album(it)) }, { photo, list -> picked = list.map { it.id }.toLongArray(); show(photo, LIST) }, ::back)
                         Screen.New -> {
                             // Stays as it was when opened, although looking at it makes it old.
