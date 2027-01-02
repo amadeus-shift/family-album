@@ -103,7 +103,9 @@ h1, h2 { hyphens: auto; overflow-wrap: anywhere; }
 .knopf { display: inline-flex; align-items: center; gap: .6rem; margin-block: 1.75rem 1rem; padding: .85rem 1.4rem; background: var(--knopf); color: var(--knopf-tinte); border-radius: 8px; font-weight: 600; text-decoration: none; }
 .laden { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: 1.75rem 1rem; }
 .laden .knopf { margin: 0; }
-.knopf.rand { background: none; color: var(--tinte); box-shadow: inset 0 0 0 1.5px var(--linie); }
+.abzeichen { display: flex; border-radius: 8px; }
+.abzeichen img { width: auto; height: 3.25rem; }
+.abzeichen:hover { opacity: .86; }
 .knopf:hover { opacity: .86; }
 .knopf:focus-visible { outline-color: var(--tinte); border-radius: 8px; }
 .knopf svg, .kann svg { width: 1.3em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
