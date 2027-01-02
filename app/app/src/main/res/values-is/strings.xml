@@ -148,6 +148,7 @@
     <string name="bin">Rusl</string>
     <string name="notices">Tilkynningar</string>
     <string name="in_android">Stillt í Android</string>
+    <string name="website">Vefsíða</string>
     <string name="about">Um Leporello</string>
     <string name="version">Útgáfa %1$s · Leyfi</string>
     <string name="leave_yes">Hætta</string>

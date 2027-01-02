@@ -147,6 +147,7 @@
     <string name="bin">回收站</string>
     <string name="notices">通知</string>
     <string name="in_android">在 Android 中设置</string>
+    <string name="website">网站</string>
     <string name="about">关于 Leporello</string>
     <string name="version">版本 %1$s · 许可</string>
     <string name="leave_yes">退出</string>

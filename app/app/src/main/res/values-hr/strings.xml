@@ -149,6 +149,7 @@
     <string name="bin">Koš</string>
     <string name="notices">Obavijesti</string>
     <string name="in_android">Postavi u Androidu</string>
+    <string name="website">Web-stranica</string>
     <string name="about">O aplikaciji Leporello</string>
     <string name="version">Verzija %1$s · Licence</string>
     <string name="leave_yes">Napusti</string>

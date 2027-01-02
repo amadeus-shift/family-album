@@ -147,6 +147,7 @@
     <string name="bin">Sampah</string>
     <string name="notices">Notifikasi</string>
     <string name="in_android">Atur di Android</string>
+    <string name="website">Situs web</string>
     <string name="about">Tentang Leporello</string>
     <string name="version">Versi %1$s · Lisensi</string>
     <string name="leave_yes">Keluar</string>

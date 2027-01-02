@@ -147,6 +147,7 @@
     <string name="bin">ゴミ箱</string>
     <string name="notices">通知</string>
     <string name="in_android">Androidで設定</string>
+    <string name="website">ウェブサイト</string>
     <string name="about">Leporelloについて</string>
     <string name="version">バージョン %1$s · ライセンス</string>
     <string name="leave_yes">退出</string>

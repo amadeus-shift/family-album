@@ -148,6 +148,7 @@
     <string name="bin">Корпа</string>
     <string name="notices">Известувања</string>
     <string name="in_android">Се поставува во Android</string>
+    <string name="website">Веб-страница</string>
     <string name="about">За Leporello</string>
     <string name="version">Верзија %1$s · Лиценци</string>
     <string name="leave_yes">Напушти</string>

@@ -148,6 +148,7 @@
     <string name="bin">Кошче</string>
     <string name="notices">Известия</string>
     <string name="in_android">Задава се в Android</string>
+    <string name="website">Уебсайт</string>
     <string name="about">Относно Leporello</string>
     <string name="version">Версия %1$s · Лицензи</string>
     <string name="leave_yes">Напускане</string>

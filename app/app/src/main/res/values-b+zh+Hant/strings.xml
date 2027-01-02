@@ -147,6 +147,7 @@
     <string name="bin">垃圾桶</string>
     <string name="notices">通知</string>
     <string name="in_android">在 Android 中設定</string>
+    <string name="website">網站</string>
     <string name="about">關於 Leporello</string>
     <string name="version">版本 %1$s · 授權</string>
     <string name="leave_yes">退出</string>

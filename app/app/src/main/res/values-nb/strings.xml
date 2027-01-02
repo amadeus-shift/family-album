@@ -148,6 +148,7 @@
     <string name="bin">Papirkurv</string>
     <string name="notices">Varsler</string>
     <string name="in_android">Stilles inn i Android</string>
+    <string name="website">Nettsted</string>
     <string name="about">Om Leporello</string>
     <string name="version">Versjon %1$s · Lisenser</string>
     <string name="leave_yes">Forlat</string>

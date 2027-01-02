@@ -149,6 +149,7 @@
     <string name="bin">Отпад</string>
     <string name="notices">Обавештења</string>
     <string name="in_android">Подеси у Android-у</string>
+    <string name="website">Веб-сајт</string>
     <string name="about">О апликацији Leporello</string>
     <string name="version">Верзија %1$s · Лиценце</string>
     <string name="leave_yes">Напусти</string>

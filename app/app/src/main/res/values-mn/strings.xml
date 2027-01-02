@@ -148,6 +148,7 @@
     <string name="bin">Хогийн сав</string>
     <string name="notices">Мэдэгдэл</string>
     <string name="in_android">Android-д тохируулна</string>
+    <string name="website">Вэбсайт</string>
     <string name="about">Leporello-гийн тухай</string>
     <string name="version">Хувилбар %1$s · Лиценз</string>
     <string name="leave_yes">Гарах</string>

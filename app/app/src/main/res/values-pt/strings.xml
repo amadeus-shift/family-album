@@ -149,6 +149,7 @@
     <string name="bin">Lixeira</string>
     <string name="notices">Notificações</string>
     <string name="in_android">Definido no Android</string>
+    <string name="website">Site</string>
     <string name="about">Sobre o Leporello</string>
     <string name="version">Versão %1$s · Licenças</string>
     <string name="leave_yes">Sair</string>

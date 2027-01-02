@@ -152,6 +152,7 @@
     <string name="bin">المهملات</string>
     <string name="notices">الإشعارات</string>
     <string name="in_android">تُضبط في Android</string>
+    <string name="website">الموقع الإلكتروني</string>
     <string name="about">حول Leporello</string>
     <string name="version">الإصدار %1$s · التراخيص</string>
     <string name="leave_yes">مغادرة</string>

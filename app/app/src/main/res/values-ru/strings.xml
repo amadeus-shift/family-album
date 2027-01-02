@@ -150,6 +150,7 @@
     <string name="bin">Корзина</string>
     <string name="notices">Уведомления</string>
     <string name="in_android">Настраивается в Android</string>
+    <string name="website">Сайт</string>
     <string name="about">О Leporello</string>
     <string name="version">Версия %1$s · Лицензии</string>
     <string name="leave_yes">Выйти</string>

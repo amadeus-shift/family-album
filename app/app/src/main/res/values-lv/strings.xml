@@ -149,6 +149,7 @@
     <string name="bin">Atkritne</string>
     <string name="notices">Paziņojumi</string>
     <string name="in_android">Iestatāms Android sistēmā</string>
+    <string name="website">Vietne</string>
     <string name="about">Par Leporello</string>
     <string name="version">Versija %1$s · Licences</string>
     <string name="leave_yes">Pamest</string>
