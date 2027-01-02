@@ -14,6 +14,7 @@ HIER = Path(__file__).resolve().parent
 REPO = HIER.parent
 ZIEL = HIER / "dist"
 ERSTE = "de"
+ADRESSE = "https://amadeus-shift.github.io/leporello/"
 VON_RECHTS = {"ar", "ckb", "fa", "he", "ur"}
 
 texte = {p.stem: json.loads(p.read_text("utf-8")) for p in sorted((HIER / "texte").glob("*.json"))}
@@ -61,5 +62,23 @@ for kuerzel, text in texte.items():
     ordner = ZIEL if kuerzel == ERSTE else ZIEL / kuerzel
     ordner.mkdir(exist_ok=True)
     (ordner / "index.html").write_text(seite, "utf-8")
+
+# Für Suchmaschinen: alle Seiten, und zu jeder die anderen Sprachen. Hier statt in der Seite, damit Besucher es nicht laden.
+def adresse(k):
+    return ADRESSE if k == ERSTE else f"{ADRESSE}{k}/"
+
+
+sprachen = "".join(
+    f'<xhtml:link rel="alternate" hreflang="{sprache}" href="{adresse(k)}"/>\n'
+    # de-CH allein gälte nur für die Schweiz.
+    for k, t in texte.items() for sprache in dict.fromkeys((t["lang"], k))
+) + f'<xhtml:link rel="alternate" hreflang="x-default" href="{adresse("en")}"/>\n'
+(ZIEL / "sitemap.xml").write_text(
+    '<?xml version="1.0" encoding="UTF-8"?>\n'
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+    + "".join(f"<url>\n<loc>{adresse(k)}</loc>\n{sprachen}</url>\n" for k in texte)
+    + "</urlset>\n",
+    "utf-8",
+)
 
 print(f"{ZIEL}: {', '.join(texte)}")
