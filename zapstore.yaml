@@ -1,0 +1,29 @@
+# The entry on Zapstore. Checking and publishing: ./zapstore.sh
+repository: https://github.com/amadeus-shift/leporello
+release_source: https://github.com/amadeus-shift/leporello
+match: '^leporello-.*\.apk$'
+name: Leporello
+summary: Your family's photo album, only on your own devices
+description: |
+  Everybody in the family puts pictures into one shared album, and everybody has them all: original photos and videos, never made smaller. No account, no cloud, no ads.
+
+  - Pictures go encrypted straight from device to device
+  - Albums like made of paper, with a few words for every day
+  - Comments, replies and emoji reactions
+  - Search by person, month or a word from your texts
+  - Several families and groups, each in its own colour
+  - New people only come in once an admin confirms them
+  - In 81 languages, and there is an app for Linux too
+
+  Two devices have to be online at the same time for new pictures to arrive. On its first start the app loads about 13 MB more. This is an early version: please keep your pictures in another place as well for now.
+
+  **Deutsch:** Das Fotoalbum eurer Familie, nur auf euren Geräten. Alle legen ihre Bilder hinein, alle haben alles, in voller Qualität. Ohne Konto, ohne Cloud, ohne Werbung. Es ist eine frühe Version: Behaltet eure Bilder vorerst auch noch an einem anderen Ort.
+tags: [photos, family, album, sharing, videos, peer-to-peer, encrypted, privacy]
+license: GPL-3.0-only
+icon: docs/zapstore/icon.png
+images:
+  - docs/fotos.webp
+  - docs/album.webp
+  - docs/alben.webp
+  - docs/familie.webp
+metadata_sources: []
