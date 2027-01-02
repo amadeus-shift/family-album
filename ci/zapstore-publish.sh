@@ -10,7 +10,8 @@ check() { env -u SIGN_WITH "$zapstore" check --json || true; }
 wanted=$(check | jq -r '.apk.version_code // empty')
 if [ -z "$wanted" ]; then echo "::error::Found no release to publish"; exit 1; fi
 
-result=$("$zapstore" publish -q --json) || true
+# Errors come as JSON too, but on the other channel. OVERWRITE renews the entry of a version that is there already.
+result=$("$zapstore" publish -q --json ${OVERWRITE:+--overwrite-release} 2>&1 | grep '^{' | tail -1) || true
 echo "$result" | jq .
 if ! echo "$result" | jq -e '.ok == true or .error.code == "release_already_published"' > /dev/null; then
   echo "::error::Zapstore did not take version code $wanted: $(echo "$result" | jq -r '.error.detail // "no reason given"')"

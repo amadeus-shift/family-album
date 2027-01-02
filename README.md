@@ -9,7 +9,7 @@
 Alle legen ihre Bilder hinein, alle haben alles, in voller Qualität.<br>
 Ohne Konto, ohne Cloud, ohne Werbung.
 
-<img src="docs/fotos.webp" width="24%" alt="Alle Fotos nach Monaten"> <img src="docs/album.webp" width="24%" alt="Ein Album mit Texten zu den Tagen"> <img src="docs/alben.webp" width="24%" alt="Die Alben der Familie"> <img src="docs/familie.webp" width="24%" alt="Die Familie auf einen Blick">
+<img src="store-listing/de-DE/phone/01-photos.jpg" width="19%" alt="Das Album eurer Familie"> <img src="store-listing/de-DE/phone/02-cloud.jpg" width="19%" alt="Ganz ohne Cloud"> <img src="store-listing/de-DE/phone/03-words.jpg" width="19%" alt="Weisst du noch? Kommentare zu einem Bild"> <img src="store-listing/de-DE/phone/04-family.jpg" width="19%" alt="Nur wer dazugehört"> <img src="store-listing/de-DE/phone/05-album.jpg" width="19%" alt="Ferien wie aus Papier">
 
 </div>
 

@@ -4,6 +4,10 @@ on:
   release:
     types: [released]
   workflow_dispatch:
+    inputs:
+      overwrite:
+        description: Renew the entry of the version that is there, for new words or pictures
+        type: boolean
 permissions:
   contents: read
 concurrency: zapstore
@@ -19,4 +23,5 @@ jobs:
       - env:
           SIGN_WITH: ${{ secrets.ZAPSTORE_SIGN_WITH }}
           GITHUB_TOKEN: ${{ github.token }}
+          OVERWRITE: ${{ inputs.overwrite && 'yes' || '' }}
         run: ci/zapstore-publish.sh

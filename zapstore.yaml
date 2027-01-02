@@ -7,7 +7,7 @@ summary: Your family's photo album, only on your own devices
 description: |
   Everybody in the family puts pictures into one shared album, and everybody has them all: original photos and videos, never made smaller. No account, no cloud, no ads.
 
-  - Pictures go encrypted straight from device to device
+  - Pictures go encrypted from device to device
   - Albums like made of paper, with a few words for every day
   - Comments, replies and emoji reactions
   - Search by person, month or a word from your texts
@@ -22,8 +22,9 @@ tags: [photos, family, album, sharing, videos, peer-to-peer, encrypted, privacy]
 license: GPL-3.0-only
 icon: docs/zapstore/icon.png
 images:
-  - docs/fotos.webp
-  - docs/album.webp
-  - docs/alben.webp
-  - docs/familie.webp
+  - store-listing/en-US/phone/01-photos.jpg
+  - store-listing/en-US/phone/02-cloud.jpg
+  - store-listing/en-US/phone/03-words.jpg
+  - store-listing/en-US/phone/04-family.jpg
+  - store-listing/en-US/phone/05-album.jpg
 metadata_sources: []

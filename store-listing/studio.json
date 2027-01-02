@@ -1,0 +1,18 @@
+{
+  "$schema": "https://unpkg.com/screenshot-studio/studio/schemas/studio.schema.json",
+  "app": "Leporello",
+  "locales": [
+    "de-DE",
+    "en-US"
+  ],
+  "defaultLocale": "de-DE",
+  "supersample": 2,
+  "bounds": {
+    "layouts": {
+      "poster": false,
+      "tilt": false,
+      "duo": false,
+      "hang": false
+    }
+  }
+}

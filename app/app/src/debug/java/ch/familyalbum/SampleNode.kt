@@ -4,6 +4,7 @@ import android.graphics.Bitmap
 import android.net.Uri
 import java.time.Instant
 import java.time.LocalDate
+import java.util.Locale
 import kotlin.random.Random
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -15,6 +16,13 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+
+/** The pictures for the README and the stores are taken of it, in two languages. */
+private fun say(german: String, english: String) = if (Locale.getDefault().language == "de") german else english
+
+private val MAMA = say("Mama", "Mum")
+private val PAPA = say("Papa", "Dad")
+private val FAMILY = say("Muster", "Miller")
 
 /** Invented family with drawn pictures, so the interface can be built before Holochain is connected. */
 class SampleNode : Node {
@@ -32,7 +40,7 @@ class SampleNode : Node {
 
     override fun useVolla(yes: Boolean) = Unit
 
-    override fun read(code: String) = if (code.startsWith("LEPORELLO:")) Ticket(code, "Muster", "Mama", 2140, 8_400_000_000) else null
+    override fun read(code: String) = if (code.startsWith("LEPORELLO:")) Ticket(code, FAMILY, MAMA, 2140, 8_400_000_000) else null
 
     override fun found(name: String, family: String, face: ByteArray?) {
         setup.value = Setup.Inside
@@ -72,17 +80,24 @@ class SampleNode : Node {
             val tessin = all[0]
             all.drop(1) + listOf(
                 tessin.copy(
-                    text = Text("Unsere erste Woche am Lago Maggiore. Sieben Tage Sonne und ein Gewitter.", "Mama"),
-                    days = mapOf(LocalDate.of(2026, 8, 8) to Text("Mit dem Schiff nach Brissago. Lina ist ins Wasser gefallen und hat gelacht.", "Papa", "Mit dem Boot nach Brissago. Lina ist ins Wasser gefallen.")),
+                    text = Text(say("Unsere erste Woche am Lago Maggiore. Sieben Tage Sonne und ein Gewitter.", "Our first week at Lago Maggiore. Seven days of sun and one thunderstorm."), MAMA),
+                    days = mapOf(LocalDate.of(2026, 8, 8) to Text(say("Mit dem Schiff nach Brissago. Lina ist ins Wasser gefallen und hat gelacht.", "By boat to Brissago. Lina fell into the water and laughed."), PAPA, say("Mit dem Boot nach Brissago. Lina ist ins Wasser gefallen.", "By boat to Brissago. Lina fell into the water."))),
                 ),
                 Album(9, "Engadin", emptyList(), away = Away(LocalDate.of(2024, 9, 1), LocalDate.of(2024, 9, 9), 326, 1_300_000_000, draw(77, 640, 480))),
-                Album(10, "Doppelt", tessin.photos.take(12), deleted = Instant.now().minusSeconds(5 * 86_400L)),
+                Album(10, tessin.title, tessin.photos.take(12), deleted = Instant.now().minusSeconds(5 * 86_400L)),
             )
         },
     )
-    override val news = MutableStateFlow<List<News>>(listOf(News.Joined("Lina", "Mama")))
+    override val news = MutableStateFlow<List<News>>(listOf(News.Joined("Lina", MAMA)))
     override val adding = MutableStateFlow<Adding?>(null)
-    private val said = mutableMapOf<Long, List<Comment>>()
+    private val talked = timeline.value.filterIsInstance<Block.Trip>().first().photos.first().id
+    private val said = mutableMapOf(
+        talked to listOf(
+            Comment(1, 2, PAPA, Instant.now().minusSeconds(7_200), say("Da fing gleich das Gewitter an!", "The storm was about to start!"), true, reactions = listOf(Reaction("😂", listOf(MAMA, "Lina"), true))),
+            Comment(2, 3, "Lina", Instant.now().minusSeconds(5_400), say("Und ich war pitschnass.", "And I was soaking wet."), true, answers = 1),
+            Comment(3, 1, MAMA, Instant.now().minusSeconds(900), say("Nächstes Jahr wieder?", "Again next year?"), true, true, reactions = listOf(Reaction("❤️", listOf(PAPA, "Lina"), false))),
+        ),
+    )
 
     private fun change(album: Long, how: (Album) -> Album) = albums.update { all -> all.map { if (it.id == album) how(it) else it } }
 
@@ -135,7 +150,7 @@ class SampleNode : Node {
     override fun drop(album: Long) = change(album) { it.copy(leaving = true) }
     override fun fetch(album: Long) = change(album) { it.copy(away = null) }
     override fun write(album: Long, day: LocalDate?, text: String) =
-        change(album) { if (day == null) it.copy(text = Text(text, "Mama")) else it.copy(days = it.days + (day to Text(text, "Mama"))) }
+        change(album) { if (day == null) it.copy(text = Text(text, MAMA)) else it.copy(days = it.days + (day to Text(text, MAMA))) }
     override fun textSeen(album: Long, day: LocalDate?) = change(album) { a -> a.copy(text = a.text?.copy(before = null), days = a.days.mapValues { it.value.copy(before = null) }) }
     override fun setCover(photo: Long) = albums.update { all -> all.map { a -> if (a.photos.any { it.id == photo }) a.copy(cover = photo) else a } }
     override fun move(photos: List<Long>, album: Long?) = Unit
@@ -151,9 +166,9 @@ class SampleNode : Node {
     override fun hurry(hurry: Boolean) = Unit
     override suspend fun whoHas(photo: Long) = setOf(1L, 2L)
     override suspend fun reactions(photo: Long) = liked[photo].orEmpty()
-    private val liked = mutableMapOf<Long, List<Reaction>>()
+    private val liked = mutableMapOf(talked to listOf(Reaction("❤️", listOf(PAPA, "Lina", MAMA), true)))
 
-    private fun reacted(emoji: String?) = listOfNotNull(emoji?.let { Reaction(it, listOf("Mama"), true) })
+    private fun reacted(emoji: String?) = listOfNotNull(emoji?.let { Reaction(it, listOf(MAMA), true) })
 
     override suspend fun react(photo: Long, comment: Long?, emoji: String?) {
         if (comment == null) liked[photo] = reacted(emoji)
@@ -165,7 +180,7 @@ class SampleNode : Node {
     }
 
     override suspend fun comment(photo: Long, text: String, answers: Long?) {
-        said[photo] = said[photo].orEmpty() + Comment(System.nanoTime(), 1, "Mama", Instant.now(), text, true, true, answers = answers)
+        said[photo] = said[photo].orEmpty() + Comment(System.nanoTime(), 1, MAMA, Instant.now(), text, true, true, answers = answers)
         photos { if (it.id == photo) it.copy(comments = it.comments + 1) else it }
     }
 
@@ -181,12 +196,12 @@ class SampleNode : Node {
 
     override fun read(photo: Long, offset: Long, length: Int) = ByteArray(0)
 
-    override val families = MutableStateFlow(listOf(Circle(0, "Muster", 5)))
+    override val families = MutableStateFlow(listOf(Circle(0, FAMILY, 5)))
     override val family = MutableStateFlow(
         Family(
-            "Muster", me = 1,
-            listOf(Person(1, "Mama", null, Role.Founder), Person(2, "Papa", "Mama", missing = 12, online = true, busy = true), Person(3, "Lina", "Mama", daysAway = 5)),
-            listOf(Request(4, "Noah", "Papa")), listOf(Device(1, true, Instant.now()), Device(2, false, Instant.now())),
+            FAMILY, me = 1,
+            listOf(Person(1, MAMA, null, Role.Founder), Person(2, PAPA, MAMA, missing = 12, online = true, busy = true), Person(3, "Lina", MAMA, daysAway = 5)),
+            listOf(Request(4, "Noah", PAPA)), listOf(Device(1, true, Instant.now()), Device(2, false, Instant.now())),
         ),
     )
 
@@ -194,7 +209,7 @@ class SampleNode : Node {
     override suspend fun invite(own: Boolean): String {
         if (family.value.run { members.none { it.id == OMA } && requests.none { it.id == OMA } }) scope.launch {
             delay(8_000)
-            family.update { it.copy(requests = it.requests + Request(OMA, "Oma", "Mama")) }
+            family.update { it.copy(requests = it.requests + Request(OMA, say("Oma", "Gran"), MAMA)) }
         }
         return "LEPORELLO:" + base45(Random.nextBytes(180))
     }
@@ -229,11 +244,11 @@ private fun sampleTimeline(): List<Block> {
     val random = Random(1)
     var id = 0L
     fun photos(day: LocalDate, count: Int) = List(count) {
-        Photo(++id, day.atTime(8, 0).plusMinutes(it * 17L), listOf("Mama", "Papa", "Lina").random(random), isNew = id < 16, mayDelete = true, bytes = random.nextLong(2_800_000, 7_200_000), videoSeconds = if (random.nextInt(12) == 0) random.nextInt(8, 140) else null)
+        Photo(++id, day.atTime(8, 0).plusMinutes(it * 17L), listOf(MAMA, PAPA, "Lina").random(random), isNew = id < 16, mayDelete = true, bytes = random.nextLong(2_800_000, 7_200_000), videoSeconds = if (random.nextInt(12) == 0) random.nextInt(8, 140) else null)
     }
     fun trip(album: Long, title: String, first: LocalDate, days: Int): Block.Trip {
         val photos = (0L until days).flatMap { photos(first.plusDays(it), random.nextInt(8, 40)) }
-        return Block.Trip(album, title, photos[photos.size / 3].id, photos)
+        return Block.Trip(album, title, photos[photos.size / 3].id, if (album == 1L) listOf(photos[0].copy(comments = 3)) + photos.drop(1) else photos)
     }
     fun singles(first: LocalDate, days: Int) = (days - 1L downTo 0).mapNotNull {
         photos(first.plusDays(it), (random.nextInt(9) - 3).coerceAtLeast(0)).takeIf(List<Photo>::isNotEmpty)?.let(Block::Single)
@@ -241,13 +256,13 @@ private fun sampleTimeline(): List<Block> {
     return buildList {
         addAll(singles(LocalDate.of(2026, 9, 1), 24))
         addAll(singles(LocalDate.of(2026, 8, 12), 16))
-        add(trip(1, "Tessin", LocalDate.of(2026, 8, 4), 8))
+        add(trip(1, say("Tessin", "Ticino"), LocalDate.of(2026, 8, 4), 8))
         addAll(singles(LocalDate.of(2026, 7, 1), 30))
-        add(trip(2, "Omas 80.", LocalDate.of(2026, 6, 13), 1))
+        add(trip(2, say("Omas 80.", "Gran's 80th"), LocalDate.of(2026, 6, 13), 1))
         addAll(singles(LocalDate.of(2026, 3, 1), 90))
-        add(trip(3, "Skiferien", LocalDate.of(2026, 2, 7), 7))
+        add(trip(3, say("Winter am See", "Winter at the lake"), LocalDate.of(2026, 2, 7), 7))
         addAll(singles(LocalDate.of(2025, 8, 1), 180))
-        add(trip(4, "Bretagne", LocalDate.of(2025, 7, 6), 14))
+        add(trip(4, say("Bretagne", "Brittany"), LocalDate.of(2025, 7, 6), 14))
         addAll(singles(LocalDate.of(2025, 1, 1), 180))
     }
 }
