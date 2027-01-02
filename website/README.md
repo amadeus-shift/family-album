@@ -20,3 +20,5 @@ App-Bilder und Logo kopiert `build.py` aus `docs/` und `linux/data/`. Neue Bilde
 
 Das Sprachmenü entsteht aus allen Dateien in `texte/`. Rechts-nach-links-Sprachen stehen in `build.py` (`VON_RECHTS`). Braucht eine Sprache Buchstaben, die die eigene Schrift nicht hat, nimmt ihre Seite die Schrift des Geräts. Alle Sprachen ausser Deutsch und Englisch sind maschinell übersetzt und von niemandem gegengelesen.
 Fehlt ein Text, sagt es `build.py`.
+
+**Google:** `google….html` bestätigt der Search Console, wem die Seite gehört. Nicht löschen, sonst verfällt die Bestätigung. Sie misst nichts.
