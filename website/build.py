@@ -26,6 +26,9 @@ shutil.copy(HIER / "stil.css", ZIEL)
 shutil.copy(HIER / "thema.js", ZIEL)
 shutil.copy(HIER / "zapstore.svg", ZIEL)
 shutil.copy(HIER / "blaettern.js", ZIEL)
+# Zeigt Google, wem die Seite gehört. Besucher laden sie nie.
+for datei in HIER.glob("google*.html"):
+    shutil.copy(datei, ZIEL)
 shutil.copytree(HIER / "schrift", ZIEL / "schrift")
 shutil.copy(REPO / "linux/data/io.github.amadeus_shift.leporello.svg", ZIEL / "bilder/logo.svg")
 for bild in (REPO / "docs").glob("*.webp"):
