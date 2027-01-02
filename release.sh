@@ -12,6 +12,9 @@ for abi in arm64-v8a x86_64; do
   # The app's decoder needs as much memory as the dictionary; 8 MB suits every phone.
   xz -6 -T1 -c "$lib" > "dist/holochain-$abi-$(sha256sum "$lib" | cut -c1-12).xz"
 done
-CARGO_TARGET_DIR="${LINUX_TARGET_DIR:-$PWD/linux/target}" linux/flatpak.sh
+# Where installed Linux apps look for updates. Goes online with ./updates.sh, after the release.
+rm -rf dist/pages && mkdir dist/pages
+if git fetch -q origin gh-pages 2>/dev/null; then git archive FETCH_HEAD | tar -x -C dist/pages; fi
+UPDATES="$PWD/dist/pages" CARGO_TARGET_DIR="${LINUX_TARGET_DIR:-$PWD/linux/target}" linux/flatpak.sh
 cp linux/dist/leporello.flatpak "dist/leporello-$version.flatpak"
 ls -l dist
