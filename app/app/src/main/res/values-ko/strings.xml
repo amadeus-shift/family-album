@@ -147,6 +147,7 @@
     <string name="bin">휴지통</string>
     <string name="notices">알림</string>
     <string name="in_android">Android에서 설정</string>
+    <string name="website">웹사이트</string>
     <string name="about">Leporello 정보</string>
     <string name="version">버전 %1$s · 라이선스</string>
     <string name="leave_yes">나가기</string>

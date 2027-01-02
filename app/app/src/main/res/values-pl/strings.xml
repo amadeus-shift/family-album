@@ -150,6 +150,7 @@
     <string name="bin">Kosz</string>
     <string name="notices">Powiadomienia</string>
     <string name="in_android">Ustaw w Androidzie</string>
+    <string name="website">Strona internetowa</string>
     <string name="about">O Leporello</string>
     <string name="version">Wersja %1$s · Licencje</string>
     <string name="leave_yes">Opuść</string>

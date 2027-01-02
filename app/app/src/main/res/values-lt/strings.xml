@@ -150,6 +150,7 @@
     <string name="bin">Šiukšlinė</string>
     <string name="notices">Pranešimai</string>
     <string name="in_android">Nustatoma Android sistemoje</string>
+    <string name="website">Svetainė</string>
     <string name="about">Apie Leporello</string>
     <string name="version">Versija %1$s · Licencijos</string>
     <string name="leave_yes">Išeiti</string>

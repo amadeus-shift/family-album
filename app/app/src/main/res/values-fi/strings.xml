@@ -148,6 +148,7 @@
     <string name="bin">Roskakori</string>
     <string name="notices">Ilmoitukset</string>
     <string name="in_android">Asetetaan Androidissa</string>
+    <string name="website">Verkkosivusto</string>
     <string name="about">Tietoja Leporellosta</string>
     <string name="version">Versio %1$s · Lisenssit</string>
     <string name="leave_yes">Poistu</string>

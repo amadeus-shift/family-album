@@ -148,6 +148,7 @@
     <string name="bin">ट्रैश</string>
     <string name="notices">सूचनाएँ</string>
     <string name="in_android">Android में सेट करें</string>
+    <string name="website">वेबसाइट</string>
     <string name="about">Leporello के बारे में</string>
     <string name="version">वर्शन %1$s · लाइसेंस</string>
     <string name="leave_yes">छोड़ें</string>

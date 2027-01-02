@@ -148,6 +148,7 @@
     <string name="bin">Prullenbak</string>
     <string name="notices">Meldingen</string>
     <string name="in_android">Instellen in Android</string>
+    <string name="website">Website</string>
     <string name="about">Over Leporello</string>
     <string name="version">Versie %1$s · Licenties</string>
     <string name="leave_yes">Verlaten</string>

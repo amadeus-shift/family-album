@@ -148,6 +148,7 @@
     <string name="bin">Prügikast</string>
     <string name="notices">Märguanded</string>
     <string name="in_android">Määratakse Androidis</string>
+    <string name="website">Veebisait</string>
     <string name="about">Teave Leporello kohta</string>
     <string name="version">Versioon %1$s · Litsentsid</string>
     <string name="leave_yes">Lahku</string>

@@ -148,6 +148,7 @@
     <string name="bin">Basurahan</string>
     <string name="notices">Mga notification</string>
     <string name="in_android">I-set sa Android</string>
+    <string name="website">Website</string>
     <string name="about">Tungkol sa Leporello</string>
     <string name="version">Bersyon %1$s · Mga lisensya</string>
     <string name="leave_yes">Umalis</string>

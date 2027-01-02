@@ -147,6 +147,7 @@
     <string name="bin">ຖັງຂີ້ເຫຍື້ອ</string>
     <string name="notices">ການແຈ້ງເຕືອນ</string>
     <string name="in_android">ຕັ້ງໃນ Android</string>
+    <string name="website">ເວັບໄຊ</string>
     <string name="about">ກ່ຽວກັບ Leporello</string>
     <string name="version">ເວີຊັນ %1$s · ໃບອະນຸຍາດ</string>
     <string name="leave_yes">ອອກ</string>

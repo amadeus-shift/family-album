@@ -150,6 +150,7 @@
     <string name="bin">Koš</string>
     <string name="notices">Oznámení</string>
     <string name="in_android">Nastavit v Androidu</string>
+    <string name="website">Web</string>
     <string name="about">O aplikaci Leporello</string>
     <string name="version">Verze %1$s · Licence</string>
     <string name="leave_yes">Odejít</string>

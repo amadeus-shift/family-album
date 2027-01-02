@@ -147,6 +147,7 @@
     <string name="bin">Bin</string>
     <string name="notices">Notifications</string>
     <string name="in_android">Set in Android</string>
+    <string name="website">Website</string>
     <string name="about">About Leporello</string>
     <string name="version">Version %1$s · Licences</string>
     <string name="leave_yes">Leave</string>
