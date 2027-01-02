@@ -81,6 +81,9 @@ fun Root(node: Node, incoming: Incoming) {
     val effects = MaterialTheme.motionScheme.slowEffectsSpec<Float>()
     val spatial = MaterialTheme.motionScheme.slowSpatialSpec<Float>()
     val family by node.family.collectAsStateWithLifecycle()
+    // Whoever goes to another family stays on the same page.
+    val page = rememberSaveable { mutableStateOf(Page.Photos) }
+    LaunchedEffect(setup) { if (setup is Setup.Ready) page.value = Page.Photos }
     AnimatedContent(
         // Another family is another place: nothing of the last one stays on the screen.
         family.id.takeIf { setup is Setup.Inside || setup is Setup.Removed }, Modifier.background(MaterialTheme.colorScheme.background),
@@ -88,7 +91,12 @@ fun Root(node: Node, incoming: Incoming) {
     ) { id ->
         val families = node.families.collectAsStateWithLifecycle().value
         // With only one there is nothing to tell apart.
-        if (id != null) FamilyTheme(families.find { it.id == id }?.shade?.takeIf { families.size > 1 } ?: 0) { App(node, id, incoming) } else Start(setup, node)
+        if (id != null) FamilyTheme(families.find { it.id == id }?.shade?.takeIf { families.size > 1 } ?: 0) { App(node, id, incoming, page) } else {
+            // On its way out it stays as it was, or its buttons would flash up.
+            val last = remember { arrayOf(setup) }
+            if (setup !is Setup.Inside && setup !is Setup.Removed) last[0] = setup
+            Start(last[0], node)
+        }
     }
 }
 

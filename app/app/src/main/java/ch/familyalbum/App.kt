@@ -51,6 +51,7 @@ import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
@@ -158,7 +159,7 @@ fun Modifier.morphing(key: Any, shape: Shape): Modifier = with(LocalShared.curre
 }
 
 @Composable
-fun App(node: Node, id: Long, incoming: Incoming) {
+internal fun App(node: Node, id: Long, incoming: Incoming, page: MutableState<Page>) {
     val albums by node.albums.collectAsStateWithLifecycle()
     val blocks by node.timeline.collectAsStateWithLifecycle()
     val family by node.family.collectAsStateWithLifecycle()
@@ -229,7 +230,7 @@ fun App(node: Node, id: Long, incoming: Incoming) {
             CompositionLocalProvider(LocalShared provides this@SharedTransitionLayout, LocalScreen provides this, LocalFaces provides faces) {
                 holder.SaveableStateProvider(screen.toString()) {
                     when (screen) {
-                        Screen.Home -> Home(id, blocks, albums, family, node, previews, seen, incoming, ::open) { show(it, NONE) }
+                        Screen.Home -> Home(page, id, blocks, albums, family, node, previews, seen, incoming, ::open) { show(it, NONE) }
                         is Screen.Invite -> Invite(family, node, screen.own, ::back)
                         is Screen.Album -> albums.find { it.id == screen.album }?.let { album ->
                             AlbumPage(album, isAdmin, node, previews, seen, ::open, { show(it, album.id) }, ::back)
@@ -283,7 +284,7 @@ private fun depth(screen: Screen) = when (screen) {
     else -> 3f
 }
 
-private enum class Page(val title: Int, val icon: ImageVector) {
+internal enum class Page(val title: Int, val icon: ImageVector) {
     Photos(R.string.photos, Icons.photos),
     Albums(R.string.albums, Icons.albums),
     Family(R.string.family, Icons.family),
@@ -300,9 +301,10 @@ class Incoming {
 
 @Composable
 private fun Home(
+    on: MutableState<Page>,
     id: Long, blocks: List<Block>, albums: List<Album>, family: Family, node: Node, previews: Previews, seen: Long?, incoming: Incoming, open: (Screen) -> Unit, onPhoto: (Photo) -> Unit,
 ) {
-    var page by rememberSaveable { mutableStateOf(Page.Photos) }
+    var page by on
     LaunchedEffect(incoming.toFamily) {
         if (incoming.toFamily == id && incoming.photo == null) {
             page = Page.Family
