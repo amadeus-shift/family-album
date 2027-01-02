@@ -53,7 +53,7 @@ sicher liegen.
 
 ## Wo es läuft
 
-- **Android 9 oder neuer:** nimmt die Farben deines Handys an. Beim ersten Start lädt die App rund 13 MB nach.
+- **Android 9 oder neuer:** nimmt die Farben deines Handys an. Auch auf [Zapstore](https://zapstore.dev/apps/io.github.amadeus_shift.leporello). Beim ersten Start lädt die App rund 13 MB nach.
 - **Linux:** eine eigene App für GNOME, als Flatpak. Neue Versionen kommen danach wie bei jeder anderen App über «Software». Dazu ein Dienst ohne Fenster für einen Rechner, der immer an ist.
 
 <div align="center"><img src="docs/gnome.webp" width="80%" alt="Leporello unter GNOME"></div>
