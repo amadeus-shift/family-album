@@ -1,0 +1,8 @@
+{
+  "$schema": "https://unpkg.com/screenshot-studio/studio/schemas/copy.schema.json",
+  "photos": {"title": "Your\nfamily’s\n*album.*", "body": "Everybody adds pictures. Everybody has them all."},
+  "album": {"title": "Holidays\n*on paper.*", "body": "With a few words for every day."},
+  "words": {"title": "Do you\n*remember?*", "body": "Comment, answer, leave a heart."},
+  "family": {"title": "Only those\n*who belong.*", "body": "Nobody gets in unless you confirm them."},
+  "cloud": {"title": "No cloud\n*at all.*", "body": "Originals, encrypted from device to device."}
+}

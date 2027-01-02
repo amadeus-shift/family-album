@@ -1,0 +1,10 @@
+{
+  "$schema": "https://unpkg.com/screenshot-studio/studio/schemas/gallery.schema.json",
+  "phone": [
+    {"feature": "photos", "raw": "phone/fotos.png", "layout": "big tilt poster left", "layers": [{"src": "assets/logo.svg", "class": "logo"}]},
+    {"feature": "cloud", "raw": "phone/alben.png", "layout": "hang 3d"},
+    {"feature": "words", "layout": "duo 3d", "devices": [{"raw": "phone/bild.png", "role": "primary"}, {"raw": "phone/worte.png", "role": "secondary"}]},
+    {"feature": "family", "raw": "phone/familie.png", "layout": "hang 3d"},
+    {"feature": "album", "raw": "phone/album.png", "layout": "big tilt poster right"}
+  ]
+}
