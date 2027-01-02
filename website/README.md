@@ -22,3 +22,5 @@ Das Sprachmenü entsteht aus allen Dateien in `texte/`. Rechts-nach-links-Sprach
 Fehlt ein Text, sagt es `build.py`.
 
 **Google:** `google….html` bestätigt der Search Console, wem die Seite gehört. Nicht löschen, sonst verfällt die Bestätigung. Sie misst nichts.
+
+**Sitemap:** `build.py` schreibt `sitemap.xml` mit allen Sprachen von selbst, auch für neue.
